@@ -76,7 +76,7 @@ try{
   assert.equal(await get('#depth').innerText(),'98.66%');
   await get('#width').press('Home');
   assert.equal(await get('#entropy').innerText(),'0.0006');
-  await get('#routeNav a[href="emergence"]').click();
+  await get('#routeNav a[href="#emergence"]').click();
   await get('a[href="#thermal-interval"]').click();
   assert.ok(page.url().endsWith('#thermal-interval'));
   assert.ok(await get('.missing').count()>0);
