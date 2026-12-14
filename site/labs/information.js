@@ -11,6 +11,12 @@ export const status = {
   source: "https://doi.org/10.1007/JHEP11(2021)067",
   sourceLabel: "Hollowood, Kumar, Legramandi and Talwar (2021)"
 };
+export const checkpoint = {
+  prompt: "When the mean radiation entropy turns downward, what has this lab actually supplied?",
+  options: ["A practical decoder for the Hawking radiation.", "An entropy calculation, not a recovery algorithm.", "A proof of one microscopic evaporation model."],
+  answer: 1,
+  explanation: "The exact Haar average and the separate semiclassical island saddle calculate entropies under stated assumptions. A descending curve is consistent with information preservation, but it neither constructs a decoder nor identifies a unique microscopic dynamics."
+};
 
 // H_{2^j} for j = 0,...,20. Compensated addition keeps the small finite-size
 // correction visible. Only do this work the first time the model is used.

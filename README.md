@@ -35,7 +35,7 @@ Begin with [the two-sensor exercise](https://neovand.github.io/holography/orbits
 
 ## Five companion experiments
 
-Each includes a mathematical guide, a 42-second visual explanation, a shareable simulation and figure export. While watching the film, choose **Explore this frame** to continue the calculation yourself. Open **Method and limits** above each workbench to see what is exact, numerical, semiclassical or only a teaching model—and what the calculation does not establish. A change of screen size can change the layout.
+Each includes a mathematical guide, a 42-second visual explanation, a shareable simulation, figure export and a one-question conceptual check. While watching the film, choose **Explore this frame** to continue the calculation yourself. Open **Method and limits** above each workbench to see what is exact, numerical, semiclassical or only a teaching model—and what the calculation does not establish. A change of screen size can change the layout.
 
 | Experiment | Question | Scope |
 | --- | --- | --- |

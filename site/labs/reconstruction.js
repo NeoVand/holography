@@ -13,6 +13,12 @@ export const status = {
   source: "https://doi.org/10.1103/PhysRevD.74.066009",
   sourceLabel: "Hamilton, Kabat, Lifschytz and Lowe (2006)"
 };
+export const checkpoint = {
+  prompt: "If one noiseless snapshot matches all 16 boundary sensors, is the complete bulk field uniquely known?",
+  options: ["Yes—zero residual means unique reconstruction.", "No—one snapshot leaves unmeasured quadratures and null directions.", "Only the field near the center is unique."],
+  answer: 1,
+  explanation: "A perfect fit constrains only the measured data inside the chosen mode model. Time samples can separate more coefficients, but neither one snapshot nor a finite 21-mode truncation establishes uniqueness for a complete interacting bulk theory."
+};
 
 const {PI, sin, cos, sqrt, hypot, abs} = Math;
 const turn = 2*PI, sensors = 16, dt = PI/12;

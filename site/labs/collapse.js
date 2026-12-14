@@ -11,6 +11,12 @@ export const status = {
   source: "https://doi.org/10.1007/JHEP03(2014)097",
   sourceLabel: "Hubeny and Maxfield (2014)"
 };
+export const checkpoint = {
+  prompt: "Can a flash emitted before the shell reaches the final horizon radius still fail to escape?",
+  options: ["No—the shell has not arrived yet.", "Yes—the event horizon depends on the entire future geometry.", "Only if the flash itself has mass."],
+  answer: 1,
+  explanation: "In this global collapse solution, rays emitted after the critical time meet the later shell and are trapped. The event horizon therefore extends into the pre-shell AdS region; the apparent horizon is a different, locally defined surface."
+};
 
 const edge = Math.PI / 2;
 const tau = 2 * Math.PI;

@@ -100,6 +100,7 @@ jobs:
                   probe("Holography-Lab.html", b"lab")
                   probe("labs/", b"shell.js")
                   probe("labs/shell.js", b"statusFields")
+                  probe("labs/shell.js", b"checkpointFields")
                   for lab in ("collapse","entanglement","reconstruction","code","information"):
                       probe("labs/"+lab+".js", b"export const status")
                   for lab in ("collapse","entanglement","reconstruction","code","information"):

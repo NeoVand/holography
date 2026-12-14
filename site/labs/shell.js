@@ -12,6 +12,7 @@ const current=Math.max(1,labs.findIndex(([id])=>id===params.get('lab')));
 const [slug,name,chapter]=labs[current];
 const href=i=>i?'?lab='+labs[i][0]:'../orbits/';
 const statusFields=['tag','title','result','method','assumptions','limits','source','sourceLabel'];
+const checkpointFields=['prompt','options','answer','explanation'];
 $('selector').textContent='Experiment 0'+(current+1)+' / 06  ⌄';
 $('jump').innerHTML=labs.map(([k,title],i)=>'<a href="'+href(i)+'" '+(i===current?'aria-current="page"':'')+'>0'+(i+1)+' &nbsp; '+title+'</a>').join('');
 function menu(open){$('jump').hidden=!open;$('selector').setAttribute('aria-expanded',String(open))}
@@ -94,6 +95,13 @@ try{
   if(!mod.status || statusFields.some(key=>typeof mod.status[key]!=='string'||!mod.status[key].trim())) {
     throw new TypeError('Missing result-status description for '+slug);
   }
+  if(!mod.checkpoint || checkpointFields.some(key=>!(key in mod.checkpoint)) ||
+    typeof mod.checkpoint.prompt!=='string' || !Array.isArray(mod.checkpoint.options) ||
+    mod.checkpoint.options.length<2 || !Number.isInteger(mod.checkpoint.answer) ||
+    mod.checkpoint.answer<0 || mod.checkpoint.answer>=mod.checkpoint.options.length ||
+    typeof mod.checkpoint.explanation!=='string') {
+    throw new TypeError('Missing learning checkpoint for '+slug);
+  }
   document.title=mod.title+' · Holography';
   $('title').textContent=mod.title;$('question').textContent=mod.question;
   $('method').textContent=mod.scope;$('lesson').innerHTML=mod.lesson;
@@ -102,6 +110,23 @@ try{
   }
   $('statusSource').textContent=mod.status.sourceLabel;
   $('statusSource').href=mod.status.source;
+  $('checkTitle').textContent=mod.checkpoint.prompt;
+  for(const [i,option] of mod.checkpoint.options.entries()){
+    const button=document.createElement('button');button.type='button';button.textContent=option;
+    button.dataset.index=String(i);button.setAttribute('aria-pressed','false');
+    button.onclick=()=>{
+      const correct=i===mod.checkpoint.answer;
+      for(const choice of $('checkOptions').children){
+        const chosen=Number(choice.dataset.index)===i;
+        choice.setAttribute('aria-pressed',String(chosen));
+        choice.dataset.result=Number(choice.dataset.index)===mod.checkpoint.answer?'correct':chosen?'incorrect':'';
+      }
+      $('checkFeedback').textContent=(correct?'Correct. ':'Not quite. ')+mod.checkpoint.explanation;
+      $('checkFeedback').hidden=false;
+    };
+    $('checkOptions').append(button);
+  }
+  $('checkpoint').hidden=false;
   canvas.setAttribute('aria-label',mod.title+'. '+mod.question);
   lab=mod.default({canvas,controls,readout,params,update,invalidate});
   run(playing);paint();

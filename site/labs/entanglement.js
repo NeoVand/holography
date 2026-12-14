@@ -12,6 +12,12 @@ export const status = {
   source: "https://doi.org/10.1103/PhysRevLett.96.181602",
   sourceLabel: "Ryu and Takayanagi (2006)"
 };
+export const checkpoint = {
+  prompt: "At an exact tie between the connected and disconnected RT pairings, which one does the leading calculation select?",
+  options: ["The connected pairing, uniquely.", "The disconnected pairing, uniquely.", "Neither uniquely—the leading saddles are degenerate."],
+  answer: 2,
+  explanation: "Equal regulated lengths give equal leading large-c entropies. Bulk entropy and other subleading corrections can lift the tie; the leading plot alone cannot, and it does not imply that all order-one correlations vanish."
+};
 
 const {PI, sin, cos, atan2, hypot, sqrt, abs, min, max} = Math;
 const deg = PI / 180, tau = 2 * PI, floorArc = 18;

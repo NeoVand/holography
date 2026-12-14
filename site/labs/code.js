@@ -13,6 +13,12 @@ export const status = {
   source: "https://doi.org/10.1007/JHEP04(2015)163",
   sourceLabel: "Almheiri, Dong and Harlow (2015)"
 };
+export const checkpoint = {
+  prompt: "Can any one physical qutrit reveal the encoded logical state by itself?",
+  options: ["Yes—the amplitudes are copied into every share.", "Only the first share can.", "No—each single share is maximally mixed."],
+  answer: 2,
+  explanation: "Every single-qutrit reduced state is the identity divided by three, independent of the logical amplitudes and phases. An authorized pair can recover after a known erasure; the information was encoded nonlocally, not cloned."
+};
 
 const ABC = "ABC", DIGITS = [0, 1, 2], TURN = 2 * Math.PI;
 const mod = n => ((n % 3) + 3) % 3;

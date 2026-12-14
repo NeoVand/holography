@@ -101,6 +101,7 @@ try{
   await get('#guess').waitFor();
   await layout(320);
 
+  const checkpointAnswers={collapse:1,entanglement:2,reconstruction:1,code:2,information:1};
   for(const slug of ['collapse','entanglement','reconstruction','code','information']){
     await go('labs/?lab='+slug);
     assert.equal(await get('#statusCard summary').isVisible(),true);
@@ -108,6 +109,9 @@ try{
     assert.equal(await get('#statusCard dd').count(),4);
     assert.match(await get('#statusSource').getAttribute('href'),/^https:\/\/doi\.org\//);
     assert.ok((await get('#statusTag').innerText()).length>4);
+    assert.equal(await get('#checkOptions button').count(),3);
+    await get('#checkOptions button').nth(checkpointAnswers[slug]).click();
+    assert.match(await get('#checkFeedback').innerText(),/^Correct\./);
     await layout(1366);
     await layout(360);
     await get('#watch').click();
