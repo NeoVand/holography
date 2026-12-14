@@ -1,5 +1,6 @@
 import {turn,clamp,pair,single,binary,split,recover} from './physics.js';
 import {bulk,plot,heatmap,scale,massView} from './render.js';
+import {authority,methodFor} from './authority.js';
 
 const el=id=>document.getElementById(id), group=key=>document.querySelectorAll('[data-'+key+']');
 const put=(id,str)=>{if(el(id).textContent!==str)el(id).textContent=str};
@@ -24,6 +25,12 @@ const limits={
   single:{b:['Right boost b',0,.7],a:['Left boost a',0,.7],d:['Mass δ',.05,.7]},
   binary:{fraction:['Share of A',.18,.82],sum:['Total δ',.10,.70],D:['Distance D',.00001,4]}
 };
+put('authorityTag',authority.tag);put('authorityTitle',authority.title);
+for(const key of ['Exact','Numerical','Teaching','Limits'])put('authority'+key,authority[key.toLowerCase()]);
+for(const source of authority.sources){
+  const link=document.createElement('a');link.href=source.url;link.textContent=source.label;
+  link.target='_blank';link.rel='noopener';el('authoritySources').append(link);
+}
 for(const [key,[,a,b]] of Object.entries(limits[mode]))choices[mode][key]=num(key,choices[mode][key],a,b);
 const adjust=d=>d.D=clamp(d.D,.00001,split(d.sum,d.fraction).Dmax*(1-1e-7));
 adjust(choices.binary);
@@ -38,7 +45,7 @@ function switchUI(){
   put('observable',inv?'Two loop measurements':scene.field==='energy'?'Boundary energy':'Energy flux');
   put('key',mode==='single'?'One mass':'Two masses');
   put('wall',inv?'Equal-mass orbit':scene.field==='energy'?'Energy on the rim':'Signed flux on the rim');
-  put('method',mode==='pair'?'Numerical solution':'Closed form');
+  put('method',methodFor(mode));
   put('hint',scene.view==='disk'?'Drag to turn':'Drag to rotate');
 }
 function playback(on){
@@ -410,3 +417,4 @@ function openActivity(){
 }
 openActivity();
 addEventListener('hashchange',openActivity);
+

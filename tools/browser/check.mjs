@@ -68,6 +68,16 @@ try{
   assert.equal(new URL(route,base).searchParams.get('d'),'0.35');
   await layout(360);
   await go(route);
+  assert.equal(await get('#authorityCard summary').isVisible(),true);
+  await get('#authorityCard summary').click();
+  assert.equal(await get('#authorityCard dd').count(),4);
+  assert.equal(await get('#authoritySources a').count(),2);
+  assert.equal(await get('#method').innerText(),'Numerical boundary-value solve');
+  await get('[data-mode=single]').click();
+  assert.equal(await get('#method').innerText(),'Closed-form solution');
+  await get('[data-mode=binary]').click();
+  assert.equal(await get('#method').innerText(),'Exact holonomy family');
+  await get('[data-mode=pair]').click();
   assert.equal(await get('#missing').textContent(),'126.0°');
   assert.equal(await get('#change').textContent(),'5.48×');
   await get('#pin').click();

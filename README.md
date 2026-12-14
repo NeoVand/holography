@@ -27,7 +27,7 @@ The orbit lab is included in the website and local preview. The original standal
 
 ### How many masses made those peaks?
 
-Begin with [the two-sensor exercise](https://neovand.github.io/holography/orbits/#detectors). Guess which run had one mass, then move the offsets and watch the contrast. Change the clock to see why the measurement can fail. The error bars show worst-case bounds.
+Begin with [the two-sensor exercise](https://neovand.github.io/holography/orbits/#detectors). Guess which run had one mass, then move the offsets and watch the contrast. Change the clock to see why the measurement can fail. The error bars show worst-case bounds. Open **Method and limits** above the orbit workbench to separate its closed formulas, numerical boundary-value solve, teaching comparison and open claims.
 
 - [Teaching kit with notebook and data](https://neovand.github.io/holography/orbits/teaching-kit.zip) · [Student handout without answers](https://neovand.github.io/holography/orbits/students.pdf)
 - [Teaching paper](https://neovand.github.io/holography/orbits/paper.pdf) · [Technical supplement](https://neovand.github.io/holography/orbits/supplement.pdf) · [Worksheet and instructor key](https://neovand.github.io/holography/orbits/worksheet.pdf)

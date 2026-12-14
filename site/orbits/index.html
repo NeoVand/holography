@@ -31,13 +31,23 @@
   <div><span class="tag">Gravity in AdS₃</span><h1>The orbit lab</h1></div>
   <button id="tour"><svg><use href="#play"/></svg>Watch tour <span>1:04</span></button>
 </div>
+<details id="authorityCard">
+  <summary><span id="authorityTag"></span><strong id="authorityTitle">How to read this experiment</strong><span class="disclose">Method and limits ↓</span></summary>
+  <dl>
+    <div><dt>Exact structure</dt><dd id="authorityExact"></dd></div>
+    <div><dt>Numerical step</dt><dd id="authorityNumerical"></dd></div>
+    <div><dt>Teaching comparison</dt><dd id="authorityTeaching"></dd></div>
+    <div><dt>Outside the claim</dt><dd id="authorityLimits"></dd></div>
+  </dl>
+  <p class="authoritySources">Primary sources <span id="authoritySources"></span></p>
+</details>
 <noscript>Enable JavaScript for the live experiment. You can still <a href="tour.mp4">watch the tour</a> or <a href="paper.pdf">read the paper</a>.</noscript>
 <div id="lab">
   <div class="modes" role="group" aria-label="Choose a system">
     <button data-mode="pair" aria-pressed="true">Orbiting pair</button>
     <button data-mode="single" aria-pressed="false">One mass</button>
     <button data-mode="binary" aria-pressed="false">Same traces</button>
-    <span id="method">Numerical solution</span>
+    <span id="method" aria-live="polite">Numerical boundary-value solve</span>
     <button class="icon" id="expandView" aria-label="Expand experiment" title="Expand experiment"><svg><use href="#expand"/></svg></button>
   </div>
   <div class="stage">
@@ -238,3 +248,4 @@
   <div><span>Silent film with on-screen text</span><a href="tour.mp4" download>Download MP4 ↓</a></div>
 </dialog>
 </body></html>
+

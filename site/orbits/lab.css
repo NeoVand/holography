@@ -10,6 +10,20 @@ nav svg{width:14px}
 .intro h1{font-size:clamp(36px,3.65vw,64px)}
 .tag,.eyebrow,#method{font:12px/1.6 var(--mono);letter-spacing:.04em;color:var(--mint)}
 #method{margin-left:auto;color:var(--muted)}
+#authorityCard{margin:0 0 clamp(17px,2.5vw,31px);background:linear-gradient(110deg,#79edd50a,#ac9aff09 72%,transparent);border-radius:18px;color:#c2d0df}
+#authorityCard summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px clamp(13px,2vw,22px);list-style:none;cursor:pointer}
+#authorityCard summary::-webkit-details-marker{display:none}
+#authorityTag{font:11px/1.45 var(--mono);letter-spacing:.055em;text-transform:uppercase;color:var(--mint);background:#79edd511;border-radius:20px;padding:5px 9px;white-space:nowrap}
+#authorityTitle{font-size:14px;color:var(--ink);letter-spacing:-.015em}
+#authorityCard .disclose{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+#authorityCard[open] .disclose{color:var(--peach)}
+#authorityCard dl{display:grid;grid-template-columns:1fr 1fr;gap:clamp(15px,2.5vw,30px) clamp(24px,4vw,60px);margin:0;padding:9px clamp(14px,2.5vw,28px) 19px}
+#authorityCard dl div{min-width:0}
+#authorityCard dt{font:11px/1.5 var(--mono);letter-spacing:.055em;text-transform:uppercase;color:var(--peach);margin-bottom:5px}
+#authorityCard dd{margin:0;font-size:14px;line-height:1.58;text-wrap:pretty}
+#authorityCard .authoritySources{margin:0;padding:0 clamp(14px,2.5vw,28px) 23px;color:var(--muted);font-size:13px}
+#authoritySources a{color:var(--mint)}
+#authoritySources a+a::before{content:' · ';color:var(--muted)}
 #tour{font-size:14px;gap:9px}
 #tour span{font:12px var(--mono);color:var(--muted)}
 #tour svg{color:var(--mint);width:14px}
@@ -139,7 +153,7 @@ body.wide{overflow:hidden}
 }
 @media(max-width:800px){
 .intro{padding:18px 0 10px;gap:8px}.intro h1{font-size:clamp(30px,7vw,40px)}
-.tag,#method,#expandView{display:none}#tour{font-size:13px}#tour span{display:none}
+.tag,#expandView{display:none}#tour{font-size:13px}#tour span{display:none}
 #lab{display:grid;grid-template-columns:100%}
 .stage{display:contents}.world{grid-row:2;height:clamp(285px,75vw,420px);margin:14px 0 8px}
 .measure{grid-row:5;height:330px;gap:6px;margin-top:12px}
@@ -147,7 +161,8 @@ body.wide{overflow:hidden}
 #tune{grid-row:4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;font-size:13px}
 #tune output{font-size:13px}#tune select{padding:8px}
 .massbar{grid-row:6;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
-.modes{grid-row:1;justify-content:space-between;font-size:14px;gap:10px}
+.modes{grid-row:1;justify-content:space-between;font-size:14px;gap:10px;flex-wrap:wrap}
+#method{display:block;order:2;width:100%;margin:-3px 0 0;font-size:11px}
 .switch button{font-size:12px;padding:6px 8px}.over h2{font-size:19px}
 #cone{width:41px}.defect{gap:10px}
 .post{align-items:start;flex-direction:column;gap:8px}.actions{gap:24px}
@@ -164,6 +179,7 @@ dialog div{font-size:12px;padding:9px}dialog h2{font-size:18px}
 .readout,#equal,.table .row{font-size:13px}.table b,#refkey,#notice{font-size:12px}
 #speed{padding:4px}.actions{gap:16px}
 }
+@media(max-width:650px){#authorityCard summary{align-items:flex-start;flex-wrap:wrap;gap:7px 9px}#authorityCard summary strong{order:3;width:100%}#authorityCard .disclose{font-size:11px}#authorityCard dl{grid-template-columns:1fr}#authorityCard dd{font-size:13px}}
 @media(max-width:370px){.timeline{gap:6px}.modes{font-size:12px}.massbar{font-size:12px;column-gap:12px}#refkey{font-size:11px}#refkey:not(.noline)::before{width:10px}#tune{gap:10px}.intro h1{font-size:28px}.legend{font-size:11px}.row{font-size:13px}}
 
 
@@ -205,3 +221,4 @@ dialog div{font-size:12px;padding:9px}dialog h2{font-size:18px}
 #detectors #setupLine{font:clamp(12px,2vw,15px)/1.7 var(--mono);color:var(--peach);white-space:pre-wrap}
 #detectors .realViews{font-size:15px}
 .realViews a{display:inline-block;margin:9px 24px 6px 0}
+

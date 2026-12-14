@@ -107,6 +107,7 @@ jobs:
                       probe("labs/"+lab+".vtt", b"WEBVTT")
                       probe("labs/"+lab+".json", b'"params"')
                   probe("orbits/", b"lab.js")
+                  probe("orbits/authority.js", b"methodFor")
                   probe("orbits/physics.js", b"interiorRadius")
                   probe("orbits/pair.js", b"solvePair")
                   probe("orbits/detectors.js", b"detectorTest")
