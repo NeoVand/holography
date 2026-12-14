@@ -1,0 +1,105 @@
+name: Publish the holography course
+
+on:
+  push:
+    paths:
+      - "site/**"
+      - "media/**"
+      - "tools/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Verify the course and assemble both films
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check scripts
+        run: |
+          for script in site/*.js site/assets/catalog.js; do node --check "$script"; done
+          python3 -m compileall -q tools
+      - name: Verify lessons and rebuild the exact MP4 files
+        run: python3 tools/course.py build
+      - name: Package only the static site
+        if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+          retention-days: 1
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: course-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    outputs:
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  check-live:
+    name: Test the live lessons, book, lab and video seeking
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check live resources without downloading full films
+        env:
+          COURSE_URL: ${{ needs.deploy.outputs.url }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, time, urllib.request, urllib.parse
+          url = os.environ["COURSE_URL"].rstrip("/") + "/"
+          def probe(path, marker, start=None):
+              request = urllib.request.Request(urllib.parse.urljoin(url, path))
+              if start is not None:
+                  request.add_header("Range", f"bytes={start}-{start+255}")
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  data = response.read(256 if start is not None else 8192)
+                  if not data or marker not in data:
+                      raise RuntimeError(f"Missing or unexpected content at {path}")
+                  if start is not None:
+                      if response.status != 206 or not response.headers.get("Content-Range","").startswith(f"bytes {start}-"):
+                          raise RuntimeError(f"Seeking unavailable at {path}")
+              print("OK", path, start if start is not None else "")
+          for retry in range(6):
+              try:
+                  probe("", b"Holography")
+                  probe("watch.html?part=2", b"player.js")
+                  probe("Holography-and-AdS-CFT.pdf", b"%PDF-")
+                  probe("Holography-Lab.html", b"lab")
+                  probe("Holography-Study-Player.html", b"Holography")
+                  for name in ("Foundations", "Holography"):
+                      probe("assets/"+name.lower()+".json", b'"chapters"')
+                      probe("media/"+name+"-English.srt", b"-->")
+                  for filename in ("Foundations-of-Holography.mp4","Holography-Masterclass.mp4"):
+                      probe("media/"+filename, b"ftyp", 0)
+                      probe("media/"+filename, b"", 134217728)
+                  break
+              except Exception as exc:
+                  if retry == 5:
+                      raise
+                  print(exc, "Waiting for the new deployment.")
+                  time.sleep(18)
+          print("Published", url)
+          PY
