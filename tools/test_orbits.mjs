@@ -281,3 +281,28 @@ test('one calibration covers the mass slider for energy and signed flux',()=>{
     }
   }
 });
+
+import {detectorTest} from '../site/orbits/detectors.js';
+test('worksheet readings, transfer problem and the phase failure',()=>{
+  const {one,two,unique,B}=detectorTest(.5,.12,PI/2,.005,.05,-.08);
+  assert.equal(unique,true);
+  close(one.left,.133556,5e-7,'A1');
+  close(one.right,-.033556,5e-7,'A2');
+  for(const x of [two.left,two.right])close(x,-.012112,5e-7,'run B');
+  close(one.c,B,1e-13,'one-mass contrast');
+  const transfer=detectorTest(.25,.12,PI/2,.005,.035,.12);
+  close(transfer.gap,.02272711,5e-8,'transfer contrast');
+  assert.equal(transfer.unique,true);
+  assert.equal(detectorTest(.5,.12,PI/2,B/2,0,0).unique,false);
+  assert.equal(detectorTest(.5,.12,PI,0,.13,.11).unique,false);
+});
+
+test('common shifts cancel and angular symmetry survives away from peak',()=>{
+  for(const r of [.15,.25,.5,.7])for(const d of [.05,.12,.35])for(const t of [PI/2,1.89,2.7,PI]){
+    const a=detectorTest(r,d,t,0,-.15,.075), b=detectorTest(r,d,t,0,.08,-.15);
+    close(a.one.c,b.one.c,1e-13,'offset independence');
+    close(a.two.c,0,1e-13,'symmetric pair');
+    assert.ok(a.one.c<=a.B+1e-13&&a.one.c>=-1e-13);
+    if(t===PI/2)close(b.one.c,b.B,2e-13,'peak separation');
+  }
+});

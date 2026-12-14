@@ -100,7 +100,9 @@ jobs:
                   probe("orbits/", b"lab.js")
                   probe("orbits/physics.js", b"interiorRadius")
                   probe("orbits/pair.js", b"solvePair")
-                  probe("orbits/paper.pdf", b"%PDF-")
+                  probe("orbits/detectors.js", b"detectorTest")
+                  for pdf in ("paper", "worksheet", "supplement"):
+                      probe("orbits/"+pdf+".pdf", b"%PDF-")
                   probe("orbits/tour.mp4", b"ftyp", 0)
                   probe("orbits/tour.mp4", b"", 2*1024**2)
                   probe("Holography-Study-Player.html", b"Holography")

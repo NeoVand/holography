@@ -1,0 +1,492 @@
+% Build from this directory with pdfLaTeX twice. Requires pair.tex and
+% holonomy.tex, which are supplied alongside this document. All figures
+% are vector drawings generated here. No external files or shell escape.
+\documentclass[11pt,a4paper]{article}
+% Keep the PDF reproducible across local pdfLaTeX runs.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=24pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{array,booktabs,enumitem,mathtools,tikz,titlesec,fancyhdr,caption}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{182E3D}
+\definecolor{sea}{HTML}{006965}
+\definecolor{ember}{HTML}{AD441D}
+\definecolor{faint}{HTML}{EAF4F1}
+\definecolor{ash}{HTML}{465D6B}
+\definecolor{line}{HTML}{CDDCD9}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={Technical supplement | Boundary measurements in anti-de Sitter gravity},
+  pdfsubject={A research tutorial on holographic stress tensors and conical defects in AdS3},
+  pdfauthor={},bookmarksnumbered=true}
+\usepackage{bookmark,upquote,fancyvrb}
+\renewcommand{\ttdefault}{pcr}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\newcommand{\lablink}{https://neovand.github.io/holography/orbits/}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\footnotesize\color{sea}\MakeUppercase{#1}}}
+\newcommand{\smallprint}[1]{{\sffamily\small\color{ash}#1}}
+\newcommand{\pointer}[1]{\textsf{\textbf{\color{sea}#1}}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\kicker{Holography\enspace/\enspace Orbits}}
+\fancyhead[R]{\smallprint{Technical supplement\enspace\textperiodcentered\enspace Draft for review}}
+\fancyfoot[L]{\footnotesize\sffamily\href{\lablink}{neovand.github.io/holography/orbits/}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ash}AdS$_3$ gravity\quad\textcolor{sea}{\textbf{\thepage}}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\LARGE}{\textcolor{sea}{\thesection}}{.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{sea}\large}{\thesubsection}{.65em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{ink}\normalsize}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{3pt}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=sea},labelsep=period,justification=raggedright,singlelinecheck=false,skip=5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,nosep}
+\setlength{\emergencystretch}{1em}
+\setlength{\jot}{4pt}
+\raggedbottom
+\linespread{1.035}\selectfont
+\clubpenalty=8000
+\widowpenalty=8000
+\newcommand{\mean}[1]{\left\langle #1\right\rangle}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\halfpi}{\tfrac{\pi}{2}}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Technical supplement}{front}
+{\fontsize{24}{27}\selectfont\bfseries From conical defects to detector readings\par}
+{\large\color{sea}Technical supplement to \emph{How many masses made those peaks?}\par}
+
+\section*{How to use this supplement}
+This document gives the geometric derivations and computational checks behind the \href{https://neovand.github.io/holography/orbits/paper.pdf}{main article}. It is intended for instructors and graduate readers familiar with general relativity, complex variables and ordinary differential equations. The \href{https://neovand.github.io/holography/orbits/worksheet.pdf}{classroom activity} requires only the shorter derivation in the article.
+
+\begin{center}
+\begin{tabular}{@{}p{.17\linewidth}p{.75\linewidth}@{}}
+\toprule
+\pointer{Section} & \pointer{Question} \\
+\midrule
+\ref{sec:setup} & Which energy is removed with the vacuum? \\ \addlinespace[4pt]
+\ref{sec:single} & Why does one massive source generate two travelling profiles? \\ \addlinespace[4pt]
+\ref{sec:pair} & How does a real endpoint condition enforce global matching? \\ \addlinespace[4pt]
+\ref{sec:binary} & How can a boundary loop determine the separation? \\ \addlinespace[4pt]
+\ref{sec:validation} & Which errors are measured by the numerical comparisons? \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Assumptions and status of the calculation}
+We use classical Einstein gravity, spinless singularities and a specific conformal frame at infinity. The full motion of a single cone is obtained by a change of frame. A pair of massive cones instead requires a new solution of the gravitational field equations. We specialise the stationary construction of Hul\'ik, Proch\'azka and Raeymaekers~\cite{hpr} and use the circular sector of Gundlach's particle holonomies~\cite{gundlach}. The derivations below distinguish a spatial solution of the disk equation, a choice of clock and a boundary measurement. None alone classifies global causal extensions.
+
+The one-body parameters $a,b$ specify a frame. The equal-pair input $r$ specifies two locations on the uniformisation disk. The dimensionless $D$ is a geometric length on the base of the helical motion. These quantities have different meanings even when diagrams draw all three using the same unit circle.
+
+\subsection*{Route to the code}
+Equations~\eqref{eq:pair-T}, \eqref{eq:pair-q} and \eqref{eq:pair-F} fix the accessory parameter and the slope of the developing map. Equations~\eqref{eq:pair-stress} and \eqref{eq:pair-charges} then fix the signals. The two tests of distance use \eqref{eq:orbit-distance} in the interior and \eqref{eq:orbit-inverse} with \eqref{eq:orbit-hill} at the boundary. The scripts at the end reproduce the numerical comparisons, including cases beyond the range of the real inverse cosine.
+\clearpage
+\section{What do the detectors measure?}\label{sec:setup}
+
+Let $L$ be the AdS curvature radius and $G$ the three-dimensional Newton constant. In units with light speed and $\hbar$ equal to one, $G$ has units of length and a mass has units of inverse length. We reserve $c$ for the dimensionless Brown--Henneaux central charge, a measure of the normalization of stress fluctuations in the boundary theory~\cite{bh}.
+
+Take the boundary circle to have unit radius, with angle $\phi$ of period $2\pi$. Its time $\tau$ runs over the real line. Our conventions are
+\begin{equation}\label{eq:boundary}
+ \Lambda=-1/L^2,\qquad c=\frac{3L}{2G},\qquad
+ \tau=t/L,\qquad x=\phi-\tau,\qquad y=\phi+\tau .
+\end{equation}
+Here $\Lambda$ is the cosmological constant and $t$ is time in length units. The boundary metric is $-d\tau^2+d\phi^2=dx\,dy$. A peak at fixed $x$ moves toward increasing $\phi$.
+
+\subsection{Two channels, one conservation law for each}
+
+Write $T_{ij}$ for the expectation value of the boundary stress tensor and $\Delta T_{ij}$ for its value above the cylinder vacuum. On this flat cylinder tracelessness gives $T_{xy}=0$. Conservation leaves $\partial_y T_{xx}=\partial_x T_{yy}=0$. The two resulting functions and our plotted observables are
+\begin{align}
+ u(x)&=\frac{2\pi}{c}\Delta T_{xx},&
+ v(y)&=\frac{2\pi}{c}\Delta T_{yy},\label{eq:channels}\\
+ \E&=\frac{2\pi}{c}\Delta T_{\tau\tau}=u+v,&
+ \F&=-\frac{2\pi}{c}\Delta T_{\tau\phi}=u-v .\label{eq:signals}
+\end{align}
+The minus sign makes a pulse traveling toward increasing $\phi$ carry positive flux. Direct differentiation gives $\partial_\tau\E+\partial_\phi\F=0$ and $\partial_\tau\F+\partial_\phi\E=0$. A snapshot of both functions determines $u=(\E+\F)/2$ and $v=(\E-\F)/2$ and hence their full time evolution.
+
+Define $\mean{Q}=(2\pi)^{-1}\int_0^{2\pi}Q\,d\phi$. For total energy $M$ and angular momentum $J$ in this boundary frame, the dimensionless charges are
+\begin{equation}\label{eq:charges}
+ e=\mean{\E}=\frac{ML+c/12}{c},\qquad
+ j=\mean{\F}=\frac{J}{c}.
+\end{equation}
+The offset removes the negative cylinder vacuum energy $M_{\rm vac}L=-c/12$.
+
+\subsection{Calibrate with a static mass}
+
+A spinless point mass $m$ removes an angle $2\pi\delta$, with $\delta=4Gm$ and $0\leq\delta<1$~\cite{hpr,gundlach}. Write $\alpha=1-\delta$. With circumference radius $LR'$, the static metric is
+\begin{equation}\label{eq:rest}
+ \frac{ds^2}{L^2}=-(R'^2+\alpha^2)d\tau'^2+
+ \frac{dR'^2}{R'^2+\alpha^2}+R'^2d\phi'^2 .
+\end{equation}
+A small ring has circumference $2\pi LR'$ and proper radius approximately $LR'/\alpha$, giving the remaining angle $2\pi\alpha$. The change to $R'/\alpha,\alpha\tau',\alpha\phi'$ gives the empty AdS metric locally. Its angular coordinate now has period $2\pi\alpha$. One may picture cutting out a wedge and joining the faces. A finite rotational quotient works for special openings such as $\alpha=1/n$ with integer $n$.
+
+\pointer{Why is empty space so restrictive?} Away from the tips the vacuum Einstein equation gives $R_{\mu\nu}=-2g_{\mu\nu}/L^2$. In three dimensions this Ricci tensor determines all of the curvature. Every small vacuum patch therefore looks like AdS. The global identifications can still carry information about the particles.
+
+\clearpage
+\section{One moving defect, exactly}\label{sec:single}
+\subsection{Read off the rest energy}
+
+Near infinity set $R'=\zeta^{-1}-\alpha^2\zeta/4$. This puts the radial part of~\eqref{eq:rest} into $d\zeta^2/\zeta^2$. Writing $ds^2/L^2=\zeta^{-2}(d\zeta^2+g_{ij}\,dx^i dx^j)$, the two tangential components become
+\[
+ g_{\tau'\tau'}=-(1+\alpha^2\zeta^2/4)^2,\qquad
+ g_{\phi'\phi'}=(1-\alpha^2\zeta^2/4)^2 .
+\]
+Thus $g=g_{(0)}+\zeta^2g_{(2)}+O(\zeta^4)$ with $g_{(0)}=\operatorname{diag}(-1,1)$ and $g_{(2)}=-(\alpha^2/2)\operatorname{diag}(1,1)$. The renormalized stress tensor in this Fefferman--Graham expansion is~\cite{bk,fg}
+\begin{equation}\label{eq:bk}
+ T_{ij}=\frac{c}{12\pi}
+ \left(g_{(2)ij}-g_{(0)ij}\operatorname{tr}_{g_{(0)}}g_{(2)}\right).
+\end{equation}
+The trace with $g_{(0)}$ vanishes because the time and space contributions cancel. Since $\partial_{x'}=(\partial_{\phi'}-\partial_{\tau'})/2$, we have $2\pi T_{x'x'}/c=-\alpha^2/24$ and the same value in the other channel. Subtract the $\alpha=1$ vacuum to obtain
+\begin{equation}\label{eq:weight}
+ u_{\rm rest}=v_{\rm rest}=w_\alpha,\qquad
+ w_\alpha=\frac{1-\alpha^2}{24}=\frac{\delta(2-\delta)}{24}.
+\end{equation}
+Equation~\eqref{eq:charges} then gives $M_{\rm rest}=-\alpha^2/(8G)$. The cost above the vacuum is $m(1-2Gm)$, already nonlinear for one source. This is the first warning against adding stress profiles as though the sources were independent.
+
+\subsection{Move the entire geometry}
+
+Use empty AdS as a reference coordinate grid. Introduce two complex coordinates and a matrix
+\[
+ Z=\sqrt{1+R^2}\,e^{i\tau},\qquad W=R\,e^{i\phi},\qquad
+ X=\begin{pmatrix}Z&W\\ \overline W&\overline Z\end{pmatrix}.
+\]
+An overbar denotes complex conjugation. The constraint $\det X=|Z|^2-|W|^2=1$ gives the AdS hyperboloid. Its ambient metric $-|dZ|^2+|dW|^2$ induces~\eqref{eq:rest} with $\alpha=1$ in unprimed coordinates. We continuously unwrap the phase of $Z$ so time never closes.
+
+For real $|a|,|b|<1$ define two boosts by
+\begin{equation}\label{eq:boost}
+ B(s)=\frac{1}{\sqrt{1-s^2}}\begin{pmatrix}1&s\\s&1\end{pmatrix},
+ \qquad X'=B(-a)X B(-b).
+\end{equation}
+These matrices belong to $SU(1,1)$, a complex representation of $SL(2,\mathbb R)$, the group of real $2\times2$ matrices of determinant one. Left and right multiplication preserve the determinant of both $X$ and $dX$, so they preserve the reference AdS metric. Extract $R'=|W'|$, $\tau'=\arg Z'$, $\phi'=\arg W'$ and substitute in the \emph{full} metric~\eqref{eq:rest}. An equivalent form for the moving solution is
+\begin{equation}\label{eq:pullback}
+ \frac{ds^2-ds^2_{\rm AdS}}{L^2}
+ =(1-\alpha^2)\left[d\tau'^2+
+ \frac{dR'^2}{(R'^2+\alpha^2)(R'^2+1)}\right].
+\end{equation}
+The transformation moves the singularity and its identification together. It acts nontrivially at infinity, so observers keeping the original boundary clock and angle can measure the change.
+\clearpage
+
+\subsection{Where is the tip?}
+
+Set $W'=0$. On the tip worldline, put $s=\tau'$ and $N=\sqrt{(1-a^2)(1-b^2)}$. Inverting~\eqref{eq:boost} gives
+\[
+ X=B(a)\begin{pmatrix}e^{is}&0\\0&e^{-is}\end{pmatrix}B(b),
+ \qquad Z=\frac{e^{is}+ab\,e^{-is}}{N},\qquad
+ W=\frac{b\,e^{is}+a\,e^{-is}}{N}.
+\]
+The proper time increment there is $L\alpha\,ds$. In general $s$ differs from the boundary clock $\tau=\arg Z$. To eliminate $s$, take real and imaginary parts of $Z$ and $W$. On the reference Klein disk, the position is
+\begin{equation}\label{eq:ellipse}
+ \boxed{\quad k=\frac{W}{|Z|}
+ =\frac{R}{\sqrt{1+R^2}}e^{i\phi}
+ =\frac{a+b}{1+ab}\cos\tau+i\,\frac{b-a}{1-ab}\sin\tau .\quad}
+\end{equation}
+For example, $\operatorname{Re} Z=(1+ab)\cos s/N$ while $\operatorname{Re} W=(a+b)\cos s/N$. Dividing the second equation by $|Z|$ immediately yields the first axis of the ellipse. Both axes lie inside the unit disk since $(1\pm ab)^2-(a\pm b)^2=N^2>0$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\foreach \cx/\aa/\name in {0/0/{Circle},5.10/0.25/{Ellipse},10.20/0.50/{Diameter}}{
+ \begin{scope}[shift={(\cx,0)}]
+  \pgfmathsetmacro{\uax}{1.7*(.50+\aa)/(1+.50*\aa)}
+  \pgfmathsetmacro{\vax}{1.7*(.50-\aa)/(1-.50*\aa)}
+  \node[font=\sffamily\small\bfseries,text=ink] at (0,2.12) {\name};
+  \fill[sea!4] (0,0) circle (1.7);
+  \draw[line,thin] (-1.7,0)--(1.7,0) (0,-1.7)--(0,1.7);
+  \draw[line,thin,densely dashed] (0,0) circle (.85);
+  \draw[ash!70,semithick] (0,0) circle (1.7);
+  \draw[sea,line width=1.16pt] plot[domain=0:360,smooth,samples=93] ({\uax*cos(\x)},{\vax*sin(\x)});
+  \draw[sea,line width=1.22pt,-{Stealth[length=1.7mm]}] plot[domain=42:75,samples=8] ({\uax*cos(\x)},{\vax*sin(\x)});
+  \foreach \angle in {0,30,60,90,120,150,180,210,240,270,300,330}{
+   \fill[sea] ({\uax*cos(\angle)},{\vax*sin(\angle)}) circle (.036);
+  }
+  \fill[ember] (\uax,0) circle (.083);
+  \draw[sea,thick,fill=white] (0,\vax) circle (.067);
+  \node[font=\small,text=ash] at (0,-2.10) {$a=\aa,\quad b=0.50$};
+ \end{scope}
+}
+\end{tikzpicture}
+\captionof{figure}{\textbf{One worldline in three experiments.} The filled orange point is the position at $\tau=0$, the open point at $\tau=\pi/2$. Small dots mark steps of $\pi/6$ in boundary time. For $a=b$ the object traverses the diameter in both directions. The dashed reference circle has disk radius $1/2$.}
+\end{center}
+
+For $a=0$ and $b>0$ the object follows $\phi=\tau$ at constant $R=b/\sqrt{1-b^2}$. Setting $b=0$ instead reverses the sense of rotation for positive $a$. Setting $a=b$ collapses the ellipse to a line and makes the mass pass through the origin twice per period.
+
+\pointer{Which part is physical?} Equation~\eqref{eq:ellipse} specifies a coordinate track. It uses a projection of a spatial slice of the \emph{reference} metric. Even on that slice the Poincar\'e disk coordinate would be $k/(1+\sqrt{1-|k|^2})$. In the massive spacetime the intrinsic metric is modified by~\eqref{eq:pullback}. One can move the plotted track by changing interior coordinates while fixing the entire boundary. To test the model we need an observable tied to the chosen boundary frame.
+
+\subsection*{A check on the clock}
+The rate at which the laboratory clock advances follows from differentiating the phase of $Z$,
+\[
+ \frac{d\tau}{ds}=\operatorname{Im}\frac{dZ/ds}{Z}
+ =\frac{1-a^2b^2}{1+2ab\cos(2s)+a^2b^2}.
+\]
+This rate stays positive and equals $(1-ab)/(1+ab)$ at $s=0$. Dots equally spaced in boundary time generally represent unequal intervals on the object's own clock.
+
+\clearpage
+\subsection{From two boosts to two traveling profiles}
+
+At infinity $W/Z\to e^{ix}$ and $W/\overline Z\to e^{iy}$. Multiplying the matrices in~\eqref{eq:boost} and taking these ratios gives
+\begin{equation}\label{eq:maps}
+ e^{ix'}=\frac{e^{ix}-b}{1-b e^{ix}},\qquad
+ e^{iy'}=\frac{e^{iy}-a}{1-a e^{iy}}.
+\end{equation}
+To see why the two parameters separate, divide the leading large-$R$ entries of $X$ by $R$. Its second row is then the first multiplied by $e^{-iy}$. A left boost rescales the first row without changing the ratio $W/Z$. A right boost acts on that ratio by the first fractional linear map in~\eqref{eq:maps}. The column ratio $W/\overline Z$ gives the second map.
+
+For the first map write $x'=F_b(x)$. Its angular derivative is the Poisson kernel
+\[
+ F_b'(x)=P_b(x)=\frac{1-b^2}{1-2b\cos x+b^2}.
+\]
+For $b>0$ the map stretches angles most near $x=0$. How strongly does it concentrate the energy? The CFT stress has two lower indices, suggesting a factor of $P_b^2$. Restoring the unit cylinder metric after the coordinate change also produces the conformal anomaly. For $t_x=(2\pi/c)T_{xx}$ the finite law is~\cite{bk,orbit}
+\begin{equation}\label{eq:anomaly}
+ t_x(x)=F'(x)^2\,t_{x'}(F(x))-\frac1{12}\{F,x\},
+ \qquad
+ \{F,x\}=\frac{F'''}{F'}-\frac32\left(\frac{F''}{F'}\right)^2 .
+\end{equation}
+The braces denote the Schwarzian derivative. For $F=F_b$, direct differentiation gives $\{F,x\}=(1-F'^2)/2$. Thus a vacuum input $t_{x'}=-1/24$ gives $t_x=-1/24$ everywhere. Subtracting this common vacuum leaves just the squared derivative. The result in the two sectors is
+\begin{equation}\label{eq:pulses}
+ \boxed{\qquad u(x)=w_\alpha P_b(x)^2,\qquad
+ v(y)=w_\alpha P_a(y)^2 .\qquad}
+\end{equation}
+Both signals travel at boundary light speed even when the object moves slowly through the center. They are the conserved stress components of the state. Interpreting them as two bursts of radiation emitted by the mass would give a mistaken picture of the dynamics.
+
+\subsection{An exact inverse check}
+
+The geometric series gives $P_b(x)=\sum_{n\in\mathbb Z}b^{|n|}e^{inx}$. In the angular mean of $P_b^2$ only opposite Fourier modes survive, so $C_b=\mean{P_b^2}=1+2\sum_{n\ge1}b^{2n}=(1+b^2)/(1-b^2)$. Consequently,
+\begin{equation}\label{eq:onecharges}
+ e=w_\alpha(C_b+C_a),\qquad j=w_\alpha(C_b-C_a).
+\end{equation}
+
+\pointer{Try it.} Assume one circular source with $a=0$ and $b>0$. Suppose the measured mean energy is $e=0.040$ and the mean flux is $j=0.010$. What disk radius and mass fraction do these imply?
+
+\pointer{Solution.} Equation~\eqref{eq:onecharges} gives $b^2=j/e=1/4$ and $w_\alpha=(e-j)/2=0.015$. Hence $b=1/2$ and $\delta=1-\sqrt{1-24w_\alpha}=0.20$. A second test becomes possible. The ratio $u(0)/u(\pi)=[(1+b)/(1-b)]^4$ must be $81$. This is the contrast of the moving component alone. A detector measuring $\E$ includes the constant contribution $v$ as well.
+
+\href{https://neovand.github.io/holography/orbits/?mode=single&a=0&b=.5&d=.2&t=0&phi=0&view=disk\#lab}{\sffamily Test the inferred circular orbit $\longrightarrow$}
+
+For two finite masses, moving the whole metric by one isometry can never create a second tip. We now build a geometry that has both singularities from the start.
+
+\clearpage
+\input{pair}
+\clearpage
+\input{holonomy}
+\begin{center}
+\begin{tikzpicture}[x=11.1cm,y=3.5cm]
+\fill[sea!4] (0,.8) rectangle (1,1.93);
+\foreach \x/\lab in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}{
+ \draw[line] (\x,.8)--(\x,1.93);
+ \node[below=.06cm,font=\small,text=ash] at (\x,.8) {$\lab$};
+}
+\foreach \y in {.8,1.0,1.2,1.4,1.6,1.8}{
+ \draw[line] (0,\y)--(1,\y);
+ \node[left=.05cm,font=\small,text=ash] at (0,\y) {$\y$};
+}
+\node[rotate=90,font=\sffamily\small\bfseries,text=ink] at (-.116,1.35) {Separation $D$};
+\node[font=\sffamily\small\bfseries,text=ink] at (.5,.49) {Mass fraction $m_1/(m_1+m_2)$};
+\draw[sea,line width=1.3pt] plot[smooth] coordinates {
+  (0.025,1.922754) (0.03,1.837311) (0.035,1.765901) (0.04,1.704749) (0.045,1.651423)
+  (0.05,1.604260) (0.055,1.562078) (0.06,1.524000) (0.065,1.489365) (0.07,1.457656)
+  (0.075,1.428466) (0.08,1.401464) (0.085,1.376383) (0.09,1.352999) (0.095,1.331127)
+  (0.1,1.310609) (0.105,1.291311) (0.11,1.273117) (0.115,1.255928) (0.12,1.239656)
+  (0.125,1.224226) (0.13,1.209570) (0.135,1.195629) (0.14,1.182350) (0.145,1.169685)
+  (0.15,1.157593) (0.155,1.146035) (0.16,1.134976) (0.165,1.124386) (0.17,1.114236)
+  (0.175,1.104500) (0.18,1.095155) (0.185,1.086179) (0.19,1.077552) (0.195,1.069257)
+  (0.2,1.061275) (0.205,1.053592) (0.21,1.046194) (0.215,1.039066) (0.22,1.032198)
+  (0.225,1.025576) (0.23,1.019191) (0.235,1.013033) (0.24,1.007091) (0.245,1.001359)
+  (0.25,0.995826) (0.255,0.990487) (0.26,0.985333) (0.265,0.980358) (0.27,0.975555)
+  (0.275,0.970920) (0.28,0.966445) (0.285,0.962127) (0.29,0.957959) (0.295,0.953938)
+  (0.3,0.950058) (0.305,0.946317) (0.31,0.942709) (0.315,0.939231) (0.32,0.935880)
+  (0.325,0.932653) (0.33,0.929545) (0.335,0.926555) (0.34,0.923679) (0.345,0.920915)
+  (0.35,0.918260) (0.355,0.915712) (0.36,0.913269) (0.365,0.910928) (0.37,0.908688)
+  (0.375,0.906547) (0.38,0.904502) (0.385,0.902553) (0.39,0.900698) (0.395,0.898934)
+  (0.4,0.897261) (0.405,0.895678) (0.41,0.894183) (0.415,0.892775) (0.42,0.891453)
+  (0.425,0.890216) (0.43,0.889063) (0.435,0.887993) (0.44,0.887005) (0.445,0.886099)
+  (0.45,0.885274) (0.455,0.884529) (0.46,0.883864) (0.465,0.883279) (0.47,0.882772)
+  (0.475,0.882344) (0.48,0.881995) (0.485,0.881723) (0.49,0.881529) (0.495,0.881412)
+  (0.5,0.881374) (0.505,0.881412) (0.51,0.881529) (0.515,0.881723) (0.52,0.881995)
+  (0.525,0.882344) (0.53,0.882772) (0.535,0.883279) (0.54,0.883864) (0.545,0.884529)
+  (0.55,0.885274) (0.555,0.886099) (0.56,0.887005) (0.565,0.887993) (0.57,0.889063)
+  (0.575,0.890216) (0.58,0.891453) (0.585,0.892775) (0.59,0.894183) (0.595,0.895678)
+  (0.6,0.897261) (0.605,0.898934) (0.61,0.900698) (0.615,0.902553) (0.62,0.904502)
+  (0.625,0.906547) (0.63,0.908688) (0.635,0.910928) (0.64,0.913269) (0.645,0.915712)
+  (0.65,0.918260) (0.655,0.920915) (0.66,0.923679) (0.665,0.926555) (0.67,0.929545)
+  (0.675,0.932653) (0.68,0.935880) (0.685,0.939231) (0.69,0.942709) (0.695,0.946317)
+  (0.7,0.950058) (0.705,0.953938) (0.71,0.957959) (0.715,0.962127) (0.72,0.966445)
+  (0.725,0.970920) (0.73,0.975555) (0.735,0.980358) (0.74,0.985333) (0.745,0.990487)
+  (0.75,0.995826) (0.755,1.001359) (0.76,1.007091) (0.765,1.013033) (0.77,1.019191)
+  (0.775,1.025576) (0.78,1.032198) (0.785,1.039066) (0.79,1.046194) (0.795,1.053592)
+  (0.8,1.061275) (0.805,1.069257) (0.81,1.077552) (0.815,1.086179) (0.82,1.095155)
+  (0.825,1.104500) (0.83,1.114236) (0.835,1.124386) (0.84,1.134976) (0.845,1.146035)
+  (0.85,1.157593) (0.855,1.169685) (0.86,1.182350) (0.865,1.195629) (0.87,1.209570)
+  (0.875,1.224226) (0.88,1.239656) (0.885,1.255928) (0.89,1.273117) (0.895,1.291311)
+  (0.9,1.310609) (0.905,1.331127) (0.91,1.352999) (0.915,1.376383) (0.92,1.401464)
+  (0.925,1.428466) (0.93,1.457656) (0.935,1.489365) (0.94,1.524000) (0.945,1.562078)
+  (0.95,1.604260) (0.955,1.651423) (0.96,1.704749) (0.965,1.765901) (0.97,1.837311)
+  (0.975,1.922754)
+};
+\draw[ember,dashed] (.25,.8)--(.25,.995826) (.5,.8)--(.5,.881374);
+\fill[ember] (.25,.995826) circle [radius=2.2pt] (.5,.881374) circle [radius=2.2pt];
+\draw[ash!75] (.25,1.03)--(.28,1.35);
+\draw[ash!75] (.50,.92)--(.55,1.19);
+\node[font=\sffamily\small,text=ink] at (.285,1.44) {$m_2=3m_1$};
+\node[font=\sffamily\small,text=ink] at (.59,1.28) {Equal masses};
+\end{tikzpicture}
+\captionof{figure}{\textbf{One pair of traces, a continuum of solutions.} At fixed $(q_-,q_+)=(1/2,0)$,~\eqref{eq:orbit-inverse} gives the shortest separation at equal masses. Exchanging the labels mirrors the curve about its minimum. As either mass goes to zero, the required separation diverges.}
+\end{center}
+\subsection*{When is the inversion fragile?}
+Holding the masses fixed and differentiating~\eqref{eq:orbit-traces} gives
+\[
+ \frac{dq_+}{dD}=-2\sin\nu_1\sin\nu_2\sinh(2D).
+\]
+At short distances the change in $q_+$ is quadratic in $D$. A small absolute error in a loop measurement can then give a large relative error in the inferred separation. The formula is exact even where a measurement would be poorly conditioned.
+
+\href{https://neovand.github.io/holography/orbits/?mode=binary&fraction=.25&sum=.3333333333333333&D=.995826195&t=0&view=disk\#lab}{\sffamily Compare the unequal and equal mass solutions $\longrightarrow$}
+
+
+\clearpage
+\section{Reproducing the numerical comparison}\label{sec:validation}
+\subsection{Boundary and interior integrations}
+
+For the pair $r=0.50$, $\delta=0.12$, integrating the boundary equation~\eqref{eq:orbit-hill} gives $q_+\simeq0.0724160052$ and the quiet channel gives $q_-=\cos(0.24\pi)$. Substitution in~\eqref{eq:orbit-inverse} gives $D\simeq1.225653865$. For the second route, use $z=r(1-e^{-\ell})$ in the interior equation for $E,O$. The tip sits at $\ell\to\infty$, and either solution $Y$ obeys
+\[
+ Y_{\ell\ell}+Y_\ell+(r-z)^2T(z)Y=0 .
+\]
+Use $(E,E_\ell)=(1,0)$ and $(O,O_\ell)=(0,r)$ at $\ell=0$. The factor $(r-z)^2$ removes the divergent double pole. Forming the ratio $\lambda O/E$ toward the tip and using~\eqref{eq:orbit-distance} again gives $D\simeq1.225653865$. Substituting the plotted radius directly would give $2\operatorname{artanh}(0.5)\simeq1.09861$. The difference measures the importance of the solved geometry in this example.
+
+The local powers $\delta/2$ and $1-\delta/2$ found in Section~\ref{sec:binary} differ by $\alpha$. The leading power cancels from $O/E$, leaving a correction of order $e^{-\alpha\ell}$. This explains why evaluating at a large finite $\ell$ is effective.
+
+\subsection{Where numerical agreement could be misleading}
+
+The two integrations start with the same value of $K$. A systematic error in the disk stress or an incorrect convention for the opening angle might affect both calculations. We therefore test the local monodromy separately. For a closed loop around one singularity, continue the solutions $E,O$ along a stem, around a circle and back on the reversed stem. The resulting matrix $M$ in the unscaled solution basis must obey
+\[
+ \det M=1,\qquad \operatorname{tr}M=2\cos(\pi\delta),\qquad
+ M^\dagger H M=H,\quad H=\operatorname{diag}(1,-\lambda^2).
+\]
+The dagger denotes complex conjugate transpose. These tests use the double pole, Wronskian and single-valued metric. They detect different failures.
+
+For an independent integration, the complex equation is solved on the path $z=ir\sinh t$ up to $t=\operatorname{arsinh}(1/r)$ using the explicit eighth-order DOP853 scheme. Relative and absolute tolerances are $4\times10^{-13}$ and $10^{-14}$. Multiplying~\eqref{eq:pair-F} by $a(1)b(1)$ gives the root function $\operatorname{Re}[E'O+EO'+iEO]$ at $z=i$. Brent's method uses $[-\delta^2/2,0]$ for the sampled cases and an absolute tolerance of $10^{-14}$. This cross-check changes the integration and root algorithms. It retains the same matched equations.
+
+\pointer{Observed maxima.} On the twelve cases $r\in\{0.15,0.23,0.50,0.75\}$, $\delta\in\{0.05,0.20,0.35\}$, the largest absolute changes in $K$ and $\lambda$ were $2.99\times10^{-13}$ and $6.39\times10^{-12}$ or less. Across 24 loops the largest trace error was below $1.82\times10^{-12}$ and the largest absolute entry of $M^\dagger H M-H$ below $4.28\times10^{-11}$. These are sample results. Neither tolerance control nor the absence of sampled poles proves that a computation is correct everywhere.
+
+\clearpage
+\subsection{A reproducible grid sweep}
+
+Run from the top level of the \href{https://github.com/NeoVand/holography}{course repository}. This run used Node.js 24.24.0, Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0. Each code block is also plain text inside \href{https://neovand.github.io/holography/orbits/supplement.tex}{supplement.tex}. Save the first as \textsf{grid.mjs} at the repository root and run \textsf{node grid.mjs}. The computational inputs are the source modules \href{https://neovand.github.io/holography/orbits/pair.js}{pair.js} and \href{https://neovand.github.io/holography/orbits/physics.js}{physics.js}. The figure in the article samples its analytic expressions every two degrees. A separate test samples 4096 angles.
+
+\begin{Verbatim}[fontsize=\small]
+import {pair,loopTrace,interiorRadius,recover}
+  from './site/orbits/physics.js';
+const max = [0,0,0,0,0,0], counts = {};
+let count=0, mixed=0, weak=0;
+for (let i=15;i<=75;i++) for (let h=5;h<=35;h++) {
+  const r=i/100,d=h/100,p=pair(r,d);
+  const q=loopTrace(p.active,3072);
+  const t=interiorRadius(r,d,p.K,p.lambda,6144);
+  const Db=2*Math.atanh(t),D=recover(2*d,0.5,q);
+  const v=[p.residual,p.error,p.gap,Math.abs(D-p.D),
+           Math.abs(Db-p.Db),Math.abs(D-Db)];
+  v.forEach((x,k)=>max[k]=Math.max(max[k],x));
+  counts[p.steps]=(counts[p.steps]||0)+1;
+  mixed+=p.q < -1;
+  weak+=p.flux(Math.PI,0)<=0;
+  count++;
+}
+console.log(count,counts,mixed,weak,max);
+for(const [r,d] of [[.15,.05],[.5,.12],[.5,.2],[.75,.35]]){
+  const p=pair(r,d);
+  console.log(r,d,p.steps,p.K,p.lambda,p.q,p.D,p.Db,p.gap);
+}
+\end{Verbatim}
+
+The six maxima respectively measure the shooting residual, final mesh change, default distance discrepancy, changes in boundary and interior distances under step doubling, and the refined discrepancy. The transport meshes start at 1536 and 3072 steps respectively. Refinement holds $K$ and $\lambda$ fixed. Of the 1891 input pairs, 39, 801, 708, 340 and 3 terminated with 128, 256, 512, 1024 and 2048 subintervals. In 993 cases $q_+<-1$. None of the second-peak fluxes was nonpositive. The grid includes radii below the sufficient threshold in the article. The direct sampling does not establish an optimum threshold.
+
+\clearpage
+\subsection{Complex integration and regression tests}
+
+Run \textsf{node --test tools/test\_orbits.mjs} and \textsf{python3 tools/test\_pair.py} from the repository root. These tests include vacuum limits, invalid inputs, angular charges, the sign of the spinor transport, the rotation products and the two flux signs in the first figure. Save the following as \textsf{crosscheck.py} at the same level and run \textsf{python3 crosscheck.py} to print the largest independent discrepancies and the reference solution at the default setting.
+
+\begin{Verbatim}[fontsize=\small]
+from tools.test_pair import PairChecks, reference, contour
+import numpy as np
+PairChecks.setUpClass()
+out=[]
+for s in PairChecks.samples:
+    r,d,k,a=(s[x] for x in ("r","d","K","lambda"))
+    t,b=reference(r,d)
+    H=np.diag([1.,-a*a])
+    for sign in (-1,1):
+        m=contour(r,d,k,sign)
+        out.append([abs(t-k),abs(b-a),
+                    abs(m.trace()-2*np.cos(np.pi*d)),
+                    abs(m.conj().T@H@m-H).max()])
+print(np.max(out,axis=0))
+print(reference(.5,.12))
+\end{Verbatim}
+
+A near-zero value of $F$ on one mesh can coexist with appreciable error in the continuous solution. Near the cutoff in the interior integration, computing $r-z$ by subtraction can round it to zero. The code instead evaluates $r e^{-\ell}$ directly. Close to $q_+=-1$, the distance remains continuous while classification by a hard threshold can change under roundoff. Close to coincident sources, small errors in a trace can produce large relative errors in $D$. The numerical controls exclude coincidence.
+
+\clearpage
+\subsection{An independent matching condition from an oblique ray}
+
+The preceding reference calculation still uses the boundary point $i$. To remove that dependence, let $M$ be the monodromy around $+r$ in the $(E,O)$ basis. The path starts and ends at zero and is symmetric under reflection in the real axis followed by reversal. Reality thus gives $\overline M=M^{-1}$. Its determinant is one, so $M_{12}$ and $M_{21}$ are purely imaginary. For a physical solution, the scaled basis $(E,\lambda O)$ gives an $SU(1,1)$ matrix, whose off-diagonal entries are complex conjugates. Hence
+\[
+ \lambda^2=-\frac{\operatorname{Im} M_{12}}{\operatorname{Im} M_{21}},\qquad
+ |E(z_*)|^2-\lambda^2|O(z_*)|^2=0,\qquad z_*=\exp(0.83i).
+\]
+The second condition puts the endpoint of a straight oblique ray on the boundary of the developed disk. On the same twelve inputs, use the comparison interval in~\eqref{eq:pair-bounds} for $K$ and Brent's method. The computed $\lambda^2$ is positive at each root. The maximum changes relative to the browser solution are $3.068\times10^{-13}$ or less in $K$ and $6.379\times10^{-12}$ or less in $\lambda$. This test avoids both the imaginary ray and its logarithmic-derivative condition. It still assumes~\eqref{eq:pair-T}. A vanishing denominator or additional roots would require further branch analysis in other geometries.
+
+\subsection{One command to reproduce the manuscript}
+From the project root, the following command runs the sweep, creates the two data tables and prints the numerical summary, including the oblique calculation. File paths are relative to the working directory. Omitting both output flags writes only to standard output.
+\begin{Verbatim}[fontsize=\small]
+python3 tools/verify_manuscript.py --csv sweep.csv --profiles peaks.csv
+\end{Verbatim}
+The \href{https://github.com/NeoVand/holography/blob/main/tools/verify_manuscript.py}{verification script} reads the same modules as the live lab. For figure 1 use the four signal columns of the profiles file. For figure 2 select the $\delta=0.12$ and $0.35$ rows of the sweep. Multiply the columns labelled \textsf{ratio} and \textsf{ratio\_bound} by 100. The comparison formula for the single body extends to $r=0.75$ although the one-body drawing controls stop at $0.70$. The browser supports the pair throughout this range. Missing independent-check entries in the sweep indicate unsampled cases.
+
+\pointer{Provenance.} The derivations, implementation and manuscript were developed with generative AI assistance, as described in the main article. The two numerical algorithms share a mathematical model. The tests document computational consistency and do not constitute independent human review.
+\clearpage
+\section*{Reading guide}
+The two gravitational calculations use different representations of the same circular geometry. Reference~\cite{hpr} uses a metric on a disk with a time direction attached. The normalisation of the metric and the boundary stress are particularly important in sections 2 and 4 of that paper. Reference~\cite{gundlach} describes the geometry by matrices, giving the charge conventions and the two massive-particle traces in equations (85) and (142)--(144). A comparison must fix the sense of rotation, the branch and the time coordinate.
+
+References~\cite{bh,bk,fg} connect the asymptotic symmetry, the renormalised stress tensor and the near-boundary expansion. The finite transformation and the role of conjugacy classes are treated in~\cite{orbit}. The constant weights deduced from the traces in section S4 are frame-dependent representatives. They are not, in general, the averages of the travelling profiles.
+
+\begingroup
+\small
+\renewcommand{\refname}{Primary sources}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{hpr}
+O.~Hul\'ik, T.~Proch\'azka and J.~Raeymaekers,
+\href{https://doi.org/10.1007/JHEP03(2017)129}{Multi-centered AdS$_3$ solutions from Virasoro conformal blocks},
+\emph{JHEP} \textbf{03} (2017) 129.
+\href{https://arxiv.org/abs/1612.03879}{arXiv:1612.03879}.
+\bibitem{gundlach}
+C.~Gundlach,
+\href{https://doi.org/10.1103/PhysRevD.110.045023}{Two-body problem in $2+1$ spacetime dimensions with a negative cosmological constant: Two point particles},
+\emph{Phys.\ Rev.\ D} \textbf{110} (2024) 045023.
+\href{https://arxiv.org/abs/2407.04853}{arXiv:2407.04853}.
+\bibitem{bh}
+J.~D.~Brown and M.~Henneaux,
+\href{https://doi.org/10.1007/BF01211590}{Central charges in the canonical realization of asymptotic symmetries: An example from three dimensional gravity},
+\emph{Commun.\ Math.\ Phys.} \textbf{104} (1986) 207--226.
+\bibitem{bk}
+V.~Balasubramanian and P.~Kraus,
+\href{https://doi.org/10.1007/s002200050764}{A stress tensor for anti-de Sitter gravity},
+\emph{Commun.\ Math.\ Phys.} \textbf{208} (1999) 413--428.
+\href{https://arxiv.org/abs/hep-th/9902121}{arXiv:hep-th/9902121}.
+\bibitem{fg}
+S.~de Haro, K.~Skenderis and S.~N.~Solodukhin,
+\href{https://doi.org/10.1007/s002200100381}{Holographic reconstruction of spacetime and renormalization in the AdS/CFT correspondence},
+\emph{Commun.\ Math.\ Phys.} \textbf{217} (2001) 595--622, Eq.~(3.10).
+\href{https://arxiv.org/abs/hep-th/0002230}{arXiv:hep-th/0002230}.
+\bibitem{orbit}
+M.~M.~Sheikh-Jabbari and H.~Yavartanoo,
+\href{https://doi.org/10.1140/epjc/s10052-016-4326-z}{On 3d bulk geometry of Virasoro coadjoint orbits: Orbit invariant charges and Virasoro hair on locally AdS$_3$ geometries},
+\emph{Eur.\ Phys.\ J.\ C} \textbf{76} (2016) 493.
+\href{https://arxiv.org/abs/1603.05272}{arXiv:1603.05272}.
+\end{thebibliography}
+\endgroup
+\end{document}

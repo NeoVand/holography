@@ -1,0 +1,222 @@
+% Standalone student sheet and instructor key. Compile with pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+% Keep the PDF reproducible across local pdfLaTeX runs.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype}
+\usepackage[margin=24mm,top=25mm,bottom=26mm,headheight=24pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{array,booktabs,enumitem,mathtools,tikz,titlesec,fancyhdr,caption}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{182E3D}
+\definecolor{sea}{HTML}{006965}
+\definecolor{ember}{HTML}{AD441D}
+\definecolor{faint}{HTML}{EAF4F1}
+\definecolor{ash}{HTML}{465D6B}
+\definecolor{line}{HTML}{CDDCD9}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={Which measurement would you trust? Student activity and instructor key},
+  pdfsubject={An exercise about measurement, symmetry and energy flux},
+  pdfauthor={},bookmarksnumbered=true}
+\usepackage{bookmark}
+\newcommand{\lablink}{https://neovand.github.io/holography/orbits/}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\footnotesize\color{sea}\MakeUppercase{#1}}}
+\newcommand{\smallprint}[1]{{\sffamily\small\color{ash}#1}}
+\newcommand{\pointer}[1]{\textsf{\textbf{\color{sea}#1}}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\kicker{Holography\enspace/\enspace Orbits}}
+\fancyhead[R]{\smallprint{Classroom activity\enspace\textperiodcentered\enspace Draft for review}}
+\fancyfoot[L]{\footnotesize\sffamily\href{\lablink}{neovand.github.io/holography/orbits/}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ash}AdS$_3$ gravity\quad\textcolor{sea}{\textbf{\thepage}}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\Large}{\textcolor{sea}{\thesection}}{.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{sea}\large}{\thesubsection}{.65em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{ink}\normalsize}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{3pt}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=sea},labelsep=period,justification=raggedright,singlelinecheck=false,skip=5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,nosep}
+\setlength{\emergencystretch}{1em}
+\setlength{\jot}{4pt}
+\raggedbottom
+\linespread{1.035}\selectfont
+\clubpenalty=8000
+\widowpenalty=8000
+\newcommand{\mean}[1]{\left\langle #1\right\rangle}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\halfpi}{\tfrac{\pi}{2}}
+\begin{document}
+\color{ink}
+
+\newcommand{\linesfor}[1]{\par\begingroup\color{line}
+\foreach \j in {1,...,#1}{\vspace{13pt}\noindent\rule{\linewidth}{0.5pt}\par\vspace{-7pt}}
+\endgroup\par}
+\pdfbookmark[1]{Student activity}{student}
+{\fontsize{25}{28}\selectfont\bfseries How many masses made those peaks?\par}
+{\large\color{sea}Student activity\quad /\quad Complete this page before looking ahead.\par}
+
+\section*{1\quad Make a prediction\hfill\textnormal{\small 5 minutes}}
+Detectors around a ring record energy at one instant. We subtract the angular mean. Treat differences below $0.001$ in the plotted energy as unresolvable.
+\begin{center}
+\begin{tikzpicture}
+\fill[sea!4] (0,-1) rectangle (12,2.75);
+\foreach \y in {-.02,0,.02,.04,.06}{
+  \draw[line] (0,{40*\y})--(12,{40*\y});
+  \node[left=1pt,font=\footnotesize,text=ash] at (0,{40*\y}) {$\y$};
+}
+\foreach \x/\tick in {0/0,90/\halfpi,180/\pi,270/\tfrac{3\pi}{2},360/2\pi}{
+  \draw[line] ({\x/30},-1)--({\x/30},2.75);
+  \node[below=.04cm,text=ink] at ({\x/30},-1) {$\tick$};
+}
+\draw[ash,thin] (0,0)--(12,0);
+\node[rotate=90,font=\sffamily\small\bfseries] at (-1.4,.85) {Centred energy};
+\node[font=\sffamily\small\bfseries] at (6,-1.91) {Angle $\phi$ (radians)};
+\begin{scope}[x=0.033333cm,y=40cm]
+\draw[sea,line width=1.4pt] plot[smooth] coordinates {
+      (0,-0.0245653) (2,-0.0245495) (4,-0.0245018) (6,-0.0244217) (8,-0.0243083)
+      (10,-0.0241605) (12,-0.0239767) (14,-0.0237547) (16,-0.0234922) (18,-0.0231863)
+      (20,-0.0228336) (22,-0.0224301) (24,-0.0219712) (26,-0.0214518) (28,-0.0208659)
+      (30,-0.0202068) (32,-0.0194670) (34,-0.0186380) (36,-0.0177104) (38,-0.0166739)
+      (40,-0.0155168) (42,-0.0142268) (44,-0.0127905) (46,-0.0111934) (48,-0.0094206)
+      (50,-0.0074568) (52,-0.0052868) (54,-0.0028963) (56,-0.0002725) (58,0.0025946)
+      (60,0.0057105) (62,0.0090748) (64,0.0126792) (66,0.0165049) (68,0.0205209)
+      (70,0.0246813) (72,0.0289241) (74,0.0331703) (76,0.0373245) (78,0.0412775)
+      (80,0.0449099) (82,0.0480992) (84,0.0507270) (86,0.0526885) (88,0.0539009)
+      (90,0.0543111) (92,0.0539009) (94,0.0526885) (96,0.0507270) (98,0.0480992)
+      (100,0.0449099) (102,0.0412775) (104,0.0373245) (106,0.0331703) (108,0.0289241)
+      (110,0.0246813) (112,0.0205209) (114,0.0165049) (116,0.0126792) (118,0.0090748)
+      (120,0.0057105) (122,0.0025946) (124,-0.0002725) (126,-0.0028963) (128,-0.0052868)
+      (130,-0.0074568) (132,-0.0094206) (134,-0.0111934) (136,-0.0127905) (138,-0.0142268)
+      (140,-0.0155168) (142,-0.0166739) (144,-0.0177104) (146,-0.0186380) (148,-0.0194670)
+      (150,-0.0202068) (152,-0.0208659) (154,-0.0214518) (156,-0.0219712) (158,-0.0224301)
+      (160,-0.0228336) (162,-0.0231863) (164,-0.0234922) (166,-0.0237547) (168,-0.0239767)
+      (170,-0.0241605) (172,-0.0243083) (174,-0.0244217) (176,-0.0245018) (178,-0.0245495)
+      (180,-0.0245653) (182,-0.0245495) (184,-0.0245018) (186,-0.0244217) (188,-0.0243083)
+      (190,-0.0241605) (192,-0.0239767) (194,-0.0237547) (196,-0.0234922) (198,-0.0231863)
+      (200,-0.0228336) (202,-0.0224301) (204,-0.0219712) (206,-0.0214518) (208,-0.0208659)
+      (210,-0.0202068) (212,-0.0194670) (214,-0.0186380) (216,-0.0177104) (218,-0.0166739)
+      (220,-0.0155168) (222,-0.0142268) (224,-0.0127905) (226,-0.0111934) (228,-0.0094206)
+      (230,-0.0074568) (232,-0.0052868) (234,-0.0028963) (236,-0.0002725) (238,0.0025946)
+      (240,0.0057105) (242,0.0090748) (244,0.0126792) (246,0.0165049) (248,0.0205209)
+      (250,0.0246813) (252,0.0289241) (254,0.0331703) (256,0.0373245) (258,0.0412775)
+      (260,0.0449099) (262,0.0480992) (264,0.0507270) (266,0.0526885) (268,0.0539009)
+      (270,0.0543111) (272,0.0539009) (274,0.0526885) (276,0.0507270) (278,0.0480992)
+      (280,0.0449099) (282,0.0412775) (284,0.0373245) (286,0.0331703) (288,0.0289241)
+      (290,0.0246813) (292,0.0205209) (294,0.0165049) (296,0.0126792) (298,0.0090748)
+      (300,0.0057105) (302,0.0025946) (304,-0.0002725) (306,-0.0028963) (308,-0.0052868)
+      (310,-0.0074568) (312,-0.0094206) (314,-0.0111934) (316,-0.0127905) (318,-0.0142268)
+      (320,-0.0155168) (322,-0.0166739) (324,-0.0177104) (326,-0.0186380) (328,-0.0194670)
+      (330,-0.0202068) (332,-0.0208659) (334,-0.0214518) (336,-0.0219712) (338,-0.0224301)
+      (340,-0.0228336) (342,-0.0231863) (344,-0.0234922) (346,-0.0237547) (348,-0.0239767)
+      (350,-0.0241605) (352,-0.0243083) (354,-0.0244217) (356,-0.0245018) (358,-0.0245495)
+      (360,-0.0245653)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Commit to a prediction.} Choose between one mass and two equal masses. Is either ruled out by this plot? Can you tell which way energy flows at either peak? Write one observation that could change your mind.
+\linesfor{3}
+
+\section*{2\quad Build two explanations\hfill\textnormal{\small 15 minutes}}
+
+Profiles $u,v$ travel in opposite directions. Energy density is $\E=u+v$ and signed flux is $\F=u-v$. At this instant $x=\phi-\pi/2$. With $r=0.50$ and $w=0.0094$, define
+\[
+ P_r(x)=\frac{1-r^2}{1+r^2-2r\cos x},\qquad
+ U(x)=wP_r(x)^2,\quad V(x)=wP_{-r}(x)^2 .
+\]
+In the \textbf{one-mass} model $u=U$ and $v=V$. In the \textbf{two-mass} model $u=U+V+g$ and $v=v_0$, where $g(x+\pi)=g(x)$ and $v_0$ is constant. The shared geometry gives a small correction $g$.
+
+\textbf{Explain to a partner.} Mark the peak angles on the plot. Sketch each uncentred component separately below. What happens to $U,V$ when $x$ increases by $\pi$? For each model, use an equation to predict whether the two true fluxes agree or have opposite signs.
+
+\noindent\hfill
+\begin{tikzpicture}[font=\sffamily\footnotesize,text=ash]
+\foreach \name/\leftx in {U/0,V/7.85}{
+\begin{scope}[xshift=\leftx cm]
+\foreach \tick in {0,.05,.10}{
+  \draw[line] (0,{17*\tick})--(6.25,{17*\tick});
+  \node[left] at (0,{17*\tick}) {$\tick$};
+}
+\foreach \x/\tick in {0/0,1.5625/\halfpi,3.125/\pi,4.6875/\tfrac{3\pi}{2},6.25/2\pi}{
+  \draw[line] (\x,0)--(\x,1.70);
+  \node[below] at (\x,0) {$\tick$};
+}
+\draw[ash] (0,1.7)--(0,0)--(6.25,0);
+\node[right,text=ink] at (.08,1.455) {$\name$};
+\node[right,text=ink] at (6.25,0) {$\phi$};
+\end{scope}}
+\end{tikzpicture}\hfill\null
+
+\vspace{7pt}
+\noindent$\F_1(x+\pi)={}$\textcolor{line}{\rule{.295\linewidth}{.5pt}}\hfill
+$\F_2(x+\pi)={}$\textcolor{line}{\rule{.295\linewidth}{.5pt}}\hspace{6pt}
+
+\clearpage
+{\fontsize{23}{26}\selectfont\bfseries Which measurement would you trust?\par}
+
+\section*{3\quad Test with an unknown offset\hfill\textnormal{\small 15 minutes}}
+Two synthetic runs are shown below. The same unknown number was added to both sensors within a run. That number can change between runs. Assume for now that the only other error is rounding.
+
+\begin{center}
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Run & Flux sensor at $\pi/2$ & Flux sensor at $3\pi/2$\\
+\midrule
+A & $0.133556$ & $-0.033556$\\
+B & $-0.012112$ & $-0.012112$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\textbf{Design a test.} Find a combination of the two sensor readings that cancels the unknown offset. Use it to assign each run to one model. Would the sign of the second reading alone have worked?
+\linesfor{3}
+
+\textbf{Check the prediction.} Open the paused
+\href{https://neovand.github.io/holography/orbits/?mode=single&a=.5&b=.5&d=.12&t=1.570796327&phi=4.71238898&field=flux&view=disk\#lab}{one-mass}
+and
+\href{https://neovand.github.io/holography/orbits/?mode=pair&r=.5&d=.12&t=1.570796327&phi=4.71238898&field=flux&view=disk\#lab}{two-mass}
+runs or use the unshifted fluxes supplied by the instructor. Record which offsets explain the table. Try a different offset in the \href{https://neovand.github.io/holography/orbits/\#detectors}{interactive detector exercise}.
+
+Advance each clock by $\pi/2$. Without the lab, use the fact that the one-mass signals now coincide and the two-mass pattern has simply rotated. What happens to the flux test?
+\linesfor{2}
+
+\section*{4\quad Transfer to a new case\hfill\textnormal{\small 10 minutes}}
+Work individually. Return to the original instant, keep $w=0.0094$ and change $r$ to $0.25$. Each flux sensor now has an additional error of magnitude at most $0.005$. The unknown common offset remains.
+
+\textbf{Decide.} Give the predicted value of your test for each hypothesis. Can these errors make the results overlap? State one change to the assumptions that could invalidate your rule. Show enough work for someone else to assess your reasoning.
+\linesfor{5}
+
+\clearpage
+\pdfbookmark[1]{Instructor key}{instructor}
+{\fontsize{24}{27}\selectfont\bfseries Instructor key and scoring guide\par}
+{\large\color{sea}Distribute only pages 1 and 2. Reserve this page for feedback.\par}
+
+\subsection*{1\quad What would count as evidence?}
+One mass suffices within the two proposed models. The plot is the one-mass centred curve. The equal pair differs by less than $0.000063$, below the stated $0.001$ resolution. Both models fit the plot. The student cannot deduce a direction from the sum. Record the initial prediction without grading it. If a student equates two maxima with two particles, ask which detector measured the direction at the second peak.
+
+\subsection*{2\quad Turn the ring halfway}
+Because $\cos(x+\pi)=-\cos x$, $U$ and $V$ exchange under a half-turn. Their uncentred maxima are both $9w=0.0846$, at $\phi=\pi/2$ and $3\pi/2$, respectively. Thus $\F_1=U-V$ changes sign and $\F_2=U+V+g-v_0$ stays the same. Subtracting a mean changes the height of the energy curve and leaves the locations of maxima unchanged.
+
+\subsection*{3\quad Eliminate the offset}
+A convenient test is the half-difference $C=(R_1-R_2)/2$ of the readings. Runs A and B give $0.083556$ and $0$ respectively. The first is one mass and the second is the pair. Both second readings are negative. The true fluxes, to six decimals, are $(+0.083556,-0.083556)$ and $(+0.067888,+0.067888)$. The offsets are therefore $+0.05$ and $-0.08$.
+
+After the quarter-turn the single mass has zero flux everywhere. The two-mass pattern still has equal values at opposite points. Both give $C=0$ at this new time. Agreement at one phase need not persist at another. Inspect the energy instead, which now has one maximum in the first case and two in the second.
+
+\subsection*{4\quad Score the transfer response, one point per item}
+\begin{enumerate}[leftmargin=1.8em,itemsep=4pt]
+\item \textbf{Symmetry.} Cancel the common offset and explain why the pair gives $C_2=0$ by half-turn symmetry.
+\item \textbf{Computation.} At $x=0,\pi$ the two kernel values are $5/3$ and $3/5$. Thus $C_1=0.0094[(5/3)^2-(3/5)^2]\simeq0.022727$.
+\item \textbf{Error reasoning.} The error in the half-difference is at most $0.005$. The intervals $[-0.005,0.005]$ and $[0.017727,0.027727]$ are disjoint. A threshold of $0.011$ works.
+\item \textbf{Limits.} Give a relevant failure mode, such as an unknown phase, unequal masses breaking symmetry, or different zero offsets at the detectors.
+\end{enumerate}
+
+Accept any equivalent rescaling or reversal of sign with consistent error bounds. This rubric is proposed for formative feedback. Its reliability and validity have yet to be assessed.
+\end{document}

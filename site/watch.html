@@ -5,8 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080d15">
 <meta name="description" content="An online course player for Holography and the AdS/CFT correspondence. Search scenes, revisit equations and follow the accompanying book.">
 <title>Holography · Study player</title>
+<link rel="preload" href="assets/inter-bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="player.css">
 <link rel="icon" href="assets/mark.svg">
 <script src="assets/catalog.js" defer></script>
@@ -15,6 +18,8 @@
 <body>
 <div id="pending" role="status">Loading the course outline… <a href="./">Course home</a></div>
 <div id="courseView" hidden>
+<a class="skip" href="#main">Skip to the film</a>
+<a class="skip" href="#nav">Skip to the outline</a>
 
 <svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -28,27 +33,37 @@
  <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1"/></symbol>
  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ <symbol id="i-lab" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6L3.4 19a1.4 1.4 0 0 0 1.2 2h14.8a1.4 1.4 0 0 0 1.2-2L14 9V3M7 14c4-2.5 6 2.5 10 0"/></symbol>
  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 </svg>
-<header class="top">
- <a class="home" href="./" aria-label="Course home"><svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="#72e4d5" stroke-width="1.4"><circle cx="24" cy="24" r="21.5"/><path d="M24 2.5C24 15 15 24 2.5 24 15 24 24 33 24 45.5 24 33 33 24 45.5 24 33 24 24 15 24 2.5Z"/></g><circle cx="24" cy="24" r="3" fill="#ffca85"/></svg>
- <span class="brand">Holography</span></a><span class="divider"></span><div class="choices" role="group" aria-label="Course part"><button id="side1">I · Foundations</button><button id="side2">II · Holography</button></div>
- <button class="ghost linkOut" id="read" title="Open this chapter in the included textbook">Book ↗</button><button class="ghost linkOut" id="lab" title="Open the matching experiment">Lab ↗</button>
- <span class="spacer"></span>
- <a class="ghost" id="downloadFilm" title="Download the original 1080p film" aria-label="Download film" download><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span class="hideSmall">Download</span></a>
- <button class="ghost" id="keyboard" aria-label="Keyboard shortcuts and help" title="Shortcuts and help"><svg class="icon" aria-hidden="true"><use href="#i-keys"/></svg><span class="hideSmall">Shortcuts</span></button>
- <button class="ghost" id="toc" aria-label="Browse lessons" style="display:none"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Lessons</button>
+<header class="mast">
+ <div class="top frame">
+  <a class="home wordmark" href="./" aria-label="Holography course home"><img src="assets/mark.svg" alt="" width="31" height="31">Holography</a>
+  <div class="choices" role="group" aria-label="Course part">
+   <button id="side1">I · Foundations</button>
+   <button id="side2">II · Holography</button>
+  </div>
+  <nav aria-label="Course resources">
+   <a href="./#experiments" class="linkOut">Experiments</a>
+   <button id="read" class="linkOut" title="Read this chapter in the textbook">Textbook ↗</button>
+   <button id="lab" class="linkOut" title="Open the matching exercise">Exercise ↗</button>
+   <a id="downloadFilm" title="Download the original 1080p film" aria-label="Download film" download><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span class="hideSmall">Download</span></a>
+   <button id="keyboard" aria-label="Keyboard shortcuts and help" title="Shortcuts and help"><svg class="icon" aria-hidden="true"><use href="#i-keys"/></svg></button>
+   <button id="toc" aria-label="Browse lessons"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Lessons</button>
+  </nav>
+ </div>
 </header>
-<div class="playergrid">
+<div class="playergrid frame">
 <main id="main">
  <div class="stage">
-  <div class="frame" id="frame">
+  <div class="screen" id="frame">
    <video id="video" controls playsinline preload="none" aria-label="Holography and the AdS/CFT correspondence" hidden></video>
    <div class="poster" id="poster">
-    <div class="minor" id="intro">PART I &nbsp; / &nbsp; AN INTRODUCTION TO PHYSICS</div>
+    <div class="minor" id="intro">Part I &nbsp; / &nbsp; An introduction to physics</div>
     <h1>Foundations</h1>
     <p class="subtitle">From <em>ratios</em> to<br>quantum fields</p>
-    <button id="choose" class="choose"><svg class="icon" aria-hidden="true"><path d="M7 4l12 8-12 8Z" fill="currentColor"/></svg><span id="chooseText">Play film</span></button>
+    <button id="choose" class="choose"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4a1.5 1.5 0 0 1 2.3-1.25l13.1 8a1.47 1.47 0 0 1 0 2.5l-13.1 8A1.5 1.5 0 0 1 5 20z"/></svg><span id="chooseText">Play film</span></button>
     <p class="posterhint" id="movieInfo"></p>
    </div>
   </div>
@@ -67,12 +82,18 @@
   <p id="notice" role="alert" hidden></p>
   <div id="resume" hidden><span id="resumeTime"></span><button id="resumeFrom">Resume</button><span class="spacer"></span><button id="resumeClose" aria-label="Dismiss resume suggestion">Dismiss</button></div>
   <section id="lesson" aria-labelledby="sceneTitle">
-   <div id="lessonMeta"><span id="chapterTag"></span><button id="book" title="Read the current chapter"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span id="pages"></span></button></div>
+   <div id="lessonMeta"><span id="chapterTag"></span><a id="experimentLink" href="#experiments" hidden><svg class="icon" aria-hidden="true"><use href="#i-lab"/></svg><span></span></a><button id="book" title="Read the current chapter"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span id="pages"></span></button></div>
    <div class="current"><h2 id="sceneTitle" aria-live="polite"></h2><button id="mark" aria-pressed="false" class="icononly" title="Save lesson  B" aria-label="Save lesson"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg></button></div>
    <div id="steps" role="group" aria-label="Select a formula to jump to its explanation"></div>
-   <p id="question"></p><div id="related"></div><p id="pdfNote" role="status" hidden></p><details id="transcript"><summary>Lesson transcript</summary><div id="speech"></div></details>
+   <p id="pdfNote" role="status" hidden></p>
+   <p id="question"></p>
+   <div id="experiments" hidden></div>
+   <details id="transcript">
+    <summary>Lesson transcript<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+    <div id="speech"></div>
+   </details>
    <details id="practice" hidden>
-    <summary><span aria-hidden="true">?</span>Chapter self-test<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+    <summary>Chapter self-test<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
     <div id="exercise">
      <p id="prompt"></p>
      <div id="quizlinks">
@@ -82,7 +103,7 @@
      <p id="explanation" hidden></p>
     </div>
    </details>
-    <a class="orbit-study" href="orbits/" target="_blank" rel="noopener">The orbit lab <span>Explore gravity and boundary energy ↗</span></a>
+   <div id="related"></div>
   </section>
  </div>
 </main>
@@ -109,7 +130,7 @@
   <li>Search the course <kbd>/</kbd></li>
   <li>Show this guide <kbd>?</kbd></li>
  </ul>
- <p>Pick a lesson and press Play. Select an equation or a transcript line to cue the matching explanation. Book and Lab open the relevant page and experiment in a new tab.</p>
+ <p>Pick a lesson and press Play. Select an equation or a transcript line to cue the matching explanation. Textbook and Exercise open the matching chapter and practice activity in a new tab. Follow the experiment links to try the physics yourself.</p>
  <p>Your progress and bookmarks stay in this browser if local storage is available. To study offline, <a href="./#downloads">download the player and films</a>.</p>
 </dialog>
 </div>

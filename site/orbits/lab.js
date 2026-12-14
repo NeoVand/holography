@@ -340,7 +340,68 @@ function showComparison(){
 for(const btn of group('compare'))btn.onclick=()=>{measure=btn.dataset.compare;showComparison()};
 new ResizeObserver(showComparison).observe(el('comparison'));
 el('note3').addEventListener('toggle',showComparison);
-if(location.hash==='#note3'||location.hash==='#match'){
-  el('note3').open=true;el('note3').scrollIntoView();
-}
 el('challenge').onclick=()=>{el('note3').open=true;el('match').scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'})};
+
+import {detectorTest} from './detectors.js';
+const sliders=Array.from(el('detectors').querySelectorAll('input'));
+let first=true, revealed=false;
+function measureBoth(){
+  const [r,d,clock,eta,offsetA,offsetB]=sliders.map(e=>+e.value);
+  const experiment=detectorTest(r,d,Math.PI*clock/100,eta,first?offsetA:offsetB,first?offsetB:offsetA);
+  const {one,two,gap,unique,B}=experiment;
+  const readings=first?[one,two]:[two,one];
+  for(const [i,id] of ['A','B'].entries()){
+    put(id+'1',fmt(readings[i].left,6));
+    put(id+'2',fmt(readings[i].right,6));
+    put(id+'C',fmt(readings[i].c,6));
+  }
+  el('workings').hidden=!revealed;el('guess').hidden=revealed;
+  el('detectors').classList.toggle('reveal',revealed);
+  if(!revealed)return;
+  for(const [i,e] of sliders.entries()){
+    colorRange(e);
+    e.previousElementSibling.textContent=i===2?(clock===50?'π/2':clock===100?'π':fmt(clock/100,2)+'π'):fmt(+e.value,i>2?3:2);
+    e.setAttribute('aria-valuetext',e.previousElementSibling.textContent);
+  }
+  const domain=B+2*eta;
+  for(const [reading,id,line] of [[one,'oc','orange'],[two,'pc','prange']]){
+    put(id,'['+fmt(reading.c-eta,5)+', '+fmt(reading.c+eta,5)+']');
+    const bar=el(line).firstElementChild;
+    bar.style.left=100*reading.c/domain+'%';
+    bar.style.width=200*eta/domain+'%';
+  }
+  put('reliable',(unique?'Separated. ':'Overlap or contact. ')+'The gap is '+fmt(gap,5)+' and 2η is '+fmt(2*eta,5)+'. '+
+    (clock===100?'At τ = π both contrasts vanish even for perfect sensors.':unique?'These two models can always be distinguished under this error bound.':'A reading in both intervals would fit either model.'));
+}
+for(const btn of group('guess'))btn.onclick=()=>{
+  const guess=btn.dataset.guess, which=first?'A':'B';
+  const lead=guess==='?'?'':guess===which?'Correct. ':'Look at the difference within each run. ';
+  put('feedback',lead+'Run '+which+' has one mass. Run '+(first?'B':'A')+' has the pair.');
+  revealed=true;measureBoth();el('feedback').tabIndex=-1;el('feedback').focus({preventScroll:true});
+};
+sliders.forEach(e=>e.oninput=measureBoth);
+function resetTrial(random){
+  first=!random||Math.random()<.5;
+  sliders.forEach(e=>e.value=e.defaultValue);
+  if(random){
+    el('ar').value=(20+Math.floor(Math.random()*45))/100;
+    for(const e of sliders.slice(-2))e.value=(Math.floor(Math.random()*61)-30)*.005;
+  }
+  revealed=false;measureBoth();el('detectors').scrollIntoView();
+  group('guess')[0].focus({preventScroll:true});
+}
+el('transfer').onclick=()=>{
+  el('ar').value=.25;el('ad').value=.12;el('atau').value=50;el('aerr').value=.005;
+  measureBoth();el('ar').focus({preventScroll:true});
+};
+el('blind').onclick=()=>resetTrial(true);
+el('resetTrial').onclick=()=>resetTrial(false);
+measureBoth();
+function openActivity(){
+  if(!['#note3','#match','#detectors'].includes(location.hash))return;
+  el('note3').open=true;
+  const target=el(location.hash.slice(1));
+  document.fonts.ready.then(()=>requestAnimationFrame(()=>target.scrollIntoView()));
+}
+openActivity();
+addEventListener('hashchange',openActivity);

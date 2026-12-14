@@ -5,6 +5,33 @@ const part = params.get('part') === '2' ? 2 : 1;
 const section = part === 1 ? 'foundations' : 'holography';
 document.documentElement.dataset.part = String(part);
 
+// The six experiments are separate from the 20 chapter exercises in the book.
+// The same model can illuminate a different question in each part.
+const experiments = {
+ orbit: ['The orbit lab','Measure the energy around the rim as two masses orbit inside.',
+  '<g transform="rotate(-26 36 32)"><ellipse cx="36" cy="32" rx="34" ry="14"/><ellipse cx="36" cy="32" rx="25" ry="10" opacity=".38"/><circle cx="14" cy="21" r="3" fill="currentColor"/><circle cx="58" cy="43" r="3" fill="currentColor"/></g><circle cx="36" cy="32" r="3" fill="#ffbf84" stroke="none"/>'],
+ collapse: ['Gravitational collapse','Launch light rays at different times and find the last one that escapes.',
+  '<circle cx="36" cy="32" r="16"/><circle cx="36" cy="32" r="22" stroke-dasharray="2 5"/><circle cx="36" cy="32" r="12" fill="#050913" stroke="none"/><ellipse cx="36" cy="32" rx="34" ry="6" transform="rotate(-18 36 32)"/>'],
+ entanglement: ['Entanglement geometry','Move the ends of two arcs. When do their regions in the disk join?',
+  '<circle cx="36" cy="32" r="26"/><path fill="currentColor" fill-opacity=".17" d="M20.7 11A19 19 0 0 0 51.3 11A26 26 0 0 1 51.3 53A19 19 0 0 0 20.7 53A26 26 0 0 1 20.7 11Z"/><path stroke="#ffbf84" stroke-dasharray="3 3" d="M20.7 11A36 36 0 0 1 20.7 53M51.3 11A36 36 0 0 0 51.3 53"/>'],
+ reconstruction: ['Bulk reconstruction','Use measurements at the boundary to recover a wave in the interior.',
+  '<ellipse cx="36" cy="32" rx="28" ry="22"/><ellipse cx="36" cy="32" rx="20" ry="15" opacity=".5"/><path d="M4 32H20C26 32 25 23 29 23S32 50 36 50S38 14 43 14S46 32 52 32H68" stroke="#ffbf84"/>'],
+ code: ['Quantum error correction','Erase one share. Can you recover the original state from the other two?',
+  '<path d="M36 10 12 50H60Z" stroke-dasharray="3 4"/><path d="M12 50 36 35 60 50"/><g fill="#101926"><circle cx="12" cy="50" r="7"/><circle cx="60" cy="50" r="7"/><circle cx="36" cy="10" r="7"/></g><circle cx="36" cy="35" r="4" fill="#ffbf84" stroke="none"/>'],
+ information: ['Black hole information','Collect the radiation and see when its entropy begins to fall.',
+  '<path d="M8 11V53H66" opacity=".45"/><path d="M10 51 62 8" stroke="#ffbf84" stroke-dasharray="3 4"/><path d="M10 51 36 29.5 62 51" stroke-width="2.5"/><circle cx="36" cy="29.5" r="3" fill="currentColor"/>']
+};
+const chapterRoutes = part === 1 ? {
+ 0:['orbit'], 3:['code'], 4:['reconstruction'], 6:['information'], 7:['code'],
+ 8:['reconstruction'], 9:['entanglement','code'], 10:['collapse'], 11:['orbit'],
+ 12:['collapse'], 13:['reconstruction'], 16:['entanglement'], 18:['orbit','reconstruction']
+} : {
+ 0:['orbit'], 1:['collapse'], 2:['information'], 3:['orbit','entanglement'],
+ 4:['entanglement'], 6:['reconstruction'], 7:['reconstruction'], 9:['collapse'],
+ 10:['orbit'], 11:['entanglement'], 12:['reconstruction','code'], 13:['information','collapse'],
+ 14:['information'], 15:['information'], 17:['entanglement'], 18:['reconstruction'], 19:['orbit']
+};
+
 async function boot() {
  const response = await fetch('assets/' + section + '.json');
  if (!response.ok) throw new Error('Missing lesson data for ' + section);
@@ -28,7 +55,7 @@ let showCC=state.cc===true;
 let expanded=new Set([0]);
 const pad=n=>String(n).padStart(2,'0');
 function clock(f){
- const s=Math.floor(f/fps);
+ const s=f===frames ? Math.round(f/fps) : Math.floor(f/fps);
  return (s>=3600?Math.floor(s/3600)+':'+pad(Math.floor(s/60)%60):Math.floor(s/60))+':'+pad(s%60);
 }
 function safe(value){return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
@@ -154,7 +181,7 @@ function showLesson(i){
  curr=i;currentBeat=-2;transcribe(lesson);
  rowEls[i].setAttribute('aria-current','true');
  if(oldCh!==ch){
-  updatePractice(ch);related(c);
+  updatePractice(ch);related(c);showExperiments(ch);
   if(oldCh>=0){
    chapterEls[oldCh].classList.remove('active');
    expanded.delete(oldCh);
@@ -163,7 +190,7 @@ function showLesson(i){
   chapterEls[ch].classList.add('active');
   expanded.add(ch);openChapter(ch,true);
  }
- $('chapterTag').textContent=(ch?pad(ch)+' · ':'Intro · ')+c.title;
+ $('chapterTag').textContent=(ch?'Chapter '+pad(ch)+'  /  ':'Intro  /  ')+c.title;
  $('pages').textContent='Book '+(c.pages[0]===c.pages[1]?'p. '+c.pages[0]:'pp. '+c.pages[0]+'–'+c.pages[1]);
  $('sceneTitle').textContent=lesson.title;
  $('question').innerHTML='<span>Chapter question</span>'+safe(c.question);
@@ -221,7 +248,12 @@ function move(target,fromNav=false){
     video.currentTime=Math.max(0,previewTime(target));
  }
  sync(target);
- if(fromNav && mediaNarrow.matches){$('main').scrollIntoView({block:'start'});(ready?video:$('choose')).focus({preventScroll:true})}
+ if(fromNav && mediaNarrow.matches){
+   $('main').scrollIntoView({block:'start'});
+   (ready?video:$('choose')).focus({preventScroll:true});
+ }else if(fromNav && $('frame').getBoundingClientRect().top<0){
+   $('main').scrollIntoView({block:'start'});
+ }
 }
 function goLesson(i,fromNav=false){
  if(i>=0&&i<lessons.length)move(lessons[i].start,fromNav);
@@ -308,7 +340,7 @@ function togglePlayback(){
 }
 $('choose').onclick=startFilm;
 video.addEventListener('loadedmetadata',mediaReady);
-video.addEventListener('error',()=>failFile('The video could not be opened. Retry playback or use Download above to save the original MP4.'));
+video.addEventListener('error',()=>failFile('The video could not be opened. Retry playback or use the download button to save the original MP4.'));
 video.addEventListener('play',()=>{$('resume').hidden=true;startClock()});
 video.addEventListener('pause',()=>{if(ready){tick();store(true)}});
 video.addEventListener('timeupdate',tick);
@@ -354,7 +386,7 @@ nav.onclick=e=>{
 };
 query.addEventListener('input',()=>{syncFilter();nav.scrollTop=0});
 query.addEventListener('keydown',e=>{
- if(e.key==='Enter'){let first=nav.querySelector('.scene:not([hidden])');if(first){first.click();query.blur()}}
+ if(e.key==='Enter'){e.preventDefault();let first=nav.querySelector('.scene:not([hidden])');if(first){first.click();query.blur()}}
  if(e.key==='Escape'){e.preventDefault();query.value='';syncFilter();query.blur();locate()}
 });
 $('keyboard').onclick=()=>$('how').showModal();
@@ -363,9 +395,9 @@ document.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||$('how').open||e.target.closest('input,select,textarea,[contenteditable]'))return;
  const key=e.key.toLowerCase();
  if((key===' '||key.startsWith('arrow')) && e.target.closest('video'))return;
- if(key===' ' && e.target.closest('button'))return;
+ if(key===' ' && e.target.closest('button,summary'))return;
  switch(key){
-  case '/':$('nav').scrollIntoView({block:'nearest'});query.focus();query.select();break;
+  case '/':$('nav').scrollIntoView({block:mediaNarrow.matches?'start':'nearest'});query.focus({preventScroll:true});query.select();break;
   case '?':$('how').showModal();break;
   case ' ':case 'k': togglePlayback();break;
   case 'arrowleft':move(frame-10*fps);break;
@@ -411,9 +443,27 @@ function transcribe(lesson){
  $('transcript').hidden=!markup;$('speech').innerHTML=markup;
  $('speech').querySelectorAll('button').forEach(b=>b.onclick=()=>move(+b.dataset.speech));
 }
+function showExperiments(ch){
+ const list=chapterRoutes[ch] || [], section=$('experiments'), link=$('experimentLink');
+ section.hidden=link.hidden=!list.length;
+ section.replaceChildren();
+ if(!list.length)return;
+ link.querySelector('span').textContent=list.length===1?'Experiment':'Experiments';
+ section.innerHTML='<div class="sectionLead"><h3>Try the physics</h3><a href="./#experiments">All experiments →</a></div>'+
+   list.map(key=>{
+     const [name,prompt,graphic]=experiments[key];
+     const target=key==='orbit'?'orbits/':'labs/?lab='+key;
+     return '<a href="'+target+'" class="experiment" data-lab="'+key+'" target="_blank" rel="noopener">'+
+       '<svg class="sketch" aria-hidden="true" viewBox="0 0 72 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">'+graphic+'</svg>'+
+       '<span><b>'+safe(name)+'</b><small>'+safe(prompt)+'</small></span>'+ico('arrow')+'</a>';
+   }).join('');
+}
+$('experiments').addEventListener('click',event=>{
+ if(event.target.closest('a'))video.pause();
+});
 function related(c){
-  let html='<button class="miniLab" id="tryIt">Open lab · '+safe(labName[c.lab])+' ↗</button>';
-  html+='<span class="minor">'+(part===1?'Used in Part II':'Review Part I')+'</span>';
+  let html='<button class="miniLab" id="tryIt">'+ico('lab')+' Exercise · '+safe(labName[c.lab])+' ↗</button>';
+  html+='<span class="minor">'+(part===1?'Continue in Part II':'Review Part I')+'</span>';
   c.see.forEach((n,i)=>{html+='<button data-cross="'+n+'"><b>'+(n?pad(n):'Intro')+'</b>'+safe(c.names[i])+'</button>'});
   $('related').innerHTML=html;
   $('tryIt').onclick=()=>resource('lab',c.lab);
@@ -431,11 +481,13 @@ $('side'+part).disabled=true;
 $('side'+part).style.opacity=1;
 $('movieInfo').textContent=info.duration+'   ·   1080p   ·   English captions';
 $('downloadFilm').href=info.film;
+$('downloadFilm').title='Download '+info.title+' · 1080p MP4 · '+info.size;
+$('downloadFilm').setAttribute('aria-label',$('downloadFilm').title);
 $('downloadFilm').download=info.film.split('/').pop();
 document.title=info.title+' · Holography';
 video.setAttribute('aria-label',info.title);
 if(part===2){
- $('intro').textContent='PART II   /   QUANTUM GRAVITY';
+ $('intro').textContent='Part II   /   Quantum gravity';
  document.querySelector('h1').textContent='Holography';
  document.querySelector('.subtitle').innerHTML='and the <em>AdS/CFT</em><br>correspondence';
 }

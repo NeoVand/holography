@@ -129,7 +129,8 @@ def verify_course(staging):
                 check(path.suffix.lower() not in {".bin", ".mp4", ".zip"}, f"Unexpected file at {path}")
     for name in ("index.html", "lab.css", "lab.js", "physics.js", "render.js", "pair.js",
                  "math.otf", "math-license.txt", "tour.mp4", "tour.vtt", "paper.pdf",
-                 "paper.tex", "holonomy.tex", "pair.tex"):
+                 "paper.tex", "holonomy.tex", "pair.tex", "detectors.js", "supplement.pdf",
+                 "worksheet.pdf", "supplement.tex", "worksheet.tex"):
         asset = staging / "orbits" / name
         check(asset.is_file() and asset.stat().st_size > 0, f"Missing {asset.name} from orbit lab")
     for name in ("index.html", "shell.css", "shell.js", "scene.js",

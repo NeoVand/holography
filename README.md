@@ -1,6 +1,6 @@
 # Holography and the AdS/CFT correspondence
 
-[**Start the course**](https://neovand.github.io/holography/) · [Part I](https://neovand.github.io/holography/watch.html?part=1) · [Part II](https://neovand.github.io/holography/watch.html?part=2) · [Textbook](https://neovand.github.io/holography/Holography-and-AdS-CFT.pdf) · [Interactive lab](https://neovand.github.io/holography/Holography-Lab.html)
+[**Start the course**](https://neovand.github.io/holography/) · [Part I](https://neovand.github.io/holography/watch.html?part=1) · [Part II](https://neovand.github.io/holography/watch.html?part=2) · [Textbook](https://neovand.github.io/holography/Holography-and-AdS-CFT.pdf) · [Experiments](https://neovand.github.io/holography/#experiments) · [20 exercises](https://neovand.github.io/holography/Holography-Lab.html)
 
 What could two sensors on the edge of a space tell us about gravity in its interior? Work through the mathematics, follow the physics and test the assumptions behind one of quantum gravity’s central conjectures.
 
@@ -9,37 +9,57 @@ What could two sensors on the edge of a space tell us about gravity in its inter
 | I · Foundations | Ratios, calculus and complex numbers through quantum mechanics, relativity and field theory | 18 | 152 | 1h 38m 43s |
 | II · Holography | Black holes, AdS geometry, the field theory dictionary, entanglement and current research | 19 | 154 | 1h 45m 09s |
 
-Each part also has an introduction. The 250-page book includes worked problems and eight mathematics workshops. The lab has 20 experiments. Both original 1080p films have synthetic English narration and captions.
+Each part also has an introduction. The 250-page book includes worked problems and eight mathematics workshops. Six guided simulations complement the original 20 exercises. Both original 1080p films have synthetic English narration and captions.
 
 ## The orbit lab
 
-[Open the experiment](https://neovand.github.io/holography/orbits/) · [Watch the 64-second tour](https://neovand.github.io/holography/orbits/tour.mp4) · [Read the technical draft](https://neovand.github.io/holography/orbits/paper.pdf) · [Compare the two signals](https://neovand.github.io/holography/orbits/#note3)
+[Open the experiment](https://neovand.github.io/holography/orbits/) · [Watch the 64-second tour](https://neovand.github.io/holography/orbits/tour.mp4) · [Read the teaching paper](https://neovand.github.io/holography/orbits/paper.pdf) · [Compare the two signals](https://neovand.github.io/holography/orbits/#note3)
 
 Follow two point masses through 2+1-dimensional anti-de Sitter gravity and measure the boundary stress tensor. The single-source family and the loop measurements for circular binaries have closed formulas. The equal-mass profile uses a numerical reduction of the classical field equations. These observables constrain the boundary state but leave its microscopic details open.
 
 - Drag the cylinder to rotate it. Scrub the time slider to freeze a phase. Choose a point on the graph to place a boundary sensor. Both canvases support arrow keys.
+- Move **Mass per particle δ** with the fixed scale selected. The graph, rim and history share a calibration as the mass changes. Pin a reference value and compare the total energy. The angular speed in the chosen coordinates stays fixed.
 - Compare the distance from the boundary with the distance through the bulk. Vary the mass split in **Same traces** to see a reconstruction ambiguity.
 - **Copy view** shares a frozen experiment. The downloads give a PNG and a CSV. The first two tabs sample 720 angles. The last tab gives a family of binaries at fixed traces.
 - The numerical construction, limitations and sources are in the review draft. Independent checks of the derivation are welcome. The material makes no priority claim.
 
 The orbit lab is included in the website and local preview. The original standalone HTML player remains a separate edition.
 
-### Reproduce the calculations
+### How many masses made those peaks?
+
+Begin with [the two-sensor exercise](https://neovand.github.io/holography/orbits/#detectors). Guess which run had one mass, then move the offsets and watch the contrast. Change the clock to see why the measurement can fail. The error bars show worst-case bounds.
+
+- [Teaching paper](https://neovand.github.io/holography/orbits/paper.pdf) · [Technical supplement](https://neovand.github.io/holography/orbits/supplement.pdf) · [Worksheet and instructor key](https://neovand.github.io/holography/orbits/worksheet.pdf)
+- [Replication and journal preparation](SUBMISSION.md). This is an unsigned draft for critical review. No classroom outcomes are claimed.
+
+## Five companion experiments
+
+Each includes a mathematical guide, a 42-second visual explanation, a shareable simulation and figure export. While watching the film, choose **Explore this frame** to continue the calculation yourself. A change of screen size can change the layout.
+
+| Experiment | Question | Scope |
+| --- | --- | --- |
+| [Gravitational collapse](https://neovand.github.io/holography/labs/?lab=collapse) | Can a light pulse be trapped before it meets a shell? | Circular null shell in AdS₃ forming a nonrotating BTZ black hole |
+| [Entanglement geometry](https://neovand.github.io/holography/labs/?lab=entanglement) | When does a wedge disconnect? | Two boundary arcs in the vacuum, classical minimal lengths |
+| [Bulk reconstruction](https://neovand.github.io/holography/labs/?lab=reconstruction) | What does a single snapshot miss? | Truncated free-field modes with finite sampling and optional noise |
+| [Quantum error correction](https://neovand.github.io/holography/labs/?lab=code) | How much of a state survives a lost share? | Three-qutrit erasure code, an analogy for reconstruction |
+| [Black hole information](https://neovand.github.io/holography/labs/?lab=information) | How can entropy start to decrease? | Random pure states and a separate island calculation with its own assumptions |
+
+## Reproduce the calculations
 
 The browser runs the solver locally without installing libraries. For the numerical tests use Node.js 22.7 or later. The optional second suite also uses Python, NumPy and SciPy.
 
 ```sh
-node --test tools/test_orbits.mjs
+node --test tools/test_*.mjs
 python3 tools/test_pair.py
 ```
 
-The Node suite checks energy conservation, analytic inverse maps, holonomies and the opening comparison. The Python suite tests all 1,891 pairs on the slider grid and checks a sample with independent complex differential-equation integrations. Mesh convergence is an empirical diagnostic. Both distance calculations use the same fitted accessory parameter.
+The Node suite tests every simulation and checks all five links between film time and model parameters. Orbit tests cover energy conservation, analytic inverse maps, holonomies and the opening comparison. The Python suite tests all 1,891 pairs on the slider grid and checks a sample with independent complex differential-equation integrations. Mesh convergence is an empirical diagnostic. Both distance calculations use the same fitted accessory parameter.
 
-Run pdfLaTeX twice on [paper.tex](site/orbits/paper.tex) in its directory to rebuild the four vector figures and technical note. [The tour renderer](tools/render_tour.py) documents its optional dependencies. The production build serves the finished PDF and silent MP4 directly.
+Run pdfLaTeX twice on each of [paper.tex](site/orbits/paper.tex), [supplement.tex](site/orbits/supplement.tex) and [worksheet.tex](site/orbits/worksheet.tex) in their directory. See [the orbit tour renderer](tools/render_tour.py) and [the companion film renderer](tools/render_labs.py) for optional dependencies. The production build serves the finished documents and clips directly. It stages each film's JSON storyboard alongside the video for interactive playback.
 
 ## Study online
 
-Open a chapter. Select any equation or transcript line to cue that step, then press **Play**. Use **Book** for the chapter and **Lab** for a related experiment. Part II includes review links to Part I. Search and bookmarks work separately in each part. Progress is stored in the current browser when local storage is available.
+Open a chapter. Select any equation or transcript line to cue that step, then press **Play**. Use **Textbook** to read the chapter, **Exercise** for a focused problem and **Experiments** to explore its applications. Part II includes review links to Part I. Search and bookmarks work separately in each part. Progress is stored in the current browser when local storage is available.
 
 - [Watch the two-sensor calculation](https://neovand.github.io/holography/watch.html?part=1&chapter=18)
 - [Try the mass–dimension relation](https://neovand.github.io/holography/Holography-Lab.html#dimensions)
@@ -47,7 +67,7 @@ Open a chapter. Select any equation or transcript line to cue that step, then pr
 
 ## Study offline
 
-Use [Downloads](https://neovand.github.io/holography/#downloads) to save the standalone player and either or both films. Open the downloaded HTML file in a current browser and choose **Open film**. The offline player includes the complete textbook, lab, equations and transcripts. Separate subtitle files are also available.
+Use [Downloads](https://neovand.github.io/holography/#downloads) to save the standalone player and either or both films. Open the downloaded HTML file in a current browser and choose **Open film**. The offline player includes the complete textbook, the original 20 exercises, equations and transcripts. To run the six newer simulations locally, build the full site as described below. Separate subtitle files are also available.
 
 ## Build a local copy
 
@@ -68,7 +88,7 @@ The static output is in `_site/`. Serve it over HTTP so the hosted player can fe
 
 ## How publishing works
 
-The [Pages workflow](.github/workflows/pages.yml) validates the scripts and course index, reconstructs each original file, verifies every checksum and publishes only the generated site. Updates to the course source, materials or build tools on the default branch trigger a release. Pull requests run the build checks without deploying. The final job checks the live orbit experiment, paper and course URLs, including byte-range requests on all three MP4s.
+The [Pages workflow](.github/workflows/pages.yml) validates the scripts and course index, reconstructs each original file, verifies every checksum and publishes only the generated site. Updates to the course source, materials or build tools on the default branch trigger a release. Pull requests run the build checks without deploying. The final job checks the live orbit experiment, paper and course URLs, including byte-range requests on all eight MP4s.
 
 For your own fork, choose **Settings → Pages → Build and deployment → Source → GitHub Actions**. Run **Actions → Publish the holography course → Run workflow** for the first deployment. Use the URL shown on the deployment job. The app uses relative URLs so a project subpath works. If you rename the project, update the outward-facing source and documentation links.
 
@@ -76,6 +96,7 @@ For your own fork, choose **Settings → Pages → Build and deployment → Sour
 | --- | --- |
 | `site/index.html`, `home.css`, `home.js` | Course home, search, chapter navigation and downloads |
 | `site/watch.html`, `player.css`, `player.js` | Browser player, transcripts, timing and review controls |
+| `site/labs/` | Companion experiments, mathematical guides and scene players |
 | `site/assets/` | Lesson data, cue times, chapter catalog, fonts and artwork |
 | `site/orbits/` | Orbit lab, solver, study guide, comparison, paper and companion film |
 | `site/media/` | Standalone English SRT tracks |
@@ -84,7 +105,7 @@ For your own fork, choose **Settings → Pages → Build and deployment → Sour
 | `media/offline/`, `media/textbook/`, `media/equations.zip` | Standalone player, textbook and 918 rendered equation images |
 | `tools/` | Reproducible build and local HTTP preview |
 
-The two full-length MP4s exceed [GitHub's individual Git file limit](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github). The build concatenates the pieces in manifest order. It performs no transcoding. Restore missing movie pieces with `python3 tools/course.py import-media /path/to/originals` when both original films are available. The generated site is about 640 MB. Monitor [Pages size and bandwidth limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) if the audience grows.
+The two full-length MP4s exceed [GitHub's individual Git file limit](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github). The build concatenates the pieces in manifest order. It performs no transcoding. Restore missing movie pieces with `python3 tools/course.py import-media /path/to/originals` when both original films are available. The generated site is about 655 MB. Monitor [Pages size and bandwidth limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) if the audience grows.
 
 ## Attribution
 
