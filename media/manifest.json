@@ -1,0 +1,643 @@
+{
+  "chunk_bytes": 5242880,
+  "films": [
+    {
+      "file": "Foundations-of-Holography.mp4",
+      "bytes": 277305172,
+      "sha256": "9cec98cdbf5e29faa1bc3002c99350ad8756cb6ff0de96b887ebe8250602d9a5",
+      "chunks": [
+        {
+          "file": "part-1/001.bin",
+          "bytes": 5242880,
+          "sha256": "6de7b115d3c3485e05a1e7e3b93f7cd522da33ac99f8fae664b986fac56085be"
+        },
+        {
+          "file": "part-1/002.bin",
+          "bytes": 5242880,
+          "sha256": "40bf44717475d13e18ec559b58f100f2c34c0b07487800d6ef11dfd493bb55fa"
+        },
+        {
+          "file": "part-1/003.bin",
+          "bytes": 5242880,
+          "sha256": "5fc9d1dcf67ef78511282fc31d3afd3818abec4ab3d1b5ded2af08ad514eb4b9"
+        },
+        {
+          "file": "part-1/004.bin",
+          "bytes": 5242880,
+          "sha256": "ae032754b21d89139a26503ba6f0f14d97ec72503a5e3da3e67c871e68054491"
+        },
+        {
+          "file": "part-1/005.bin",
+          "bytes": 5242880,
+          "sha256": "efa64772eece91e9f6f5f5715c1e72bbb3952ddf42ed9fb8ef7686a0e457fa41"
+        },
+        {
+          "file": "part-1/006.bin",
+          "bytes": 5242880,
+          "sha256": "a61c075ddf33ff3ab38d71a4857140f3ff03ce1c7173778c499f44f6bc0b3c5a"
+        },
+        {
+          "file": "part-1/007.bin",
+          "bytes": 5242880,
+          "sha256": "290d6220ee4eb5edcdce95b1dbba6864a71aa8cdd202561b0513238a2d1dc2f9"
+        },
+        {
+          "file": "part-1/008.bin",
+          "bytes": 5242880,
+          "sha256": "6ff85724bda1091267eff5eb4e4733478baa7f90ca107ba40b46b7596dbf1ac6"
+        },
+        {
+          "file": "part-1/009.bin",
+          "bytes": 5242880,
+          "sha256": "b1422af81b61b35bba1a76cad0fdc7707fa9b83030c992854a0e31137defd15e"
+        },
+        {
+          "file": "part-1/010.bin",
+          "bytes": 5242880,
+          "sha256": "58077723fecbb30cd4ce978523744899e64299177870ea5e910d53d7e7c9d86d"
+        },
+        {
+          "file": "part-1/011.bin",
+          "bytes": 5242880,
+          "sha256": "f032ae99fae33f44b0f2eb961e364059ff4991140fe8549921536cc08b6c3f5c"
+        },
+        {
+          "file": "part-1/012.bin",
+          "bytes": 5242880,
+          "sha256": "750609ae0cde44e96a72b7645275b55047eb9131e193d2e9adbe9782ba3f7900"
+        },
+        {
+          "file": "part-1/013.bin",
+          "bytes": 5242880,
+          "sha256": "2bdaf4e5be5c54066351bc9ca652fcc49e9499581d0b199467ef9571aaf5741f"
+        },
+        {
+          "file": "part-1/014.bin",
+          "bytes": 5242880,
+          "sha256": "ec0b44ce59636a1611596783da196012cacb05cbc396f4866c3c38a9f046beb3"
+        },
+        {
+          "file": "part-1/015.bin",
+          "bytes": 5242880,
+          "sha256": "6bc8797e64333b5afc95cd04359556c3ffd6b8c24f0d091073fffd118ec33609"
+        },
+        {
+          "file": "part-1/016.bin",
+          "bytes": 5242880,
+          "sha256": "4d48c9431347438cf11b1276df5bc1d9e181a3b7d9144497a05aa267e3407a1d"
+        },
+        {
+          "file": "part-1/017.bin",
+          "bytes": 5242880,
+          "sha256": "d497413033c11f91f3b264c2c1f84582a346fd75cadc81a2cdea0fde929615cc"
+        },
+        {
+          "file": "part-1/018.bin",
+          "bytes": 5242880,
+          "sha256": "36485e81dcebaa3c4c2af83d7af791c28c9a1a0202abcd2492ec5faa3ab0589c"
+        },
+        {
+          "file": "part-1/019.bin",
+          "bytes": 5242880,
+          "sha256": "4a68ba8c844a69a58032972b5487fe770de21cb7f1e3bfc489788dd274a2cd17"
+        },
+        {
+          "file": "part-1/020.bin",
+          "bytes": 5242880,
+          "sha256": "9cf1941845d60883c7299213b0ff46e7d86e314b83fc2bebdb8ef1cb756d6ea8"
+        },
+        {
+          "file": "part-1/021.bin",
+          "bytes": 5242880,
+          "sha256": "7924e81660712a160030cb680e4fc4aa580de1bbc6f5760da5e31d047793ff74"
+        },
+        {
+          "file": "part-1/022.bin",
+          "bytes": 5242880,
+          "sha256": "0c4cfd75cb207af7e8dc2cb3a68059be68c4e45ed9be6fc6dc88708c23061664"
+        },
+        {
+          "file": "part-1/023.bin",
+          "bytes": 5242880,
+          "sha256": "edcd0b1d689361c3e1c3a512d4bea04758e21cf400571e35c9c27d7ef684e552"
+        },
+        {
+          "file": "part-1/024.bin",
+          "bytes": 5242880,
+          "sha256": "f1f43284a9b44da274a75045e39efd3fb0183da0cf8426ece229bca767865614"
+        },
+        {
+          "file": "part-1/025.bin",
+          "bytes": 5242880,
+          "sha256": "c64801762ee66283447d691568711188f834dabc0ff75461849148c99a648469"
+        },
+        {
+          "file": "part-1/026.bin",
+          "bytes": 5242880,
+          "sha256": "48c253fcc59a0e8eac830dc8254d363ca0a859f8c897b37a6e33f1358052f660"
+        },
+        {
+          "file": "part-1/027.bin",
+          "bytes": 5242880,
+          "sha256": "06d12a8f096b9a198b03da833892e5f725bc4fe3a4ddf801ee2a7e472da7fd75"
+        },
+        {
+          "file": "part-1/028.bin",
+          "bytes": 5242880,
+          "sha256": "768f3b8cf6982a20f5bcb8a38d5c52217095895bea320ef144fa1654045e24ad"
+        },
+        {
+          "file": "part-1/029.bin",
+          "bytes": 5242880,
+          "sha256": "79bcdeb3d488f37e01b0753a368e7d96a40f45f51a53785e4a4e8b4460528a23"
+        },
+        {
+          "file": "part-1/030.bin",
+          "bytes": 5242880,
+          "sha256": "b318224939f567898ca09595531dd6dd78e44c74ebaa069e7ed6f5b1121e2732"
+        },
+        {
+          "file": "part-1/031.bin",
+          "bytes": 5242880,
+          "sha256": "48c034820aca74a3468eb769198cf622a0aeb7fc2c7dbbe0766f7fc87518ebbd"
+        },
+        {
+          "file": "part-1/032.bin",
+          "bytes": 5242880,
+          "sha256": "505e8d06c94537cffd7531e713a2910293b20b0a3d540d4571f6b64aaf1106de"
+        },
+        {
+          "file": "part-1/033.bin",
+          "bytes": 5242880,
+          "sha256": "66313acfe41db343c8687f8443c719c64caa27acbbb8c5d1b1a145e81a01d373"
+        },
+        {
+          "file": "part-1/034.bin",
+          "bytes": 5242880,
+          "sha256": "365cae1ef15d6496ae3e5be5d826c2beb9da3f0f80a6b6c67f31e7b5648be9e3"
+        },
+        {
+          "file": "part-1/035.bin",
+          "bytes": 5242880,
+          "sha256": "d31aad056a8f0f9d0b6f782437b46353781a95866e700b2c896c1752cdf00654"
+        },
+        {
+          "file": "part-1/036.bin",
+          "bytes": 5242880,
+          "sha256": "084168af25799b1fd1bbad239dc445dfbc73ee5f432ec4492466f22352d6214f"
+        },
+        {
+          "file": "part-1/037.bin",
+          "bytes": 5242880,
+          "sha256": "bb42c0616b0a12a754b554c43cc2fea14ec728837ee432394c2b5408393add19"
+        },
+        {
+          "file": "part-1/038.bin",
+          "bytes": 5242880,
+          "sha256": "dfda2821d9cc5b4c51633fcc3405a160d68111bf914be3426a50d92446917cd0"
+        },
+        {
+          "file": "part-1/039.bin",
+          "bytes": 5242880,
+          "sha256": "278518980f54cb93b9999593916917e83490346196d5dcd43472818366c2f506"
+        },
+        {
+          "file": "part-1/040.bin",
+          "bytes": 5242880,
+          "sha256": "c201d6a9e93da537d4f1fc431f6e2875ac46d34711ee64484c8b1475750c8d8c"
+        },
+        {
+          "file": "part-1/041.bin",
+          "bytes": 5242880,
+          "sha256": "4d834d24c4db67d13f915c9b39c4201ee487626c7629da552a3955bf2dfae317"
+        },
+        {
+          "file": "part-1/042.bin",
+          "bytes": 5242880,
+          "sha256": "2a526add667b8f11817246a4b2c23b3c61f364b023e4fa7a4a35460b692b5d70"
+        },
+        {
+          "file": "part-1/043.bin",
+          "bytes": 5242880,
+          "sha256": "f3f1df4747ba38a21297b50b14f1b6c87a1ec332be855e8c4fa82367db0b694b"
+        },
+        {
+          "file": "part-1/044.bin",
+          "bytes": 5242880,
+          "sha256": "b8da948d2cc2382cc6bb1f198a87dd73b6d8f8ce65fe24ca166c2776a18e3d6d"
+        },
+        {
+          "file": "part-1/045.bin",
+          "bytes": 5242880,
+          "sha256": "d433adc93b4d43f7806e6fdd6150652be49fa593629e3c8d16c47eea18e59d2f"
+        },
+        {
+          "file": "part-1/046.bin",
+          "bytes": 5242880,
+          "sha256": "2606b8f06c0711c67ac9fbf3078396aac8acac2a357ab01087f16d45e45fc2fa"
+        },
+        {
+          "file": "part-1/047.bin",
+          "bytes": 5242880,
+          "sha256": "f549a9184d1bc7e5f9bf12c54022d0e74a620176bd7d52342469e11bff2a4fb2"
+        },
+        {
+          "file": "part-1/048.bin",
+          "bytes": 5242880,
+          "sha256": "c64191294e80fcdd2f119e71b0cce4fc6efb3e4c947c591df2bfb1424e54f4dd"
+        },
+        {
+          "file": "part-1/049.bin",
+          "bytes": 5242880,
+          "sha256": "5a3c516c0248fafd6f1eb05509bc02e545f1044434d8385d72e4f31537af0e18"
+        },
+        {
+          "file": "part-1/050.bin",
+          "bytes": 5242880,
+          "sha256": "4670fc4bba227dfe7a0be9de143c31dbaa36d570f6dfbe81f6dcb3860dbd7ae8"
+        },
+        {
+          "file": "part-1/051.bin",
+          "bytes": 5242880,
+          "sha256": "41f56b33b9ae5fbcbae3aef525df0e58d4bbad1ad3fe7480174d919fccfb3e95"
+        },
+        {
+          "file": "part-1/052.bin",
+          "bytes": 5242880,
+          "sha256": "73ad9230f4a7cd6bdf9ad8a57c87c0efb1f14df7bcacfec1e2946c77d404807b"
+        },
+        {
+          "file": "part-1/053.bin",
+          "bytes": 4675412,
+          "sha256": "c58167ab371326f0e8d4552e9e7be78fdc39f3bccb6183ed89fd4633509da67a"
+        }
+      ]
+    },
+    {
+      "file": "Holography-Masterclass.mp4",
+      "bytes": 298724555,
+      "sha256": "85de457518ae907c84c35b1b77d2023dfd8523cb43b135d1721eab8141c00c1c",
+      "chunks": [
+        {
+          "file": "part-2/001.bin",
+          "bytes": 5242880,
+          "sha256": "e0f80140a76187d6d6ff554becb33fbcfb74ca9427bf801d7c5bc7611b775c7a"
+        },
+        {
+          "file": "part-2/002.bin",
+          "bytes": 5242880,
+          "sha256": "9095710dcc577b9f3df3ad56f6a37de7a883473248e8dc15255bfd502b1d98d5"
+        },
+        {
+          "file": "part-2/003.bin",
+          "bytes": 5242880,
+          "sha256": "f9b657e606f329f54e07a5f9e12fe8cb80556909bedddf2a2915e05a113f74aa"
+        },
+        {
+          "file": "part-2/004.bin",
+          "bytes": 5242880,
+          "sha256": "4f3f9f47e63bdc34bd9cafccee2d3865f2e3a859ed995d462581047f40516697"
+        },
+        {
+          "file": "part-2/005.bin",
+          "bytes": 5242880,
+          "sha256": "f8eed76e46a94695465c9b1ed58e358cde62930bd04a80e09e31a4925925c897"
+        },
+        {
+          "file": "part-2/006.bin",
+          "bytes": 5242880,
+          "sha256": "77210f1f7d948da88f36969e763f26411c5f1ef0121869cf4eb9462a718eab76"
+        },
+        {
+          "file": "part-2/007.bin",
+          "bytes": 5242880,
+          "sha256": "19f2f6adba001f72102a66a066fbb80ed4e60a2590b85983d6cf8419c0a770d5"
+        },
+        {
+          "file": "part-2/008.bin",
+          "bytes": 5242880,
+          "sha256": "f617ade712ce9c67bf118d0330994eb3de395578b8bb81763a0cb2a8b673e8f9"
+        },
+        {
+          "file": "part-2/009.bin",
+          "bytes": 5242880,
+          "sha256": "7607ca2c1a21b0f15ab69716595d8bf725ce6d0383485eca8657bce42360062d"
+        },
+        {
+          "file": "part-2/010.bin",
+          "bytes": 5242880,
+          "sha256": "162524c30090cb6245cdde28ce8f11e769bfc31c654bbfc52c42efe1759c6a71"
+        },
+        {
+          "file": "part-2/011.bin",
+          "bytes": 5242880,
+          "sha256": "0e02e675df682369e1a8c0d66c776def279515e2b851c0c47705a83bd8ab61bc"
+        },
+        {
+          "file": "part-2/012.bin",
+          "bytes": 5242880,
+          "sha256": "bfafaf183e2635118704bdbc6ebffba0ce431094f6be552daf2d995e39d34dc9"
+        },
+        {
+          "file": "part-2/013.bin",
+          "bytes": 5242880,
+          "sha256": "f5a0ee2f474416fdac6d7597f1f749982dfac7f46d8223243f8df2fbc4808323"
+        },
+        {
+          "file": "part-2/014.bin",
+          "bytes": 5242880,
+          "sha256": "29c26f491cba06cef0da59dfb188f157accdf9fe8e946779f2106fef3a522ee1"
+        },
+        {
+          "file": "part-2/015.bin",
+          "bytes": 5242880,
+          "sha256": "13e1118a639696a08d9311889c45015d47d13073c87e08bd2238a6c3f366015f"
+        },
+        {
+          "file": "part-2/016.bin",
+          "bytes": 5242880,
+          "sha256": "54663e063d3829b8f4ad1c6c9d65e3a6168c966e1e77f9fad52241ebccd81a29"
+        },
+        {
+          "file": "part-2/017.bin",
+          "bytes": 5242880,
+          "sha256": "b8efed06269f718c067093fd07a56c72bcdc1da62e2ef69388bc1faca2c97f16"
+        },
+        {
+          "file": "part-2/018.bin",
+          "bytes": 5242880,
+          "sha256": "c49f5c27786247fdf8b5e64a6cc79b592acf2ecd842e6f3ec01af570bcf02aee"
+        },
+        {
+          "file": "part-2/019.bin",
+          "bytes": 5242880,
+          "sha256": "d747e77ef2f7a66396efae35c580b07708892d94a4454d48a6a3b947a134d3ac"
+        },
+        {
+          "file": "part-2/020.bin",
+          "bytes": 5242880,
+          "sha256": "0d679aee148a31c6dc0c2d4969715f3de106618a266e9ee0243ff506efdd08bf"
+        },
+        {
+          "file": "part-2/021.bin",
+          "bytes": 5242880,
+          "sha256": "686584cbd0d69517c4d0b3809b1eb98f299e2354f45645b13cf3c70fa40bf6ca"
+        },
+        {
+          "file": "part-2/022.bin",
+          "bytes": 5242880,
+          "sha256": "afa16120942aea7558ee4e5481cd39321565f6db93336215c28c63b0d403f95d"
+        },
+        {
+          "file": "part-2/023.bin",
+          "bytes": 5242880,
+          "sha256": "3b9272e3caee058d1fc60091e8ba907c66e7557589097f9a26a7b70aaa932f50"
+        },
+        {
+          "file": "part-2/024.bin",
+          "bytes": 5242880,
+          "sha256": "c2e345db9fe175097af866d9710fe4cc46a499dcef76eb83b1dc0536eccde65e"
+        },
+        {
+          "file": "part-2/025.bin",
+          "bytes": 5242880,
+          "sha256": "5df66c974fd16792483508c206a0f86bf8601ff270384d1843ad3e565143c1f5"
+        },
+        {
+          "file": "part-2/026.bin",
+          "bytes": 5242880,
+          "sha256": "2428b85a5de559ff3852fbf2b92274789bd809bcfdb72a92c1886892d297ea4f"
+        },
+        {
+          "file": "part-2/027.bin",
+          "bytes": 5242880,
+          "sha256": "c75d7905ccd45a5ca40b42c2c6afcf2a3c1fc980f5ac077eef719b63eb05f95b"
+        },
+        {
+          "file": "part-2/028.bin",
+          "bytes": 5242880,
+          "sha256": "583d517f4fa43e2b258826c6e62ea85200eaa72e47cf4fbe4c080fefd7070d00"
+        },
+        {
+          "file": "part-2/029.bin",
+          "bytes": 5242880,
+          "sha256": "2a260cb5d91eeaaec8b9c4cc1445da10934537936497d0b0141f396a2e806501"
+        },
+        {
+          "file": "part-2/030.bin",
+          "bytes": 5242880,
+          "sha256": "d85cb05a05929f389a7f24ed4759aed8dc68cf6feed75a90c7d8116fa451cf79"
+        },
+        {
+          "file": "part-2/031.bin",
+          "bytes": 5242880,
+          "sha256": "c162da21f49c5b18bd7c9f4d91617ec642e076c59d5f5c9b5c35d21fe096221e"
+        },
+        {
+          "file": "part-2/032.bin",
+          "bytes": 5242880,
+          "sha256": "8273178e9bce709db4a59c1d7e99d480920bd9e61bfd45423776b1dd068d7efe"
+        },
+        {
+          "file": "part-2/033.bin",
+          "bytes": 5242880,
+          "sha256": "2258dbf163c0ef8ebea5d7e618bce8b5f7e18a8cb53dc24e07985e72888ed721"
+        },
+        {
+          "file": "part-2/034.bin",
+          "bytes": 5242880,
+          "sha256": "dc70fa0212c8a693e6f7208c153571f9330d993ca70692ced2f195441b67ce46"
+        },
+        {
+          "file": "part-2/035.bin",
+          "bytes": 5242880,
+          "sha256": "8906507ba116e9974ad34ea3ea2f6cdffbe472c1d3ca9de6ea8f44593380c914"
+        },
+        {
+          "file": "part-2/036.bin",
+          "bytes": 5242880,
+          "sha256": "524476de4be9a3ef0f010878d00dfda1ec47430f9b424438c18d73f6d6727f22"
+        },
+        {
+          "file": "part-2/037.bin",
+          "bytes": 5242880,
+          "sha256": "69e2a59bd77c242ffc1e866790944e4f1a176193074a99335966790ff5234640"
+        },
+        {
+          "file": "part-2/038.bin",
+          "bytes": 5242880,
+          "sha256": "8d3a2069240e205808b29888bf96f1e2adc4acf9b7c31e86e60108cde1ae7166"
+        },
+        {
+          "file": "part-2/039.bin",
+          "bytes": 5242880,
+          "sha256": "ed2bb471f7219492fd92f51be81d975566f0aa3a13a900710ab9a2dbf066fa70"
+        },
+        {
+          "file": "part-2/040.bin",
+          "bytes": 5242880,
+          "sha256": "06a294f82aca75c1a24cf245e1edea5c62c28e04930d815f1c6e8c42e75ea6b5"
+        },
+        {
+          "file": "part-2/041.bin",
+          "bytes": 5242880,
+          "sha256": "382a3ae19a08e09e7b1d68b166a42c95c10f7df2255e862465c531f86b3411ce"
+        },
+        {
+          "file": "part-2/042.bin",
+          "bytes": 5242880,
+          "sha256": "4f23043947d6873533f657c9391a6ab59253718bffe2e9597a51d2073372cfe6"
+        },
+        {
+          "file": "part-2/043.bin",
+          "bytes": 5242880,
+          "sha256": "f7a7703050000a531ff8a54ea6ee2559b995302371adeb3184968d685dc53a7b"
+        },
+        {
+          "file": "part-2/044.bin",
+          "bytes": 5242880,
+          "sha256": "60a2d0351b0d50ab52b207419f42231823f40387b40ffc49350d4cd716eee144"
+        },
+        {
+          "file": "part-2/045.bin",
+          "bytes": 5242880,
+          "sha256": "7e18496446447a44449c9ad903c39464c44ea30d35c0ed7b3e5a8d6907553f81"
+        },
+        {
+          "file": "part-2/046.bin",
+          "bytes": 5242880,
+          "sha256": "e4255e06eec0369646003487c1b3295ebc18b6f6757cc757ee86eef161224c28"
+        },
+        {
+          "file": "part-2/047.bin",
+          "bytes": 5242880,
+          "sha256": "f8ad7bfdc8a6e45495c45a826d4c4a3037cb4f05965376aeb5d2b5578d874086"
+        },
+        {
+          "file": "part-2/048.bin",
+          "bytes": 5242880,
+          "sha256": "6bfa2857afceac127a409981d6bf6fed5fcfa3552020c3a379568a0f3f736719"
+        },
+        {
+          "file": "part-2/049.bin",
+          "bytes": 5242880,
+          "sha256": "fdbe772dcd55d20f9990e2a9a833c84d0b0e7c1e9b35b23fb2a35d2416977463"
+        },
+        {
+          "file": "part-2/050.bin",
+          "bytes": 5242880,
+          "sha256": "1a9fe1de445920921f28cfd5baab5bac8232b14348c93cad51adf71aebf7b79f"
+        },
+        {
+          "file": "part-2/051.bin",
+          "bytes": 5242880,
+          "sha256": "b8e316564e8dc9902c7ca5f1c416d5c3fd0dc4d6c1332b165a62b696b3bae346"
+        },
+        {
+          "file": "part-2/052.bin",
+          "bytes": 5242880,
+          "sha256": "21a97f5de9492e1ec2bfd6c5c277d9efcd462b15209a17862ee59849ad8fcc93"
+        },
+        {
+          "file": "part-2/053.bin",
+          "bytes": 5242880,
+          "sha256": "414fd7390788334946464144d7a8897e2a85d174de4a5d9b78db74cfce33dbb2"
+        },
+        {
+          "file": "part-2/054.bin",
+          "bytes": 5242880,
+          "sha256": "b5519bca367fe06eccaa3d93be6cf0b4f051824839288cd143afd0116c4c0475"
+        },
+        {
+          "file": "part-2/055.bin",
+          "bytes": 5242880,
+          "sha256": "1100bdc42033bc6b900b72a19874c49885d7e9135302fdcb51c227053d1e159c"
+        },
+        {
+          "file": "part-2/056.bin",
+          "bytes": 5242880,
+          "sha256": "8c194bb9a3d8632282fef3a66017a1467e3a1496eb1b3836c4945bda5c08c39c"
+        },
+        {
+          "file": "part-2/057.bin",
+          "bytes": 5123275,
+          "sha256": "ce6e9bce7760408b1f94dff6b459ce4215dcfd3c30fa352f0a39ce84015887e8"
+        }
+      ]
+    }
+  ],
+  "originals": {
+    "Holography-and-AdS-CFT.pdf": "57fbf59fda3c34e8c6654514401476cf8904a7e3fb03a90a029045cd00b53015",
+    "Holography-Study-Player.html": "0cfa4f4e8e4011f3d7a43877f44f76758595779a04f089a86622faa9fffecf97",
+    "Holography-Lab.html": "71f678b843cb0a07eaf9bf2783ff1c83038d61af9410eb6639d5f4df881ba193",
+    "media/Foundations-English.srt": "f97096798ef99ae98aac6ebf853701b9418f371015b367ff4c9fa664996747e4",
+    "media/Holography-English.srt": "7cbaa9f6786a0c04318a1b9a3f368fd538e35ef7264e13fe3a7a174ccbe1fee7"
+  },
+  "resources": [
+    {
+      "file": "Holography-Study-Player.html",
+      "sha256": "0cfa4f4e8e4011f3d7a43877f44f76758595779a04f089a86622faa9fffecf97",
+      "bytes": 35976967,
+      "chunks": [
+        {
+          "file": "offline/001.bin",
+          "bytes": 5242880,
+          "sha256": "cf0c61d50e4cfea651e2ffa67a319e9482a6d43cfc99b4401fdd464c7c197853"
+        },
+        {
+          "file": "offline/002.bin",
+          "bytes": 5242880,
+          "sha256": "e55fd07187f06b29a06a47a30e1c64eb0c0673bc2d02fdb9973630a03629d3d6"
+        },
+        {
+          "file": "offline/003.bin",
+          "bytes": 5242880,
+          "sha256": "ffe7441ece59b35683ed2e8ab71753d0f1ab37b09a9a03a65525693172c847e0"
+        },
+        {
+          "file": "offline/004.bin",
+          "bytes": 5242880,
+          "sha256": "6a978ce0cc6fe4a54f40b8690481b8dc8c752fdcf09095831755d9dca35c4be5"
+        },
+        {
+          "file": "offline/005.bin",
+          "bytes": 5242880,
+          "sha256": "3ecf31bc26c4abb9dc661fccd8e44210643a84456b569176f9c1456f0a22de9c"
+        },
+        {
+          "file": "offline/006.bin",
+          "bytes": 5242880,
+          "sha256": "060603cff9ab5c6b34413cf020b0de03a49d7d47f25e03d0f047ae3d0c6137b3"
+        },
+        {
+          "file": "offline/007.bin",
+          "bytes": 4519687,
+          "sha256": "1e74599c2462b42fed79bfffac5e68547d5a490d85d59e398302106e65a318e1"
+        }
+      ]
+    },
+    {
+      "file": "Holography-and-AdS-CFT.pdf",
+      "sha256": "57fbf59fda3c34e8c6654514401476cf8904a7e3fb03a90a029045cd00b53015",
+      "bytes": 13026924,
+      "chunks": [
+        {
+          "file": "textbook/001.bin",
+          "bytes": 5242880,
+          "sha256": "bc02bb668833089fd366e171acee81825f1b29a66adb0ad832e18e88710c8119"
+        },
+        {
+          "file": "textbook/002.bin",
+          "bytes": 5242880,
+          "sha256": "6cf94c2d687bcfa952a2f43ce5f0e6b03cad5da27f8eeb1d90c16ce0ab0a427a"
+        },
+        {
+          "file": "textbook/003.bin",
+          "bytes": 2541164,
+          "sha256": "0bf8a858c9d782b547df03169c30fd43e93183fea2e77fb3838ad4944a06fec1"
+        }
+      ]
+    }
+  ],
+  "equations_sha256": "d2f432b6739eba3d208c8bc7e5105c3dee3fdad395b8f5a3b204ca672036fb54"
+}

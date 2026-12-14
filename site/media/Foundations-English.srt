@@ -1,0 +1,6527 @@
+1
+00:00:06,500 --> 00:00:08,650
+Put two sensors a metre apart.
+
+2
+00:00:08,650 --> 00:00:11,950
+Record whether their readings
+rise and fall together.
+
+3
+00:00:11,950 --> 00:00:16,921
+Now double their separation. What could
+that possibly tell us about gravity?
+
+4
+00:00:17,677 --> 00:00:21,927
+Suppose our measure of how closely
+the readings track each other drops
+
+5
+00:00:21,927 --> 00:00:26,822
+from sixteen units to one. The change
+follows a pattern. We can learn to read it.
+
+6
+00:00:27,593 --> 00:00:32,083
+We'll start by studying ratios.
+Then we'll learn how quantum systems
+
+7
+00:00:32,083 --> 00:00:36,123
+produce correlations,
+and how gravity changes distances.
+
+8
+00:00:36,123 --> 00:00:39,278
+In part two, those ideas will meet again.
+
+9
+00:00:45,583 --> 00:00:47,823
+Walk twelve metres in three seconds.
+
+10
+00:00:47,823 --> 00:00:52,123
+Divide distance by elapsed time
+to get four metres per second.
+
+11
+00:00:52,123 --> 00:00:54,942
+That one number describes
+your average speed.
+
+12
+00:00:55,760 --> 00:00:59,620
+Call distance D,
+time t and average speed v.
+
+13
+00:00:59,620 --> 00:01:01,910
+Multiply both sides by time.
+
+14
+00:01:01,910 --> 00:01:06,845
+The denominator cancels and we recover
+distance as speed times time.
+
+15
+00:01:07,677 --> 00:01:11,007
+Divide twelve metres
+by four metres per second.
+
+16
+00:01:11,007 --> 00:01:13,507
+Metres cancel, leaving three seconds.
+
+17
+00:01:13,507 --> 00:01:18,246
+Writing units beside numbers gives
+you a built in check on your algebra.
+
+18
+00:01:19,833 --> 00:01:23,773
+A machine doubles whatever number
+you give it, then adds one.
+
+19
+00:01:23,773 --> 00:01:28,884
+Mathematicians call this rule a function.
+The letter x stands for the input.
+
+20
+00:01:29,677 --> 00:01:34,097
+Read the left side as f of three.
+Replace every x with three.
+
+21
+00:01:34,097 --> 00:01:38,973
+The parentheses beside two mean
+multiplication. The output is seven.
+
+22
+00:01:39,760 --> 00:01:44,000
+Draw a horizontal input axis
+and a vertical output axis.
+
+23
+00:01:44,000 --> 00:01:46,530
+Move three units right and seven up.
+
+24
+00:01:46,530 --> 00:01:49,986
+Every point on the graph
+records one such prediction.
+
+25
+00:01:51,583 --> 00:01:55,893
+A square floor three tiles wide
+has three rows of three tiles.
+
+26
+00:01:55,893 --> 00:02:00,570
+The raised two means multiply the side
+length by itself, giving nine.
+
+27
+00:02:01,343 --> 00:02:04,623
+Stack three identical
+floors into a solid cube.
+
+28
+00:02:04,623 --> 00:02:09,483
+Nine tiles per layer times three
+layers makes twenty seven little cubes.
+
+29
+00:02:09,483 --> 00:02:11,257
+The exponent counts factors.
+
+30
+00:02:12,093 --> 00:02:17,233
+Pause and predict the new area and volume
+factors when every length doubles.
+
+31
+00:02:17,233 --> 00:02:20,283
+Two independent doublings quadruple area.
+
+32
+00:02:20,283 --> 00:02:23,111
+Three doublings multiply volume by eight.
+
+33
+00:02:27,333 --> 00:02:31,073
+Write out two factors of x,
+followed by three more.
+
+34
+00:02:31,073 --> 00:02:34,013
+Counting all five explains why multiplying
+
+35
+00:02:34,013 --> 00:02:36,998
+powers of the same base
+adds their exponents.
+
+36
+00:02:37,760 --> 00:02:41,900
+Start with two cubed, which is eight.
+Divide repeatedly by two.
+
+37
+00:02:41,900 --> 00:02:44,550
+You reach four, two, one, then one half.
+
+38
+00:02:44,550 --> 00:02:47,246
+Negative powers describe reciprocals.
+
+39
+00:02:48,010 --> 00:02:51,830
+Two copies of a half power
+multiply to give one full power.
+
+40
+00:02:51,830 --> 00:02:55,510
+The positive half power of nine
+must therefore be three.
+
+41
+00:02:55,510 --> 00:02:57,195
+We call it the square root.
+
+42
+00:02:58,750 --> 00:03:03,270
+Starting with one possibility,
+how many doublings produce eight?
+
+43
+00:03:03,270 --> 00:03:07,430
+Three. A logarithm asks which
+exponent gives the stated result.
+
+44
+00:03:07,430 --> 00:03:09,269
+The small two names the base.
+
+45
+00:03:10,093 --> 00:03:14,353
+Eight shirt colours and four sizes
+give thirty two combinations.
+
+46
+00:03:14,353 --> 00:03:19,463
+Three binary choices identify a colour.
+Two more identify a size.
+
+47
+00:03:19,463 --> 00:03:22,573
+The logarithm counts
+five choices altogether.
+
+48
+00:03:23,343 --> 00:03:27,263
+Pause and predict the logarithm
+of one eighth in base two.
+
+49
+00:03:27,263 --> 00:03:32,635
+Starting from one, divide by two three
+times. The answer is negative three.
+
+50
+00:03:36,917 --> 00:03:41,587
+Suppose a population grows by half
+of its current size every half hour.
+
+51
+00:03:41,587 --> 00:03:44,987
+Starting with one hundred,
+you get one hundred fifty,
+
+52
+00:03:44,987 --> 00:03:46,968
+then two hundred twenty five.
+
+53
+00:03:47,760 --> 00:03:50,200
+Divide that hour into n steps.
+
+54
+00:03:50,200 --> 00:03:53,550
+Each adds one over n
+of the latest population.
+
+55
+00:03:53,550 --> 00:03:57,800
+As steps become extremely short,
+the multiplier approaches e,
+
+56
+00:03:57,800 --> 00:04:00,154
+about two point seven one eight.
+
+57
+00:04:00,927 --> 00:04:04,777
+The exponential function
+raises e to the input power.
+
+58
+00:04:04,777 --> 00:04:07,387
+The natural logarithm reverses it.
+
+59
+00:04:07,387 --> 00:04:12,546
+Feeding the exponential of five into
+the natural logarithm returns five.
+
+60
+00:04:14,167 --> 00:04:18,567
+Metres and kilometres measure
+the same physical dimension, length.
+
+61
+00:04:18,567 --> 00:04:21,427
+A speed carries length divided by time.
+
+62
+00:04:21,427 --> 00:04:25,339
+Square brackets here ask which
+dimensions a quantity carries.
+
+63
+00:04:26,093 --> 00:04:31,323
+Light crosses a length L at speed c.
+Dividing length by speed gives time.
+
+64
+00:04:31,323 --> 00:04:36,650
+Multiplying them would leave length squared
+divided by time, the wrong dimension.
+
+65
+00:04:37,427 --> 00:04:40,527
+An exponential needs
+a pure number as input.
+
+66
+00:04:40,527 --> 00:04:44,437
+Divide elapsed time
+by a reference time called tau.
+
+67
+00:04:44,437 --> 00:04:48,720
+Changing seconds to minutes in both
+leaves their ratio unchanged.
+
+68
+00:04:50,333 --> 00:04:54,473
+Cut string equal to a circle's radius.
+Lay it along the rim.
+
+69
+00:04:54,473 --> 00:04:59,417
+The angle it spans at the centre
+measures one radian, whatever the radius.
+
+70
+00:05:00,177 --> 00:05:03,767
+A full circumference
+is two pi times the radius.
+
+71
+00:05:03,767 --> 00:05:07,437
+Divide by radius to get
+two pi radians per turn.
+
+72
+00:05:07,437 --> 00:05:10,032
+A quarter turn is half pi radians.
+
+73
+00:05:10,843 --> 00:05:13,603
+A circular track has radius three metres.
+
+74
+00:05:13,603 --> 00:05:16,893
+How far does a runner
+travel through two radians?
+
+75
+00:05:16,893 --> 00:05:21,088
+Multiply radius by angle.
+The arc measures six metres.
+
+76
+00:05:22,667 --> 00:05:24,937
+Use a circle of radius one.
+
+77
+00:05:24,937 --> 00:05:28,577
+Start at its rightmost point
+and turn counterclockwise.
+
+78
+00:05:28,577 --> 00:05:32,157
+The horizontal coordinate
+is cosine of the angle.
+
+79
+00:05:32,157 --> 00:05:34,446
+The vertical coordinate is sine.
+
+80
+00:05:35,260 --> 00:05:39,350
+After a quarter turn the point
+sits directly above the centre.
+
+81
+00:05:39,350 --> 00:05:42,130
+Its horizontal coordinate
+has fallen to zero
+
+82
+00:05:42,130 --> 00:05:45,231
+while the vertical
+coordinate has reached one.
+
+83
+00:05:46,010 --> 00:05:49,430
+The two projections form
+the legs of a right triangle.
+
+84
+00:05:49,430 --> 00:05:53,960
+By the Pythagorean theorem
+their squares add to the squared radius,
+
+85
+00:05:53,960 --> 00:05:56,709
+which stays one throughout the rotation.
+
+86
+00:06:03,083 --> 00:06:06,083
+Imagine a cart travelling along a ruler.
+
+87
+00:06:06,083 --> 00:06:10,433
+Its position in metres is the square
+of time measured in seconds.
+
+88
+00:06:10,433 --> 00:06:12,946
+At two seconds it reaches four metres.
+
+89
+00:06:13,760 --> 00:06:16,310
+At three seconds it reaches nine metres.
+
+90
+00:06:16,310 --> 00:06:20,470
+Subtract the two positions
+and divide by elapsed time.
+
+91
+00:06:20,470 --> 00:06:24,726
+The average speed over that second
+was five metres per second.
+
+92
+00:06:25,510 --> 00:06:29,200
+Try just one tenth of a second
+after the two second mark.
+
+93
+00:06:29,200 --> 00:06:34,359
+The average drops to four point one. What
+value do shorter measurements approach?
+
+94
+00:06:35,917 --> 00:06:38,017
+Call the short time interval h.
+
+95
+00:06:38,017 --> 00:06:42,177
+The numerator is final position
+minus initial position.
+
+96
+00:06:42,177 --> 00:06:46,750
+Dividing by h gives the average
+rate across that little interval.
+
+97
+00:06:47,510 --> 00:06:50,210
+Multiply two plus h by itself.
+
+98
+00:06:50,210 --> 00:06:53,400
+The constant four cancels
+the starting position.
+
+99
+00:06:53,400 --> 00:06:59,400
+Both remaining terms contain h, which
+we can divide out whenever h is nonzero.
+
+100
+00:07:00,177 --> 00:07:03,897
+As h approaches zero,
+the average approaches four.
+
+101
+00:07:03,897 --> 00:07:07,217
+This limiting value
+defines the derivative.
+
+102
+00:07:07,217 --> 00:07:12,553
+On a graph the joining line becomes the
+tangent, giving the instantaneous slope.
+
+103
+00:07:14,167 --> 00:07:16,747
+Repeat the calculation starting at x.
+
+104
+00:07:16,747 --> 00:07:21,137
+The square of x plus h produces
+two copies of x times h.
+
+105
+00:07:21,137 --> 00:07:24,491
+After cancellation
+the derivative is twice x.
+
+106
+00:07:25,260 --> 00:07:28,050
+Multiply three copies of x plus h.
+
+107
+00:07:28,050 --> 00:07:31,050
+Exactly three terms contain a single h.
+
+108
+00:07:31,050 --> 00:07:36,435
+After division those terms survive
+the limit, leaving three times x squared.
+
+109
+00:07:37,260 --> 00:07:41,750
+For our cart, velocity is twice time.
+Its derivative is two.
+
+110
+00:07:41,750 --> 00:07:45,600
+This second derivative
+of position is acceleration.
+
+111
+00:07:45,600 --> 00:07:49,050
+Each second adds two metres
+per second to velocity.
+
+112
+00:07:50,667 --> 00:07:53,207
+A rectangle grows wider and taller.
+
+113
+00:07:53,207 --> 00:07:56,607
+Two narrow strips give
+its first order area change.
+
+114
+00:07:56,607 --> 00:08:01,649
+Their tiny corner has two small factors
+and disappears from the derivative.
+
+115
+00:08:02,427 --> 00:08:06,657
+Imagine a square whose side grows
+by three metres each second.
+
+116
+00:08:06,657 --> 00:08:11,873
+To find its area growth rate, first ask
+how sensitive area is to side length.
+
+117
+00:08:12,677 --> 00:08:17,737
+This is the chain rule. Multiply twice
+the current side by its growth rate.
+
+118
+00:08:17,737 --> 00:08:23,176
+At side length four metres, area grows
+by twenty four square metres per second.
+
+119
+00:08:24,750 --> 00:08:27,620
+A temperature map takes two coordinates.
+
+120
+00:08:27,620 --> 00:08:31,560
+Suppose its reading is the square
+of x plus three times y.
+
+121
+00:08:31,560 --> 00:08:34,041
+Which way should we walk
+to change the reading?
+
+122
+00:08:34,843 --> 00:08:37,703
+Walk horizontally, keeping y fixed.
+
+123
+00:08:37,703 --> 00:08:42,623
+Its contribution stays constant.
+The horizontal slope is twice x.
+
+124
+00:08:42,623 --> 00:08:46,918
+That curled derivative symbol
+means we varied just one input.
+
+125
+00:08:47,677 --> 00:08:50,967
+At x equal to two,
+the horizontal slope is four.
+
+126
+00:08:50,967 --> 00:08:54,607
+The vertical slope is three
+everywhere. These two numbers
+
+127
+00:08:54,607 --> 00:08:58,710
+together form the gradient,
+pointing towards steepest increase.
+
+128
+00:09:00,333 --> 00:09:05,533
+What is three point zero two squared?
+Start from three squared, which is nine.
+
+129
+00:09:05,533 --> 00:09:10,422
+The derivative at three tells us how
+rapidly the result changes nearby.
+
+130
+00:09:11,177 --> 00:09:16,237
+The slope is six. Multiply by the small
+step and add the result to nine.
+
+131
+00:09:16,237 --> 00:09:20,749
+Pause and predict whether this straight
+line estimate is high or low.
+
+132
+00:09:24,177 --> 00:09:28,807
+The missing square of the step
+is positive, so we underestimated.
+
+133
+00:09:28,807 --> 00:09:34,177
+Taylor approximation uses successive
+derivatives to restore such corrections.
+
+134
+00:09:34,177 --> 00:09:38,111
+The quadratic correction uses
+half the second derivative.
+
+135
+00:09:39,667 --> 00:09:43,567
+Suppose we know the cart's
+velocity at every instant.
+
+136
+00:09:43,567 --> 00:09:45,867
+Can we recover its displacement?
+
+137
+00:09:45,867 --> 00:09:50,985
+Over a short time, multiply the starting
+velocity by that time interval.
+
+138
+00:09:51,760 --> 00:09:54,230
+Use three intervals of one second.
+
+139
+00:09:54,230 --> 00:09:58,970
+The Greek letter sigma means add.
+Let j run from zero through two.
+
+140
+00:09:58,970 --> 00:10:02,478
+Starting velocities predict
+six metres altogether.
+
+141
+00:10:05,927 --> 00:10:09,647
+Refine those rectangles until
+their widths approach zero.
+
+142
+00:10:09,647 --> 00:10:12,517
+The limiting signed area is the integral.
+
+143
+00:10:12,517 --> 00:10:16,786
+Our triangle has base three
+and height six, giving nine metres.
+
+144
+00:10:18,417 --> 00:10:20,817
+Allow the upper endpoint to move.
+
+145
+00:10:20,817 --> 00:10:24,207
+The accumulated area
+becomes a function of time.
+
+146
+00:10:24,207 --> 00:10:28,844
+Inside the integral, s labels
+each earlier instant we include.
+
+147
+00:10:29,677 --> 00:10:31,667
+Advance the endpoint a little.
+
+148
+00:10:31,667 --> 00:10:35,537
+The added strip has nearly
+the current height times its width.
+
+149
+00:10:35,537 --> 00:10:39,608
+Divide by width and take the limit.
+We recover velocity.
+
+150
+00:10:40,427 --> 00:10:45,317
+Any function with derivative twice
+time will do. Choose time squared.
+
+151
+00:10:45,317 --> 00:10:48,557
+Subtract its value at one
+from its value at three.
+
+152
+00:10:48,557 --> 00:10:51,449
+This fundamental theorem
+gives eight metres.
+
+153
+00:10:53,083 --> 00:10:58,813
+Imagine a leaking reservoir whose loss rate
+is proportional to the amount remaining.
+
+154
+00:10:58,813 --> 00:11:02,313
+This differential equation
+specifies a derivative.
+
+155
+00:11:02,313 --> 00:11:05,608
+We must find the entire
+function that obeys it.
+
+156
+00:11:06,427 --> 00:11:09,997
+The exponential with base
+e is its own derivative.
+
+157
+00:11:09,997 --> 00:11:13,947
+The chain rule contributes
+negative k from the exponent.
+
+158
+00:11:13,947 --> 00:11:18,398
+Our proposed solution therefore
+has exactly the required rate.
+
+159
+00:11:19,177 --> 00:11:23,837
+Start with one hundred litres
+and choose k equal to one half per hour.
+
+160
+00:11:23,837 --> 00:11:27,377
+After two hours the exponent
+reaches negative one,
+
+161
+00:11:27,377 --> 00:11:29,803
+leaving about thirty seven litres.
+
+162
+00:11:36,167 --> 00:11:38,937
+Walk three metres east and four north.
+
+163
+00:11:38,937 --> 00:11:43,597
+Your displacement is a vector,
+an arrow described by two components.
+
+164
+00:11:43,597 --> 00:11:47,538
+Their order tells us which
+direction each number belongs to.
+
+165
+00:11:48,343 --> 00:11:52,033
+The straight distance from start
+to finish is the vector's length,
+
+166
+00:11:52,033 --> 00:11:57,533
+also called its norm. The right triangle
+rule gives the square root of twenty five.
+
+167
+00:11:58,343 --> 00:12:03,033
+Next walk one metre west and two north.
+Add matching components.
+
+168
+00:12:03,033 --> 00:12:07,063
+West contributes negative one
+to the eastward component,
+
+169
+00:12:07,063 --> 00:12:10,142
+leaving two metres east
+and six north overall.
+
+170
+00:12:11,750 --> 00:12:14,820
+The east and north unit
+arrows form a basis.
+
+171
+00:12:14,820 --> 00:12:19,380
+These are building blocks.
+Multiply each arrow by its corresponding
+
+172
+00:12:19,380 --> 00:12:22,952
+component and add to reconstruct
+your displacement.
+
+173
+00:12:23,760 --> 00:12:28,370
+The dot product multiplies matching
+components and adds the results.
+
+174
+00:12:28,370 --> 00:12:30,820
+With a unit arrow pointing east,
+
+175
+00:12:30,820 --> 00:12:34,129
+it returns the signed length
+of your eastward projection.
+
+176
+00:12:34,927 --> 00:12:39,077
+Pause and calculate the dot product
+with the arrow pointing four
+
+177
+00:12:39,077 --> 00:12:43,357
+west and three north.
+Negative twelve plus twelve gives zero.
+
+178
+00:12:43,357 --> 00:12:46,652
+These two nonzero arrows
+meet at right angles.
+
+179
+00:12:50,917 --> 00:12:55,187
+Imagine stretching a sheet while
+sliding its top edge sideways.
+
+180
+00:12:55,187 --> 00:12:59,547
+Where do the basis arrows land?
+The first doubles horizontally.
+
+181
+00:12:59,547 --> 00:13:02,846
+The second tilts and gains
+one horizontal unit.
+
+182
+00:13:03,677 --> 00:13:07,337
+Arrange these new arrows
+as columns of a matrix.
+
+183
+00:13:07,337 --> 00:13:10,817
+A linear transformation
+respects addition and scaling.
+
+184
+00:13:10,817 --> 00:13:15,862
+Once we know the columns, every
+other arrow's destination follows.
+
+185
+00:13:16,677 --> 00:13:20,917
+Take three copies of the first
+column and four copies of the second.
+
+186
+00:13:20,917 --> 00:13:24,597
+Adding gives ten horizontally
+and four vertically.
+
+187
+00:13:24,597 --> 00:13:28,316
+Each answer is one row
+times the original column.
+
+188
+00:13:29,917 --> 00:13:35,507
+To multiply two matrices, transform every
+column of the second using the first.
+
+189
+00:13:35,507 --> 00:13:40,228
+Read a product from the right, because
+that action reaches the vector first.
+
+190
+00:13:41,010 --> 00:13:43,760
+Begin with the unit arrow pointing right.
+
+191
+00:13:43,760 --> 00:13:48,790
+Double horizontal components, then
+rotate a quarter turn counterclockwise.
+
+192
+00:13:48,790 --> 00:13:52,250
+Our arrow ends up pointing
+straight up with length two.
+
+193
+00:13:53,010 --> 00:13:56,520
+Rotate first, then double
+horizontal components.
+
+194
+00:13:56,520 --> 00:14:01,410
+The vertical arrow stays length one.
+Changing order changed the outcome.
+
+195
+00:14:01,410 --> 00:14:05,646
+An inverse matrix, when available,
+undoes a transformation.
+
+196
+00:14:07,250 --> 00:14:11,940
+Some nonzero arrows stay on
+their original line when a matrix acts.
+
+197
+00:14:11,940 --> 00:14:14,410
+We call each one an eigenvector.
+
+198
+00:14:14,410 --> 00:14:19,019
+Its multiplier, called lambda,
+is the associated eigenvalue.
+
+199
+00:14:19,843 --> 00:14:22,793
+Put twos on the diagonal
+and ones elsewhere.
+
+200
+00:14:22,793 --> 00:14:26,503
+Apply this matrix to the arrow
+with both components one.
+
+201
+00:14:26,503 --> 00:14:29,877
+Each row gives three,
+so the eigenvalue is three.
+
+202
+00:14:30,677 --> 00:14:34,957
+Pause and test the arrow
+with components one and negative one.
+
+203
+00:14:34,957 --> 00:14:38,997
+The first row gives one
+and the second gives negative one.
+
+204
+00:14:38,997 --> 00:14:40,898
+This eigenvalue is one.
+
+205
+00:14:45,167 --> 00:14:50,077
+Choose those two perpendicular
+eigenvectors as new measuring directions.
+
+206
+00:14:50,077 --> 00:14:55,077
+The same transformation now triples
+one component and preserves the other.
+
+207
+00:14:55,077 --> 00:14:57,282
+Its matrix becomes diagonal.
+
+208
+00:14:58,093 --> 00:15:02,283
+The trace of a square matrix
+is the sum down its main diagonal.
+
+209
+00:15:02,283 --> 00:15:04,713
+Both coordinate systems give four.
+
+210
+00:15:04,713 --> 00:15:08,930
+This quantity survives every
+invertible change of basis.
+
+211
+00:15:09,760 --> 00:15:13,380
+For a two by two matrix,
+multiply the diagonal entries
+
+212
+00:15:13,380 --> 00:15:16,620
+and subtract the product
+across the other diagonal.
+
+213
+00:15:16,620 --> 00:15:21,858
+This determinant measures signed
+area scaling. Here area triples.
+
+214
+00:15:23,417 --> 00:15:28,247
+A complex number has a real coordinate
+and an imaginary coordinate.
+
+215
+00:15:28,247 --> 00:15:30,437
+Call the imaginary unit i.
+
+216
+00:15:30,437 --> 00:15:35,606
+Its defining rule says that multiplying
+it by itself gives negative one.
+
+217
+00:15:36,427 --> 00:15:39,327
+Multiply three plus four i by i.
+
+218
+00:15:39,327 --> 00:15:43,717
+The four acquires two factors
+of i, becoming negative four.
+
+219
+00:15:43,717 --> 00:15:48,118
+The resulting point has rotated
+a quarter turn counterclockwise.
+
+220
+00:15:48,927 --> 00:15:53,227
+The complex conjugate reverses
+the imaginary coordinate.
+
+221
+00:15:53,227 --> 00:15:56,297
+Multiply the original by its conjugate.
+
+222
+00:15:56,297 --> 00:16:00,527
+The imaginary terms cancel
+and we recover twenty five,
+
+223
+00:16:00,527 --> 00:16:02,631
+the squared distance from zero.
+
+224
+00:16:04,250 --> 00:16:10,060
+Euler's formula says the exponential of i
+times an angle lands on the unit circle.
+
+225
+00:16:10,060 --> 00:16:13,680
+Its real and imaginary
+coordinates are exactly
+
+226
+00:16:13,680 --> 00:16:16,428
+the cosine and sine we already know.
+
+227
+00:16:17,260 --> 00:16:19,890
+Differentiate with respect to the angle.
+
+228
+00:16:19,890 --> 00:16:24,890
+The chain rule brings down i,
+rotating the position arrow a quarter turn.
+
+229
+00:16:24,890 --> 00:16:27,944
+The velocity therefore
+points along the circle.
+
+230
+00:16:28,760 --> 00:16:33,990
+Exponential multiplication adds angles.
+Two quarter turns make a half turn.
+
+231
+00:16:33,990 --> 00:16:39,425
+The corresponding complex factors are both
+i, so their product is negative one.
+
+232
+00:16:41,000 --> 00:16:43,910
+Consider a vector
+with components one and i.
+
+233
+00:16:43,910 --> 00:16:49,290
+Adding their ordinary squares gives zero,
+even though the vector is clearly nonzero.
+
+234
+00:16:49,290 --> 00:16:51,187
+We need a better length rule.
+
+235
+00:16:52,010 --> 00:16:55,600
+Turn the column into a row
+and conjugate its entries.
+
+236
+00:16:55,600 --> 00:16:58,870
+The dagger symbol names
+these two steps together.
+
+237
+00:16:58,870 --> 00:17:02,926
+Multiplying by the original
+column gives squared length two.
+
+238
+00:17:03,760 --> 00:17:07,450
+Divide each component by the length,
+square root of two.
+
+239
+00:17:07,450 --> 00:17:11,420
+The result has unit length.
+This complex inner product will let us
+
+240
+00:17:11,420 --> 00:17:15,681
+compare quantum states and calculate
+measurement probabilities.
+
+241
+00:17:22,000 --> 00:17:24,400
+Place a cart at the two meter mark.
+
+242
+00:17:24,400 --> 00:17:27,560
+One second later it reaches five meters.
+
+243
+00:17:27,560 --> 00:17:31,030
+Subtract the starting position
+from the ending position.
+
+244
+00:17:31,030 --> 00:17:33,320
+The displacement is three meters.
+
+245
+00:17:34,093 --> 00:17:38,103
+Average velocity divides
+displacement by elapsed time.
+
+246
+00:17:38,103 --> 00:17:42,103
+Call rightward motion positive.
+Returning from five meters
+
+247
+00:17:42,103 --> 00:17:45,977
+to two in one second gives
+negative three meters per second.
+
+248
+00:17:46,760 --> 00:17:51,770
+The entire round trip has zero average
+velocity, although the cart moved.
+
+249
+00:17:51,770 --> 00:17:54,760
+Shrink the time interval
+around one instant.
+
+250
+00:17:54,760 --> 00:17:58,084
+The limiting slope tells
+us the velocity right then.
+
+251
+00:17:59,667 --> 00:18:04,367
+Suppose a cart gains three meters
+per second of velocity every second.
+
+252
+00:18:04,367 --> 00:18:09,477
+We call this rate acceleration.
+Its units are meters per second squared.
+
+253
+00:18:10,260 --> 00:18:15,970
+Newton found that the total force equals
+mass times acceleration for constant mass.
+
+254
+00:18:15,970 --> 00:18:18,790
+A two kilogram cart accelerating at three
+
+255
+00:18:18,790 --> 00:18:22,135
+meters per second squared
+needs six newtons.
+
+256
+00:18:22,927 --> 00:18:28,797
+Pause and predict. The push ends on a level
+track without friction. What happens next?
+
+257
+00:18:28,797 --> 00:18:33,541
+Zero total force means constant velocity.
+The cart keeps rolling.
+
+258
+00:18:37,750 --> 00:18:41,600
+Push with six newtons along
+a straight track for three meters.
+
+259
+00:18:41,600 --> 00:18:45,200
+Force times displacement
+gives eighteen joules of work,
+
+260
+00:18:45,200 --> 00:18:47,729
+the energy transferred by this push.
+
+261
+00:18:48,510 --> 00:18:52,750
+Replace force by mass times
+the rate of change of velocity.
+
+262
+00:18:52,750 --> 00:18:55,220
+Multiply by a tiny displacement.
+
+263
+00:18:55,220 --> 00:19:01,106
+Since displacement divided by elapsed
+time is velocity, the time factors cancel.
+
+264
+00:19:01,927 --> 00:19:07,147
+Integrating mass times velocity
+over velocity gives kinetic energy.
+
+265
+00:19:07,147 --> 00:19:09,787
+Our two kilogram cart starts at rest.
+
+266
+00:19:09,787 --> 00:19:14,316
+Eighteen joules of net work brings
+its speed to the square root of eighteen.
+
+267
+00:19:15,917 --> 00:19:18,287
+Attach the cart to an ideal spring.
+
+268
+00:19:18,287 --> 00:19:21,327
+Measure position from its relaxed center.
+
+269
+00:19:21,327 --> 00:19:24,787
+The spring pulls back
+proportionally to displacement.
+
+270
+00:19:24,787 --> 00:19:27,856
+The positive constant
+k measures stiffness.
+
+271
+00:19:28,677 --> 00:19:33,317
+Stretch slowly against the spring.
+The resisting force grows linearly.
+
+272
+00:19:33,317 --> 00:19:36,887
+The area under the applied
+force graph is a triangle,
+
+273
+00:19:36,887 --> 00:19:39,787
+half the final force times displacement.
+
+274
+00:19:40,593 --> 00:19:44,883
+Release the cart.
+Spring energy becomes kinetic energy.
+
+275
+00:19:44,883 --> 00:19:47,553
+Without friction their sum stays fixed.
+
+276
+00:19:47,553 --> 00:19:51,783
+At the center speed peaks.
+At either turning point speed vanishes.
+
+277
+00:19:53,417 --> 00:19:57,087
+Two dots above position
+mean two time derivatives.
+
+278
+00:19:57,087 --> 00:20:01,067
+Equating mass times acceleration
+to the restoring force asks
+
+279
+00:20:01,067 --> 00:20:04,825
+for a function whose second
+derivative reverses its sign.
+
+280
+00:20:05,593 --> 00:20:10,163
+A cosine starts at its maximum
+displacement, called amplitude A.
+
+281
+00:20:10,163 --> 00:20:14,783
+Each time derivative brings down
+one angular frequency omega.
+
+282
+00:20:14,783 --> 00:20:18,709
+Two derivatives bring a minus
+sign and omega squared.
+
+283
+00:20:19,510 --> 00:20:24,760
+Matching coefficients gives omega squared
+equal to stiffness divided by mass.
+
+284
+00:20:24,760 --> 00:20:27,610
+One cycle spans two pi radians.
+
+285
+00:20:27,610 --> 00:20:31,720
+Pause and predict. Quadrupling
+the mass doubles the period.
+
+286
+00:20:36,000 --> 00:20:38,020
+Picture beads on a taut string.
+
+287
+00:20:38,020 --> 00:20:42,220
+When one bead rises above both
+neighbors, both pull downward.
+
+288
+00:20:42,220 --> 00:20:45,764
+Adding the two height differences
+measures the local bend.
+
+289
+00:20:46,593 --> 00:20:51,423
+Bring the beads closer. Height becomes
+a function of position and time.
+
+290
+00:20:51,423 --> 00:20:56,143
+Its acceleration equals wave speed
+squared times spatial curvature.
+
+291
+00:20:56,143 --> 00:21:00,118
+Each partial derivative holds
+the other variable fixed.
+
+292
+00:21:00,927 --> 00:21:04,307
+Try any smooth profile
+shifted right at speed v.
+
+293
+00:21:04,307 --> 00:21:08,167
+Two time derivatives produce
+two factors of negative v.
+
+294
+00:21:08,167 --> 00:21:10,958
+Their product makes
+the wave equation hold.
+
+295
+00:21:12,583 --> 00:21:17,093
+Hold both ends of a string fixed.
+The distance between them is ell.
+
+296
+00:21:17,093 --> 00:21:23,153
+A standing wave changes its height in time
+while the places of zero motion stay fixed.
+
+297
+00:21:23,927 --> 00:21:27,847
+A sine starting at zero returns
+to zero every half cycle.
+
+298
+00:21:27,847 --> 00:21:30,807
+Fitting an integer number
+of half waves fixes
+
+299
+00:21:30,807 --> 00:21:33,840
+its spatial frequency, called wave number.
+
+300
+00:21:34,593 --> 00:21:36,953
+Divide wave speed by wavelength.
+
+301
+00:21:36,953 --> 00:21:41,383
+On a one meter string carrying
+waves at sixty meters per second,
+
+302
+00:21:41,383 --> 00:21:44,823
+the lowest frequency
+is thirty cycles per second.
+
+303
+00:21:44,823 --> 00:21:46,898
+What is the third? Ninety.
+
+304
+00:21:48,500 --> 00:21:53,840
+The wave equation is linear, so adding
+two solutions gives another solution.
+
+305
+00:21:53,840 --> 00:21:57,000
+A Fourier expansion
+builds a complicated shape
+
+306
+00:21:57,000 --> 00:22:00,319
+by giving each allowed
+sine its own amplitude.
+
+307
+00:22:01,093 --> 00:22:05,193
+Multiply by one chosen sine
+and integrate along the string.
+
+308
+00:22:05,193 --> 00:22:09,503
+Different notes cancel through
+positive and negative areas.
+
+309
+00:22:09,503 --> 00:22:13,740
+The chosen note multiplies itself
+and leaves a positive area.
+
+310
+00:22:14,510 --> 00:22:17,570
+Insert the expansion
+into the wave equation.
+
+311
+00:22:17,570 --> 00:22:22,870
+Each spatial derivative pair contributes
+negative wave number squared.
+
+312
+00:22:22,870 --> 00:22:26,380
+Every amplitude obeys
+its own spring equation.
+
+313
+00:22:26,380 --> 00:22:30,143
+One continuous string contains
+many independent clocks.
+
+314
+00:22:36,500 --> 00:22:40,310
+A cart must reach a mark D
+meters away in T seconds.
+
+315
+00:22:40,310 --> 00:22:42,420
+Draw its position against time.
+
+316
+00:22:42,420 --> 00:22:47,290
+A straight line and many winding
+curves connect exactly those endpoints.
+
+317
+00:22:48,093 --> 00:22:51,693
+Give each candidate history
+a score called action.
+
+318
+00:22:51,693 --> 00:22:55,283
+At each instant compute
+a quantity called the Lagrangian.
+
+319
+00:22:55,283 --> 00:22:59,451
+Integrate that quantity over
+time to score the whole history.
+
+320
+00:23:00,260 --> 00:23:05,150
+For our cart the Lagrangian is kinetic
+energy minus potential energy.
+
+321
+00:23:05,150 --> 00:23:08,640
+The difference lets motion
+and position compete.
+
+322
+00:23:08,640 --> 00:23:12,020
+Action has units of energy
+multiplied by time.
+
+323
+00:23:13,583 --> 00:23:17,083
+Imagine nudging the path
+sideways at many times.
+
+324
+00:23:17,083 --> 00:23:20,383
+The function h specifies
+the shape of that nudge.
+
+325
+00:23:20,383 --> 00:23:24,351
+A number called epsilon controls
+how strongly we apply it.
+
+326
+00:23:25,177 --> 00:23:28,397
+We are comparing journeys
+between the same two events.
+
+327
+00:23:28,397 --> 00:23:33,664
+Make the nudge vanish at both ends. In
+between, choose any smooth shape you like.
+
+328
+00:23:34,427 --> 00:23:39,097
+For the physical path the slope of action
+with respect to epsilon vanishes
+
+329
+00:23:39,097 --> 00:23:43,521
+at zero for every nudge.
+A saddle can also pass this test.
+
+330
+00:23:45,083 --> 00:23:49,953
+Choose constant speed v so the straight
+path reaches the prescribed endpoint.
+
+331
+00:23:49,953 --> 00:23:51,413
+Add our nudge.
+
+332
+00:23:51,413 --> 00:23:56,932
+Its derivative changes the velocity
+by epsilon times the derivative of h.
+
+333
+00:23:57,760 --> 00:24:00,410
+Expand the square in kinetic energy.
+
+334
+00:24:00,410 --> 00:24:05,360
+The term linear in epsilon contains
+the integral of the derivative of h.
+
+335
+00:24:05,360 --> 00:24:08,855
+That gives the endpoint
+difference, which vanishes.
+
+336
+00:24:09,677 --> 00:24:14,027
+The remaining change integrates
+a square and can never be negative.
+
+337
+00:24:14,027 --> 00:24:18,697
+For this particular trip the straight
+path really does minimize the action.
+
+338
+00:24:18,697 --> 00:24:20,348
+Now let forces enter.
+
+339
+00:24:21,917 --> 00:24:27,697
+The Lagrangian can change because position
+changes and because velocity changes.
+
+340
+00:24:27,697 --> 00:24:31,077
+Each subscript denotes
+a partial derivative.
+
+341
+00:24:31,077 --> 00:24:35,205
+The first variation adds both
+contributions at each instant.
+
+342
+00:24:36,010 --> 00:24:41,070
+Name the velocity derivative
+of the Lagrangian canonical momentum p.
+
+343
+00:24:41,070 --> 00:24:43,340
+Integrate its term by parts.
+
+344
+00:24:43,340 --> 00:24:48,082
+The endpoint product vanishes because
+the nudge vanishes at both ends.
+
+345
+00:24:48,843 --> 00:24:52,563
+The coefficient multiplying
+h must vanish everywhere.
+
+346
+00:24:52,563 --> 00:24:57,873
+Otherwise choose a nudge concentrated
+where that coefficient is positive.
+
+347
+00:24:57,873 --> 00:25:02,520
+This gives the equation of motion
+called the Euler Lagrange equation.
+
+348
+00:25:04,083 --> 00:25:08,343
+For a spring the kinetic term
+is half mass times velocity squared.
+
+349
+00:25:08,343 --> 00:25:13,153
+Differentiate with respect to velocity
+while holding position fixed.
+
+350
+00:25:13,153 --> 00:25:16,849
+Canonical momentum is mass
+times velocity here.
+
+351
+00:25:17,677 --> 00:25:21,707
+The spring potential is half
+stiffness times displacement squared.
+
+352
+00:25:21,707 --> 00:25:24,027
+It enters with a minus sign.
+
+353
+00:25:24,027 --> 00:25:28,983
+The position derivative gives exactly
+the restoring force we started with.
+
+354
+00:25:29,760 --> 00:25:34,780
+Pause and predict. Mass is two kilograms,
+stiffness eight newtons per meter,
+
+355
+00:25:34,780 --> 00:25:38,620
+displacement half a meter right.
+The force is four newtons left,
+
+356
+00:25:38,620 --> 00:25:43,117
+giving acceleration two meters
+per second squared left.
+
+357
+00:25:47,333 --> 00:25:50,753
+On a physical history
+the interior terms cancel.
+
+358
+00:25:50,753 --> 00:25:55,043
+Now allow the final position
+to shift at fixed final time.
+
+359
+00:25:55,043 --> 00:25:59,302
+That discarded endpoint product
+suddenly carries information.
+
+360
+00:26:00,093 --> 00:26:02,173
+Keep the starting event fixed.
+
+361
+00:26:02,173 --> 00:26:06,793
+Compare nearby physical journeys
+ending at slightly different places.
+
+362
+00:26:06,793 --> 00:26:11,875
+The final momentum measures how fast
+their actions change with destination.
+
+363
+00:26:12,677 --> 00:26:18,907
+Substitute distance divided by time into
+kinetic energy and multiply by duration.
+
+364
+00:26:18,907 --> 00:26:24,037
+Differentiation with respect
+to distance gives mass times velocity.
+
+365
+00:26:24,037 --> 00:26:27,850
+Later a boundary measurement
+will use this same idea.
+
+366
+00:26:29,417 --> 00:26:34,407
+At a given instant, position and momentum
+specify the state of our cart.
+
+367
+00:26:34,407 --> 00:26:39,931
+We can describe its evolution using these
+two numbers as independent coordinates.
+
+368
+00:26:40,760 --> 00:26:44,940
+Multiply momentum by velocity
+and subtract the Lagrangian.
+
+369
+00:26:44,940 --> 00:26:49,060
+Then eliminate velocity
+using the momentum relation.
+
+370
+00:26:49,060 --> 00:26:52,890
+For ordinary mechanical
+systems this new function,
+
+371
+00:26:52,890 --> 00:26:55,633
+the Hamiltonian, gives total energy.
+
+372
+00:26:56,427 --> 00:27:01,767
+Here the Hamiltonian is momentum squared
+over twice the mass plus potential energy.
+
+373
+00:27:01,767 --> 00:27:04,837
+Its momentum derivative gives velocity.
+
+374
+00:27:04,837 --> 00:27:10,200
+Its negative position derivative gives
+force. Together they evolve the state.
+
+375
+00:27:11,833 --> 00:27:15,993
+Return to the string.
+Its height depends on position and time.
+
+376
+00:27:15,993 --> 00:27:18,873
+Such a quantity is a classical field.
+
+377
+00:27:18,873 --> 00:27:22,381
+Every point contributes
+to the action throughout the motion.
+
+378
+00:27:23,177 --> 00:27:26,947
+Mass per length mu multiplies
+squared vertical velocity.
+
+379
+00:27:26,947 --> 00:27:29,367
+Tension tau multiplies squared slope.
+
+380
+00:27:29,367 --> 00:27:33,157
+Half their difference gives
+the Lagrangian per length.
+
+381
+00:27:33,157 --> 00:27:35,679
+Integrate over position and time.
+
+382
+00:27:36,510 --> 00:27:40,140
+Move derivatives off
+the nudge in time and space.
+
+383
+00:27:40,140 --> 00:27:43,830
+Fix the string ends
+and the initial and final shapes.
+
+384
+00:27:43,830 --> 00:27:49,775
+The interior equation gives wave speed
+squared equal to tension over mass density.
+
+385
+00:27:56,083 --> 00:28:01,423
+Toss two independent fair coins.
+Four ordered outcomes have equal chances.
+
+386
+00:28:01,423 --> 00:28:04,633
+Independence means learning
+what happened to the first
+
+387
+00:28:04,633 --> 00:28:07,976
+coin leaves the probabilities
+for the second unchanged.
+
+388
+00:28:08,760 --> 00:28:12,670
+Let X count heads.
+Only one outcome gives zero heads,
+
+389
+00:28:12,670 --> 00:28:15,830
+two outcomes give one,
+and one outcome gives two.
+
+390
+00:28:15,830 --> 00:28:18,520
+These probabilities form a distribution.
+
+391
+00:28:19,343 --> 00:28:21,453
+Our probabilities sum to one.
+
+392
+00:28:21,453 --> 00:28:25,843
+For a continuous measurement like
+speed, use a density instead.
+
+393
+00:28:25,843 --> 00:28:30,337
+Integrating it over an interval gives
+the probability of landing there.
+
+394
+00:28:31,917 --> 00:28:35,987
+Multiply each possible result
+by its probability and add.
+
+395
+00:28:35,987 --> 00:28:39,427
+For our two coins,
+one half comes from single heads
+
+396
+00:28:39,427 --> 00:28:42,896
+and another half from double heads.
+The mean is one.
+
+397
+00:28:43,677 --> 00:28:47,067
+Variance averages squared
+distances from the mean.
+
+398
+00:28:47,067 --> 00:28:49,717
+Zero and two heads each lie one away.
+
+399
+00:28:49,717 --> 00:28:54,603
+Their combined probability is one half,
+so the variance is one half.
+
+400
+00:28:55,427 --> 00:28:59,007
+Let Y count tails.
+Whenever heads exceed their mean,
+
+401
+00:28:59,007 --> 00:29:03,287
+tails fall equally far below theirs.
+Averaging the product of those
+
+402
+00:29:03,287 --> 00:29:07,645
+departures gives a negative
+covariance of minus one half.
+
+403
+00:29:09,250 --> 00:29:11,460
+Heat a gas inside a cylinder.
+
+404
+00:29:11,460 --> 00:29:15,920
+Call its internal energy U.
+Heat entering adds energy.
+
+405
+00:29:15,920 --> 00:29:21,169
+Work the gas does by pushing a piston
+removes energy. This is the first law.
+
+406
+00:29:21,927 --> 00:29:24,697
+Pressure is force divided by area.
+
+407
+00:29:24,697 --> 00:29:28,617
+Multiply by piston area
+and by the tiny distance moved.
+
+408
+00:29:28,617 --> 00:29:31,877
+Area times distance is the volume change.
+
+409
+00:29:31,877 --> 00:29:34,893
+This gives the work during slow expansion.
+
+410
+00:29:35,677 --> 00:29:39,337
+Pause and predict.
+A gas absorbs one hundred twenty
+
+411
+00:29:39,337 --> 00:29:43,107
+joules of heat and performs
+thirty five joules of work.
+
+412
+00:29:43,107 --> 00:29:46,794
+Its internal energy rises
+by eighty five joules.
+
+413
+00:29:51,000 --> 00:29:53,520
+Return to coins, this time with four.
+
+414
+00:29:53,520 --> 00:29:57,070
+A reading of two heads hides
+six different arrangements.
+
+415
+00:29:57,070 --> 00:30:02,123
+Each arrangement is a microstate.
+The shared reading describes a macrostate.
+
+416
+00:30:02,927 --> 00:30:07,237
+Suppose two independent boxes
+each allow six arrangements.
+
+417
+00:30:07,237 --> 00:30:12,887
+Every arrangement in the first can
+accompany every arrangement in the second.
+
+418
+00:30:12,887 --> 00:30:15,288
+The combined count is thirty six.
+
+419
+00:30:16,093 --> 00:30:20,513
+We want an entropy that adds
+when independent systems combine.
+
+420
+00:30:20,513 --> 00:30:25,123
+Taking the natural logarithm turns
+multiplication into addition.
+
+421
+00:30:25,123 --> 00:30:28,533
+Boltzmann's constant sets
+the usual units of joules
+
+422
+00:30:28,533 --> 00:30:31,734
+per kelvin for equally likely microstates.
+
+423
+00:30:33,333 --> 00:30:36,803
+Place two weakly coupled
+boxes in thermal contact.
+
+424
+00:30:36,803 --> 00:30:39,183
+Energy can pass between them.
+
+425
+00:30:39,183 --> 00:30:43,811
+Each small gain in the first box
+requires an equal loss from the second.
+
+426
+00:30:44,593 --> 00:30:49,113
+For each energy split, count
+compatible pairs of microstates.
+
+427
+00:30:49,113 --> 00:30:52,903
+The split with the most pairs
+maximizes total entropy.
+
+428
+00:30:52,903 --> 00:30:56,681
+Its slope vanishes
+at a smooth interior maximum.
+
+429
+00:30:57,510 --> 00:31:02,890
+The two entropy slopes must match because
+the energy changes have opposite signs.
+
+430
+00:31:02,890 --> 00:31:08,440
+Holding volume and particle count fixed,
+each slope defines inverse temperature.
+
+431
+00:31:08,440 --> 00:31:11,498
+A colder box gains more entropy per joule.
+
+432
+00:31:13,083 --> 00:31:17,853
+Imagine one molecule exchanging
+energy with a large reservoir.
+
+433
+00:31:17,853 --> 00:31:22,263
+If the molecule occupies
+a particular state with energy E,
+
+434
+00:31:22,263 --> 00:31:25,441
+the reservoir loses
+exactly that much energy.
+
+435
+00:31:26,260 --> 00:31:29,230
+The reservoir barely changes temperature.
+
+436
+00:31:29,230 --> 00:31:32,950
+Approximate its entropy
+curve with the tangent line.
+
+437
+00:31:32,950 --> 00:31:36,310
+Multiply the energy loss
+by inverse temperature
+
+438
+00:31:36,310 --> 00:31:38,729
+to find the reservoir entropy change.
+
+439
+00:31:39,510 --> 00:31:43,650
+Undo the logarithm in Boltzmann's formula.
+Each molecular
+
+440
+00:31:43,650 --> 00:31:48,480
+state receives a weight proportional
+to its compatible reservoir count.
+
+441
+00:31:48,480 --> 00:31:53,795
+Higher energies leave fewer reservoir
+arrangements at positive temperature.
+
+442
+00:31:55,417 --> 00:32:00,157
+Write beta for one divided by Boltzmann's
+constant times temperature.
+
+443
+00:32:00,157 --> 00:32:04,927
+Sum all the exponential weights.
+This number is the partition function, Z.
+
+444
+00:32:04,927 --> 00:32:08,738
+Divide each weight by Z
+to get its probability.
+
+445
+00:32:09,510 --> 00:32:11,750
+Set the lower energy to zero.
+
+446
+00:32:11,750 --> 00:32:16,890
+Choose the gap so beta times the gap
+equals the natural logarithm of three.
+
+447
+00:32:16,890 --> 00:32:20,439
+Pause and predict the probability
+of the upper state.
+
+448
+00:32:23,843 --> 00:32:27,473
+The upper state carries one third
+the weight of the lower one.
+
+449
+00:32:27,473 --> 00:32:29,713
+Its probability is one quarter.
+
+450
+00:32:29,713 --> 00:32:33,192
+At higher temperature
+the weights move closer together.
+
+451
+00:32:34,750 --> 00:32:38,030
+Hold the energy levels
+fixed and change beta.
+
+452
+00:32:38,030 --> 00:32:42,610
+Differentiating each exponential
+pulls down minus its energy.
+
+453
+00:32:42,610 --> 00:32:45,720
+Summing gives the negative
+of an energy total
+
+454
+00:32:45,720 --> 00:32:48,408
+weighted by the original exponentials.
+
+455
+00:32:49,177 --> 00:32:52,847
+Divide by Z to convert
+weights into probabilities.
+
+456
+00:32:52,847 --> 00:32:57,537
+This is exactly the derivative
+of the logarithm, with the sign reversed.
+
+457
+00:32:57,537 --> 00:33:01,046
+One derivative gives
+the mean internal energy.
+
+458
+00:33:01,843 --> 00:33:04,953
+Differentiate again
+using the quotient rule.
+
+459
+00:33:04,953 --> 00:33:07,693
+The mean of squared energy appears first.
+
+460
+00:33:07,693 --> 00:33:11,743
+Differentiating the denominator
+subtracts the square of the mean.
+
+461
+00:33:11,743 --> 00:33:14,964
+That difference measures
+energy fluctuations.
+
+462
+00:33:16,583 --> 00:33:20,463
+An event with probability
+one brings zero surprise.
+
+463
+00:33:20,463 --> 00:33:24,933
+A rarer event brings more.
+For independent events the negative
+
+464
+00:33:24,933 --> 00:33:29,956
+logarithm adds their surprises because
+the joint probability multiplies.
+
+465
+00:33:30,760 --> 00:33:34,730
+Average that surprise using
+the probabilities themselves.
+
+466
+00:33:34,730 --> 00:33:37,080
+Multiply by Boltzmann's constant.
+
+467
+00:33:37,080 --> 00:33:40,670
+For equally likely outcomes
+every surprise equals
+
+468
+00:33:40,670 --> 00:33:44,826
+the logarithm of the count,
+recovering our earlier entropy.
+
+469
+00:33:45,593 --> 00:33:49,973
+For thermal probabilities the negative
+logarithm gives beta times
+
+470
+00:33:49,973 --> 00:33:54,223
+energy plus the logarithm of Z.
+Average over states.
+
+471
+00:33:54,223 --> 00:33:58,794
+We can now recover entropy
+from the same sum that gave us energy.
+
+472
+00:34:05,167 --> 00:34:09,807
+Send silver atoms through a magnetic
+field that grows stronger upward.
+
+473
+00:34:09,807 --> 00:34:13,347
+A narrow beam can split
+into two distinct spots.
+
+474
+00:34:13,347 --> 00:34:17,300
+This experiment measures
+a quantum property called spin.
+
+475
+00:34:18,093 --> 00:34:20,823
+Spin is intrinsic angular momentum.
+
+476
+00:34:20,823 --> 00:34:25,073
+Call the upward spin state zero
+and the downward state one.
+
+477
+00:34:25,073 --> 00:34:30,708
+The measured values have magnitude half
+the reduced Planck constant, called ℏ.
+
+478
+00:34:31,510 --> 00:34:34,560
+Keep only atoms emerging
+in the zero channel.
+
+479
+00:34:34,560 --> 00:34:37,940
+Immediately repeat
+the same ideal measurement.
+
+480
+00:34:37,940 --> 00:34:43,195
+Every atom passes the zero test again.
+We have prepared a known state.
+
+481
+00:34:44,750 --> 00:34:48,320
+A quantum system with two
+basis states is a qubit.
+
+482
+00:34:48,320 --> 00:34:52,570
+A pure qubit state is represented
+by a vector called a ket.
+
+483
+00:34:52,570 --> 00:34:55,506
+Its two coefficients
+are complex amplitudes.
+
+484
+00:34:56,260 --> 00:34:59,880
+Our zero basis vector
+has entries one and zero.
+
+485
+00:34:59,880 --> 00:35:01,970
+The other has zero and one.
+
+486
+00:35:01,970 --> 00:35:07,294
+Multiplying by the amplitudes and adding
+places them directly into a column.
+
+487
+00:35:08,093 --> 00:35:12,283
+Turn that column into a row
+and conjugate each entry.
+
+488
+00:35:12,283 --> 00:35:16,313
+Conjugation reverses the sign
+of the imaginary part.
+
+489
+00:35:16,313 --> 00:35:20,250
+This new row is called the bra
+corresponding to our ket.
+
+490
+00:35:21,833 --> 00:35:23,883
+Multiply the bra by the ket.
+
+491
+00:35:23,883 --> 00:35:27,713
+Each number multiplies
+its own complex conjugate.
+
+492
+00:35:27,713 --> 00:35:32,272
+The resulting squared length must
+equal one for a normalized state.
+
+493
+00:35:33,093 --> 00:35:37,403
+The zero bra selects the first entry.
+The Born rule says to square
+
+494
+00:35:37,403 --> 00:35:42,356
+the magnitude of that overlap to get
+the probability of detecting zero.
+
+495
+00:35:43,177 --> 00:35:45,957
+Pause and predict both probabilities when
+
+496
+00:35:45,957 --> 00:35:49,537
+the entries are three fifths
+and four fifths times i.
+
+497
+00:35:49,537 --> 00:35:54,597
+Remember that multiplying i
+by its conjugate gives positive one.
+
+498
+00:35:58,833 --> 00:36:02,543
+Squaring gives nine twenty
+fifths and sixteen twenty fifths.
+
+499
+00:36:02,543 --> 00:36:04,943
+Together they make exactly one.
+
+500
+00:36:04,943 --> 00:36:10,092
+Across many repetitions the observed
+fractions should approach these two values.
+
+501
+00:36:10,927 --> 00:36:16,577
+Rotate the analyzer from the vertical z
+direction to the horizontal x direction.
+
+502
+00:36:16,577 --> 00:36:20,197
+The positive x state
+combines the two original
+
+503
+00:36:20,197 --> 00:36:23,569
+basis vectors with equal
+positive amplitudes.
+
+504
+00:36:24,343 --> 00:36:27,273
+The negative x state
+reverses the second sign.
+
+505
+00:36:27,273 --> 00:36:31,523
+Their overlap vanishes because
+one half cancels the other half.
+
+506
+00:36:31,523 --> 00:36:35,718
+These two perpendicular vectors
+form another measurement basis.
+
+507
+00:36:37,333 --> 00:36:40,863
+Give each vertical outcome
+probability one half.
+
+508
+00:36:40,863 --> 00:36:45,473
+Let the second amplitude rotate
+in the complex plane through angle phi.
+
+509
+00:36:45,473 --> 00:36:49,692
+Both magnitudes stay fixed while
+their relative phase changes.
+
+510
+00:36:50,510 --> 00:36:55,720
+Apply the positive x bra. Two
+contributions now lead to the same outcome.
+
+511
+00:36:55,720 --> 00:37:00,093
+Add these complex arrows first,
+then square the length of their sum.
+
+512
+00:37:00,927 --> 00:37:04,257
+At zero angle the arrows
+reinforce completely.
+
+513
+00:37:04,257 --> 00:37:07,347
+A quarter turn gives probability one half.
+
+514
+00:37:07,347 --> 00:37:10,107
+After half a turn they cancel completely.
+
+515
+00:37:10,107 --> 00:37:13,633
+That phase sensitivity
+is quantum interference.
+
+516
+00:37:15,250 --> 00:37:18,400
+Now rotate both amplitudes
+by the same angle.
+
+517
+00:37:18,400 --> 00:37:22,910
+Every measurement overlap
+acquires the same overall phase.
+
+518
+00:37:22,910 --> 00:37:25,639
+The length of each
+overlap stays unchanged.
+
+519
+00:37:26,427 --> 00:37:29,717
+This common rotation
+is called a global phase.
+
+520
+00:37:29,717 --> 00:37:32,297
+Multiplying by its conjugate gives one.
+
+521
+00:37:32,297 --> 00:37:35,847
+All measurement
+probabilities are identical,
+
+522
+00:37:35,847 --> 00:37:39,171
+so both vectors describe
+the same physical state.
+
+523
+00:37:39,927 --> 00:37:42,067
+Prepare positive x spin.
+
+524
+00:37:42,067 --> 00:37:45,487
+Measure vertical spin first
+and discard its result.
+
+525
+00:37:45,487 --> 00:37:51,297
+Either vertical output has equal overlap
+magnitudes with both horizontal states.
+
+526
+00:37:51,297 --> 00:37:54,982
+Retesting horizontal spin
+now gives equal chances.
+
+527
+00:37:56,583 --> 00:38:00,263
+An operator is a linear
+rule acting on vectors.
+
+528
+00:38:00,263 --> 00:38:05,263
+This matrix called Z leaves the first
+component unchanged and reverses
+
+529
+00:38:05,263 --> 00:38:09,454
+the second. Try applying
+it to both vertical basis vectors.
+
+530
+00:38:10,260 --> 00:38:14,270
+Each basis vector returns
+multiplied by a single number.
+
+531
+00:38:14,270 --> 00:38:19,170
+Such a vector is an eigenvector.
+Its multiplier is an eigenvalue.
+
+532
+00:38:19,170 --> 00:38:23,146
+Here the possible measurement
+readings are plus and minus one.
+
+533
+00:38:23,927 --> 00:38:28,417
+Multiply Z by half of ℏ
+to restore physical spin units.
+
+534
+00:38:28,417 --> 00:38:32,627
+Observable matrices equal
+their conjugate transpose.
+
+535
+00:38:32,627 --> 00:38:37,759
+This property, called Hermiticity,
+guarantees real eigenvalues.
+
+536
+00:38:39,333 --> 00:38:43,253
+Return to the preparation
+with probabilities nine and sixteen
+
+537
+00:38:43,253 --> 00:38:47,273
+over twenty five. Weight each
+reading by its probability.
+
+538
+00:38:47,273 --> 00:38:50,923
+The predicted average
+is negative seven twenty fifths.
+
+539
+00:38:51,677 --> 00:38:56,227
+First apply Z to the ket,
+then multiply by the original bra.
+
+540
+00:38:56,227 --> 00:39:00,847
+The reversed sign on the second
+component subtracts its probability.
+
+541
+00:39:00,847 --> 00:39:03,715
+This gives exactly the same average.
+
+542
+00:39:04,510 --> 00:39:09,160
+Predict the average vertical reading
+for positive horizontal spin.
+
+543
+00:39:09,160 --> 00:39:11,560
+Equal probabilities give zero.
+
+544
+00:39:11,560 --> 00:39:14,780
+Individual readings
+remain plus or minus one,
+
+545
+00:39:14,780 --> 00:39:18,007
+so no single atom ever
+reports the average.
+
+546
+00:39:27,000 --> 00:39:29,920
+Imagine a qubit with two energy levels.
+
+547
+00:39:29,920 --> 00:39:34,100
+Choose the lower energy as
+zero and call the gap epsilon.
+
+548
+00:39:34,100 --> 00:39:39,089
+Prepare the positive horizontal state
+with equal amplitudes in these levels.
+
+549
+00:39:39,843 --> 00:39:42,503
+Leave this isolated qubit alone.
+
+550
+00:39:42,503 --> 00:39:46,293
+Its upper amplitude rotates
+relative to the lower one.
+
+551
+00:39:46,293 --> 00:39:51,876
+The angle traveled equals the energy
+gap times elapsed time divided by ℏ.
+
+552
+00:39:52,677 --> 00:39:57,917
+Measure in the original horizontal basis.
+The two amplitudes interfere.
+
+553
+00:39:57,917 --> 00:40:01,817
+After half a turn the positive
+result becomes impossible.
+
+554
+00:40:01,817 --> 00:40:05,716
+A complete turn restores
+the original probabilities.
+
+555
+00:40:07,333 --> 00:40:11,163
+The operator representing
+energy is the Hamiltonian.
+
+556
+00:40:11,163 --> 00:40:16,353
+Acting on an energy eigenstate
+multiplies that state by its energy.
+
+557
+00:40:16,353 --> 00:40:20,185
+This gives each energy
+component its own clock rate.
+
+558
+00:40:21,010 --> 00:40:24,710
+The Schrödinger equation
+tells us how a state changes.
+
+559
+00:40:24,710 --> 00:40:28,020
+Apply the Hamiltonian
+to the state and divide by i
+
+560
+00:40:28,020 --> 00:40:31,443
+times ℏ to obtain its time derivative.
+
+561
+00:40:32,260 --> 00:40:35,250
+Differentiate this rotating amplitude.
+
+562
+00:40:35,250 --> 00:40:40,450
+The exponential brings down
+negative i times energy over ℏ.
+
+563
+00:40:40,450 --> 00:40:47,419
+Multiplying by i times ℏ returns energy
+times the amplitude, exactly as required.
+
+564
+00:40:49,000 --> 00:40:55,390
+For a time independent Hamiltonian, collect
+all the rotations into a matrix called U.
+
+565
+00:40:55,390 --> 00:41:00,616
+In the energy basis its diagonal
+entries are the phases we just derived.
+
+566
+00:41:01,427 --> 00:41:04,907
+The dagger means transpose
+and complex conjugate.
+
+567
+00:41:04,907 --> 00:41:07,647
+It reverses every phase rotation.
+
+568
+00:41:07,647 --> 00:41:12,477
+Following the original evolution
+by its dagger gives the identity.
+
+569
+00:41:12,477 --> 00:41:15,273
+Such an operator is called unitary.
+
+570
+00:41:16,093 --> 00:41:20,683
+Pause and predict how doubling
+the energy gap changes the return time.
+
+571
+00:41:20,683 --> 00:41:24,003
+A complete turn requires two pi radians,
+
+572
+00:41:24,003 --> 00:41:27,328
+so doubling the rotation
+rate halves the waiting time.
+
+573
+00:41:31,583 --> 00:41:36,433
+Imagine replacing two detector spots
+with a whole line of positions.
+
+574
+00:41:36,433 --> 00:41:40,083
+A complex amplitude now
+belongs to each position.
+
+575
+00:41:40,083 --> 00:41:43,633
+This continuous list
+of amplitudes is the wavefunction.
+
+576
+00:41:44,427 --> 00:41:48,097
+Squared amplitude gives
+probability per unit length.
+
+577
+00:41:48,097 --> 00:41:53,667
+Add up thin strips of density times width
+to get probability inside an interval.
+
+578
+00:41:53,667 --> 00:41:56,151
+The entire area must equal one.
+
+579
+00:41:56,927 --> 00:42:01,377
+Take a uniform position distribution
+over a segment of length L.
+
+580
+00:42:01,377 --> 00:42:04,707
+Density is one over L.
+A detector covering one
+
+581
+00:42:04,707 --> 00:42:08,685
+quarter of the segment clicks
+with probability one quarter.
+
+582
+00:42:10,250 --> 00:42:13,860
+A plane wave has phase k times position.
+
+583
+00:42:13,860 --> 00:42:17,010
+Differentiating brings down i times k.
+
+584
+00:42:17,010 --> 00:42:20,990
+The momentum operator
+multiplies that derivative
+
+585
+00:42:20,990 --> 00:42:25,581
+by negative i times ℏ,
+giving momentum ℏ times k.
+
+586
+00:42:26,343 --> 00:42:29,043
+The position operator multiplies by x.
+
+587
+00:42:29,043 --> 00:42:33,543
+Compare applying momentum first
+with applying position first.
+
+588
+00:42:33,543 --> 00:42:37,693
+This difference between the two
+orders is called their commutator.
+
+589
+00:42:37,693 --> 00:42:40,065
+Read each product from right to left.
+
+590
+00:42:40,843 --> 00:42:45,823
+When momentum acts second,
+its derivative also hits the factor x.
+
+591
+00:42:45,823 --> 00:42:50,413
+The product rule contributes one
+extra copy of the wavefunction.
+
+592
+00:42:50,413 --> 00:42:55,342
+Subtracting the orders leaves i
+times ℏ times that wavefunction.
+
+593
+00:42:56,917 --> 00:43:00,377
+A mass on a spring trades
+motion for stored energy.
+
+594
+00:43:00,377 --> 00:43:05,517
+The quantum oscillator uses the same
+sum of kinetic and potential energies,
+
+595
+00:43:05,517 --> 00:43:09,037
+now written with momentum
+and position operators.
+
+596
+00:43:09,843 --> 00:43:13,543
+The commutator implies
+an uncertainty relation.
+
+597
+00:43:13,543 --> 00:43:19,163
+Multiply the standard deviations
+of position and momentum in the same state.
+
+598
+00:43:19,163 --> 00:43:22,336
+Their product must reach
+at least half of ℏ.
+
+599
+00:43:23,093 --> 00:43:25,103
+Call the position spread s.
+
+600
+00:43:25,103 --> 00:43:28,853
+Squeezing s increases
+the minimum kinetic energy.
+
+601
+00:43:28,853 --> 00:43:31,503
+Widening it raises the spring energy.
+
+602
+00:43:31,503 --> 00:43:36,392
+The lowest possible energy requires
+balancing these competing costs.
+
+603
+00:43:38,000 --> 00:43:41,960
+Use dimensionless position Q,
+and divide momentum
+
+604
+00:43:41,960 --> 00:43:46,170
+by the square root of mass
+times angular frequency times ℏ.
+
+605
+00:43:46,170 --> 00:43:51,527
+Call that scaled momentum K.
+Their commutator is now simply i.
+
+606
+00:43:52,343 --> 00:43:56,643
+Add Q to i times K and divide
+by the square root of two.
+
+607
+00:43:56,643 --> 00:44:02,187
+This defines a. Its conjugate transpose
+changes the plus sign to minus.
+
+608
+00:44:03,010 --> 00:44:05,560
+Multiply the dagger first on the left.
+
+609
+00:44:05,560 --> 00:44:08,810
+The cross terms give i
+times the commutator.
+
+610
+00:44:08,810 --> 00:44:13,030
+Since i squared is negative
+one, a constant survives.
+
+611
+00:44:13,030 --> 00:44:15,167
+It fixes the energy offset.
+
+612
+00:44:16,750 --> 00:44:20,980
+Rearranging that product recovers
+the oscillator Hamiltonian.
+
+613
+00:44:20,980 --> 00:44:25,300
+The expectation of dagger times
+a is the squared length of the vector
+
+614
+00:44:25,300 --> 00:44:28,937
+produced by applying a,
+so it cannot be negative.
+
+615
+00:44:29,760 --> 00:44:33,700
+To attain the lower bound,
+seek a state annihilated by a.
+
+616
+00:44:33,700 --> 00:44:37,360
+In position coordinates
+its derivative with respect
+
+617
+00:44:37,360 --> 00:44:41,129
+to Q must equal negative
+Q times the wavefunction.
+
+618
+00:44:41,927 --> 00:44:44,827
+Differentiate this bell shaped function.
+
+619
+00:44:44,827 --> 00:44:48,337
+The exponent contributes
+exactly negative Q.
+
+620
+00:44:48,337 --> 00:44:52,017
+The state reaches the bound,
+leaving half of ℏ times
+
+621
+00:44:52,017 --> 00:44:55,423
+angular frequency as
+its zero point energy.
+
+622
+00:44:57,000 --> 00:45:01,140
+Reverse the multiplication order
+and the cross term changes sign.
+
+623
+00:45:01,140 --> 00:45:04,160
+The two products therefore differ by one.
+
+624
+00:45:04,160 --> 00:45:08,745
+This simple identity explains
+the equally spaced energy ladder.
+
+625
+00:45:09,510 --> 00:45:13,710
+Move the Hamiltonian past
+the dagger using that identity.
+
+626
+00:45:13,710 --> 00:45:18,560
+The extra term raises the energy
+by ℏ times angular frequency.
+
+627
+00:45:18,560 --> 00:45:23,164
+Applying the dagger repeatedly
+builds successive energy states.
+
+628
+00:45:23,927 --> 00:45:28,427
+Starting from the ground state,
+predict the energy after three raises.
+
+629
+00:45:28,427 --> 00:45:31,407
+The answer is three
+and a half energy units.
+
+630
+00:45:31,407 --> 00:45:35,980
+Later, each independent field
+mode will supply a similar ladder.
+
+631
+00:45:45,000 --> 00:45:48,160
+Imagine that Alice
+and Bob each hold a qubit.
+
+632
+00:45:48,160 --> 00:45:51,850
+Record Alice's vertical
+measurement first and Bob's second.
+
+633
+00:45:51,850 --> 00:45:56,096
+Which joint outcomes can occur?
+There are four possible strings.
+
+634
+00:45:56,927 --> 00:46:02,137
+The space containing all possible joint
+state vectors is called the tensor product.
+
+635
+00:46:02,137 --> 00:46:07,007
+Pair each local basis vector
+with every other side's basis vector.
+
+636
+00:46:07,007 --> 00:46:09,390
+Two choices times two gives four.
+
+637
+00:46:10,177 --> 00:46:15,197
+Prepare Alice in positive horizontal
+spin and Bob in vertical zero.
+
+638
+00:46:15,197 --> 00:46:18,517
+Distribute the product
+over Alice's two terms.
+
+639
+00:46:18,517 --> 00:46:23,457
+Bob always gets zero while Alice
+sees two equally likely results.
+
+640
+00:46:25,083 --> 00:46:28,903
+Give the matching outcomes
+equal positive amplitudes.
+
+641
+00:46:28,903 --> 00:46:33,703
+Give mismatched outcomes zero amplitude.
+This prepares a Bell pair.
+
+642
+00:46:33,703 --> 00:46:38,105
+Each observer gets random vertical
+results, and they always agree.
+
+643
+00:46:38,927 --> 00:46:43,427
+Suppose Alice had amplitudes
+a and b, and Bob had c and d.
+
+644
+00:46:43,427 --> 00:46:47,607
+The matching amplitudes would
+be a times c and b times d.
+
+645
+00:46:47,607 --> 00:46:49,397
+Both must be nonzero.
+
+646
+00:46:50,177 --> 00:46:53,997
+All four individual amplitudes
+would have to be nonzero.
+
+647
+00:46:53,997 --> 00:46:56,517
+Then both mismatches would occur too.
+
+648
+00:46:56,517 --> 00:47:01,639
+The joint pure state cannot factor into
+local states. That is entanglement.
+
+649
+00:47:03,250 --> 00:47:08,390
+Flip a fair coin and use its result
+to prepare either two zeros or two ones.
+
+650
+00:47:08,390 --> 00:47:11,000
+Vertical measurements agree perfectly.
+
+651
+00:47:11,000 --> 00:47:14,078
+Can we distinguish that recipe
+from the Bell pair?
+
+652
+00:47:14,843 --> 00:47:19,583
+Pause and predict what happens when
+both observers measure horizontally.
+
+653
+00:47:19,583 --> 00:47:22,003
+Expand the two horizontal products.
+
+654
+00:47:22,003 --> 00:47:27,132
+Their mixed vertical terms cancel,
+leaving exactly the original Bell state.
+
+655
+00:47:30,593 --> 00:47:34,623
+Bell partners still agree every time.
+In each coin preparation
+
+656
+00:47:34,623 --> 00:47:38,743
+the horizontal measurements
+are independent and equally likely.
+
+657
+00:47:38,743 --> 00:47:43,520
+Only half the results agree.
+Joint measurements reveal the difference.
+
+658
+00:47:45,083 --> 00:47:49,763
+We need one mathematical description
+covering pure states and random
+
+659
+00:47:49,763 --> 00:47:53,753
+preparations.
+Multiply a ket column by its bra row.
+
+660
+00:47:53,753 --> 00:47:57,683
+This order gives a square
+matrix called a density matrix.
+
+661
+00:47:58,510 --> 00:48:03,110
+Each entry multiplies one amplitude
+by the conjugate of another.
+
+662
+00:48:03,110 --> 00:48:06,690
+The diagonal holds probabilities
+in the chosen basis.
+
+663
+00:48:06,690 --> 00:48:11,536
+Entries away from that diagonal
+carry information about interference.
+
+664
+00:48:12,343 --> 00:48:15,703
+For a random preparation,
+average the density
+
+665
+00:48:15,703 --> 00:48:18,713
+matrices using
+the preparation probabilities.
+
+666
+00:48:18,713 --> 00:48:23,383
+The Bell pair retains two connecting
+entries between matching outcomes.
+
+667
+00:48:23,383 --> 00:48:25,558
+The fair coin recipe has neither.
+
+668
+00:48:27,167 --> 00:48:29,867
+Alice can only access her own qubit.
+
+669
+00:48:29,867 --> 00:48:34,377
+Sum over Bob's label, using the same
+label in the row and column.
+
+670
+00:48:34,377 --> 00:48:37,356
+This operation is called
+the partial trace.
+
+671
+00:48:38,177 --> 00:48:42,937
+For the connecting entry from two zeros
+to two ones, Bob's labels disagree.
+
+672
+00:48:42,937 --> 00:48:47,157
+That entry disappears.
+Both diagonal entries survive,
+
+673
+00:48:47,157 --> 00:48:50,558
+each contributing one half
+to a different local outcome.
+
+674
+00:48:51,343 --> 00:48:55,343
+Alice gets half the identity
+matrix in either preparation.
+
+675
+00:48:55,343 --> 00:48:59,393
+Sandwich it between any normalized
+measurement bra and ket.
+
+676
+00:48:59,393 --> 00:49:01,223
+The answer is one half.
+
+677
+00:49:01,223 --> 00:49:04,698
+No local measurement
+distinguishes these two recipes.
+
+678
+00:49:06,333 --> 00:49:08,713
+The trace adds diagonal entries.
+
+679
+00:49:08,713 --> 00:49:15,133
+Every density matrix has trace one because
+all outcomes together have probability one.
+
+680
+00:49:15,133 --> 00:49:20,290
+In its eigenvector basis the entries
+on the diagonal are its eigenvalues.
+
+681
+00:49:21,093 --> 00:49:24,433
+The purity is the trace
+after squaring the matrix.
+
+682
+00:49:24,433 --> 00:49:28,723
+In the eigenvector basis,
+square each eigenvalue and add.
+
+683
+00:49:28,723 --> 00:49:33,922
+A pure state has one eigenvalue
+equal to one, so purity equals one.
+
+684
+00:49:34,677 --> 00:49:37,827
+Alice's qubit has two equal eigenvalues.
+
+685
+00:49:37,827 --> 00:49:41,247
+Its purity is one half,
+the minimum for a qubit.
+
+686
+00:49:41,247 --> 00:49:45,716
+The whole Bell pair is pure even
+though each part is maximally mixed.
+
+687
+00:49:47,333 --> 00:49:52,173
+Apply the entropy formula
+to the eigenvalues of the density matrix.
+
+688
+00:49:52,173 --> 00:49:56,773
+This defines von Neumann entropy
+in natural units called nats.
+
+689
+00:49:56,773 --> 00:50:01,097
+An eigenvalue of zero contributes
+nothing by continuity.
+
+690
+00:50:01,927 --> 00:50:05,137
+Choosing logarithms
+to base two gives bits.
+
+691
+00:50:05,137 --> 00:50:10,607
+Equivalently, divide the answer in nats
+by the natural logarithm of two.
+
+692
+00:50:10,607 --> 00:50:15,906
+Multiply the result in nats by Boltzmann's
+constant for thermodynamic units.
+
+693
+00:50:16,677 --> 00:50:19,047
+Predict both entropies for the Bell pair.
+
+694
+00:50:19,047 --> 00:50:24,207
+Each half contributes one bit locally.
+The pure pair has zero entropy.
+
+695
+00:50:24,207 --> 00:50:29,479
+For a pure joint state, local entropy
+measures entanglement across the division.
+
+696
+00:50:33,750 --> 00:50:38,460
+For independently prepared systems,
+joint eigenvalues multiply.
+
+697
+00:50:38,460 --> 00:50:41,910
+Taking a logarithm turns
+that product into a sum.
+
+698
+00:50:41,910 --> 00:50:46,789
+Weighting by the joint probabilities
+then gives the sum of both entropies.
+
+699
+00:50:47,593 --> 00:50:51,903
+Add each side's entropy and subtract
+the entropy of the joint state.
+
+700
+00:50:51,903 --> 00:50:54,623
+This defines mutual information.
+
+701
+00:50:54,623 --> 00:50:59,653
+It measures total correlations and vanishes
+for an independent preparation.
+
+702
+00:51:00,427 --> 00:51:04,447
+In bits, the Bell pair gives two
+and the coin mixture gives one.
+
+703
+00:51:04,447 --> 00:51:07,297
+Both have identical local entropies.
+
+704
+00:51:07,297 --> 00:51:11,463
+The difference comes entirely
+from what survives in the joint state.
+
+705
+00:51:17,833 --> 00:51:21,913
+Picture a row of synchronized
+clocks along a straight railway.
+
+706
+00:51:21,913 --> 00:51:24,653
+A flash beside one clock is an event.
+
+707
+00:51:24,653 --> 00:51:28,956
+Record its time and position using
+that clock and its track marker.
+
+708
+00:51:29,760 --> 00:51:32,860
+A train cruises at constant
+speed along the track.
+
+709
+00:51:32,860 --> 00:51:38,860
+Inside, a light pulse bounces between two
+mirrors, one directly above the other.
+
+710
+00:51:38,860 --> 00:51:41,092
+Each round trip marks one tick.
+
+711
+00:51:41,927 --> 00:51:45,187
+Einstein assumed that freely
+coasting observers
+
+712
+00:51:45,187 --> 00:51:48,017
+measure the same vacuum light speed c.
+
+713
+00:51:48,017 --> 00:51:53,447
+With mirror spacing h, the onboard tick
+lasts twice the spacing divided by c.
+
+714
+00:51:55,000 --> 00:51:59,360
+From beside the railway, the train
+advances while the pulse rises.
+
+715
+00:51:59,360 --> 00:52:01,420
+The pulse follows a diagonal.
+
+716
+00:52:01,420 --> 00:52:05,982
+During half a tick its distance
+equals c times half the track time.
+
+717
+00:52:06,760 --> 00:52:09,810
+The vertical leg equals
+the mirror spacing.
+
+718
+00:52:09,810 --> 00:52:14,550
+The horizontal leg equals the speed
+of the train times half the track time.
+
+719
+00:52:14,550 --> 00:52:16,613
+Square both legs and add.
+
+720
+00:52:17,427 --> 00:52:21,957
+Substitute the onboard tick for twice
+the mirror spacing divided by c.
+
+721
+00:52:21,957 --> 00:52:24,787
+Collect the terms containing track time.
+
+722
+00:52:24,787 --> 00:52:28,804
+The square root tells us how much
+time the moving clock records.
+
+723
+00:52:30,417 --> 00:52:33,157
+Call the speed divided
+by light speed beta.
+
+724
+00:52:33,157 --> 00:52:36,307
+The reciprocal
+of our square root is gamma.
+
+725
+00:52:36,307 --> 00:52:40,645
+At sixty percent of light speed,
+gamma equals one and a quarter.
+
+726
+00:52:41,427 --> 00:52:42,857
+Pause and predict.
+
+727
+00:52:42,857 --> 00:52:47,087
+Five seconds elapse on the synchronized
+track clocks at that speed.
+
+728
+00:52:47,087 --> 00:52:51,145
+How many seconds pass on the single
+clock carried by the passenger?
+
+729
+00:52:54,593 --> 00:52:59,293
+Divide five by one and a quarter.
+The passenger records four seconds.
+
+730
+00:52:59,293 --> 00:53:04,466
+Time measured along a path by a clock
+following that path is called proper time.
+
+731
+00:53:06,083 --> 00:53:10,453
+Multiply a time reading by light
+speed to give it units of length.
+
+732
+00:53:10,453 --> 00:53:13,863
+Now a spacetime diagram
+can use the same scale
+
+733
+00:53:13,863 --> 00:53:17,301
+vertically for time
+and horizontally for space.
+
+734
+00:53:18,093 --> 00:53:23,363
+Replace the speed in our clock formula
+by displacement divided by elapsed time.
+
+735
+00:53:23,363 --> 00:53:26,323
+Rearranging gives the spacetime interval,
+
+736
+00:53:26,323 --> 00:53:30,775
+the squared displacement minus
+the squared time coordinate difference.
+
+737
+00:53:31,593 --> 00:53:34,963
+For straight motion at constant
+speed, this interval equals
+
+738
+00:53:34,963 --> 00:53:39,033
+minus the square of light speed
+times proper time squared.
+
+739
+00:53:39,033 --> 00:53:42,451
+Different coasting observers
+agree on the interval.
+
+740
+00:53:44,083 --> 00:53:46,923
+Send two flashes in opposite directions.
+
+741
+00:53:46,923 --> 00:53:51,003
+Their paths make forty five
+degree angles with the time axis.
+
+742
+00:53:51,003 --> 00:53:54,495
+Each has zero interval,
+called a null separation.
+
+743
+00:53:55,260 --> 00:53:58,360
+Slower travelers remain inside those rays.
+
+744
+00:53:58,360 --> 00:54:01,360
+Their separation from launch is timelike.
+
+745
+00:54:01,360 --> 00:54:04,570
+In three spatial dimensions
+the expanding spherical
+
+746
+00:54:04,570 --> 00:54:07,923
+light front traces
+a light cone in spacetime.
+
+747
+00:54:08,677 --> 00:54:12,097
+A spacelike separation
+lies outside that cone.
+
+748
+00:54:12,097 --> 00:54:15,367
+Crossing it would require
+faster than light travel.
+
+749
+00:54:15,367 --> 00:54:21,059
+No ordinary signal can link the events, and
+observers can disagree about their order.
+
+750
+00:54:22,667 --> 00:54:25,237
+Let the origins meet at time zero.
+
+751
+00:54:25,237 --> 00:54:31,127
+The train origin follows x equal to v
+times t, so subtract that displacement.
+
+752
+00:54:31,127 --> 00:54:34,315
+Allow an overall scale
+factor called gamma.
+
+753
+00:54:35,093 --> 00:54:37,863
+Require both light rays
+to keep their slopes.
+
+754
+00:54:37,863 --> 00:54:41,633
+A linear time coordinate
+must then subtract beta times
+
+755
+00:54:41,633 --> 00:54:45,417
+position from c times time,
+with the same scale factor.
+
+756
+00:54:46,177 --> 00:54:50,337
+Square the new coordinates and subtract.
+The mixed terms cancel.
+
+757
+00:54:50,337 --> 00:54:54,517
+Preserving the interval fixes
+the scale to our earlier gamma.
+
+758
+00:54:54,517 --> 00:54:57,526
+This change of frame
+is called a Lorentz boost.
+
+759
+00:54:59,083 --> 00:55:02,463
+Two lamps ten meters
+apart flash simultaneously
+
+760
+00:55:02,463 --> 00:55:05,223
+according to synchronized track clocks.
+
+761
+00:55:05,223 --> 00:55:10,761
+A passenger moves from the first toward
+the second at sixty percent of light speed.
+
+762
+00:55:11,593 --> 00:55:15,733
+Apply the time transformation
+to the difference between flashes.
+
+763
+00:55:15,733 --> 00:55:17,433
+The first term vanishes.
+
+764
+00:55:17,433 --> 00:55:22,876
+The remaining term is negative seven and
+a half meters in time converted to length.
+
+765
+00:55:23,677 --> 00:55:25,317
+Divide by light speed.
+
+766
+00:55:25,317 --> 00:55:31,297
+The second flash occurs about twenty five
+nanoseconds earlier in the passenger frame.
+
+767
+00:55:31,297 --> 00:55:35,317
+This comparison already accounts
+for light travel delays.
+
+768
+00:55:36,917 --> 00:55:41,197
+Combine time converted to length
+with three spatial coordinates.
+
+769
+00:55:41,197 --> 00:55:45,347
+The Greek letter mu labels a slot
+numbered zero through three.
+
+770
+00:55:45,347 --> 00:55:48,398
+We call this collection
+the position four vector.
+
+771
+00:55:49,177 --> 00:55:54,627
+Divide each small coordinate change by
+the proper time elapsed on a moving clock.
+
+772
+00:55:54,627 --> 00:55:56,687
+The result is four velocity.
+
+773
+00:55:56,687 --> 00:56:01,970
+Gamma appears because coordinate time
+advances faster than proper time.
+
+774
+00:56:02,760 --> 00:56:06,230
+Multiply four velocity
+by the particle’s mass.
+
+775
+00:56:06,230 --> 00:56:09,860
+The spatial entries give
+relativistic momentum.
+
+776
+00:56:09,860 --> 00:56:16,270
+Multiplying its time entry by light speed
+gives energy, including the energy of rest.
+
+777
+00:56:17,833 --> 00:56:21,653
+The four momentum square
+agrees in every coasting frame.
+
+778
+00:56:21,653 --> 00:56:24,003
+Evaluate it at rest and rearrange.
+
+779
+00:56:24,003 --> 00:56:29,504
+Energy squared equals the square of
+momentum times c, plus rest energy squared.
+
+780
+00:56:30,260 --> 00:56:32,500
+A photon has zero rest mass,
+
+781
+00:56:32,500 --> 00:56:36,650
+so energy equals momentum
+magnitude times light speed.
+
+782
+00:56:36,650 --> 00:56:40,080
+Pause and predict the combined
+mass of two equally
+
+783
+00:56:40,080 --> 00:56:44,112
+energetic photons traveling
+in opposite directions.
+
+784
+00:56:47,593 --> 00:56:50,833
+Their momenta cancel
+while their energies add.
+
+785
+00:56:50,833 --> 00:56:54,463
+The pair therefore has
+positive invariant mass equal
+
+786
+00:56:54,463 --> 00:56:58,666
+to twice either photon’s energy
+divided by light speed squared.
+
+787
+00:57:05,000 --> 00:57:07,730
+Hold a ball in an elevator and let go.
+
+788
+00:57:07,730 --> 00:57:10,540
+As long as the elevator stays supported,
+
+789
+00:57:10,540 --> 00:57:15,357
+the ball drops relative to the floor
+with gravitational acceleration g.
+
+790
+00:57:16,177 --> 00:57:18,827
+Now let the whole elevator fall freely.
+
+791
+00:57:18,827 --> 00:57:23,017
+Over a small enough region,
+floor and ball accelerate together.
+
+792
+00:57:23,017 --> 00:57:27,338
+The ball floats beside you.
+This is the local equivalence principle.
+
+793
+00:57:28,093 --> 00:57:30,963
+Drop two balls side by side toward Earth.
+
+794
+00:57:30,963 --> 00:57:35,513
+Their paths slowly converge because
+each heads toward the center.
+
+795
+00:57:35,513 --> 00:57:38,764
+These differences in free
+fall are tidal effects.
+
+796
+00:57:40,333 --> 00:57:44,123
+Locate a point on a flat floor
+using its distance from a pole
+
+797
+00:57:44,123 --> 00:57:48,087
+and its angle around that pole.
+These are polar coordinates.
+
+798
+00:57:48,843 --> 00:57:51,783
+A small change of angle sweeps out an arc.
+
+799
+00:57:51,783 --> 00:57:56,303
+With angles measured in radians,
+the length is radius times angle.
+
+800
+00:57:56,303 --> 00:57:59,602
+The same angle covers
+more ground farther out.
+
+801
+00:58:00,427 --> 00:58:05,507
+Radial and angular steps meet at right
+angles. Add the squares of their lengths.
+
+802
+00:58:05,507 --> 00:58:11,060
+The coefficients of this measuring rule
+form the metric, even here on a flat floor.
+
+803
+00:58:12,667 --> 00:58:18,247
+Make a matrix with the radial coefficient
+and angular coefficient on the diagonal.
+
+804
+00:58:18,247 --> 00:58:23,540
+The other entries vanish because the
+coordinate directions meet at right angles.
+
+805
+00:58:24,343 --> 00:58:27,553
+At radius three meters,
+move four centimeters
+
+806
+00:58:27,553 --> 00:58:30,653
+outward and turn through
+one hundredth of a radian.
+
+807
+00:58:30,653 --> 00:58:35,133
+Pause and predict the approximate
+length of this small displacement.
+
+808
+00:58:38,593 --> 00:58:42,163
+The angle contributes three
+centimeters at that radius.
+
+809
+00:58:42,163 --> 00:58:44,453
+The radial step contributes four.
+
+810
+00:58:44,453 --> 00:58:48,113
+Squaring and adding gives
+twenty five square centimeters,
+
+811
+00:58:48,113 --> 00:58:50,961
+so the local distance is five centimeters.
+
+812
+00:58:52,583 --> 00:58:56,473
+The first index names a row
+and the second names a column.
+
+813
+00:58:56,473 --> 00:58:58,403
+A metric is symmetric.
+
+814
+00:58:58,403 --> 00:59:03,357
+Exchanging the row and column
+labels leaves each entry unchanged.
+
+815
+00:59:04,177 --> 00:59:07,607
+A repeated index appearing
+once upstairs and once
+
+816
+00:59:07,607 --> 00:59:10,857
+downstairs means sum
+over its possible values.
+
+817
+00:59:10,857 --> 00:59:14,856
+Two such pairs tell us to sum
+over every row and column.
+
+818
+00:59:15,677 --> 00:59:18,307
+In a freely falling frame at one event,
+
+819
+00:59:18,307 --> 00:59:23,077
+the time coefficient is negative one
+when time is expressed as length.
+
+820
+00:59:23,077 --> 00:59:26,302
+The three spatial
+coefficients are positive one.
+
+821
+00:59:27,917 --> 00:59:31,417
+Measure position in centimeters
+instead of meters.
+
+822
+00:59:31,417 --> 00:59:36,237
+A displacement component becomes
+a hundred times larger numerically.
+
+823
+00:59:36,237 --> 00:59:38,837
+A vector carries its components between
+
+824
+00:59:38,837 --> 00:59:42,242
+coordinate systems using
+this transformation rule.
+
+825
+00:59:43,010 --> 00:59:46,050
+Temperature change per centimeter becomes
+
+826
+00:59:46,050 --> 00:59:48,690
+a hundred times smaller
+than change per meter.
+
+827
+00:59:48,690 --> 00:59:52,720
+Quantities transforming like
+this gradient are called covectors.
+
+828
+00:59:52,720 --> 00:59:55,196
+Their components have lower indices.
+
+829
+00:59:56,010 --> 00:59:59,390
+Multiply the gradient
+by the displacement and sum.
+
+830
+00:59:59,390 --> 01:00:03,770
+The scale factors cancel.
+This pairing is a contraction. A tensor
+
+831
+01:00:03,770 --> 01:00:08,660
+follows the appropriate transformation
+rule for each of its indices.
+
+832
+01:00:10,250 --> 01:00:14,040
+Hold an arrow pointing east
+while walking around a pole.
+
+833
+01:00:14,040 --> 01:00:17,230
+The local radial direction
+turns as you walk.
+
+834
+01:00:17,230 --> 01:00:21,257
+The arrow’s radial and angular
+components therefore change.
+
+835
+01:00:22,093 --> 01:00:27,033
+A covariant derivative adds a correction
+for the moving coordinate basis.
+
+836
+01:00:27,033 --> 01:00:30,413
+Each Christoffel symbol
+describes how one basis
+
+837
+01:00:30,413 --> 01:00:33,258
+direction changes as
+you step along another.
+
+838
+01:00:34,093 --> 01:00:38,673
+The angular basis arrow has length
+r and points along the circle.
+
+839
+01:00:38,673 --> 01:00:43,403
+Differentiating it with respect
+to angle points inward with length r.
+
+840
+01:00:43,403 --> 01:00:45,453
+This explains the minus sign.
+
+841
+01:00:47,083 --> 01:00:51,803
+A geodesic carries its own tangent
+along without covariant change.
+
+842
+01:00:51,803 --> 01:00:55,713
+In spacetime, freely falling
+massive particles follow
+
+843
+01:00:55,713 --> 01:00:59,706
+timelike geodesics when
+other forces are negligible.
+
+844
+01:01:00,510 --> 01:01:06,620
+Each dot means a derivative along the path,
+using proper time for a massive traveler.
+
+845
+01:01:06,620 --> 01:01:11,219
+The apparent coordinate acceleration
+cancels the change of basis.
+
+846
+01:01:12,010 --> 01:01:14,270
+At its closest approach to a pole,
+
+847
+01:01:14,270 --> 01:01:18,160
+a straight moving train begins
+increasing its distance again.
+
+848
+01:01:18,160 --> 01:01:22,797
+The polar radius accelerates even
+though the track is perfectly straight.
+
+849
+01:01:24,417 --> 01:01:29,007
+On a sphere, carry a tangent arrow
+north from the equator to the pole.
+
+850
+01:01:29,007 --> 01:01:33,530
+Keep it parallel along the path.
+Then turn your route ninety degrees.
+
+851
+01:01:34,343 --> 01:01:37,693
+Walk back to the equator
+along another meridian.
+
+852
+01:01:37,693 --> 01:01:42,123
+Close the triangle along the equator.
+Keep the arrow parallel
+
+853
+01:01:42,123 --> 01:01:45,916
+even when your walking direction
+changes abruptly at corners.
+
+854
+01:01:46,677 --> 01:01:50,267
+Compare the returned arrow
+with its original direction.
+
+855
+01:01:50,267 --> 01:01:55,007
+It has rotated by ninety degrees.
+Parallel transport around this loop
+
+856
+01:01:55,007 --> 01:01:59,495
+reveals intrinsic curvature without
+looking at the planet from outside.
+
+857
+01:02:01,083 --> 01:02:05,583
+Shrink a loop on a smooth surface.
+With a consistent orientation,
+
+858
+01:02:05,583 --> 01:02:11,403
+the rotation angle divided by enclosed area
+approaches the local Gaussian curvature.
+
+859
+01:02:12,177 --> 01:02:15,077
+Our triangle covers
+one eighth of a sphere.
+
+860
+01:02:15,077 --> 01:02:18,157
+Divide the measured rotation by that area.
+
+861
+01:02:18,157 --> 01:02:23,008
+Constant curvature makes the ratio
+exact even for this large triangle.
+
+862
+01:02:23,843 --> 01:02:27,113
+Spacetime has several
+possible loop planes.
+
+863
+01:02:27,113 --> 01:02:29,833
+The Riemann tensor records the response.
+
+864
+01:02:29,833 --> 01:02:32,483
+Two indices select the loop directions,
+
+865
+01:02:32,483 --> 01:02:37,090
+one chooses the input arrow component,
+and one labels the output.
+
+866
+01:02:43,417 --> 01:02:46,507
+Release a small ball
+of freely falling beads,
+
+867
+01:02:46,507 --> 01:02:49,547
+initially at rest relative to one another.
+
+868
+01:02:49,547 --> 01:02:52,567
+Track the separation
+between neighboring beads.
+
+869
+01:02:52,567 --> 01:02:55,342
+Tidal effects can change their distances.
+
+870
+01:02:56,177 --> 01:03:01,017
+Pair the output index of Riemann
+curvature with one loop index and sum.
+
+871
+01:03:01,017 --> 01:03:03,977
+This contraction produces
+the Ricci tensor,
+
+872
+01:03:03,977 --> 01:03:07,322
+which helps describe how
+the cloud’s volume changes.
+
+873
+01:03:08,093 --> 01:03:12,483
+A cloud can stretch in one direction
+while squeezing in two others.
+
+874
+01:03:12,483 --> 01:03:16,063
+Those initial tidal changes
+can cancel in volume.
+
+875
+01:03:16,063 --> 01:03:20,382
+Even zero Ricci curvature leaves
+room for tidal distortion.
+
+876
+01:03:22,000 --> 01:03:25,640
+Write both indices upstairs
+for the inverse metric.
+
+877
+01:03:25,640 --> 01:03:29,580
+Multiplying it by the metric
+gives the identity matrix,
+
+878
+01:03:29,580 --> 01:03:32,964
+with ones on the diagonal
+and zeros elsewhere.
+
+879
+01:03:33,760 --> 01:03:38,780
+Multiply the Ricci tensor by the inverse
+metric and sum both index pairs.
+
+880
+01:03:38,780 --> 01:03:41,150
+This gives the scalar curvature,
+
+881
+01:03:41,150 --> 01:03:45,289
+one number independent of how
+we label the coordinates.
+
+882
+01:03:46,093 --> 01:03:49,833
+A geometric identity
+relates derivatives of Ricci
+
+883
+01:03:49,833 --> 01:03:53,513
+curvature to derivatives
+of scalar curvature.
+
+884
+01:03:53,513 --> 01:03:56,563
+Subtracting half
+the scalar times the metric
+
+885
+01:03:56,563 --> 01:03:59,875
+gives a tensor with zero
+covariant divergence.
+
+886
+01:04:01,500 --> 01:04:04,890
+Choose an instantaneously
+coasting laboratory.
+
+887
+01:04:04,890 --> 01:04:10,110
+The time entry of the stress energy
+tensor measures energy per volume,
+
+888
+01:04:10,110 --> 01:04:13,482
+including the energy
+associated with rest mass.
+
+889
+01:04:14,260 --> 01:04:17,460
+Particles striking
+a wall deliver momentum.
+
+890
+01:04:17,460 --> 01:04:21,220
+Momentum transferred per
+time per area is pressure.
+
+891
+01:04:21,220 --> 01:04:26,209
+Spatial entries of the same tensor
+describe pressure and sideways stress.
+
+892
+01:04:27,010 --> 01:04:30,990
+Einstein’s equation matches
+geometry to stress energy.
+
+893
+01:04:30,990 --> 01:04:34,950
+The coefficient recovers
+Newton’s weak gravity limit.
+
+894
+01:04:34,950 --> 01:04:40,880
+A constant called lambda can multiply the
+metric while preserving local conservation.
+
+895
+01:04:42,500 --> 01:04:47,270
+Imagine a spacetime region
+containing no matter or radiation.
+
+896
+01:04:47,270 --> 01:04:49,420
+Lambda can still contribute.
+
+897
+01:04:49,420 --> 01:04:54,542
+To see exactly how, contract the vacuum
+equation with the inverse metric.
+
+898
+01:04:55,343 --> 01:05:00,573
+Contracting the metric with its inverse
+counts the spacetime dimensions, called d.
+
+899
+01:05:00,573 --> 01:05:03,723
+The Ricci term contributes
+the scalar curvature.
+
+900
+01:05:03,723 --> 01:05:08,548
+Collecting the remaining terms
+gives one ordinary algebra equation.
+
+901
+01:05:09,343 --> 01:05:11,243
+Set d equal to four.
+
+902
+01:05:11,243 --> 01:05:17,323
+One minus two gives negative one, so the
+scalar curvature equals four times lambda.
+
+903
+01:05:17,323 --> 01:05:20,417
+Substitute back to recover
+the Ricci tensor.
+
+904
+01:05:22,000 --> 01:05:25,040
+On a hyperbolic plane, circles have more
+
+905
+01:05:25,040 --> 01:05:28,670
+circumference than flat circles
+with the same proper radius.
+
+906
+01:05:28,670 --> 01:05:33,112
+The length L sets the distance where
+the difference becomes substantial.
+
+907
+01:05:33,927 --> 01:05:38,847
+Anti de Sitter spacetime has constant
+negative sectional curvature.
+
+908
+01:05:38,847 --> 01:05:42,817
+Each direction pairs with the other
+d minus one directions,
+
+909
+01:05:42,817 --> 01:05:45,294
+giving this factor in the Ricci tensor.
+
+910
+01:05:46,093 --> 01:05:48,623
+Substitute into the vacuum equation.
+
+911
+01:05:48,623 --> 01:05:51,793
+Pause and predict lambda
+in four dimensions.
+
+912
+01:05:51,793 --> 01:05:54,783
+Three times two divided
+by two gives three,
+
+913
+01:05:54,783 --> 01:05:57,762
+with a minus sign
+and inverse length squared.
+
+914
+01:06:02,000 --> 01:06:04,270
+Outside a static spherical body,
+
+915
+01:06:04,270 --> 01:06:08,700
+label each spherical shell
+by the radius inferred from its area.
+
+916
+01:06:08,700 --> 01:06:13,279
+Distances measured radially can
+differ from changes in this label.
+
+917
+01:06:14,093 --> 01:06:17,593
+Set lambda to zero and call
+the central mass M.
+
+918
+01:06:17,593 --> 01:06:21,313
+Twice Newton’s constant
+times mass divided by light
+
+919
+01:06:21,313 --> 01:06:25,164
+speed squared defines a length,
+the Schwarzschild radius.
+
+920
+01:06:25,927 --> 01:06:30,237
+For radial motion, the time
+coefficient contains a factor f
+
+921
+01:06:30,237 --> 01:06:34,517
+equal to one minus the Schwarzschild
+radius divided by r.
+
+922
+01:06:34,517 --> 01:06:38,041
+The radial coefficient
+contains its reciprocal.
+
+923
+01:06:39,667 --> 01:06:42,927
+A clock held still has
+zero spatial displacement.
+
+924
+01:06:42,927 --> 01:06:46,137
+Set that displacement
+to zero in the metric.
+
+925
+01:06:46,137 --> 01:06:51,383
+Its proper time advances by the square
+root of f times coordinate time.
+
+926
+01:06:52,177 --> 01:06:55,517
+Hold the clock at four thirds
+of the Schwarzschild radius.
+
+927
+01:06:55,517 --> 01:06:58,297
+Pause and predict how
+many seconds it records
+
+928
+01:06:58,297 --> 01:07:01,596
+while ten seconds pass
+on a clock far away.
+
+929
+01:07:05,010 --> 01:07:07,560
+The local clock records five seconds.
+
+930
+01:07:07,560 --> 01:07:10,660
+If it emits one pulse each local second,
+
+931
+01:07:10,660 --> 01:07:14,990
+a very distant observer receives
+five pulses in ten seconds.
+
+932
+01:07:14,990 --> 01:07:18,514
+This frequency reduction
+is gravitational redshift.
+
+933
+01:07:20,083 --> 01:07:24,463
+Set the radial interval to zero.
+In Schwarzschild coordinates,
+
+934
+01:07:24,463 --> 01:07:28,983
+light’s radial coordinate speed
+approaches zero near the horizon.
+
+935
+01:07:28,983 --> 01:07:33,204
+Local freely falling observers
+still measure light speed c.
+
+936
+01:07:34,010 --> 01:07:39,860
+Define an advanced time coordinate
+that stays fixed along incoming light rays.
+
+937
+01:07:39,860 --> 01:07:44,130
+Substituting its differential into
+the metric cancels the divergent
+
+938
+01:07:44,130 --> 01:07:48,533
+radial coefficient.
+A freely falling traveler can cross.
+
+939
+01:07:49,343 --> 01:07:53,313
+For outgoing light, radius
+increases outside the horizon
+
+940
+01:07:53,313 --> 01:07:57,173
+and stays constant on it.
+Inside a Schwarzschild black hole,
+
+941
+01:07:57,173 --> 01:08:02,184
+even future directed outgoing
+light moves toward smaller radius.
+
+942
+01:08:03,750 --> 01:08:07,670
+Just outside the horizon,
+approximate f by the excess
+
+943
+01:08:07,670 --> 01:08:10,670
+radius divided
+by the Schwarzschild radius.
+
+944
+01:08:10,670 --> 01:08:16,197
+Integrate the radial ruler on a constant
+time slice to get proper distance rho.
+
+945
+01:08:17,010 --> 01:08:21,780
+Solve this expression for the excess
+radius and substitute into f.
+
+946
+01:08:21,780 --> 01:08:26,420
+The time coefficient now vanishes
+quadratically with proper distance.
+
+947
+01:08:26,420 --> 01:08:30,078
+The radial part becomes
+ordinary distance squared.
+
+948
+01:08:30,843 --> 01:08:34,743
+Measure time using
+the dimensionless variable eta,
+
+949
+01:08:34,743 --> 01:08:39,353
+equal to c times time divided
+by twice the Schwarzschild radius.
+
+950
+01:08:39,353 --> 01:08:42,723
+This is the accelerated
+frame geometry behind
+
+951
+01:08:42,723 --> 01:08:45,610
+the black hole temperature calculation.
+
+952
+01:08:51,917 --> 01:08:55,197
+Hang two identical masses
+on identical springs.
+
+953
+01:08:55,197 --> 01:08:57,817
+Join the masses with a third spring.
+
+954
+01:08:57,817 --> 01:09:03,326
+Measure each displacement from equilibrium,
+using the same positive direction.
+
+955
+01:09:04,093 --> 01:09:08,463
+Move both masses together.
+The connector keeps its original length.
+
+956
+01:09:08,463 --> 01:09:13,065
+This pattern oscillates at the frequency
+of either mass on its own spring.
+
+957
+01:09:13,843 --> 01:09:15,753
+Now pull the masses apart.
+
+958
+01:09:15,753 --> 01:09:20,663
+The connector stretches, giving extra
+restoring force and a higher frequency.
+
+959
+01:09:20,663 --> 01:09:23,661
+Any motion can be built
+from these two patterns.
+
+960
+01:09:25,250 --> 01:09:30,170
+Line up many masses with spacing a.
+The integer j labels a site.
+
+961
+01:09:30,170 --> 01:09:34,116
+A displacement at one site pulls
+its neighbors through the connectors.
+
+962
+01:09:34,927 --> 01:09:38,347
+Imagine a smooth wave
+on closely spaced sites.
+
+963
+01:09:38,347 --> 01:09:42,227
+The difference between
+neighboring displacements divided
+
+964
+01:09:42,227 --> 01:09:46,652
+by their separation approaches the slope
+of a continuous field called phi.
+
+965
+01:09:47,427 --> 01:09:50,747
+A field assigns a value
+to each place and time.
+
+966
+01:09:50,747 --> 01:09:55,017
+A real scalar field assigns
+one ordinary real number.
+
+967
+01:09:55,017 --> 01:09:58,185
+Changing that number
+locally can send out waves.
+
+968
+01:09:59,750 --> 01:10:03,200
+For our relativistic field
+choose units in which light
+
+969
+01:10:03,200 --> 01:10:06,630
+speed and the reduced Planck
+constant both equal one.
+
+970
+01:10:06,630 --> 01:10:10,568
+Then mass, energy and angular
+frequency share units.
+
+971
+01:10:11,343 --> 01:10:13,923
+The field accelerates where it bends.
+
+972
+01:10:13,923 --> 01:10:18,553
+A second term pulls it toward
+zero even when perfectly uniform.
+
+973
+01:10:18,553 --> 01:10:21,573
+The parameter m sets
+the strength of this pull.
+
+974
+01:10:22,343 --> 01:10:27,193
+A cosine wave has angular
+frequency omega and wave number k.
+
+975
+01:10:27,193 --> 01:10:30,853
+Two time derivatives supply
+negative omega squared.
+
+976
+01:10:30,853 --> 01:10:36,216
+Two space derivatives supply negative
+k squared. This fixes their relation.
+
+977
+01:10:37,833 --> 01:10:41,273
+At zero wave number the field
+can still oscillate.
+
+978
+01:10:41,273 --> 01:10:45,783
+Its lowest positive frequency
+equals m for a massive field.
+
+979
+01:10:45,783 --> 01:10:49,019
+Later this will become
+a particle's rest energy.
+
+980
+01:10:49,843 --> 01:10:54,743
+Pause and predict the frequency for mass
+parameter three and wave number four.
+
+981
+01:10:54,743 --> 01:10:59,521
+Remember to square each number first.
+Which familiar triangle appears?
+
+982
+01:11:02,927 --> 01:11:05,917
+The squares add to twenty
+five, giving five.
+
+983
+01:11:05,917 --> 01:11:09,947
+Compare that triangle
+with the relativistic energy relation.
+
+984
+01:11:09,947 --> 01:11:15,035
+Quantum mechanics will identify momentum
+with wave number in these units.
+
+985
+01:11:16,667 --> 01:11:21,687
+In a finite box, expand the free
+field into independent standing waves.
+
+986
+01:11:21,687 --> 01:11:26,257
+Each normalized amplitude Q
+has a conjugate momentum P,
+
+987
+01:11:26,257 --> 01:11:28,494
+just like a spring of unit mass.
+
+988
+01:11:29,260 --> 01:11:32,470
+Promote amplitude
+and momentum to operators.
+
+989
+01:11:32,470 --> 01:11:37,060
+Canonical quantization means
+imposing their commutation rule.
+
+990
+01:11:37,060 --> 01:11:40,040
+Changing the order
+of the two operations gives
+
+991
+01:11:40,040 --> 01:11:43,125
+a difference equal to the imaginary unit.
+
+992
+01:11:43,927 --> 01:11:48,097
+Combine the amplitude and momentum
+with this precise weighting.
+
+993
+01:11:48,097 --> 01:11:50,667
+Call the result the lowering operator.
+
+994
+01:11:50,667 --> 01:11:56,063
+Its adjoint, marked with a dagger,
+changes the sign before the imaginary unit.
+
+995
+01:11:57,667 --> 01:12:00,707
+Multiply the two
+combinations in both orders.
+
+996
+01:12:00,707 --> 01:12:03,577
+Their square terms
+cancel in the difference.
+
+997
+01:12:03,577 --> 01:12:07,669
+The remaining terms use
+the commutation rule and give one.
+
+998
+01:12:08,427 --> 01:12:13,827
+Multiplying in one order leaves
+the oscillator energy divided by frequency,
+
+999
+01:12:13,827 --> 01:12:17,987
+minus one half.
+Rearranging gives this equation.
+
+1000
+01:12:17,987 --> 01:12:22,260
+The dagger times lowering
+combination counts excitations.
+
+1001
+01:12:23,093 --> 01:12:26,693
+The lowering operator
+annihilates the lowest state.
+
+1002
+01:12:26,693 --> 01:12:31,443
+Applying its adjoint repeatedly
+adds one excitation each time.
+
+1003
+01:12:31,443 --> 01:12:37,423
+Every step costs omega, even though the
+ground energy already equals half omega.
+
+1004
+01:12:39,000 --> 01:12:44,010
+In a periodic box we can combine
+standing waves into traveling modes.
+
+1005
+01:12:44,010 --> 01:12:48,040
+Adding one excitation
+with momentum k costs precisely
+
+1006
+01:12:48,040 --> 01:12:51,542
+the relativistic energy
+for a particle of mass m.
+
+1007
+01:12:52,343 --> 01:12:55,943
+A free scalar particle
+is one quantum of its field.
+
+1008
+01:12:55,943 --> 01:13:01,664
+Add the energies of all occupied modes
+to find the excess over the vacuum energy.
+
+1009
+01:13:02,427 --> 01:13:07,887
+Put one quantum in each of two modes
+with opposite momenta four and minus four.
+
+1010
+01:13:07,887 --> 01:13:13,047
+With mass three their momenta cancel,
+yet their total excess energy is ten.
+
+1011
+01:13:14,667 --> 01:13:18,017
+The vacuum contains no
+particles of this free field.
+
+1012
+01:13:18,017 --> 01:13:21,457
+But the amplitude of a mode
+is a quantum observable,
+
+1013
+01:13:21,457 --> 01:13:23,964
+and its measurement can still fluctuate.
+
+1014
+01:13:24,760 --> 01:13:28,320
+Add the raising and lowering
+operators to recover Q.
+
+1015
+01:13:28,320 --> 01:13:33,810
+In its square, only raising followed
+by lowering survives between vacuum states.
+
+1016
+01:13:33,810 --> 01:13:36,832
+This leaves one over twice the frequency.
+
+1017
+01:13:37,593 --> 01:13:42,303
+Two detectors at separated positions
+sample many of the same modes.
+
+1018
+01:13:42,303 --> 01:13:46,073
+Their vacuum fluctuations
+can therefore be correlated.
+
+1019
+01:13:46,073 --> 01:13:49,933
+How could we calculate such
+correlations systematically?
+
+1020
+01:13:56,250 --> 01:13:59,850
+Send a particle from a starting
+position to a detector.
+
+1021
+01:13:59,850 --> 01:14:03,900
+Slice the journey in two.
+For each possible intermediate
+
+1022
+01:14:03,900 --> 01:14:08,196
+position multiply the two quantum
+amplitudes, then integrate.
+
+1023
+01:14:09,010 --> 01:14:11,950
+Split the duration T into M short steps.
+
+1024
+01:14:11,950 --> 01:14:16,270
+Integrating over every
+intermediate position now adds
+
+1025
+01:14:16,270 --> 01:14:21,396
+contributions from many possible
+histories with the same fixed endpoints.
+
+1026
+01:14:22,177 --> 01:14:25,107
+For ordinary kinetic and potential energy,
+
+1027
+01:14:25,107 --> 01:14:28,967
+each short step contributes
+a phase set by its action.
+
+1028
+01:14:28,967 --> 01:14:32,077
+Multiplying adds actions in the exponent.
+
+1029
+01:14:32,077 --> 01:14:34,576
+We continue using natural units.
+
+1030
+01:14:36,167 --> 01:14:41,297
+A state of definite energy E rotates
+through a phase as time passes.
+
+1031
+01:14:41,297 --> 01:14:47,106
+At real times the magnitude stays one,
+so highly excited states keep contributing.
+
+1032
+01:14:47,927 --> 01:14:52,827
+Substitute negative i times
+a positive variable tau for time.
+
+1033
+01:14:52,827 --> 01:14:56,257
+The two imaginary factors
+give a minus sign.
+
+1034
+01:14:56,257 --> 01:15:01,704
+This continuation, called Wick rotation,
+converts oscillation into damping.
+
+1035
+01:15:02,510 --> 01:15:07,290
+Start with equal amplitudes for two
+states separated by two energy units.
+
+1036
+01:15:07,290 --> 01:15:09,960
+After three imaginary time units,
+
+1037
+01:15:09,960 --> 01:15:13,992
+the higher amplitude is about one
+four hundredth of the lower one.
+
+1038
+01:15:15,583 --> 01:15:20,973
+The usual real time action subtracts
+potential energy from kinetic energy.
+
+1039
+01:15:20,973 --> 01:15:24,473
+After rotation the Euclidean
+action adds them.
+
+1040
+01:15:24,473 --> 01:15:28,056
+Here the dot takes a derivative
+with respect to tau.
+
+1041
+01:15:28,843 --> 01:15:33,963
+A field history specifies a value
+at every point of Euclidean spacetime.
+
+1042
+01:15:33,963 --> 01:15:36,183
+For a real stable scalar theory,
+
+1043
+01:15:36,183 --> 01:15:40,105
+this weight favors histories
+with smaller Euclidean action.
+
+1044
+01:15:40,927 --> 01:15:47,037
+Join the final configuration to the initial
+one and sum over starting configurations.
+
+1045
+01:15:47,037 --> 01:15:51,327
+This trace gives the thermal
+partition function when imaginary
+
+1046
+01:15:51,327 --> 01:15:55,915
+duration beta equals inverse
+temperature in natural units.
+
+1047
+01:15:57,500 --> 01:16:00,910
+Start with a number X
+that fluctuates around zero.
+
+1048
+01:16:00,910 --> 01:16:03,550
+Introduce a dial J called a source.
+
+1049
+01:16:03,550 --> 01:16:08,179
+Positive settings give larger
+positive values of X more weight.
+
+1050
+01:16:09,010 --> 01:16:13,310
+Differentiating the exponential
+pulls down one factor of X.
+
+1051
+01:16:13,310 --> 01:16:15,990
+Set the dial back to zero and what remains
+
+1052
+01:16:15,990 --> 01:16:19,737
+is the original average,
+here equal to zero.
+
+1053
+01:16:20,510 --> 01:16:25,830
+Turn the same mathematical crank twice
+and you recover the average of X squared.
+
+1054
+01:16:25,830 --> 01:16:30,692
+One function of the source contains
+a whole sequence of measurable moments.
+
+1055
+01:16:32,250 --> 01:16:36,470
+For a centered Gaussian, sigma
+measures the standard deviation.
+
+1056
+01:16:36,470 --> 01:16:41,707
+Combine the exponent from this bell
+curve with the source term J times X.
+
+1057
+01:16:42,510 --> 01:16:46,890
+Completing the square shifts
+the center by sigma squared times J.
+
+1058
+01:16:46,890 --> 01:16:49,500
+The shifted bell has the same integral.
+
+1059
+01:16:49,500 --> 01:16:54,030
+The leftover constant gives
+this normalized generating function.
+
+1060
+01:16:54,843 --> 01:16:56,743
+In the exponential series,
+
+1061
+01:16:56,743 --> 01:17:00,943
+the fourth power of J carries sigma
+to the fourth divided by eight.
+
+1062
+01:17:00,943 --> 01:17:04,183
+Four derivatives multiply by twenty four.
+
+1063
+01:17:04,183 --> 01:17:06,615
+For sigma two, what do you get?
+
+1064
+01:17:08,250 --> 01:17:11,010
+Three times sixteen gives forty eight.
+
+1065
+01:17:11,010 --> 01:17:14,490
+Notice this exceeds the square
+of the second moment.
+
+1066
+01:17:14,490 --> 01:17:17,863
+Fluctuations in the size
+of the measurement matter too.
+
+1067
+01:17:18,677 --> 01:17:22,367
+Let X and Y be two measurements,
+each with a source.
+
+1068
+01:17:22,367 --> 01:17:26,617
+If they are independent,
+the expectation factors into a product,
+
+1069
+01:17:26,617 --> 01:17:28,869
+and its logarithm becomes a sum.
+
+1070
+01:17:29,677 --> 01:17:33,657
+Take one derivative with respect
+to each source at zero.
+
+1071
+01:17:33,657 --> 01:17:37,677
+The derivative of the logarithm
+subtracts the product of means.
+
+1072
+01:17:37,677 --> 01:17:40,888
+This covariance is the connected
+two-point function.
+
+1073
+01:17:42,500 --> 01:17:46,380
+Imagine a separate dial
+in every cell of a fine grid.
+
+1074
+01:17:46,380 --> 01:17:49,870
+Shrinking the cells turns
+the dials into a source function.
+
+1075
+01:17:49,870 --> 01:17:52,385
+Here d counts spacetime dimensions.
+
+1076
+01:17:53,177 --> 01:17:58,177
+Differentiate with respect to a local
+dial and divide by its cell volume.
+
+1077
+01:17:58,177 --> 01:18:03,768
+In the continuum this functional derivative
+measures the average field at that point.
+
+1078
+01:18:04,593 --> 01:18:06,893
+Change the source at a second point.
+
+1079
+01:18:06,893 --> 01:18:10,813
+The first average responds
+through the connected correlation.
+
+1080
+01:18:10,813 --> 01:18:15,647
+Even a complicated field theory can
+be studied through these responses.
+
+1081
+01:18:17,250 --> 01:18:20,570
+Return to a Gaussian
+variable of variance one.
+
+1082
+01:18:20,570 --> 01:18:25,720
+Add a small positive quartic term
+to its action, weighted by a coupling g.
+
+1083
+01:18:25,720 --> 01:18:28,467
+Extreme fluctuations now cost extra.
+
+1084
+01:18:29,260 --> 01:18:32,740
+Expand the additional
+exponential to first order.
+
+1085
+01:18:32,740 --> 01:18:37,010
+The average of the correction uses
+the fourth moment we just found.
+
+1086
+01:18:37,010 --> 01:18:40,007
+This is the beginning
+of perturbation theory.
+
+1087
+01:18:40,843 --> 01:18:46,463
+With fourth moment three, the ratio falls
+by approximately g divided by eight.
+
+1088
+01:18:46,463 --> 01:18:49,793
+In field theory, pairing
+the Gaussian factors produces
+
+1089
+01:18:49,793 --> 01:18:52,937
+diagrams that organize these corrections.
+
+1090
+01:18:59,250 --> 01:19:03,260
+Imagine drawing an arrow on
+a small dial at every point.
+
+1091
+01:19:03,260 --> 01:19:06,990
+Its length and angle specify
+a complex scalar field.
+
+1092
+01:19:06,990 --> 01:19:09,616
+The arrow lives in an internal plane.
+
+1093
+01:19:10,427 --> 01:19:13,157
+Add the same angle alpha everywhere.
+
+1094
+01:19:13,157 --> 01:19:17,637
+Each arrow keeps its length and every
+pair keeps its relative angle.
+
+1095
+01:19:17,637 --> 01:19:20,755
+Such a uniform transformation
+is called global.
+
+1096
+01:19:21,510 --> 01:19:25,090
+An action built from squared
+field magnitudes and squared
+
+1097
+01:19:25,090 --> 01:19:28,970
+magnitudes of derivatives
+survives this rotation.
+
+1098
+01:19:28,970 --> 01:19:32,623
+We call the continuous group
+of phase rotations U(1).
+
+1099
+01:19:34,250 --> 01:19:37,300
+To discover what the global
+symmetry conserves,
+
+1100
+01:19:37,300 --> 01:19:41,040
+try a tiny rotation
+that varies across spacetime.
+
+1101
+01:19:41,040 --> 01:19:44,975
+The change of the action can
+involve gradients of this angle.
+
+1102
+01:19:45,760 --> 01:19:50,620
+Name the coefficient of each gradient
+the corresponding component of a current.
+
+1103
+01:19:50,620 --> 01:19:55,804
+Here the repeated index means sum
+over time and every spatial direction.
+
+1104
+01:19:56,593 --> 01:19:59,643
+On a solution, the first
+order change vanishes
+
+1105
+01:19:59,643 --> 01:20:03,523
+for any small rotation
+confined inside the region.
+
+1106
+01:20:03,523 --> 01:20:07,793
+Integration by parts then gives
+local charge conservation,
+
+1107
+01:20:07,793 --> 01:20:10,099
+an example of Noether's theorem.
+
+1108
+01:20:11,667 --> 01:20:15,767
+Suppose every site may choose
+its own angular reference.
+
+1109
+01:20:15,767 --> 01:20:20,417
+Ordinary differentiation now picks
+up an extra term from changing
+
+1110
+01:20:20,417 --> 01:20:24,304
+the reference itself.
+The prime means spatial derivative.
+
+1111
+01:20:25,093 --> 01:20:29,573
+Introduce a gauge field A that tells
+neighboring sites how to compare
+
+1112
+01:20:29,573 --> 01:20:34,523
+directions. Subtract i times its spatial
+component when differentiating.
+
+1113
+01:20:34,523 --> 01:20:37,442
+This defines a covariant derivative.
+
+1114
+01:20:38,260 --> 01:20:41,130
+Change A by adding
+the gradient of the angle.
+
+1115
+01:20:41,130 --> 01:20:43,690
+The unwanted term cancels exactly.
+
+1116
+01:20:43,690 --> 01:20:47,390
+The corrected derivative
+rotates just like the field,
+
+1117
+01:20:47,390 --> 01:20:49,988
+so its magnitude stays unchanged.
+
+1118
+01:20:51,583 --> 01:20:56,743
+Move an arrow while keeping its covariant
+derivative zero along the route.
+
+1119
+01:20:56,743 --> 01:21:01,222
+The angle it gains equals the accumulated
+gauge field along that path.
+
+1120
+01:21:02,010 --> 01:21:07,300
+Traverse four edges. Changes of reference
+cancel between one edge and the next.
+
+1121
+01:21:07,300 --> 01:21:10,940
+Returning to the starting point
+leaves a measurable angle,
+
+1122
+01:21:10,940 --> 01:21:13,025
+defined modulo a full turn.
+
+1123
+01:21:13,843 --> 01:21:16,823
+Compare opposite edges
+of a tiny rectangle.
+
+1124
+01:21:16,823 --> 01:21:21,003
+Their differences measure two derivatives.
+The difference of those
+
+1125
+01:21:21,003 --> 01:21:25,563
+derivatives gives the phase per
+unit area, called gauge curvature.
+
+1126
+01:21:27,167 --> 01:21:32,717
+Replace one complex number by a column
+of N complex components called colors.
+
+1127
+01:21:32,717 --> 01:21:37,487
+A unitary matrix mixes them while
+preserving total squared length.
+
+1128
+01:21:37,487 --> 01:21:40,070
+Dagger means conjugate transpose.
+
+1129
+01:21:40,843 --> 01:21:44,943
+Restrict to unitary matrices
+whose determinant is one.
+
+1130
+01:21:44,943 --> 01:21:48,163
+The resulting group
+is called special unitary.
+
+1131
+01:21:48,163 --> 01:21:53,916
+Independent choices at neighboring points
+require a matrix valued comparison rule.
+
+1132
+01:21:54,677 --> 01:21:59,617
+For two colors, let one operation
+swap components and multiply by i.
+
+1133
+01:21:59,617 --> 01:22:04,237
+Let another multiply them by i
+and negative i respectively.
+
+1134
+01:22:04,237 --> 01:22:06,582
+Try them in opposite orders.
+
+1135
+01:22:08,167 --> 01:22:11,997
+Start with one in the first
+component and zero in the second.
+
+1136
+01:22:11,997 --> 01:22:14,707
+Apply the diagonal operation first.
+
+1137
+01:22:14,707 --> 01:22:18,752
+Two factors of i give minus
+one in the second component.
+
+1138
+01:22:19,510 --> 01:22:22,670
+Reversing the operations
+gives plus one there.
+
+1139
+01:22:22,670 --> 01:22:27,010
+The matrices do not commute.
+Comparing a route with another
+
+1140
+01:22:27,010 --> 01:22:30,486
+route can reveal the relative
+sign through interference.
+
+1141
+01:22:31,260 --> 01:22:36,940
+Multiply the transport matrices along
+successive edges, first edge on the right.
+
+1142
+01:22:36,940 --> 01:22:40,420
+Changing the starting basis
+conjugates this product.
+
+1143
+01:22:40,420 --> 01:22:44,671
+Its trace, the sum of diagonal
+entries, stays unchanged.
+
+1144
+01:22:46,250 --> 01:22:50,690
+For a tiny unitary rotation,
+its generator is Hermitian,
+
+1145
+01:22:50,690 --> 01:22:53,450
+equal to its conjugate transpose.
+
+1146
+01:22:53,450 --> 01:22:59,320
+There are N real diagonal entries and one
+complex number per off diagonal pair.
+
+1147
+01:23:00,093 --> 01:23:04,243
+Determinant one requires
+the generator to have zero trace,
+
+1148
+01:23:04,243 --> 01:23:06,413
+removing one real direction.
+
+1149
+01:23:06,413 --> 01:23:10,623
+Every remaining direction has
+its own gauge field component.
+
+1150
+01:23:10,623 --> 01:23:12,760
+Predict the count for three colors.
+
+1151
+01:23:16,177 --> 01:23:19,377
+Three colors give eight
+generator directions.
+
+1152
+01:23:19,377 --> 01:23:24,427
+In the strong interaction their gauge
+particles are gluons. Matrix multiplication
+
+1153
+01:23:24,427 --> 01:23:28,616
+allows the gauge fields themselves
+to interact with each other.
+
+1154
+01:23:30,250 --> 01:23:35,030
+Spin describes how quantum states
+transform under spatial rotations.
+
+1155
+01:23:35,030 --> 01:23:39,700
+In ordinary three-dimensional
+space, consistent relativistic
+
+1156
+01:23:39,700 --> 01:23:44,599
+quantum fields tie integer or half
+integer spin to exchange behavior.
+
+1157
+01:23:45,427 --> 01:23:48,017
+Integer spin particles are bosons.
+
+1158
+01:23:48,017 --> 01:23:51,447
+Exchanging two preserves
+the state amplitude.
+
+1159
+01:23:51,447 --> 01:23:54,397
+Half integer spin particles are fermions.
+
+1160
+01:23:54,397 --> 01:23:59,347
+Exchanging two reverses its sign.
+Here each label includes spin.
+
+1161
+01:24:00,177 --> 01:24:03,897
+Two identical fermions
+in the very same one particle
+
+1162
+01:24:03,897 --> 01:24:07,907
+state would require an amplitude
+equal to its own negative.
+
+1163
+01:24:07,907 --> 01:24:12,489
+Only zero works. Bosons can
+populate that state repeatedly.
+
+1164
+01:24:18,833 --> 01:24:22,853
+A long wave cannot distinguish
+two nearby bumps very well.
+
+1165
+01:24:22,853 --> 01:24:26,683
+To resolve smaller structures
+we need shorter wavelengths,
+
+1166
+01:24:26,683 --> 01:24:29,264
+which require larger wave numbers.
+
+1167
+01:24:30,093 --> 01:24:35,663
+For a massless probe in natural units,
+energy equals the magnitude of momentum.
+
+1168
+01:24:35,663 --> 01:24:42,134
+To examine a separation r, choose a typical
+energy scale mu roughly inverse to r.
+
+1169
+01:24:42,927 --> 01:24:48,067
+High energy and short distance form
+the ultraviolet, abbreviated UV.
+
+1170
+01:24:48,067 --> 01:24:53,097
+Low energy and long distance form
+the infrared, abbreviated IR.
+
+1171
+01:24:53,097 --> 01:24:55,011
+The names come from light.
+
+1172
+01:24:56,583 --> 01:25:00,273
+Model a slow pattern by x
+and a fine ripple by y.
+
+1173
+01:25:00,273 --> 01:25:04,043
+Let their joint Gaussian
+action include a cross term.
+
+1174
+01:25:04,043 --> 01:25:06,986
+Assume the quadratic form is positive.
+
+1175
+01:25:07,760 --> 01:25:12,420
+Keep the slow pattern fixed
+and integrate over every possible ripple.
+
+1176
+01:25:12,420 --> 01:25:15,950
+This defines an effective
+action that gives exactly
+
+1177
+01:25:15,950 --> 01:25:18,830
+the same probabilities
+for the slow variable.
+
+1178
+01:25:19,593 --> 01:25:22,853
+Shift y by b times x divided by c.
+
+1179
+01:25:22,853 --> 01:25:26,163
+The remaining coefficient
+of x squared changes.
+
+1180
+01:25:26,163 --> 01:25:31,587
+For coefficients five, two and four
+respectively, predict the new coefficient.
+
+1181
+01:25:35,833 --> 01:25:37,343
+The answer is four.
+
+1182
+01:25:37,343 --> 01:25:41,953
+The ripple could adjust to the broad
+pattern, making that pattern less costly.
+
+1183
+01:25:41,953 --> 01:25:45,723
+Simply setting the ripple to zero
+would have missed this effect.
+
+1184
+01:25:46,510 --> 01:25:51,130
+In a field theory, integrate over
+waves in a high momentum band.
+
+1185
+01:25:51,130 --> 01:25:54,270
+Then rescale lengths
+and fields for comparison.
+
+1186
+01:25:54,270 --> 01:25:58,640
+Repeating this procedure defines
+a renormalization group flow.
+
+1187
+01:25:59,427 --> 01:26:03,647
+A beta function measures how
+a dimensionless coupling g changes
+
+1188
+01:26:03,647 --> 01:26:08,567
+with logarithmic energy scale.
+At a fixed point all these rates vanish.
+
+1189
+01:26:08,567 --> 01:26:12,161
+The system looks statistically
+similar across scales.
+
+1190
+01:26:13,750 --> 01:26:18,210
+Consider a local scalar observable
+with scaling dimension delta.
+
+1191
+01:26:18,210 --> 01:26:20,620
+Under a uniform enlargement by b,
+
+1192
+01:26:20,620 --> 01:26:25,296
+each insertion supplies one factor
+of b raised to negative delta.
+
+1193
+01:26:26,093 --> 01:26:30,753
+Use the rule to compare any
+separation with a reference distance.
+
+1194
+01:26:30,753 --> 01:26:33,763
+The two-point function
+must follow this power law.
+
+1195
+01:26:33,763 --> 01:26:37,884
+The constant C depends on how
+the observable is normalized.
+
+1196
+01:26:38,677 --> 01:26:42,157
+Pause and infer delta
+if doubling the separation
+
+1197
+01:26:42,157 --> 01:26:45,817
+divides the correlation by sixteen.
+Two to the fourth is sixteen.
+
+1198
+01:26:45,817 --> 01:26:50,571
+Each of the two insertions
+therefore contributes dimension two.
+
+1199
+01:26:54,833 --> 01:26:58,813
+Add a small coupling to a local
+observable of dimension delta.
+
+1200
+01:26:58,813 --> 01:27:02,443
+The integration measure scales
+with d powers of length,
+
+1201
+01:27:02,443 --> 01:27:05,247
+while the observable removes delta powers.
+
+1202
+01:27:06,010 --> 01:27:09,490
+This makes the displayed
+combination dimensionless.
+
+1203
+01:27:09,490 --> 01:27:12,860
+Near the fixed point,
+doubling distance multiplies
+
+1204
+01:27:12,860 --> 01:27:16,331
+the leading strength by two
+raised to d minus delta.
+
+1205
+01:27:17,093 --> 01:27:22,113
+In four dimensions the three changes
+respectively double, stay level, or halve.
+
+1206
+01:27:22,113 --> 01:27:25,543
+We call them relevant,
+marginal and irrelevant.
+
+1207
+01:27:25,543 --> 01:27:29,581
+Higher corrections can decide
+the fate of marginal changes.
+
+1208
+01:27:31,167 --> 01:27:36,527
+A conformal transformation preserves
+angles between infinitesimal directions.
+
+1209
+01:27:36,527 --> 01:27:41,437
+Its local scale factor, called
+omega here, can vary with position.
+
+1210
+01:27:41,437 --> 01:27:44,771
+Imagine drawing tiny
+circles across a sheet.
+
+1211
+01:27:45,593 --> 01:27:51,453
+In Euclidean space, inversion sends
+distance two from the origin to one half.
+
+1212
+01:27:51,453 --> 01:27:54,793
+It multiplies small
+lengths locally by inverse
+
+1213
+01:27:54,793 --> 01:27:57,832
+radius squared and reverses orientation.
+
+1214
+01:27:58,593 --> 01:28:04,783
+In a conformal field theory, or CFT,
+correlations respect conformal symmetry.
+
+1215
+01:28:04,783 --> 01:28:08,933
+A scalar primary transforms
+with exactly this local factor.
+
+1216
+01:28:08,933 --> 01:28:12,338
+Its derivatives can
+acquire additional terms.
+
+1217
+01:28:13,917 --> 01:28:19,047
+Bring two operators close while keeping
+other probes far away at distance R.
+
+1218
+01:28:19,047 --> 01:28:24,436
+Distant measurements can describe the pair
+by a sum of local operators at one point.
+
+1219
+01:28:25,260 --> 01:28:29,180
+The identity operator
+leaves any state unchanged.
+
+1220
+01:28:29,180 --> 01:28:33,170
+Its coefficient reproduces
+the two-point function in the vacuum.
+
+1221
+01:28:33,170 --> 01:28:37,526
+The full replacement is called
+the operator product expansion.
+
+1222
+01:28:38,343 --> 01:28:44,073
+A scalar operator of dimension delta k
+needs this compensating power of distance.
+
+1223
+01:28:44,073 --> 01:28:47,933
+Its coefficient carries
+information about interactions.
+
+1224
+01:28:47,933 --> 01:28:52,280
+Derivatives and operators
+with spin also enter the expansion.
+
+1225
+01:28:53,917 --> 01:28:56,577
+Couple the theory to a background metric.
+
+1226
+01:28:56,577 --> 01:29:01,237
+The response of the logarithm
+of its partition function to a tiny metric
+
+1227
+01:29:01,237 --> 01:29:06,049
+change defines the average stress
+tensor, in our sign convention.
+
+1228
+01:29:06,843 --> 01:29:10,243
+In flat space,
+invariance under translations
+
+1229
+01:29:10,243 --> 01:29:13,343
+gives conservation of energy and momentum.
+
+1230
+01:29:13,343 --> 01:29:18,093
+A local version constrains correlations
+involving the stress tensor.
+
+1231
+01:29:18,093 --> 01:29:22,003
+Such symmetry relations
+are called Ward identities.
+
+1232
+01:29:22,760 --> 01:29:26,730
+A local change of scale tests
+the trace of the stress tensor.
+
+1233
+01:29:26,730 --> 01:29:30,950
+In flat conformal theories
+it vanishes away from insertions.
+
+1234
+01:29:30,950 --> 01:29:34,447
+Curved backgrounds can
+reveal a quantum anomaly.
+
+1235
+01:29:40,750 --> 01:29:45,480
+Picture a little dot on a train window.
+Plot its position against time.
+
+1236
+01:29:45,480 --> 01:29:48,914
+If the train moves steadily,
+that plot is a straight line.
+
+1237
+01:29:49,677 --> 01:29:53,887
+Replace the dot by a flexible thread.
+We now need another label, sigma,
+
+1238
+01:29:53,887 --> 01:29:57,455
+telling us where to look along
+the thread at a given time.
+
+1239
+01:29:58,260 --> 01:30:01,130
+The moving thread traces
+out a two-dimensional
+
+1240
+01:30:01,130 --> 01:30:03,300
+surface called its worldsheet.
+
+1241
+01:30:03,300 --> 01:30:08,745
+Each value of the index mu selects one
+coordinate in the surrounding spacetime.
+
+1242
+01:30:10,333 --> 01:30:12,363
+Stretch a quiet, straight string.
+
+1243
+01:30:12,363 --> 01:30:16,483
+Its energy equals its length
+times a constant called tension.
+
+1244
+01:30:16,483 --> 01:30:21,200
+Doubling its length costs twice
+the energy, measured from zero length.
+
+1245
+01:30:22,010 --> 01:30:24,140
+In units with light speed one,
+
+1246
+01:30:24,140 --> 01:30:28,650
+the relativistic action is minus
+tension times worldsheet area.
+
+1247
+01:30:28,650 --> 01:30:33,695
+A physical motion makes the action
+stationary under small variations.
+
+1248
+01:30:34,510 --> 01:30:37,850
+For a string held still,
+the worldsheet is a rectangle.
+
+1249
+01:30:37,850 --> 01:30:40,810
+Multiply its length by the elapsed time.
+
+1250
+01:30:40,810 --> 01:30:45,546
+The action becomes minus energy
+times time, just as expected.
+
+1251
+01:30:47,167 --> 01:30:52,587
+Pluck an ordinary thread with one end
+fixed to a wall. That endpoint cannot move.
+
+1252
+01:30:52,587 --> 01:30:57,146
+Fixing a field value like
+this is a Dirichlet boundary condition.
+
+1253
+01:30:57,927 --> 01:31:01,457
+Instead let the end slide
+along a frictionless rail.
+
+1254
+01:31:01,457 --> 01:31:06,487
+With no force along the rail, that
+component of the string's slope vanishes.
+
+1255
+01:31:06,487 --> 01:31:08,480
+This is a Neumann condition.
+
+1256
+01:31:09,260 --> 01:31:14,540
+Which shape can vibrate at the rail?
+A cosine has a peak there and zero slope.
+
+1257
+01:31:14,540 --> 01:31:18,596
+A sine has zero displacement,
+as the fixed wall requires.
+
+1258
+01:31:20,167 --> 01:31:23,877
+Imagine a bead sliding across
+a perfectly smooth floor.
+
+1259
+01:31:23,877 --> 01:31:26,727
+It can move in two
+directions along the floor.
+
+1260
+01:31:26,727 --> 01:31:29,704
+Its perpendicular position remains fixed.
+
+1261
+01:31:30,510 --> 01:31:33,770
+String theory allows
+objects called D-branes.
+
+1262
+01:31:33,770 --> 01:31:38,460
+A D3-brane lets string endpoints
+move in three spatial directions.
+
+1263
+01:31:38,460 --> 01:31:41,212
+The brane also persists through time.
+
+1264
+01:31:42,010 --> 01:31:45,890
+Type IIB string theory has
+ten spacetime dimensions.
+
+1265
+01:31:45,890 --> 01:31:50,240
+Subtract time, then the three
+spatial directions along the brane.
+
+1266
+01:31:50,240 --> 01:31:53,391
+That leaves six directions
+perpendicular to it.
+
+1267
+01:31:55,000 --> 01:31:58,980
+Physicists define alpha prime
+by this tension formula.
+
+1268
+01:31:58,980 --> 01:32:02,310
+In natural units it has
+dimensions of length squared.
+
+1269
+01:32:02,310 --> 01:32:05,583
+Its square root
+is the characteristic string length.
+
+1270
+01:32:06,343 --> 01:32:09,703
+Separate two parallel
+branes by a distance b.
+
+1271
+01:32:09,703 --> 01:32:14,083
+The lightest suitable stretched string
+has a rest energy set by tension
+
+1272
+01:32:14,083 --> 01:32:17,819
+times that distance.
+It looks massive along the brane.
+
+1273
+01:32:18,593 --> 01:32:24,283
+Pause and predict what happens if both
+separation and alpha prime shrink by four.
+
+1274
+01:32:24,283 --> 01:32:26,533
+Their ratio stays unchanged.
+
+1275
+01:32:26,533 --> 01:32:30,585
+A shorter string can be
+exactly as expensive to excite.
+
+1276
+01:32:34,833 --> 01:32:36,203
+Stack two branes.
+
+1277
+01:32:36,203 --> 01:32:40,013
+An oriented string remembers
+where it starts and where it ends.
+
+1278
+01:32:40,013 --> 01:32:43,953
+With two choices for each end,
+there are four possible labels.
+
+1279
+01:32:44,760 --> 01:32:49,650
+To join the strings, the first one's finish
+must agree with the second one's start.
+
+1280
+01:32:49,650 --> 01:32:52,220
+With the intermediate brane hidden,
+
+1281
+01:32:52,220 --> 01:32:55,608
+add amplitudes over every
+possible matching label.
+
+1282
+01:32:56,427 --> 01:32:59,047
+That sum is matrix multiplication.
+
+1283
+01:32:59,047 --> 01:33:04,227
+A stack of N coincident branes
+gives square matrices with N rows.
+
+1284
+01:33:04,227 --> 01:33:08,042
+Labels at the ends turn into
+internal degrees of freedom.
+
+1285
+01:33:09,667 --> 01:33:13,427
+Join the two ends of a single
+thread into a loop. A pulse can
+
+1286
+01:33:13,427 --> 01:33:17,639
+travel clockwise or counterclockwise,
+returning to where it began.
+
+1287
+01:33:18,427 --> 01:33:24,357
+In a closed string, one vibration from each
+direction can carry two spacetime labels.
+
+1288
+01:33:24,357 --> 01:33:26,987
+Their product includes a symmetric part
+
+1289
+01:33:26,987 --> 01:33:30,224
+with the right properties
+for a gravitational wave.
+
+1290
+01:33:31,010 --> 01:33:34,870
+Here eta is the flat metric
+and h is a small ripple.
+
+1291
+01:33:34,870 --> 01:33:40,020
+String theory contains a massless quantum
+of that ripple, called a graviton.
+
+1292
+01:33:40,020 --> 01:33:43,123
+This identification uses the full theory.
+
+1293
+01:33:44,750 --> 01:33:49,920
+Probe a stack at energies far below
+the cost of ordinary string vibrations.
+
+1294
+01:33:49,920 --> 01:33:54,567
+Only a particular collection of light
+fields survives on the branes.
+
+1295
+01:33:55,343 --> 01:34:00,383
+The stack also curves spacetime.
+A distant observer assigns a smaller
+
+1296
+01:34:00,383 --> 01:34:04,423
+energy to a vibration deep
+inside the gravitational well.
+
+1297
+01:34:04,423 --> 01:34:08,365
+A locally expensive process
+can look cheap outside.
+
+1298
+01:34:09,177 --> 01:34:15,007
+Keep radial separation divided by alpha
+prime fixed as the string scale shrinks.
+
+1299
+01:34:15,007 --> 01:34:18,427
+Part two asks whether these two
+surviving descriptions
+
+1300
+01:34:18,427 --> 01:34:21,331
+could be the very same quantum system.
+
+1301
+01:34:27,667 --> 01:34:32,517
+Return to our two sensors. First
+subtract the average from each reading.
+
+1302
+01:34:32,517 --> 01:34:35,097
+The little delta marks a fluctuation,
+
+1303
+01:34:35,097 --> 01:34:38,303
+what remains after removing
+that steady background.
+
+1304
+01:34:39,093 --> 01:34:41,843
+Pair readings taken at the same time.
+
+1305
+01:34:41,843 --> 01:34:45,673
+Multiply the two fluctuations
+and average over trials.
+
+1306
+01:34:45,673 --> 01:34:50,274
+Positive products mean the sensors
+fluctuated in the same direction.
+
+1307
+01:34:51,093 --> 01:34:55,393
+For two trials, both sensors record
+plus four and then minus four.
+
+1308
+01:34:55,393 --> 01:35:00,645
+Both means vanish. Both products
+equal sixteen. So does their average.
+
+1309
+01:35:02,250 --> 01:35:06,310
+At double the separation,
+the average product drops to one.
+
+1310
+01:35:06,310 --> 01:35:10,300
+Suppose a scale invariant theory
+describes the measurements
+
+1311
+01:35:10,300 --> 01:35:13,638
+and both sensors probe
+the same scalar operator.
+
+1312
+01:35:14,427 --> 01:35:17,997
+Write a constant divided
+by distance to some power.
+
+1313
+01:35:17,997 --> 01:35:22,767
+Does the choice of units matter?
+Divide the second correlation by the first.
+
+1314
+01:35:22,767 --> 01:35:24,840
+The unknown constant cancels.
+
+1315
+01:35:25,593 --> 01:35:30,333
+Two to the fourth is sixteen. The power
+is four. Two measurements fit this model,
+
+1316
+01:35:30,333 --> 01:35:34,358
+but we still need independent
+readings to test the power law.
+
+1317
+01:35:35,917 --> 01:35:39,947
+Each copy of our operator
+contributes one scaling dimension.
+
+1318
+01:35:39,947 --> 01:35:45,150
+Together they contribute four. Therefore
+each operator has scaling dimension two.
+
+1319
+01:35:45,927 --> 01:35:51,497
+Now consider a slice of curved space
+at fixed time. The letter z measures depth.
+
+1320
+01:35:51,497 --> 01:35:56,992
+At greater depth, the same coordinate
+step along x costs less physical distance.
+
+1321
+01:35:57,760 --> 01:35:59,730
+Double every coordinate.
+
+1322
+01:35:59,730 --> 01:36:03,560
+The squared steps quadruple,
+and the prefactor falls by four.
+
+1323
+01:36:03,560 --> 01:36:06,070
+Actual distances stay the same.
+
+1324
+01:36:06,070 --> 01:36:10,122
+Changing the boundary scale can
+become motion in the interior.
+
+1325
+01:36:11,750 --> 01:36:15,210
+Suppose our operator has
+a gravitational description.
+
+1326
+01:36:15,210 --> 01:36:19,820
+Near the edge, try a field profile
+that follows a power of depth.
+
+1327
+01:36:19,820 --> 01:36:22,078
+Call that unknown power alpha.
+
+1328
+01:36:22,843 --> 01:36:26,483
+Differentiate the power.
+Its exponent drops by one.
+
+1329
+01:36:26,483 --> 01:36:29,823
+Multiply by depth to restore
+the missing factor.
+
+1330
+01:36:29,823 --> 01:36:34,221
+Our new operator returns the original
+shape times its exponent.
+
+1331
+01:36:35,010 --> 01:36:38,650
+First apply the detector
+and subtract three times the field.
+
+1332
+01:36:38,650 --> 01:36:40,760
+Then apply the detector again.
+
+1333
+01:36:40,760 --> 01:36:46,309
+Since the shape stayed the same, each
+operation became ordinary multiplication.
+
+1334
+01:36:47,917 --> 01:36:52,837
+Here is one new input. For a free scalar
+in this geometry, the wave equation
+
+1335
+01:36:52,837 --> 01:36:57,971
+near the edge has this form when the
+boundary has three spacetime dimensions.
+
+1336
+01:36:58,760 --> 01:37:03,010
+The proposed correspondence
+identifies one allowed exponent
+
+1337
+01:37:03,010 --> 01:37:07,380
+with the operator dimension.
+Divide out the common field profile.
+
+1338
+01:37:07,380 --> 01:37:11,404
+The mass parameter is now
+determined by a boundary power.
+
+1339
+01:37:12,177 --> 01:37:14,687
+Insert two and we get negative two.
+
+1340
+01:37:14,687 --> 01:37:18,587
+This is a mass squared parameter
+in units set by curvature.
+
+1341
+01:37:18,587 --> 01:37:20,938
+Have we predicted an instability?
+
+1342
+01:37:22,500 --> 01:37:27,300
+Complete the square. The first term
+cannot be negative for a real dimension,
+
+1343
+01:37:27,300 --> 01:37:31,506
+so the right hand side never
+drops below minus nine quarters.
+
+1344
+01:37:32,260 --> 01:37:35,820
+Negative two lies above
+the stability threshold
+
+1345
+01:37:35,820 --> 01:37:38,830
+for this field with standard
+boundary conditions.
+
+1346
+01:37:38,830 --> 01:37:42,250
+Real powers are consistent
+with stability here.
+
+1347
+01:37:42,250 --> 01:37:45,169
+Part two explains
+the role of the boundary.
+
+1348
+01:37:45,927 --> 01:37:49,267
+What should a third detector
+separation of three give?
+
+1349
+01:37:49,267 --> 01:37:53,637
+Divide sixteen by three to the fourth.
+This tests the power law.
+
+1350
+01:37:53,637 --> 01:37:57,619
+A separate check is needed to test
+the gravity interpretation.
+
+1351
+01:37:59,250 --> 01:38:04,790
+In thermodynamics, count equally probable
+alternatives and take their logarithm.
+
+1352
+01:38:04,790 --> 01:38:08,180
+In quantum mechanics,
+knowing one part of a system may
+
+1353
+01:38:08,180 --> 01:38:11,979
+leave uncertainty even when
+the whole state is pure.
+
+1354
+01:38:12,760 --> 01:38:16,230
+In mechanics and gravity,
+vary the path or field.
+
+1355
+01:38:16,230 --> 01:38:18,540
+Identify what stays fixed.
+
+1356
+01:38:18,540 --> 01:38:23,545
+An endpoint contribution can tell you
+how a solution responds to a source.
+
+1357
+01:38:24,343 --> 01:38:28,273
+Keep the observation, the model,
+and the new prediction separate.
+
+1358
+01:38:28,273 --> 01:38:30,673
+You now have the tools to begin part two,
+
+1359
+01:38:30,673 --> 01:38:34,515
+where a black hole will challenge
+how we count information.

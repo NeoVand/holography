@@ -1,0 +1,7126 @@
+1
+00:00:06,410 --> 00:00:10,080
+Imagine you double the distance
+between two detectors.
+
+2
+00:00:10,080 --> 00:00:14,740
+Their quantum correlation falls to one
+sixteenth of its original value.
+
+3
+00:00:14,740 --> 00:00:16,973
+What could that tell you about gravity?
+
+4
+00:00:17,523 --> 00:00:20,453
+In a particular
+three-dimensional field theory,
+
+5
+00:00:20,453 --> 00:00:25,833
+the answer tells us how a particle behaves
+in a spacetime with one more dimension.
+
+6
+00:00:25,833 --> 00:00:28,452
+The power fixes a number called delta.
+
+7
+00:00:29,023 --> 00:00:33,193
+The mass squared turns out negative.
+And the particle can be stable.
+
+8
+00:00:33,193 --> 00:00:35,643
+We'll solve that puzzle by chapter six,
+
+9
+00:00:35,643 --> 00:00:39,066
+then use the same dictionary
+to explore black holes.
+
+10
+00:00:45,077 --> 00:00:49,527
+Make a memory bank twice as wide,
+twice as tall and twice as deep.
+
+11
+00:00:49,527 --> 00:00:54,170
+With the same switches inside,
+you can store eight times as many bits.
+
+12
+00:00:54,690 --> 00:00:59,930
+Now pack more energetic switches into
+the original box. Energy gravitates.
+
+13
+00:00:59,930 --> 00:01:05,041
+Pack enough inside a sufficiently small
+sphere and even light can become trapped.
+
+14
+00:01:05,607 --> 00:01:09,417
+A black hole has a measurable
+thermodynamic entropy.
+
+15
+00:01:09,417 --> 00:01:13,117
+Double its radius
+and that entropy only quadruples.
+
+16
+00:01:13,117 --> 00:01:18,096
+Our first challenge is to recover
+this startling arithmetic from geometry.
+
+17
+00:01:19,327 --> 00:01:22,927
+Three independent switches
+give eight possible patterns.
+
+18
+00:01:22,927 --> 00:01:24,607
+Each pattern is a microstate.
+
+19
+00:01:24,607 --> 00:01:29,830
+If you know only the number of switches,
+all eight patterns could still be possible.
+
+20
+00:01:30,357 --> 00:01:33,977
+For equally likely patterns,
+entropy is Boltzmann's
+
+21
+00:01:33,977 --> 00:01:37,597
+constant times the natural
+logarithm of their count.
+
+22
+00:01:37,597 --> 00:01:40,637
+The logarithm turns
+multiplication of independent
+
+23
+00:01:40,637 --> 00:01:43,901
+possibilities into addition of entropies.
+
+24
+00:01:44,440 --> 00:01:49,310
+Set light speed, the reduced Planck
+constant and Boltzmann's constant to one.
+
+25
+00:01:49,310 --> 00:01:52,480
+Now energy measures mass and temperature,
+
+26
+00:01:52,480 --> 00:01:56,857
+and each bit of uncertainty contributes
+the natural logarithm of two.
+
+27
+00:01:58,077 --> 00:02:02,707
+Consider a spherical black hole
+with no electric charge or spin.
+
+28
+00:02:02,707 --> 00:02:06,307
+Twice Newton's constant times
+its mass gives the radius
+
+29
+00:02:06,307 --> 00:02:09,991
+of the boundary beyond
+which signals cannot escape.
+
+30
+00:02:10,523 --> 00:02:13,033
+Drop hot gas across that horizon.
+
+31
+00:02:13,033 --> 00:02:15,993
+Its entropy disappears from the exterior.
+
+32
+00:02:15,993 --> 00:02:20,293
+Bekenstein proposed adding an entropy
+belonging to the hole itself,
+
+33
+00:02:20,293 --> 00:02:22,998
+so the combined total cannot decrease.
+
+34
+00:02:23,523 --> 00:02:28,623
+Hawking had shown that classical horizon
+area cannot shrink under appropriate
+
+35
+00:02:28,623 --> 00:02:33,153
+energy and regularity conditions.
+If area measures entropy,
+
+36
+00:02:33,153 --> 00:02:37,797
+dividing a small mass increase
+by temperature should recover its change.
+
+37
+00:02:38,993 --> 00:02:45,103
+In 1974, Hawking predicted thermal
+emission even without incoming particles.
+
+38
+00:02:45,103 --> 00:02:47,683
+Here omega is particle energy,
+
+39
+00:02:47,683 --> 00:02:52,160
+and gamma measures the chance of
+transmission through the curved exterior.
+
+40
+00:02:52,690 --> 00:02:57,190
+We can recover that temperature
+independently. The Schwarzschild
+
+41
+00:02:57,190 --> 00:03:01,810
+metric multiplies the negative
+squared time step by a radial factor.
+
+42
+00:03:01,810 --> 00:03:05,466
+It divides the squared radial
+step by that same factor.
+
+43
+00:03:06,023 --> 00:03:09,753
+Replace ordinary time
+by a variable called tau times
+
+44
+00:03:09,753 --> 00:03:14,213
+the negative square root of minus one.
+This mathematical trick,
+
+45
+00:03:14,213 --> 00:03:18,137
+called Wick rotation, makes
+both contributions positive.
+
+46
+00:03:19,410 --> 00:03:23,570
+Subtract the horizon radius
+from your coordinate radius.
+
+47
+00:03:23,570 --> 00:03:28,110
+The radial factor is this gap
+divided by coordinate radius.
+
+48
+00:03:28,110 --> 00:03:33,486
+Near the horizon we can approximate
+the denominator by the horizon radius.
+
+49
+00:03:34,023 --> 00:03:39,543
+A radial ruler measures each tiny step
+divided by the square root of this factor.
+
+50
+00:03:39,543 --> 00:03:44,911
+Integrating from zero gives rho,
+twice the square root of radius times gap.
+
+51
+00:03:45,440 --> 00:03:48,260
+Substitute the gap back
+into the time term.
+
+52
+00:03:48,260 --> 00:03:52,430
+It becomes rho squared times
+a squared angle increment.
+
+53
+00:03:52,430 --> 00:03:56,316
+The angle is tau divided
+by twice the horizon radius.
+
+54
+00:03:57,577 --> 00:04:02,787
+Tape a paper disc together after
+removing a wedge. You get a pointed cone.
+
+55
+00:04:02,787 --> 00:04:07,503
+Avoiding that point requires a full
+turn of exactly two pi radians.
+
+56
+00:04:08,023 --> 00:04:11,613
+Multiply two pi by twice
+the horizon radius.
+
+57
+00:04:11,613 --> 00:04:14,273
+That gives the Euclidean time period.
+
+58
+00:04:14,273 --> 00:04:17,283
+The quantum phase becomes a real weight,
+
+59
+00:04:17,283 --> 00:04:21,027
+the exponential of negative
+energy times the period.
+
+60
+00:04:21,607 --> 00:04:24,267
+Compare that weight
+with the thermal factor,
+
+61
+00:04:24,267 --> 00:04:28,217
+exponential of negative
+energy divided by temperature.
+
+62
+00:04:28,217 --> 00:04:33,511
+They match when the period equals inverse
+temperature. Heavier holes are colder.
+
+63
+00:04:34,743 --> 00:04:40,263
+Use the first law. Divide a little extra
+mass by the temperature we just found.
+
+64
+00:04:40,263 --> 00:04:42,973
+The result is eight pi
+times Newton's constant
+
+65
+00:04:42,973 --> 00:04:45,827
+times mass times the mass increment.
+
+66
+00:04:46,357 --> 00:04:50,887
+Integrating mass gives half its square.
+Up to an additive constant,
+
+67
+00:04:50,887 --> 00:04:55,417
+the entropy is four pi times
+Newton's constant times mass squared.
+
+68
+00:04:55,417 --> 00:04:58,018
+Now compare it with horizon area.
+
+69
+00:04:58,523 --> 00:05:01,863
+Four pi times radius
+squared gives sixteen pi
+
+70
+00:05:01,863 --> 00:05:05,313
+times Newton's constant
+squared times mass squared.
+
+71
+00:05:05,313 --> 00:05:10,453
+Divide by four Planck areas, with Planck
+area equal to Newton's constant.
+
+72
+00:05:10,453 --> 00:05:12,162
+Exactly our answer.
+
+73
+00:05:13,410 --> 00:05:16,820
+Pause and predict what
+happens if a large isolated
+
+74
+00:05:16,820 --> 00:05:19,770
+black hole radiates away half its mass.
+
+75
+00:05:19,770 --> 00:05:25,080
+What happens to its temperature, and what
+fraction of its initial entropy survives?
+
+76
+00:05:27,357 --> 00:05:31,117
+Inverse mass doubles, while
+mass squared falls to a quarter.
+
+77
+00:05:31,117 --> 00:05:33,787
+The hole gets hotter as it loses energy.
+
+78
+00:05:33,787 --> 00:05:36,907
+Physicists call
+this negative heat capacity.
+
+79
+00:05:37,440 --> 00:05:40,230
+The escaping radiation carries entropy,
+
+80
+00:05:40,230 --> 00:05:44,980
+so a shrinking horizon need not
+violate the generalized second law.
+
+81
+00:05:44,980 --> 00:05:50,059
+But could that radiation also remember
+which particular box we dropped in?
+
+82
+00:05:56,077 --> 00:06:00,757
+Suppose two perfectly distinguishable
+stars collapse and evaporate.
+
+83
+00:06:00,757 --> 00:06:04,077
+Quantum evolution of a closed
+system is unitary.
+
+84
+00:06:04,077 --> 00:06:08,662
+Applying the inverse evolution would
+reveal which star we started with.
+
+85
+00:06:09,190 --> 00:06:13,140
+Hawking's semiclassical calculation
+pairs an outgoing particle
+
+86
+00:06:13,140 --> 00:06:17,460
+mode with a partner inside the horizon.
+Including both can give
+
+87
+00:06:17,460 --> 00:06:21,493
+a completely specified quantum
+state, called a pure state.
+
+88
+00:06:22,023 --> 00:06:25,743
+The outside alone looks
+like a statistical mixture.
+
+89
+00:06:25,743 --> 00:06:30,363
+If the interior disappears and no
+compensating correlations survive,
+
+90
+00:06:30,363 --> 00:06:35,295
+the final state remains mixed.
+That would violate unitary evolution.
+
+91
+00:06:36,493 --> 00:06:39,883
+Consider two ways to prepare
+a pair of quantum bits.
+
+92
+00:06:39,883 --> 00:06:44,743
+Combine zero zero with one one,
+using either a plus or minus sign.
+
+93
+00:06:44,743 --> 00:06:46,747
+The sign carries our message.
+
+94
+00:06:47,273 --> 00:06:50,413
+Squaring amplitudes gives
+equal probabilities.
+
+95
+00:06:50,413 --> 00:06:55,233
+Both detectors always agree in this
+measurement, whichever message we sent.
+
+96
+00:06:55,233 --> 00:06:59,444
+Looking at just one bit cannot
+reveal the sign in any measurement.
+
+97
+00:07:00,023 --> 00:07:03,843
+Measure each bit in the sum
+and difference basis instead.
+
+98
+00:07:03,843 --> 00:07:07,043
+For the plus message,
+opposite outcomes cancel.
+
+99
+00:07:07,043 --> 00:07:10,313
+For the minus message,
+matching outcomes cancel.
+
+100
+00:07:10,313 --> 00:07:13,050
+Comparing results recovers the message.
+
+101
+00:07:14,243 --> 00:07:19,133
+Bekenstein proposed an entropy limit
+for a complete isolated system.
+
+102
+00:07:19,133 --> 00:07:22,663
+In natural units,
+multiply energy by enclosing
+
+103
+00:07:22,663 --> 00:07:26,281
+radius and then by two pi
+to get the proposed ceiling.
+
+104
+00:07:26,857 --> 00:07:29,037
+For a weakly gravitating sphere,
+
+105
+00:07:29,037 --> 00:07:33,247
+the Schwarzschild radius is smaller
+than the enclosing radius.
+
+106
+00:07:33,247 --> 00:07:38,963
+So energy is below the enclosing radius
+divided by twice Newton's constant.
+
+107
+00:07:39,523 --> 00:07:44,613
+Substitute that ceiling into the proposed
+entropy limit. The twos cancel.
+
+108
+00:07:44,613 --> 00:07:48,713
+Pi times radius squared is one
+quarter of the sphere's area.
+
+109
+00:07:48,713 --> 00:07:51,193
+The black hole coefficient reappears.
+
+110
+00:07:52,410 --> 00:07:56,060
+A thermal wavelength scales
+like inverse temperature.
+
+111
+00:07:56,060 --> 00:08:00,420
+The number of wavelength sized cells,
+and roughly the radiation entropy,
+
+112
+00:08:00,420 --> 00:08:04,016
+scales like radius cubed
+times temperature cubed.
+
+113
+00:08:04,523 --> 00:08:09,113
+Each typical excitation costs
+energy proportional to temperature.
+
+114
+00:08:09,113 --> 00:08:11,273
+Multiply by the number of patterns.
+
+115
+00:08:11,273 --> 00:08:16,750
+Now demand that this energy stay below
+the collapse scale, proportional to radius.
+
+116
+00:08:17,273 --> 00:08:22,463
+Temperature must then fall like inverse
+square root of radius at the limit.
+
+117
+00:08:22,463 --> 00:08:25,603
+Substitute this into the entropy estimate.
+
+118
+00:08:25,603 --> 00:08:30,534
+Radiation reaches roughly the three
+quarters power of area in Planck units.
+
+119
+00:08:31,743 --> 00:08:35,853
+In a uniform expanding universe
+with flat spatial slices,
+
+120
+00:08:35,853 --> 00:08:40,503
+entropy density times volume
+eventually beats any area limit.
+
+121
+00:08:40,503 --> 00:08:44,780
+A huge cosmic region violates
+our assumption of isolation.
+
+122
+00:08:45,357 --> 00:08:48,797
+Raphael Bousso proposed
+following perpendicular
+
+123
+00:08:48,797 --> 00:08:52,167
+light rays whose bundle
+area never increases.
+
+124
+00:08:52,167 --> 00:08:56,637
+Theta measures the fractional
+area change as the rays advance.
+
+125
+00:08:56,637 --> 00:08:59,008
+Stop when neighbouring rays focus.
+
+126
+00:08:59,523 --> 00:09:02,773
+The conjecture bounds entropy
+crossing this light sheet
+
+127
+00:09:02,773 --> 00:09:06,623
+by its starting area in Planck
+units divided by four.
+
+128
+00:09:06,623 --> 00:09:12,258
+In rapid cosmic expansion even inward
+directed light can sweep larger spheres.
+
+129
+00:09:13,493 --> 00:09:18,223
+An optical hologram mixes light
+from an object with a known reference wave.
+
+130
+00:09:18,223 --> 00:09:21,903
+The recording plate measures
+their combined intensity.
+
+131
+00:09:21,903 --> 00:09:24,522
+This makes a hidden phase accessible.
+
+132
+00:09:25,107 --> 00:09:28,167
+Pause and try a reference
+amplitude of one.
+
+133
+00:09:28,167 --> 00:09:32,067
+Your object wave has amplitude
+either one or minus one.
+
+134
+00:09:32,067 --> 00:09:35,779
+What intensities will you record
+after adding the reference?
+
+135
+00:09:38,023 --> 00:09:41,203
+The sums are two and zero.
+Squaring gives four and zero.
+
+136
+00:09:41,203 --> 00:09:44,883
+Without the reference
+both intensities were one.
+
+137
+00:09:44,883 --> 00:09:49,443
+Across a plate, relative phase
+can carry information about depth.
+
+138
+00:09:50,660 --> 00:09:55,390
+In 1986, Brown and Henneaux found
+the symmetries of a two-dimensional
+
+139
+00:09:55,390 --> 00:10:00,570
+conformal theory at infinity in
+three-dimensional anti-de Sitter gravity.
+
+140
+00:10:00,570 --> 00:10:03,373
+A boundary description looked plausible.
+
+141
+00:10:03,940 --> 00:10:07,660
+In the early nineteen nineties,
+Gerard 't Hooft and Leonard
+
+142
+00:10:07,660 --> 00:10:11,310
+Susskind argued that a gravitational
+world might admit
+
+143
+00:10:11,310 --> 00:10:14,995
+a complete description with one
+fewer spatial dimension.
+
+144
+00:10:15,523 --> 00:10:19,123
+In 1996, Strominger
+and Vafa counted string
+
+145
+00:10:19,123 --> 00:10:23,783
+configurations of special charged
+black holes in five dimensions.
+
+146
+00:10:23,783 --> 00:10:28,325
+The logarithm of their count
+reproduced the quarter at large charge.
+
+147
+00:10:29,577 --> 00:10:33,767
+In 1997, Juan Maldacena
+proposed a duality.
+
+148
+00:10:33,767 --> 00:10:37,967
+In specific examples, string
+theory with gravity in anti-de
+
+149
+00:10:37,967 --> 00:10:42,692
+Sitter space describes the same
+physics as a conformal field theory.
+
+150
+00:10:43,273 --> 00:10:45,953
+A black hole horizon traps signals.
+
+151
+00:10:45,953 --> 00:10:49,563
+The boundary used by AdS and CFT lies
+
+152
+00:10:49,563 --> 00:10:54,092
+at infinity and exists even
+in empty anti-de Sitter space.
+
+153
+00:10:54,607 --> 00:10:59,677
+Unlike an optical plate, the boundary
+theory has its own clock and dynamics.
+
+154
+00:10:59,677 --> 00:11:05,007
+Could a light pulse reach this infinitely
+distant boundary in finite clock time?
+
+155
+00:11:10,993 --> 00:11:14,293
+Send a flash from the centre
+of anti-de Sitter space.
+
+156
+00:11:14,293 --> 00:11:18,373
+Could an echo return from infinity
+before your next heartbeat?
+
+157
+00:11:18,373 --> 00:11:20,754
+First we need a rule for reading clocks.
+
+158
+00:11:21,273 --> 00:11:24,533
+In flat spacetime along
+one spatial direction,
+
+159
+00:11:24,533 --> 00:11:28,173
+subtract elapsed time squared
+from displacement squared.
+
+160
+00:11:28,173 --> 00:11:30,263
+This interval vanishes for light,
+
+161
+00:11:30,263 --> 00:11:33,998
+is negative for a clock
+and positive for a spatial ruler.
+
+162
+00:11:34,523 --> 00:11:39,043
+The metric gives the coefficients
+in this rule. Even on a flat table
+
+163
+00:11:39,043 --> 00:11:43,213
+the angular coefficient grows
+with radius in polar coordinates.
+
+164
+00:11:43,213 --> 00:11:47,343
+Changing coefficients alone
+cannot establish curvature.
+
+165
+00:11:48,577 --> 00:11:53,757
+Empty anti-de Sitter space has
+the same negative curvature everywhere.
+
+166
+00:11:53,757 --> 00:11:57,537
+Its magnitude is the inverse
+square of the radius L.
+
+167
+00:11:57,537 --> 00:12:01,181
+Larger L makes a fixed
+laboratory look flatter.
+
+168
+00:12:01,690 --> 00:12:04,730
+In d plus one dimensions,
+summing curvature
+
+169
+00:12:04,730 --> 00:12:08,150
+over the other d directions
+gives the Ricci tensor.
+
+170
+00:12:08,150 --> 00:12:12,111
+It is negative d divided by L
+squared times the metric.
+
+171
+00:12:12,690 --> 00:12:18,030
+In five dimensions the scalar curvature
+is negative twenty over L squared.
+
+172
+00:12:18,030 --> 00:12:23,290
+Subtract half that from the Ricci
+coefficient, negative four over L squared.
+
+173
+00:12:23,290 --> 00:12:28,632
+A negative cosmological constant cancels
+the remaining six over L squared.
+
+174
+00:12:29,827 --> 00:12:33,067
+Think of a sphere defined
+by fixed squared distance.
+
+175
+00:12:33,067 --> 00:12:38,507
+Give the surrounding auxiliary space two
+negative signs in its distance formula.
+
+176
+00:12:38,507 --> 00:12:41,828
+Constrain squared distance
+to negative L squared.
+
+177
+00:12:42,357 --> 00:12:46,387
+The direction normal to the surface
+points along the position vector.
+
+178
+00:12:46,387 --> 00:12:48,577
+Its squared length is negative.
+
+179
+00:12:48,577 --> 00:12:53,665
+Removing this direction leaves just one
+physical time and d spatial directions.
+
+180
+00:12:54,190 --> 00:12:57,520
+Linear transformations
+preserving the signed distance
+
+181
+00:12:57,520 --> 00:13:00,780
+and having determinant one
+form the group called SO(2,d).
+
+182
+00:13:00,780 --> 00:13:05,517
+They move points around this surface
+while preserving the metric.
+
+183
+00:13:06,743 --> 00:13:09,233
+Choose a radial angle called rho.
+
+184
+00:13:09,233 --> 00:13:13,683
+As rho grows from zero towards
+half pi, the ordinary spatial
+
+185
+00:13:13,683 --> 00:13:17,977
+radius grows like the tangent
+and eventually becomes infinite.
+
+186
+00:13:18,523 --> 00:13:24,813
+Give the two auxiliary time coordinates a
+common polar radius of L times secant rho.
+
+187
+00:13:24,813 --> 00:13:28,473
+The difference of squared
+radii now equals L squared,
+
+188
+00:13:28,473 --> 00:13:30,991
+exactly satisfying our constraint.
+
+189
+00:13:31,523 --> 00:13:35,293
+Let the angle in that time
+plane run without repeating.
+
+190
+00:13:35,293 --> 00:13:38,003
+It becomes our global time coordinate.
+
+191
+00:13:38,003 --> 00:13:41,913
+Holding spatial angles fixed,
+differentiation gives
+
+192
+00:13:41,913 --> 00:13:45,721
+the same overall factor multiplying
+the radial and time terms.
+
+193
+00:13:46,993 --> 00:13:51,113
+Set the interval to zero for light.
+The common factor cancels.
+
+194
+00:13:51,113 --> 00:13:54,663
+Outgoing light gains one
+unit of time coordinate
+
+195
+00:13:54,663 --> 00:13:57,361
+for each unit of radial angle it crosses.
+
+196
+00:13:57,940 --> 00:14:02,620
+Pause and calculate the round trip
+if waves reflect at the boundary.
+
+197
+00:14:02,620 --> 00:14:06,030
+Each unit of coordinate
+time corresponds to L
+
+198
+00:14:06,030 --> 00:14:09,142
+divided by light speed
+in seconds at the centre.
+
+199
+00:14:11,357 --> 00:14:14,477
+Half pi outward and half
+pi inward gives pi.
+
+200
+00:14:14,477 --> 00:14:18,157
+With a curvature radius
+of one thousand kilometres,
+
+201
+00:14:18,157 --> 00:14:21,484
+the elapsed time is about ten
+and a half milliseconds.
+
+202
+00:14:22,743 --> 00:14:26,303
+Freeze time and measure
+radial distance instead.
+
+203
+00:14:26,303 --> 00:14:31,123
+Each tiny angular step costs L
+times the secant of its position.
+
+204
+00:14:31,123 --> 00:14:33,476
+Near half pi that cost diverges.
+
+205
+00:14:34,023 --> 00:14:37,773
+The integral grows without limit.
+A spatial ruler and the time
+
+206
+00:14:37,773 --> 00:14:41,513
+taken by a light signal measure
+different quantities here.
+
+207
+00:14:41,513 --> 00:14:45,450
+Every local observer still
+measures ordinary light speed.
+
+208
+00:14:46,023 --> 00:14:50,043
+Multiply the metric by a factor
+that removes the divergence.
+
+209
+00:14:50,043 --> 00:14:52,823
+Positive rescaling preserves light cones.
+
+210
+00:14:52,823 --> 00:14:56,563
+The limiting boundary looks
+like a spatial sphere evolving
+
+211
+00:14:56,563 --> 00:15:00,168
+through time, with no
+physical mirror required.
+
+212
+00:15:01,410 --> 00:15:05,020
+Another coordinate choice
+covers only part of this world.
+
+213
+00:15:05,020 --> 00:15:08,200
+Where the sum of two embedding
+coordinates is positive,
+
+214
+00:15:08,200 --> 00:15:12,123
+divide L squared by that sum.
+Call the result z.
+
+215
+00:15:12,690 --> 00:15:16,780
+In this Poincaré patch,
+multiply the flat spacetime interval
+
+216
+00:15:16,780 --> 00:15:20,540
+plus the squared depth step
+by L squared over z squared.
+
+217
+00:15:20,540 --> 00:15:24,927
+Removing that multiplier leaves
+a flat boundary at zero depth.
+
+218
+00:15:25,440 --> 00:15:28,830
+Double depth and all boundary
+coordinates together.
+
+219
+00:15:28,830 --> 00:15:33,910
+The squared coordinate steps quadruple,
+while the multiplier falls to one quarter.
+
+220
+00:15:33,910 --> 00:15:39,291
+Actual distances stay fixed. This symmetry
+acts as boundary magnification.
+
+221
+00:15:40,493 --> 00:15:44,823
+Integrate L divided by depth
+from any depth to twice that depth.
+
+222
+00:15:44,823 --> 00:15:48,073
+Every doubling costs
+the same proper distance,
+
+223
+00:15:48,073 --> 00:15:50,687
+L times the natural logarithm of two.
+
+224
+00:15:51,273 --> 00:15:57,003
+A stationary clock advances by L divided
+by depth times the boundary time step.
+
+225
+00:15:57,003 --> 00:16:02,081
+Move the same ticking clock twice as
+deep and its boundary frequency halves.
+
+226
+00:16:02,607 --> 00:16:09,097
+A local excitation of inverse radius energy
+therefore appears at inverse depth energy.
+
+227
+00:16:09,097 --> 00:16:13,247
+Shallow regions correspond
+to high energies and fine detail.
+
+228
+00:16:13,247 --> 00:16:17,616
+Deeper regions correspond to lower
+energies and coarser scales.
+
+229
+00:16:23,577 --> 00:16:25,837
+Imagine a sealed laboratory.
+
+230
+00:16:25,837 --> 00:16:30,537
+You can prepare a quantum bit and read
+a detector. Its two complex amplitudes
+
+231
+00:16:30,537 --> 00:16:34,728
+have squared magnitudes adding
+to one, the total probability.
+
+232
+00:16:35,273 --> 00:16:39,443
+Assign plus one to the first
+outcome and minus one to the second.
+
+233
+00:16:39,443 --> 00:16:42,713
+The mean reading is the difference
+of the probabilities.
+
+234
+00:16:42,713 --> 00:16:45,379
+An operator represents this measurement.
+
+235
+00:16:45,940 --> 00:16:49,560
+A quantum field supplies
+operators at different locations.
+
+236
+00:16:49,560 --> 00:16:52,410
+Even in the vacuum,
+the state of lowest energy,
+
+237
+00:16:52,410 --> 00:16:57,078
+two readings can be correlated while
+their separate averages vanish.
+
+238
+00:16:58,327 --> 00:17:02,307
+Let a random reading called q
+follow a Gaussian distribution
+
+239
+00:17:02,307 --> 00:17:06,227
+with zero mean and variance
+sigma squared. Introduce a dial
+
+240
+00:17:06,227 --> 00:17:10,305
+called J that exponentially
+weights the different outcomes.
+
+241
+00:17:10,857 --> 00:17:13,637
+Combine the source
+with the Gaussian exponent.
+
+242
+00:17:13,637 --> 00:17:18,067
+Completing the square shifts
+the centre by sigma squared times J.
+
+243
+00:17:18,067 --> 00:17:22,587
+Integrating the shifted bell leaves
+a simple exponential prefactor.
+
+244
+00:17:23,107 --> 00:17:26,807
+Each derivative brings down
+another factor of the reading.
+
+245
+00:17:26,807 --> 00:17:31,177
+Return the dial to zero after two
+derivatives and the exponential
+
+246
+00:17:31,177 --> 00:17:34,568
+weight disappears.
+What remains is the mean square.
+
+247
+00:17:35,827 --> 00:17:39,827
+The fourth derivative gives three
+times sigma to the fourth power.
+
+248
+00:17:39,827 --> 00:17:42,887
+Why three? The first of four
+labels can pair with any
+
+249
+00:17:42,887 --> 00:17:46,157
+of the other three,
+leaving one remaining pair.
+
+250
+00:17:46,690 --> 00:17:49,960
+Taking the logarithm leaves
+a quadratic function.
+
+251
+00:17:49,960 --> 00:17:54,370
+Its fourth derivative vanishes.
+The Gaussian has no connected fourth
+
+252
+00:17:54,370 --> 00:17:58,599
+moment because the pairings already
+account for the whole answer.
+
+253
+00:17:59,107 --> 00:18:04,477
+For a quantum field, weight each possible
+field history with a whole source function.
+
+254
+00:18:04,477 --> 00:18:07,947
+Differentiating the logarithm
+with respect to two local
+
+255
+00:18:07,947 --> 00:18:11,964
+settings gives the connected
+correlation when sources vanish.
+
+256
+00:18:13,160 --> 00:18:16,280
+A conformal transformation
+changes local lengths
+
+257
+00:18:16,280 --> 00:18:19,950
+by a positive scale factor
+while preserving angles.
+
+258
+00:18:19,950 --> 00:18:24,710
+In four spacetime dimensions there
+are fifteen continuous generators,
+
+259
+00:18:24,710 --> 00:18:28,910
+matching the symmetries
+of five-dimensional anti-de Sitter space.
+
+260
+00:18:29,440 --> 00:18:33,420
+A scalar primary transforms
+without mixing in derivatives.
+
+261
+00:18:33,420 --> 00:18:37,290
+Its scaling dimension, delta,
+specifies the power picked
+
+262
+00:18:37,290 --> 00:18:41,075
+up when distances increase
+by a common factor called b.
+
+263
+00:18:41,607 --> 00:18:46,217
+Translations and rotations leave
+only separation as a variable.
+
+264
+00:18:46,217 --> 00:18:49,967
+Rescale a unit separation
+to the desired distance.
+
+265
+00:18:49,967 --> 00:18:55,477
+Each insertion contributes one inverse
+power of distance raised to delta.
+
+266
+00:18:56,743 --> 00:19:00,913
+Pause and predict how much
+correlation survives if we double
+
+267
+00:19:00,913 --> 00:19:05,003
+the distance between two identical
+operators of dimension three.
+
+268
+00:19:05,003 --> 00:19:09,023
+Remember to count both insertions
+when assembling the exponent.
+
+269
+00:19:11,273 --> 00:19:16,363
+Each insertion contributes one eighth.
+Multiplying gives one sixty fourth.
+
+270
+00:19:16,363 --> 00:19:19,713
+This powerful prediction
+follows from symmetry alone,
+
+271
+00:19:19,713 --> 00:19:25,322
+so theories with very different microscopic
+ingredients could pass the same test.
+
+272
+00:19:25,857 --> 00:19:30,797
+For three scalar primaries,
+inversion fixes each distance exponent.
+
+273
+00:19:30,797 --> 00:19:35,167
+Add the dimensions at its two ends
+and subtract the third dimension.
+
+274
+00:19:35,167 --> 00:19:40,219
+Comparing the overall coefficient
+now tests actual interaction data.
+
+275
+00:19:41,493 --> 00:19:44,583
+Surround an operator
+with concentric spheres.
+
+276
+00:19:44,583 --> 00:19:49,053
+Divide each radius by a reference
+radius and take the logarithm.
+
+277
+00:19:49,053 --> 00:19:53,495
+Every doubling now advances our new
+coordinate by an equal step.
+
+278
+00:19:54,023 --> 00:19:57,483
+Remove the overall radius
+squared from the metric.
+
+279
+00:19:57,483 --> 00:20:01,213
+The spheres become identical
+slices of a cylinder.
+
+280
+00:20:01,213 --> 00:20:06,561
+Integrating over fields inside a sphere
+prepares a quantum state on its surface.
+
+281
+00:20:07,107 --> 00:20:11,947
+Translation along this cylinder
+is dilation in the original space.
+
+282
+00:20:11,947 --> 00:20:16,297
+Matching their exponential
+factors identifies the excitation
+
+283
+00:20:16,297 --> 00:20:20,487
+energy as scaling dimension
+divided by cylinder radius.
+
+284
+00:20:20,487 --> 00:20:23,266
+Remember to subtract vacuum energy.
+
+285
+00:20:24,493 --> 00:20:27,693
+Draw a sphere enclosing
+just two nearby probes.
+
+286
+00:20:27,693 --> 00:20:32,523
+Expand the state they prepare using
+energy eigenstates on that sphere.
+
+287
+00:20:32,523 --> 00:20:35,603
+This gives the operator
+product expansion inside
+
+288
+00:20:35,603 --> 00:20:38,729
+suitable Euclidean correlation functions.
+
+289
+00:20:39,273 --> 00:20:43,653
+Two identical insertions carry
+twice their individual dimension.
+
+290
+00:20:43,653 --> 00:20:46,263
+To replace them with a third operator,
+
+291
+00:20:46,263 --> 00:20:49,523
+the coefficient supplies
+the missing scaling power.
+
+292
+00:20:49,523 --> 00:20:53,079
+Derivatives of that operator
+contribute higher levels.
+
+293
+00:20:53,607 --> 00:20:56,167
+Four probes give you a choice of pairs.
+
+294
+00:20:56,167 --> 00:21:01,237
+Wherever two expansions both apply,
+they must predict the same correlation.
+
+295
+00:21:01,237 --> 00:21:05,998
+This demand, called crossing symmetry,
+restricts which theories can exist.
+
+296
+00:21:08,910 --> 00:21:12,540
+A conserved current records
+charge density and flow.
+
+297
+00:21:12,540 --> 00:21:16,430
+Charge disappearing from one
+region must cross its boundary.
+
+298
+00:21:16,430 --> 00:21:21,373
+Integrating the density over space
+gives a dimensionless total charge.
+
+299
+00:21:21,940 --> 00:21:26,730
+In four spacetime dimensions the three
+spatial integrals remove three powers
+
+300
+00:21:26,730 --> 00:21:31,120
+of inverse length. Charge density
+therefore has dimension three.
+
+301
+00:21:31,120 --> 00:21:35,473
+Energy density needs one extra
+power, giving dimension four.
+
+302
+00:21:36,023 --> 00:21:38,963
+The stress tensor tracks
+energy and momentum.
+
+303
+00:21:38,963 --> 00:21:43,783
+In flat conformal theories its trace
+vanishes away from coincident probes.
+
+304
+00:21:43,783 --> 00:21:48,309
+Curvature can leave a quantum
+trace called a Weyl anomaly.
+
+305
+00:21:54,327 --> 00:21:59,547
+Imagine a string whose first massive
+vibration costs an energy inversely
+
+306
+00:21:59,547 --> 00:22:03,647
+proportional to the string length.
+Shrink that length toward zero.
+
+307
+00:22:03,647 --> 00:22:06,790
+Could a fixed budget
+ever buy that vibration?
+
+308
+00:22:07,357 --> 00:22:09,347
+In type IIB string theory,
+
+309
+00:22:09,347 --> 00:22:13,807
+a closed loop can vibrate as
+a graviton, a quantum of gravity.
+
+310
+00:22:13,807 --> 00:22:18,079
+An open string can attach both
+ends to objects called branes.
+
+311
+00:22:18,607 --> 00:22:22,877
+A D3-brane lets endpoints slide
+in three spatial directions,
+
+312
+00:22:22,877 --> 00:22:25,897
+like beads along a wire
+with extra freedom.
+
+313
+00:22:25,897 --> 00:22:29,728
+The other six directions fix
+the position of the brane.
+
+314
+00:22:30,993 --> 00:22:33,373
+Stack capital N branes together.
+
+315
+00:22:33,373 --> 00:22:37,623
+An oriented string can start on
+any brane and finish on any brane.
+
+316
+00:22:37,623 --> 00:22:41,882
+Record its amplitude in a matrix
+indexed by those two choices.
+
+317
+00:22:42,440 --> 00:22:45,530
+Joining strings requires
+a common middle label.
+
+318
+00:22:45,530 --> 00:22:50,840
+Multiply the two amplitudes,
+then sum over every allowed middle brane.
+
+319
+00:22:50,840 --> 00:22:55,059
+That physical joining rule
+is exactly matrix multiplication.
+
+320
+00:22:55,607 --> 00:22:58,217
+Alpha prime means string length squared.
+
+321
+00:22:58,217 --> 00:23:03,507
+Stretching a string across separation b
+costs its tension times that distance.
+
+322
+00:23:03,507 --> 00:23:08,496
+At coincidence the lightest strings
+between different branes become massless.
+
+323
+00:23:09,743 --> 00:23:13,413
+At coincidence we can change
+the basis of endpoint labels
+
+324
+00:23:13,413 --> 00:23:17,063
+using a unitary matrix
+at each spacetime point.
+
+325
+00:23:17,063 --> 00:23:20,842
+A gauge field tells us how
+to compare neighboring bases.
+
+326
+00:23:21,357 --> 00:23:26,187
+One matrix direction moves the entire
+stack together and decouples.
+
+327
+00:23:26,187 --> 00:23:30,227
+The remaining traceless matrices
+give the interacting special
+
+328
+00:23:30,227 --> 00:23:34,577
+unitary gauge theory in three
+spatial dimensions and time.
+
+329
+00:23:35,107 --> 00:23:39,217
+Two gauge polarizations and six
+scalars describing transverse
+
+330
+00:23:39,217 --> 00:23:43,127
+motion balance four Weyl
+fermions with two states each.
+
+331
+00:23:43,127 --> 00:23:46,627
+Supersymmetry relates
+these particles in a theory
+
+332
+00:23:46,627 --> 00:23:49,450
+called N equals four super Yang–Mills.
+
+333
+00:23:50,660 --> 00:23:55,490
+Gauge fields, fermions and scalars
+contribute these three numbers to the first
+
+334
+00:23:55,490 --> 00:24:00,730
+quantum correction governing how the
+coupling changes with energy. They cancel.
+
+335
+00:24:00,730 --> 00:24:05,379
+Here supersymmetry protects scale
+invariance beyond that first check.
+
+336
+00:24:05,940 --> 00:24:09,690
+Apply a weak magnetic field
+to one diagonal entry.
+
+337
+00:24:09,690 --> 00:24:14,230
+Matching its energy density
+in the gauge theory and brane action
+
+338
+00:24:14,230 --> 00:24:18,632
+fixes the squared gauge coupling
+at four pi times the string coupling.
+
+339
+00:24:19,190 --> 00:24:23,480
+Now shrink the string length at fixed
+string coupling and fixed brane count.
+
+340
+00:24:23,480 --> 00:24:26,740
+Massive open string oscillators disappear.
+
+341
+00:24:26,740 --> 00:24:32,664
+Gravity outside becomes free because its
+ten-dimensional Newton constant vanishes.
+
+342
+00:24:33,910 --> 00:24:37,730
+Now include the gravity
+of those same charged branes.
+
+343
+00:24:37,730 --> 00:24:40,810
+Their geometry depends
+on a function called H.
+
+344
+00:24:40,810 --> 00:24:45,861
+Far away it approaches one. Close in,
+the fourth power term dominates.
+
+345
+00:24:46,440 --> 00:24:50,740
+A sphere surrounding the stack
+carries one unit of flux per brane.
+
+346
+00:24:50,740 --> 00:24:54,270
+This fixes the radius L
+in string units through lambda,
+
+347
+00:24:54,270 --> 00:24:57,528
+the squared gauge coupling
+times the number of branes.
+
+348
+00:24:58,107 --> 00:25:01,247
+The metric slows a stationary
+clock near the stack.
+
+349
+00:25:01,247 --> 00:25:03,577
+Deep in the region called the throat,
+
+350
+00:25:03,577 --> 00:25:08,118
+halving the radial coordinate halves
+the clock rate seen from far away.
+
+351
+00:25:09,327 --> 00:25:14,237
+Remember the stretched string mass.
+To keep it finite as alpha prime shrinks,
+
+352
+00:25:14,237 --> 00:25:17,947
+hold the radial coordinate
+divided by alpha prime fixed.
+
+353
+00:25:17,947 --> 00:25:20,567
+Call this energy scale capital U.
+
+354
+00:25:21,107 --> 00:25:26,087
+Multiply the diverging local vibration
+energy by the slowing clock rate.
+
+355
+00:25:26,087 --> 00:25:29,187
+One factor of string
+length cancels another.
+
+356
+00:25:29,187 --> 00:25:33,830
+Our distant observer can afford
+a whole tower of string vibrations.
+
+357
+00:25:34,357 --> 00:25:37,747
+Redshift alone cannot establish isolation.
+
+358
+00:25:37,747 --> 00:25:42,117
+For a simple massless scalar wave,
+Klebanov found that halving
+
+359
+00:25:42,117 --> 00:25:46,177
+a low frequency cuts absorption
+by two hundred fifty six.
+
+360
+00:25:46,177 --> 00:25:49,082
+The throat decouples from outside waves.
+
+361
+00:25:50,327 --> 00:25:55,647
+The metric multiplies intervals along
+the branes by the inverse square root of H.
+
+362
+00:25:55,647 --> 00:26:01,373
+Drop the one deep inside, and this factor
+becomes radius squared over L squared.
+
+363
+00:26:01,940 --> 00:26:05,640
+For transverse distances
+the square root goes upstairs.
+
+364
+00:26:05,640 --> 00:26:09,060
+Multiplying by the ordinary
+radial metric cancels
+
+365
+00:26:09,060 --> 00:26:12,120
+the radius squared in the angular term.
+
+366
+00:26:12,120 --> 00:26:16,021
+Every slice contains the same
+five-dimensional sphere.
+
+367
+00:26:16,607 --> 00:26:19,387
+With z equal to L squared over radius,
+
+368
+00:26:19,387 --> 00:26:23,007
+the radial and brane terms
+acquire the same factor.
+
+369
+00:26:23,007 --> 00:26:26,487
+Together they form five-dimensional AdS.
+
+370
+00:26:26,487 --> 00:26:29,800
+Its boundary lies opposite
+the original stack.
+
+371
+00:26:31,077 --> 00:26:34,617
+Both calculations leave
+free particles outside.
+
+372
+00:26:34,617 --> 00:26:39,587
+In 1997, Maldacena proposed
+identifying what remains.
+
+373
+00:26:39,587 --> 00:26:44,852
+The interacting gauge theory describes
+the entire string theory in the throat.
+
+374
+00:26:45,357 --> 00:26:50,557
+Four dimensional conformal
+transformations match AdS isometries.
+
+375
+00:26:50,557 --> 00:26:56,037
+Rotations among the six scalar fields
+match rotations of the internal sphere.
+
+376
+00:26:56,037 --> 00:26:59,520
+Can we identify a particular vibration?
+
+377
+00:27:00,107 --> 00:27:04,817
+Take the trace, or diagonal sum,
+of products of two scalar matrices.
+
+378
+00:27:04,817 --> 00:27:09,697
+Their six by six array is symmetric.
+Remove its scalar trace.
+
+379
+00:27:09,697 --> 00:27:14,347
+Twenty protected operators match twenty
+quadrupole patterns on the sphere.
+
+380
+00:27:15,577 --> 00:27:19,497
+Ordinary gauge calculations
+simplify at small lambda.
+
+381
+00:27:19,497 --> 00:27:24,937
+Smooth gravity needs large lambda,
+so strings barely resolve curvature.
+
+382
+00:27:24,937 --> 00:27:28,437
+The difficulty of comparing
+arbitrary measurements across
+
+383
+00:27:28,437 --> 00:27:32,234
+these regimes keeps
+the identification conjectural.
+
+384
+00:27:32,773 --> 00:27:37,263
+The string coupling controls splitting
+and joining. Pause and predict.
+
+385
+00:27:37,263 --> 00:27:40,273
+At fixed lambda, multiply
+the brane count by ten.
+
+386
+00:27:40,273 --> 00:27:45,013
+What happens to a correction proportional
+to the string coupling squared?
+
+387
+00:27:47,273 --> 00:27:51,603
+The coupling drops tenfold,
+so that correction drops a hundredfold.
+
+388
+00:27:51,603 --> 00:27:55,693
+Curvature stays unchanged.
+For classical supergravity,
+
+389
+00:27:55,693 --> 00:27:59,677
+choose lambda large and the number
+of colors much larger still.
+
+390
+00:28:00,910 --> 00:28:03,440
+Each matrix carries two indices.
+
+391
+00:28:03,440 --> 00:28:06,590
+Follow them as ribbon
+edges in a vacuum diagram.
+
+392
+00:28:06,590 --> 00:28:12,560
+At fixed lambda, vertices and closed index
+loops each supply one color sum factor.
+
+393
+00:28:12,560 --> 00:28:15,112
+Propagators supply its reciprocal.
+
+394
+00:28:15,690 --> 00:28:20,360
+Fill each closed loop with a disk.
+Vertices minus propagators plus
+
+395
+00:28:20,360 --> 00:28:24,820
+faces gives the Euler characteristic
+of the resulting surface.
+
+396
+00:28:24,820 --> 00:28:27,538
+Each handle lowers that number by two.
+
+397
+00:28:28,107 --> 00:28:31,137
+A torus has one more handle than a sphere.
+
+398
+00:28:31,137 --> 00:28:33,977
+Its suppression matches
+a closed string loop.
+
+399
+00:28:33,977 --> 00:28:37,857
+This clue from 1974
+anticipated strings decades
+
+400
+00:28:37,857 --> 00:28:41,681
+before anyone identified
+this particular geometry.
+
+401
+00:28:47,660 --> 00:28:49,770
+Imagine testing a sealed circuit.
+
+402
+00:28:49,770 --> 00:28:53,430
+Change a voltage here
+and measure a current elsewhere.
+
+403
+00:28:53,430 --> 00:28:56,230
+Our voltage is a function
+called the source.
+
+404
+00:28:56,230 --> 00:28:59,432
+It biases the quantum average
+wherever we turn it on.
+
+405
+00:28:59,940 --> 00:29:04,750
+Differentiating the exponential brings
+down the operator at the chosen point.
+
+406
+00:29:04,750 --> 00:29:09,360
+Differentiating the logarithm also
+divides by the partition function,
+
+407
+00:29:09,360 --> 00:29:11,748
+so the average stays normalized.
+
+408
+00:29:12,273 --> 00:29:15,813
+Turn a second dial and watch
+the first average change.
+
+409
+00:29:15,813 --> 00:29:20,333
+The quotient rule subtracts
+the product of the individual averages.
+
+410
+00:29:20,333 --> 00:29:23,340
+What survives is their
+connected correlation.
+
+411
+00:29:24,577 --> 00:29:31,297
+In 1998, Gubser, Klebanov, Polyakov
+and Witten proposed a remarkable recipe.
+
+412
+00:29:31,297 --> 00:29:34,937
+The same source that biases
+the boundary theory specifies
+
+413
+00:29:34,937 --> 00:29:38,574
+how a gravitational field
+approaches the boundary.
+
+414
+00:29:39,107 --> 00:29:42,657
+In imaginary time,
+the weight of each configuration
+
+415
+00:29:42,657 --> 00:29:45,257
+is the exponential of minus its action.
+
+416
+00:29:45,257 --> 00:29:49,047
+When one classical solution
+dominates, the logarithm becomes
+
+417
+00:29:49,047 --> 00:29:53,919
+its negative renormalized action,
+measured relative to the vacuum.
+
+418
+00:29:54,440 --> 00:29:58,900
+Take a scalar field called phi,
+with mass parameter m squared.
+
+419
+00:29:58,900 --> 00:30:01,410
+Ignore its effect on the geometry.
+
+420
+00:30:01,410 --> 00:30:06,091
+Varying its quadratic action gives
+the curved space wave equation.
+
+421
+00:30:07,327 --> 00:30:11,027
+Let d count boundary
+dimensions and z measure depth.
+
+422
+00:30:11,027 --> 00:30:16,087
+The radial derivative multiplied
+by depth acts like a power detector.
+
+423
+00:30:16,087 --> 00:30:20,834
+Apply it to z raised to alpha
+and it returns alpha times that power.
+
+424
+00:30:21,357 --> 00:30:27,217
+The AdS metric supplies two extra
+powers of depth on boundary derivatives.
+
+425
+00:30:27,217 --> 00:30:31,857
+Near zero these drop out.
+Applying the two radial operators
+
+426
+00:30:31,857 --> 00:30:36,545
+multiplies our trial power by alpha
+squared minus d times alpha.
+
+427
+00:30:37,107 --> 00:30:38,897
+The two powers add to d.
+
+428
+00:30:38,897 --> 00:30:44,107
+In standard quantization, the larger
+one gives the operator dimension delta.
+
+429
+00:30:44,107 --> 00:30:49,555
+The smaller one, d minus delta, gives
+exactly the scaling weight of the source.
+
+430
+00:30:50,827 --> 00:30:53,817
+Complete the square
+in our quadratic equation.
+
+431
+00:30:53,817 --> 00:30:57,607
+The roots are half the boundary
+dimension plus or minus nu.
+
+432
+00:30:57,607 --> 00:31:01,683
+They stay real even for some
+negative values of mass squared.
+
+433
+00:31:02,190 --> 00:31:05,790
+Factor out depth raised
+to half the boundary dimension.
+
+434
+00:31:05,790 --> 00:31:11,030
+Squaring the radial gradient supplies
+the positive term inside nu squared.
+
+435
+00:31:11,030 --> 00:31:16,042
+With suitable boundary conditions
+this permits stable negative mass squared.
+
+436
+00:31:16,607 --> 00:31:21,797
+Between zero and one, both modes can
+have finite norm and exchange roles.
+
+437
+00:31:21,797 --> 00:31:23,777
+At zero the powers merge.
+
+438
+00:31:23,777 --> 00:31:29,209
+A logarithm supplies the second solution,
+requiring a separate source prescription.
+
+439
+00:31:30,410 --> 00:31:34,080
+Return to standard quantization
+with distinct powers.
+
+440
+00:31:34,080 --> 00:31:36,370
+We specify the leading coefficient, J.
+
+441
+00:31:36,370 --> 00:31:42,140
+Requiring regularity far inside selects
+the independent response, capital A.
+
+442
+00:31:42,140 --> 00:31:46,133
+Local source derivatives
+can appear between them.
+
+443
+00:31:46,690 --> 00:31:50,200
+Start with the simple solution,
+depth raised to delta.
+
+444
+00:31:50,200 --> 00:31:53,440
+Inversion preserves
+the AdS metric and converts
+
+445
+00:31:53,440 --> 00:31:57,300
+that solution into a peak
+centered on a boundary point.
+
+446
+00:31:57,300 --> 00:32:00,072
+Measure the distance along the boundary.
+
+447
+00:32:00,607 --> 00:32:03,517
+The peak height scales
+as depth to minus delta.
+
+448
+00:32:03,517 --> 00:32:07,327
+Its width contributes one
+power of depth per dimension.
+
+449
+00:32:07,327 --> 00:32:10,647
+Integrating leaves
+exactly the source power.
+
+450
+00:32:10,647 --> 00:32:13,896
+The gamma function ratio
+normalizes its weight.
+
+451
+00:32:15,160 --> 00:32:17,580
+Stop at a tiny positive depth.
+
+452
+00:32:17,580 --> 00:32:20,820
+Integration by parts
+leaves a surface term.
+
+453
+00:32:20,820 --> 00:32:25,550
+The minus sign comes from the outward
+direction, toward smaller depth.
+
+454
+00:32:25,550 --> 00:32:28,482
+Script N sets the action normalization.
+
+455
+00:32:29,023 --> 00:32:32,583
+The leading power produces
+a divergent contribution.
+
+456
+00:32:32,583 --> 00:32:37,353
+Adding a counterterm proportional
+to the field squared replaces our power
+
+457
+00:32:37,353 --> 00:32:42,426
+detector by the detector minus the source
+power. It now kills that leading term.
+
+458
+00:32:42,940 --> 00:32:47,590
+On the response, the same operation
+gives the difference between powers.
+
+459
+00:32:47,590 --> 00:32:51,600
+The minus sign from the logarithm
+cancels the surface sign.
+
+460
+00:32:51,600 --> 00:32:56,204
+Further local terms only affect
+correlations at coincident points.
+
+461
+00:32:57,410 --> 00:33:01,440
+Away from the source, divide
+the peak by depth raised to delta,
+
+462
+00:33:01,440 --> 00:33:03,390
+then take depth to zero.
+
+463
+00:33:03,390 --> 00:33:08,180
+Multiply by the separation between
+powers and the action normalization.
+
+464
+00:33:08,180 --> 00:33:11,289
+That gives the full separated correlation.
+
+465
+00:33:11,857 --> 00:33:16,497
+Try three boundary dimensions and mass
+squared times radius squared equal
+
+466
+00:33:16,497 --> 00:33:20,637
+to negative two. Pause and predict.
+In standard quantization,
+
+467
+00:33:20,637 --> 00:33:24,867
+what happens to the correlation
+when we double the separation?
+
+468
+00:33:27,107 --> 00:33:30,827
+One and two both solve
+the mass equation. Choose two.
+
+469
+00:33:30,827 --> 00:33:35,897
+The power is four, so doubling distance
+divides the correlation by sixteen.
+
+470
+00:33:35,897 --> 00:33:40,003
+The gamma function ratio
+contributes one over pi squared.
+
+471
+00:33:41,243 --> 00:33:46,553
+Keep the same mass and dimension.
+Write phi as depth times a new field.
+
+472
+00:33:46,553 --> 00:33:51,073
+Differentiating the extra factor cancels
+the mass and first derivative terms,
+
+473
+00:33:51,073 --> 00:33:54,625
+leaving the ordinary
+flat Laplace equation.
+
+474
+00:33:55,190 --> 00:33:59,390
+Give the source a cosine pattern
+of positive wave number q.
+
+475
+00:33:59,390 --> 00:34:03,890
+Differentiating twice along
+the boundary gives negative q squared.
+
+476
+00:34:03,890 --> 00:34:06,460
+The radial derivative must compensate,
+
+477
+00:34:06,460 --> 00:34:09,648
+and regularity selects
+the decaying exponential.
+
+478
+00:34:10,190 --> 00:34:14,660
+Expanding that exponential gives
+a negative response coefficient.
+
+479
+00:34:14,660 --> 00:34:17,940
+How can the position
+space answer be positive?
+
+480
+00:34:17,940 --> 00:34:22,240
+The peak has constant integrated weight.
+Its positive derivative
+
+481
+00:34:22,240 --> 00:34:26,519
+away from the center requires
+a negative central contribution.
+
+482
+00:34:27,743 --> 00:34:30,203
+Add a small cubic term of strength h.
+
+483
+00:34:30,203 --> 00:34:34,613
+At first-order we can insert the free
+solution because the quadratic
+
+484
+00:34:34,613 --> 00:34:38,459
+action is stationary under
+changes that preserve the source.
+
+485
+00:34:39,023 --> 00:34:42,203
+Three source derivatives
+cancel the factorial.
+
+486
+00:34:42,203 --> 00:34:46,953
+Send one insertion to infinity
+with its conformal weight removed.
+
+487
+00:34:46,953 --> 00:34:51,303
+The other two smoothing kernels
+combine because two successive
+
+488
+00:34:51,303 --> 00:34:55,512
+exponential attenuations equal
+propagation to twice the depth.
+
+489
+00:34:56,023 --> 00:34:59,643
+The remaining depth integral
+fixes the three-point coefficient.
+
+490
+00:34:59,643 --> 00:35:03,323
+Normalize each operator
+to unit two-point strength.
+
+491
+00:35:03,323 --> 00:35:05,873
+If script N grows like colors squared,
+
+492
+00:35:05,873 --> 00:35:09,920
+the measured interaction falls
+inversely with the color count.
+
+493
+00:35:11,160 --> 00:35:13,720
+Replace the scalar by a gauge field.
+
+494
+00:35:13,720 --> 00:35:16,860
+Its boundary potential
+couples to a current.
+
+495
+00:35:16,860 --> 00:35:20,160
+Adding the gradient
+of a smooth localized function
+
+496
+00:35:20,160 --> 00:35:23,122
+leaves the electromagnetic
+field unchanged.
+
+497
+00:35:23,690 --> 00:35:28,450
+Suppose quantum effects preserve
+the symmetry and other sources are neutral.
+
+498
+00:35:28,450 --> 00:35:31,650
+Varying the generating
+functional gives zero.
+
+499
+00:35:31,650 --> 00:35:34,640
+Integration by parts moves the derivative
+
+500
+00:35:34,640 --> 00:35:38,125
+from the arbitrary function
+onto the average current.
+
+501
+00:35:38,690 --> 00:35:44,260
+Because that function can single out any
+region, the divergence must vanish locally.
+
+502
+00:35:44,260 --> 00:35:47,950
+Charge changes only by flowing
+across the boundary.
+
+503
+00:35:47,950 --> 00:35:51,620
+Coordinate symmetry
+similarly enforces energy
+
+504
+00:35:51,620 --> 00:35:55,083
+and momentum conservation
+without external forces.
+
+505
+00:36:01,077 --> 00:36:05,077
+At a conformal fixed point,
+zooming out reveals the same laws.
+
+506
+00:36:05,077 --> 00:36:08,467
+Now add an operator
+to the action with strength g.
+
+507
+00:36:08,467 --> 00:36:12,613
+Will this small disturbance still
+look small at lower resolution?
+
+508
+00:36:13,190 --> 00:36:16,810
+The volume element supplies
+one length per dimension.
+
+509
+00:36:16,810 --> 00:36:21,610
+The operator removes delta powers
+of length. To compare experiments,
+
+510
+00:36:21,610 --> 00:36:26,371
+cancel the remaining units of the coupling
+using the probing energy, called mu.
+
+511
+00:36:26,940 --> 00:36:30,460
+Differentiate with respect
+to the logarithm of energy.
+
+512
+00:36:30,460 --> 00:36:33,590
+This gives the beta function
+near the fixed point.
+
+513
+00:36:33,590 --> 00:36:39,410
+Below dimension d, the perturbation grows
+toward lower energies. We call it relevant.
+
+514
+00:36:40,660 --> 00:36:45,350
+Above the boundary dimension,
+the disturbance fades toward low energies.
+
+515
+00:36:45,350 --> 00:36:47,470
+At equality we call it marginal.
+
+516
+00:36:47,470 --> 00:36:52,749
+The linear term vanishes, so higher powers
+decide whether the coupling changes at all.
+
+517
+00:36:53,273 --> 00:36:57,183
+Replace energy with inverse depth.
+Our dimensionless coupling
+
+518
+00:36:57,183 --> 00:37:01,123
+grows or shrinks with precisely
+the power of the bulk source.
+
+519
+00:37:01,123 --> 00:37:05,310
+Moving deeper mimics looking
+at the boundary with a coarser microscope.
+
+520
+00:37:05,857 --> 00:37:10,587
+Take a coupling of one energy unit
+in four dimensions and an operator
+
+521
+00:37:10,587 --> 00:37:14,857
+of dimension three. At energy one
+hundred its strength is one hundredth.
+
+522
+00:37:14,857 --> 00:37:18,095
+At energy one, linear
+theory loses control.
+
+523
+00:37:19,327 --> 00:37:22,847
+The renormalization group
+describes how parameters
+
+524
+00:37:22,847 --> 00:37:25,697
+change when we average over short waves.
+
+525
+00:37:25,697 --> 00:37:29,167
+In holography,
+cut the geometry at a chosen depth.
+
+526
+00:37:29,167 --> 00:37:33,300
+Hold the fields there fixed while
+summing over the outer region.
+
+527
+00:37:33,857 --> 00:37:37,327
+The outer region leaves
+an effective action on the cut.
+
+528
+00:37:37,327 --> 00:37:42,987
+This can generate products of operators,
+even if we began with a single operator.
+
+529
+00:37:42,987 --> 00:37:47,167
+One classical field value can
+also carry state information.
+
+530
+00:37:47,690 --> 00:37:53,100
+A growing perturbation can reshape
+spacetime. For a Lorentz invariant flow,
+
+531
+00:37:53,100 --> 00:37:57,240
+use proper radial distance
+increasing toward high energies.
+
+532
+00:37:57,240 --> 00:38:02,442
+Capital A is the logarithm of the factor
+stretching distances along each slice.
+
+533
+00:38:03,660 --> 00:38:05,590
+Choose a radial light vector.
+
+534
+00:38:05,590 --> 00:38:09,810
+The time component contributes
+negative one to its squared length,
+
+535
+00:38:09,810 --> 00:38:13,790
+while the radial component adds one.
+Contract Einstein's
+
+536
+00:38:13,790 --> 00:38:17,862
+equation twice with this vector
+and every metric term disappears.
+
+537
+00:38:18,440 --> 00:38:21,510
+In radial curvature,
+the squared slope of the stretch
+
+538
+00:38:21,510 --> 00:38:24,690
+function appears
+with coefficient negative d.
+
+539
+00:38:24,690 --> 00:38:27,810
+The time contribution supplies positive d.
+
+540
+00:38:27,810 --> 00:38:31,415
+Those cancel, leaving
+only a second derivative.
+
+541
+00:38:31,940 --> 00:38:35,070
+The null energy condition
+says that stress contracted
+
+542
+00:38:35,070 --> 00:38:38,220
+twice with any light
+vector is nonnegative.
+
+543
+00:38:38,220 --> 00:38:42,770
+Einstein's equation gives the same
+sign for contracted curvature.
+
+544
+00:38:42,770 --> 00:38:46,056
+Our stretch function must
+therefore bend downward.
+
+545
+00:38:47,327 --> 00:38:52,667
+Assume the slope stays positive. Moving
+inward decreases the radial coordinate,
+
+546
+00:38:52,667 --> 00:38:56,287
+so the slope can only
+increase or stay constant.
+
+547
+00:38:56,287 --> 00:39:00,520
+An inverse power of that slope gives
+a quantity that cannot increase.
+
+548
+00:39:01,107 --> 00:39:05,977
+At an AdS endpoint the slope
+is inverse radius. Pause and predict.
+
+549
+00:39:05,977 --> 00:39:10,397
+With four boundary dimensions
+and fixed Newton constant,
+
+550
+00:39:10,397 --> 00:39:14,261
+what fraction survives if the radius
+shrinks by twenty percent?
+
+551
+00:39:16,523 --> 00:39:20,893
+Four dimensions give the third power.
+Just over half survives.
+
+552
+00:39:20,893 --> 00:39:26,173
+At these endpoints the quantity measures
+a conformal anomaly coefficient. Reversing
+
+553
+00:39:26,173 --> 00:39:30,964
+this flow would violate an assumption
+of our classical gravity argument.
+
+554
+00:39:32,160 --> 00:39:36,020
+Return to the scalar with two
+allowed dimensions, one and two.
+
+555
+00:39:36,020 --> 00:39:40,960
+Start with dimension one. At large color
+count its square has dimension two.
+
+556
+00:39:40,960 --> 00:39:45,314
+In three boundary dimensions
+a positive coupling therefore grows.
+
+557
+00:39:45,857 --> 00:39:48,837
+The original correlation in momentum space
+
+558
+00:39:48,837 --> 00:39:52,087
+is a constant divided
+by momentum magnitude.
+
+559
+00:39:52,087 --> 00:39:56,807
+At leading large color count
+it behaves like a Gaussian covariance.
+
+560
+00:39:56,807 --> 00:40:00,764
+A quadratic perturbation
+adds directly to its inverse.
+
+561
+00:40:01,273 --> 00:40:05,703
+At small momentum the constant
+contributes only at coincidence.
+
+562
+00:40:05,703 --> 00:40:08,703
+The remaining term has momentum power one.
+
+563
+00:40:08,703 --> 00:40:12,053
+Set twice delta minus three equal to one.
+
+564
+00:40:12,053 --> 00:40:15,632
+We land at dimension two
+without changing the bulk mass.
+
+565
+00:40:21,577 --> 00:40:25,607
+Imagine giving one team strings
+and another team matrices.
+
+566
+00:40:25,607 --> 00:40:29,087
+Before comparing answers,
+fix the curvature radius
+
+567
+00:40:29,087 --> 00:40:32,863
+using the string coupling, the string
+length and the number of colors.
+
+568
+00:40:33,440 --> 00:40:39,050
+A gravitational ripple uniform over
+the internal sphere feels all its volume.
+
+569
+00:40:39,050 --> 00:40:42,990
+Integrating the curvature
+action multiplies the inverse
+
+570
+00:40:42,990 --> 00:40:47,137
+Newton constant by that volume,
+pi cubed times L to the fifth.
+
+571
+00:40:47,690 --> 00:40:51,990
+The ten-dimensional Newton constant
+is eight pi to the sixth times
+
+572
+00:40:51,990 --> 00:40:56,070
+the squared string coupling times
+the eighth power of string length.
+
+573
+00:40:56,070 --> 00:40:59,399
+Substitution cancels
+both string parameters.
+
+574
+00:41:00,660 --> 00:41:03,040
+Stretch everyone’s rulers together.
+
+575
+00:41:03,040 --> 00:41:06,440
+A classical conformal
+theory seems indifferent.
+
+576
+00:41:06,440 --> 00:41:10,970
+Quantum fluctuations leave
+a measurable response on curved space,
+
+577
+00:41:10,970 --> 00:41:15,952
+called the Weyl anomaly. Two
+coefficients describe its universal part.
+
+578
+00:41:16,523 --> 00:41:22,153
+Each color generator carries six scalars,
+four Weyl fermions and one gauge field.
+
+579
+00:41:22,153 --> 00:41:27,307
+Adding their known contributions gives
+one quarter for each anomaly coefficient.
+
+580
+00:41:27,857 --> 00:41:32,797
+Traceless matrices have N squared
+minus one independent generators.
+
+581
+00:41:32,797 --> 00:41:37,487
+Supersymmetry ties these coefficients
+to protected current anomalies,
+
+582
+00:41:37,487 --> 00:41:42,459
+so our field theory team can trust its free
+calculation even at strong coupling.
+
+583
+00:41:43,660 --> 00:41:48,460
+Put the boundary theory on a round
+four-dimensional sphere of radius b.
+
+584
+00:41:48,460 --> 00:41:52,930
+Its Weyl curvature vanishes,
+leaving four times the coefficient
+
+585
+00:41:52,930 --> 00:41:56,872
+named a multiplying the logarithm
+of radius over cutoff.
+
+586
+00:41:57,440 --> 00:42:01,110
+Fill the sphere with Euclidean
+anti-de Sitter space.
+
+587
+00:42:01,110 --> 00:42:06,240
+Its radial volume element contains
+the fourth power of hyperbolic sine.
+
+588
+00:42:06,240 --> 00:42:11,272
+Only the constant term integrates
+to something linear in the radial cutoff.
+
+589
+00:42:11,857 --> 00:42:15,797
+That cutoff grows logarithmically
+with boundary radius.
+
+590
+00:42:15,797 --> 00:42:18,347
+The curvature action gives exactly
+
+591
+00:42:18,347 --> 00:42:21,577
+the leading coefficient
+predicted by counting fields.
+
+592
+00:42:21,577 --> 00:42:26,970
+Bulk quantum fluctuations recover the
+missing correction of minus one quarter.
+
+593
+00:42:28,243 --> 00:42:31,953
+Imagine carrying an arrow
+around a curved surface.
+
+594
+00:42:31,953 --> 00:42:34,763
+The final rotation reveals curvature.
+
+595
+00:42:34,763 --> 00:42:38,713
+In gauge theory an internal
+color vector plays the arrow.
+
+596
+00:42:38,713 --> 00:42:43,109
+Tracing its transport matrix
+removes dependence on color axes.
+
+597
+00:42:43,690 --> 00:42:48,350
+Add a coupling to one combination
+of the six scalar fields along the circle.
+
+598
+00:42:48,350 --> 00:42:51,710
+This Wilson loop preserves
+half the supersymmetry,
+
+599
+00:42:51,710 --> 00:42:55,675
+yet its average changes dramatically
+with interaction strength.
+
+600
+00:42:56,190 --> 00:42:59,450
+Supersymmetric localization
+adds a deformation
+
+601
+00:42:59,450 --> 00:43:02,070
+whose effect on this average cancels.
+
+602
+00:43:02,070 --> 00:43:06,910
+Turning it up concentrates the calculation
+onto special configurations,
+
+603
+00:43:06,910 --> 00:43:11,397
+leaving an ordinary Gaussian average
+over a single Hermitian matrix.
+
+604
+00:43:12,660 --> 00:43:15,720
+Call the real eigenvalues of our matrix x.
+
+605
+00:43:15,720 --> 00:43:18,620
+The Gaussian favors small values.
+Increasing lambda,
+
+606
+00:43:18,620 --> 00:43:23,828
+the collective interaction strength,
+weakens that pull toward zero.
+
+607
+00:43:24,357 --> 00:43:28,047
+Changing variables from matrix
+entries to eigenvalues
+
+608
+00:43:28,047 --> 00:43:30,977
+contributes a product
+of squared differences.
+
+609
+00:43:30,977 --> 00:43:35,247
+Two eigenvalues sitting on top
+of each other get zero weight.
+
+610
+00:43:35,247 --> 00:43:36,818
+The distribution spreads.
+
+611
+00:43:37,357 --> 00:43:41,547
+At many colors the balance
+produces a semicircle of radius q,
+
+612
+00:43:41,547 --> 00:43:47,250
+the square root of lambda. Its mean squared
+eigenvalue is lambda divided by four.
+
+613
+00:43:48,493 --> 00:43:52,683
+The normalized trace averages
+exponentials over this density.
+
+614
+00:43:52,683 --> 00:43:58,043
+For small lambda, expand the exponential.
+Symmetry kills the linear term.
+
+615
+00:43:58,043 --> 00:44:02,137
+Half the mean square gives the first
+correction, lambda over eight.
+
+616
+00:44:02,690 --> 00:44:08,180
+At large lambda, eigenvalues near the upper
+edge carry exponentially greater weight.
+
+617
+00:44:08,180 --> 00:44:11,320
+Measure the distance below that edge by y.
+
+618
+00:44:11,320 --> 00:44:16,100
+Each extra unit of distance suppresses
+the contribution exponentially.
+
+619
+00:44:16,607 --> 00:44:20,747
+Near the edge the density grows
+as the square root of distance,
+
+620
+00:44:20,747 --> 00:44:22,977
+divided by q to the three halves.
+
+621
+00:44:22,977 --> 00:44:28,310
+Integrating leaves a precise prediction
+for the exponential and its prefactor.
+
+622
+00:44:29,577 --> 00:44:32,847
+The string team stretches
+a worldsheet across the circle.
+
+623
+00:44:32,847 --> 00:44:36,947
+Like soap film it minimizes area,
+but deeper patches cost
+
+624
+00:44:36,947 --> 00:44:40,773
+less because the area weight
+falls as inverse depth squared.
+
+625
+00:44:41,357 --> 00:44:44,337
+A hemisphere solves the area equation.
+
+626
+00:44:44,337 --> 00:44:47,717
+Its slope is minus
+depth divided by radius.
+
+627
+00:44:47,717 --> 00:44:50,557
+Substituting turns radius times the slope
+
+628
+00:44:50,557 --> 00:44:54,115
+factor into the constant
+boundary radius, b.
+
+629
+00:44:54,690 --> 00:44:59,270
+Integrating inverse depth squared
+gives a perimeter divergence
+
+630
+00:44:59,270 --> 00:45:03,540
+and a finite remainder.
+Remove the external probe’s self energy.
+
+631
+00:45:03,540 --> 00:45:06,900
+Multiplying by string
+tension gives minus q,
+
+632
+00:45:06,900 --> 00:45:10,075
+precisely the exponent
+after reversing sign.
+
+633
+00:45:11,327 --> 00:45:13,897
+Pause here. Lambda is one hundred.
+
+634
+00:45:13,897 --> 00:45:17,167
+The classical string predicts
+an exponential of ten.
+
+635
+00:45:17,167 --> 00:45:21,663
+Would you expect the actual loop average
+to be close to twenty two thousand?
+
+636
+00:45:23,940 --> 00:45:26,900
+The matrix answer includes
+a small prefactor.
+
+637
+00:45:26,900 --> 00:45:31,300
+Multiplying brings us down
+to about five hundred and fifty six.
+
+638
+00:45:31,300 --> 00:45:35,080
+The classical calculation
+captures the leading logarithm,
+
+639
+00:45:35,080 --> 00:45:37,587
+so its raw exponential can mislead.
+
+640
+00:45:38,107 --> 00:45:42,127
+The next correction brings us
+near five hundred and thirty five.
+
+641
+00:45:42,127 --> 00:45:46,657
+A two loop string calculation
+encountered a subtraction choice. Using
+
+642
+00:45:46,657 --> 00:45:51,707
+the desired answer to settle that choice
+would sacrifice the independent test.
+
+643
+00:45:57,660 --> 00:46:00,830
+Heat the gauge theory
+on infinite flat space.
+
+644
+00:46:00,830 --> 00:46:04,920
+A state’s thermal weight falls
+exponentially with its energy.
+
+645
+00:46:04,920 --> 00:46:10,408
+The bulk develops a black brane, a horizon
+stretching across three spatial directions.
+
+646
+00:46:10,940 --> 00:46:15,360
+The time component of the metric
+acquires a factor called f.
+
+647
+00:46:15,360 --> 00:46:20,340
+Einstein’s equations make its derivative
+proportional to depth cubed.
+
+648
+00:46:20,340 --> 00:46:24,650
+Boundary normalization and a zero
+at the horizon fix the rest.
+
+649
+00:46:25,190 --> 00:46:29,470
+Evolve through imaginary time
+instead of ordinary time.
+
+650
+00:46:29,470 --> 00:46:34,380
+The thermal trace identifies
+the initial and final configurations.
+
+651
+00:46:34,380 --> 00:46:39,827
+The circumference of this imaginary time
+circle equals the inverse temperature.
+
+652
+00:46:41,077 --> 00:46:44,867
+Call the remaining coordinate
+distance to the horizon v.
+
+653
+00:46:44,867 --> 00:46:49,077
+A first-order expansion shows
+that f falls linearly with v,
+
+654
+00:46:49,077 --> 00:46:52,330
+so the time circle shrinks
+as the square root of v.
+
+655
+00:46:52,857 --> 00:46:57,787
+Use the square root of horizon
+depth times v as radial coordinate.
+
+656
+00:46:57,787 --> 00:47:01,407
+Up to a common scale
+the metric becomes a plane,
+
+657
+00:47:01,407 --> 00:47:05,586
+with twice imaginary time
+over horizon depth as angle.
+
+658
+00:47:06,107 --> 00:47:10,457
+Smoothness requires the angle
+to complete a full turn in two pi.
+
+659
+00:47:10,457 --> 00:47:15,587
+That fixes the imaginary time
+period to pi times horizon depth.
+
+660
+00:47:15,587 --> 00:47:18,633
+A hotter plasma has a shallower horizon.
+
+661
+00:47:19,827 --> 00:47:24,757
+Each coordinate length at the horizon
+stretches by L over horizon depth.
+
+662
+00:47:24,757 --> 00:47:28,697
+Cube that factor and divide
+by four times Newton’s constant
+
+663
+00:47:28,697 --> 00:47:32,239
+to obtain entropy per
+unit boundary volume.
+
+664
+00:47:32,773 --> 00:47:38,263
+Substitute our five-dimensional Newton
+constant and the temperature just derived.
+
+665
+00:47:38,263 --> 00:47:40,473
+The curvature radius cancels.
+
+666
+00:47:40,473 --> 00:47:45,247
+Entropy grows with the square of the color
+count and the cube of temperature.
+
+667
+00:47:45,773 --> 00:47:49,943
+Turn interactions off for comparison.
+Per color generator,
+
+668
+00:47:49,943 --> 00:47:54,673
+two gauge polarizations plus six
+scalars give eight bosonic modes.
+
+669
+00:47:54,673 --> 00:47:59,634
+Four Weyl fermions supply eight
+fermionic modes including antiparticles.
+
+670
+00:48:00,910 --> 00:48:04,550
+Expanding the boson occupation
+factor and integrating
+
+671
+00:48:04,550 --> 00:48:08,210
+over momenta gives a sum
+of inverse fourth powers.
+
+672
+00:48:08,210 --> 00:48:13,914
+Fermions reverse the signs of even terms,
+removing twice one sixteenth of the total.
+
+673
+00:48:14,440 --> 00:48:19,230
+Pressure equals one third of energy
+density in this conformal plasma.
+
+674
+00:48:19,230 --> 00:48:23,330
+Add pressure to energy density
+and divide by temperature.
+
+675
+00:48:23,330 --> 00:48:27,823
+The free particle count now gives
+the entropy at large color number.
+
+676
+00:48:28,357 --> 00:48:30,437
+Divide the two coefficients.
+
+677
+00:48:30,437 --> 00:48:33,847
+Strong coupling gives three
+quarters of the free value.
+
+678
+00:48:33,847 --> 00:48:38,307
+Heating breaks supersymmetry,
+leaving the coefficient free to change.
+
+679
+00:48:38,307 --> 00:48:41,997
+The first string correction
+raises the ratio toward one.
+
+680
+00:48:43,243 --> 00:48:46,293
+Imagine sliding the top
+of a deck of cards.
+
+681
+00:48:46,293 --> 00:48:50,463
+Neighboring fluid layers exchange
+momentum when their speeds differ.
+
+682
+00:48:50,463 --> 00:48:56,339
+Shear viscosity, called eta, measures
+that transfer per unit velocity gradient.
+
+683
+00:48:56,857 --> 00:49:01,597
+A gentle oscillating shear of the boundary
+metric probes the stress response.
+
+684
+00:49:01,597 --> 00:49:05,067
+Its out of phase component
+measures dissipation.
+
+685
+00:49:05,067 --> 00:49:09,920
+Dividing by the drive frequency
+and taking the slow limit gives viscosity.
+
+686
+00:49:10,440 --> 00:49:14,840
+The corresponding metric ripple
+behaves like a massless scalar.
+
+687
+00:49:14,840 --> 00:49:18,060
+Multiply its radial
+equation by the complex
+
+688
+00:49:18,060 --> 00:49:21,980
+conjugate amplitude
+and take the imaginary part.
+
+689
+00:49:21,980 --> 00:49:25,484
+The resulting inward flux
+stays constant with depth.
+
+690
+00:49:26,743 --> 00:49:30,993
+A causal response sends waves
+into the future horizon.
+
+691
+00:49:30,993 --> 00:49:36,013
+The resulting radial derivative
+contains an inverse factor of f,
+
+692
+00:49:36,013 --> 00:49:38,993
+which cancels the vanishing
+factor in the flux.
+
+693
+00:49:39,523 --> 00:49:43,323
+At zero frequency the regular
+ripple is constant.
+
+694
+00:49:43,323 --> 00:49:47,753
+The Einstein action gives
+horizon area density divided
+
+695
+00:49:47,753 --> 00:49:51,693
+by sixteen pi times Newton’s
+constant for viscosity.
+
+696
+00:49:51,693 --> 00:49:55,118
+Dividing by entropy cancels the geometry.
+
+697
+00:49:55,690 --> 00:49:59,480
+More complicated curvature
+terms can lower this value.
+
+698
+00:49:59,480 --> 00:50:04,570
+A similar viscosity ratio in a quark
+gluon plasma would leave the spectrum,
+
+699
+00:50:04,570 --> 00:50:09,046
+symmetries and other transport
+coefficients entirely untested.
+
+700
+00:50:10,243 --> 00:50:15,043
+Relativistic fluid inertia involves
+energy density plus pressure.
+
+701
+00:50:15,043 --> 00:50:19,443
+Divide viscosity by this sum
+to get momentum diffusivity.
+
+702
+00:50:19,443 --> 00:50:25,042
+At zero chemical potential the sum
+equals temperature times entropy density.
+
+703
+00:50:25,607 --> 00:50:28,967
+A sinusoidal velocity
+ripple picks up minus
+
+704
+00:50:28,967 --> 00:50:32,547
+its wave number squared under
+two spatial derivatives.
+
+705
+00:50:32,547 --> 00:50:35,837
+Pause and predict what
+doubling the temperature does
+
+706
+00:50:35,837 --> 00:50:38,816
+to its decay time
+at fixed long wavelength.
+
+707
+00:50:41,023 --> 00:50:45,783
+Doubling temperature halves diffusivity,
+so the ripple lasts twice as long.
+
+708
+00:50:45,783 --> 00:50:49,073
+Doubling wavelength at fixed
+temperature halves wave
+
+709
+00:50:49,073 --> 00:50:52,176
+number and makes the ripple
+last four times as long.
+
+710
+00:50:53,410 --> 00:50:57,340
+Wrap space into a three-dimensional
+sphere of radius L.
+
+711
+00:50:57,340 --> 00:51:01,720
+A horizonless gas can now compete
+with a spherical black hole.
+
+712
+00:51:01,720 --> 00:51:06,788
+Smoothness gives a temperature containing
+inverse radius and radius terms.
+
+713
+00:51:07,357 --> 00:51:12,747
+Differentiating gives a minimum temperature
+at L divided by the square root of two.
+
+714
+00:51:12,747 --> 00:51:17,917
+Smaller holes cool as energy enters,
+making them thermally unstable.
+
+715
+00:51:17,917 --> 00:51:21,047
+Larger holes have positive heat capacity.
+
+716
+00:51:21,607 --> 00:51:25,787
+Integrate temperature against
+the entropy change to get energy.
+
+717
+00:51:25,787 --> 00:51:28,467
+Subtract temperature times entropy.
+
+718
+00:51:28,467 --> 00:51:32,167
+Only beyond radius L does
+the hole beat the gas.
+
+719
+00:51:32,167 --> 00:51:37,203
+This Hawking Page transition signals
+deconfinement at large color number.
+
+720
+00:51:43,160 --> 00:51:47,390
+Pure Einstein gravity in three
+spacetime dimensions has no
+
+721
+00:51:47,390 --> 00:51:51,940
+traveling gravitational waves.
+Yet identifying points of anti-de
+
+722
+00:51:51,940 --> 00:51:56,166
+Sitter space can create
+a black hole, known as BTZ.
+
+723
+00:51:56,690 --> 00:52:00,080
+In the nonrotating solution
+the horizon is a circle.
+
+724
+00:52:00,080 --> 00:52:04,330
+The area law uses its circumference.
+Could a quantum theory on
+
+725
+00:52:04,330 --> 00:52:08,786
+another circle independently
+reproduce that factor of one quarter?
+
+726
+00:52:09,357 --> 00:52:15,677
+The temperature is horizon radius divided
+by two pi times curvature radius squared.
+
+727
+00:52:15,677 --> 00:52:19,207
+Multiply by the change
+in entropy and integrate.
+
+728
+00:52:19,207 --> 00:52:21,708
+This fixes the mass up to a constant.
+
+729
+00:52:22,910 --> 00:52:27,080
+Brown and Henneaux studied
+transformations allowed at infinity.
+
+730
+00:52:27,080 --> 00:52:32,780
+Their charges form two commuting symmetry
+algebras, one for each direction of motion.
+
+731
+00:52:32,780 --> 00:52:36,104
+Both have the same
+central charge, called c.
+
+732
+00:52:36,690 --> 00:52:40,700
+The exponential maps a cylinder
+coordinate onto the plane.
+
+733
+00:52:40,700 --> 00:52:46,110
+The quantum stress tensor picks up an extra
+term involving the Schwarzian derivative.
+
+734
+00:52:46,110 --> 00:52:49,820
+For this map that derivative
+equals minus one half.
+
+735
+00:52:50,357 --> 00:52:55,507
+Each direction contributes minus
+the central charge divided by twenty four.
+
+736
+00:52:55,507 --> 00:53:00,157
+Their sum shifts the dimensionless
+energy below zero in the vacuum,
+
+737
+00:53:00,157 --> 00:53:04,805
+exactly matching the negative mass
+of global anti-de Sitter space.
+
+738
+00:53:06,077 --> 00:53:09,847
+Our boundary circle has
+circumference two pi times L.
+
+739
+00:53:09,847 --> 00:53:14,547
+Thermal imaginary time closes into
+a second circle of length beta.
+
+740
+00:53:14,547 --> 00:53:19,336
+Together they form a torus.
+Divide beta by L to define b.
+
+741
+00:53:19,857 --> 00:53:22,927
+Swap those circles,
+then rescale until the spatial
+
+742
+00:53:22,927 --> 00:53:26,307
+circumference recovers its original value.
+
+743
+00:53:26,307 --> 00:53:29,687
+Modular invariance preserves
+the partition function,
+
+744
+00:53:29,687 --> 00:53:34,435
+provided any fermion boundary
+conditions are transformed consistently.
+
+745
+00:53:34,940 --> 00:53:37,260
+Small b means high temperature.
+
+746
+00:53:37,260 --> 00:53:41,340
+After the swap the theory is cold,
+so the vacuum dominates.
+
+747
+00:53:41,340 --> 00:53:45,420
+Multiply its negative energy
+by the negative transformed
+
+748
+00:53:45,420 --> 00:53:48,501
+inverse temperature
+to obtain the logarithm.
+
+749
+00:53:49,743 --> 00:53:54,633
+The partition function sums states
+with an exponential penalty for energy.
+
+750
+00:53:54,633 --> 00:53:57,873
+To count states near
+dimensionless energy E,
+
+751
+00:53:57,873 --> 00:54:01,443
+the inverse transform
+restores that exponential.
+
+752
+00:54:01,443 --> 00:54:04,557
+Its exponent now has two competing terms.
+
+753
+00:54:05,107 --> 00:54:07,467
+Differentiate with respect to b.
+
+754
+00:54:07,467 --> 00:54:11,127
+Setting the derivative to zero
+balances the two terms.
+
+755
+00:54:11,127 --> 00:54:15,470
+At this saddle each contributes
+exactly half of the final entropy.
+
+756
+00:54:16,023 --> 00:54:22,003
+Cardy’s formula gives the logarithm of the
+averaged density of high energy states.
+
+757
+00:54:22,003 --> 00:54:25,513
+Insert the gravitational
+central charge and mass.
+
+758
+00:54:25,513 --> 00:54:27,973
+Both curvature radii cancel,
+
+759
+00:54:27,973 --> 00:54:32,326
+leaving horizon circumference
+divided by four Newton constants.
+
+760
+00:54:33,577 --> 00:54:38,637
+Cardy’s ordinary limit takes energy
+very high at fixed central charge.
+
+761
+00:54:38,637 --> 00:54:43,697
+A classical black hole can have energy
+and central charge growing together.
+
+762
+00:54:43,697 --> 00:54:46,813
+Vacuum dominance then
+needs a fresh argument.
+
+763
+00:54:47,357 --> 00:54:51,347
+Hartman, Keller and Stoica
+showed how a sufficiently sparse
+
+764
+00:54:51,347 --> 00:54:55,377
+low energy spectrum extends the count.
+For the sum over spins,
+
+765
+00:54:55,377 --> 00:55:00,730
+universality holds above a dimension
+of one sixth the central charge.
+
+766
+00:55:01,273 --> 00:55:04,813
+Subtract the vacuum shift
+to find the energy threshold,
+
+767
+00:55:04,813 --> 00:55:07,073
+one twelfth of the central charge.
+
+768
+00:55:07,073 --> 00:55:11,543
+The mass formula converts
+this to horizon radius greater than L.
+
+769
+00:55:11,543 --> 00:55:14,826
+Smaller holes need additional information.
+
+770
+00:55:16,077 --> 00:55:19,847
+Try the three-dimensional
+theory called ABJM.
+
+771
+00:55:19,847 --> 00:55:23,307
+It has two gauge groups
+with opposite integer levels.
+
+772
+00:55:23,307 --> 00:55:27,253
+Hold the positive level fixed
+as the number of colors grows.
+
+773
+00:55:27,773 --> 00:55:30,913
+The proposed dual lives
+in eleven dimensions,
+
+774
+00:55:30,913 --> 00:55:35,493
+with a seven dimensional sphere
+subject to a discrete identification.
+
+775
+00:55:35,493 --> 00:55:40,796
+Our observable is the free energy on
+a unit three-dimensional boundary sphere.
+
+776
+00:55:41,357 --> 00:55:44,617
+Supersymmetric localization
+recasts the sphere
+
+777
+00:55:44,617 --> 00:55:48,147
+partition function as a gas
+of auxiliary fermions.
+
+778
+00:55:48,147 --> 00:55:54,253
+They obey exclusion, so each added particle
+must occupy a different quantum state.
+
+779
+00:55:55,493 --> 00:55:59,143
+At high energy the auxiliary
+Hamiltonian approaches
+
+780
+00:55:59,143 --> 00:56:02,753
+half the sum of absolute
+position and momentum.
+
+781
+00:56:02,753 --> 00:56:06,543
+States below a given energy
+fill a diamond with both
+
+782
+00:56:06,543 --> 00:56:09,823
+diagonals equal to four times that energy.
+
+783
+00:56:10,357 --> 00:56:13,597
+The diamond’s area is eight
+times energy squared.
+
+784
+00:56:13,597 --> 00:56:17,727
+Each quantum cell occupies four
+pi squared times the level.
+
+785
+00:56:17,727 --> 00:56:20,647
+Dividing gives the cumulative
+number of states,
+
+786
+00:56:20,647 --> 00:56:23,279
+which grows quadratically with energy.
+
+787
+00:56:23,857 --> 00:56:26,767
+Set that count equal
+to the particle number.
+
+788
+00:56:26,767 --> 00:56:31,207
+The energy of the last occupied
+level grows as its square root.
+
+789
+00:56:31,207 --> 00:56:36,381
+Summing all occupied energies now
+promises a surprising fractional power.
+
+790
+00:56:37,577 --> 00:56:43,367
+Differentiate the level count, multiply by
+energy and integrate to the Fermi energy.
+
+791
+00:56:43,367 --> 00:56:47,557
+Thermal smearing affects a shrinking
+fraction of occupied levels,
+
+792
+00:56:47,557 --> 00:56:50,524
+so this gives the leading
+sphere free energy.
+
+793
+00:56:51,107 --> 00:56:55,167
+Substitute the Fermi energy
+to obtain the three halves power.
+
+794
+00:56:55,167 --> 00:56:59,237
+Pause here. If we quadruple
+the color count at fixed level,
+
+795
+00:56:59,237 --> 00:57:02,497
+how much larger does
+the leading free energy become?
+
+796
+00:57:04,773 --> 00:57:06,473
+The answer is eightfold.
+
+797
+00:57:06,473 --> 00:57:10,593
+The earlier four-dimensional
+anomaly grows sixteenfold instead.
+
+798
+00:57:10,593 --> 00:57:14,253
+Letting the level grow
+together with color number
+
+799
+00:57:14,253 --> 00:57:18,157
+changes the limit and can require
+a different string description.
+
+800
+00:57:24,160 --> 00:57:29,460
+Imagine preparing two qubits in an equal
+superposition of both zero and both one.
+
+801
+00:57:29,460 --> 00:57:34,381
+You know their joint state exactly.
+How much do you know about either qubit?
+
+802
+00:57:34,940 --> 00:57:40,210
+To predict every local measurement, sum
+over matching labels of the missing qubit.
+
+803
+00:57:40,210 --> 00:57:44,130
+Its zero and one labels never
+match across the two branches,
+
+804
+00:57:44,130 --> 00:57:46,205
+so interference terms disappear.
+
+805
+00:57:48,440 --> 00:57:52,050
+The reduced density matrix
+has two equal eigenvalues.
+
+806
+00:57:52,050 --> 00:57:57,010
+Weighting their negative logarithms
+by those probabilities gives log two,
+
+807
+00:57:57,010 --> 00:58:01,025
+one bit of entanglement.
+The whole pair has zero entropy.
+
+808
+00:58:02,243 --> 00:58:05,663
+Now keep an interval
+in the vacuum of a two-dimensional
+
+809
+00:58:05,663 --> 00:58:08,133
+conformal field theory on a line.
+
+810
+00:58:08,133 --> 00:58:13,236
+Correlations across its endpoints
+extend to arbitrarily short distances.
+
+811
+00:58:13,773 --> 00:58:16,453
+Assume a static Einstein gravity dual.
+
+812
+00:58:16,453 --> 00:58:20,973
+A candidate curve and our interval
+must enclose a piece of the bulk,
+
+813
+00:58:20,973 --> 00:58:24,412
+like a knife cut and the crust
+enclosing one slice.
+
+814
+00:58:24,940 --> 00:58:28,960
+Ryu and Takayanagi prescribe
+the shortest eligible length
+
+815
+00:58:28,960 --> 00:58:32,930
+divided by four times Newton's
+constant in three dimensions.
+
+816
+00:58:32,930 --> 00:58:37,368
+That gives the leading entropy.
+Let's find the actual curve.
+
+817
+00:58:38,577 --> 00:58:44,587
+In empty AdS, each ordinary step costs
+the curvature radius divided by depth.
+
+818
+00:58:44,587 --> 00:58:47,837
+Moving deeper makes
+horizontal travel cheaper.
+
+819
+00:58:47,837 --> 00:58:50,432
+The slope of the detour adds distance.
+
+820
+00:58:50,940 --> 00:58:55,620
+The length integrand has no explicit
+horizontal position. Subtracting
+
+821
+00:58:55,620 --> 00:59:00,090
+slope times its slope derivative
+from the integrand gives a constant.
+
+822
+00:59:00,090 --> 00:59:04,078
+Evaluate it where the slope
+vanishes, at maximum depth.
+
+823
+00:59:04,607 --> 00:59:08,917
+Solving for horizontal change
+per unit depth gives depth over
+
+824
+00:59:08,917 --> 00:59:13,537
+the square root of maximum depth squared
+minus depth squared, in magnitude.
+
+825
+00:59:13,537 --> 00:59:17,085
+Integration gives
+a semicircle reaching depth R.
+
+826
+00:59:18,327 --> 00:59:21,727
+Parameterize the semicircle
+by angle theta.
+
+827
+00:59:21,727 --> 00:59:25,337
+The ordinary arc element
+contains its radius.
+
+828
+00:59:25,337 --> 00:59:28,027
+That radius cancels
+against the depth factor,
+
+829
+00:59:28,027 --> 00:59:31,294
+leaving curvature radius over sine theta.
+
+830
+00:59:31,857 --> 00:59:36,287
+Cut off each end at depth epsilon,
+our shortest resolved scale.
+
+831
+00:59:36,287 --> 00:59:41,197
+The integral of one over sine theta
+is log tangent of half the angle.
+
+832
+00:59:41,197 --> 00:59:43,387
+Both ends contribute equally.
+
+833
+00:59:43,940 --> 00:59:46,610
+Divide by four times Newton's constant.
+
+834
+00:59:46,610 --> 00:59:50,160
+Brown and Henneaux identify
+three curvature radii
+
+835
+00:59:50,160 --> 00:59:53,550
+over twice that constant
+with central charge c.
+
+836
+00:59:53,550 --> 00:59:57,005
+Each doubling therefore
+adds c over three bits.
+
+837
+00:59:58,243 --> 01:00:02,303
+Let's check the coefficient
+entirely within the boundary theory.
+
+838
+01:00:02,303 --> 01:00:07,483
+Multiply the reduced density matrix
+by itself until there are n factors.
+
+839
+01:00:07,483 --> 01:00:11,277
+Taking the trace sums
+eigenvalues raised to that power.
+
+840
+01:00:11,857 --> 01:00:15,657
+Represent each matrix by a sheet
+slit along the interval.
+
+841
+01:00:15,657 --> 01:00:18,707
+Multiplication glues successive edges.
+
+842
+01:00:18,707 --> 01:00:22,297
+Tracing closes the loop.
+Divide this partition function
+
+843
+01:00:22,297 --> 01:00:26,381
+by the corresponding independent
+copies for normalization.
+
+844
+01:00:26,940 --> 01:00:30,110
+Continue the answer
+smoothly toward one copy.
+
+845
+01:00:30,110 --> 01:00:34,550
+Differentiating each eigenvalue
+power brings down its logarithm.
+
+846
+01:00:34,550 --> 01:00:37,850
+Since the original
+probabilities sum to one,
+
+847
+01:00:37,850 --> 01:00:41,279
+the negative logarithmic
+derivative gives entropy.
+
+848
+01:00:42,493 --> 01:00:45,653
+Circling an endpoint
+advances you one sheet.
+
+849
+01:00:45,653 --> 01:00:49,143
+A twist operator implements
+that permutation.
+
+850
+01:00:49,143 --> 01:00:52,803
+Taking the nth root
+of the local complex coordinate
+
+851
+01:00:52,803 --> 01:00:55,529
+unwraps all the sheets onto one plane.
+
+852
+01:00:56,107 --> 01:00:59,927
+Conformal symmetry fixes
+the extra stress from unwrapping.
+
+853
+01:00:59,927 --> 01:01:04,657
+Each sheet contributes a factor
+of one minus one over n squared.
+
+854
+01:01:04,657 --> 01:01:09,284
+Summing sheets and both propagation
+directions gives the twist dimension.
+
+855
+01:01:09,857 --> 01:01:14,277
+Two endpoint operators give twice
+that dimension in the exponent.
+
+856
+01:01:14,277 --> 01:01:18,757
+Its magnitude has derivative
+c over three at one copy.
+
+857
+01:01:18,757 --> 01:01:23,836
+That reproduces the logarithmic coefficient
+without assuming a gravity dual.
+
+858
+01:01:25,077 --> 01:01:30,367
+Separate equal intervals by a gap
+of width s. Separate cuts each span ℓ.
+
+859
+01:01:30,367 --> 01:01:34,547
+The alternative spans the gap
+and the entire outside width.
+
+860
+01:01:34,547 --> 01:01:37,527
+Adding logarithms means
+comparing products.
+
+861
+01:01:38,107 --> 01:01:42,587
+Pause and predict which pairing wins
+when the gap measures half an interval.
+
+862
+01:01:42,587 --> 01:01:46,097
+Remember that the smaller product
+gives the smaller entropy,
+
+863
+01:01:46,097 --> 01:01:48,767
+and each pairing uses all four endpoints.
+
+864
+01:01:51,023 --> 01:01:55,473
+The alternative costs five quarters
+of ℓ squared in our product test.
+
+865
+01:01:55,473 --> 01:01:59,403
+Separate cuts win.
+Equating products gives the threshold.
+
+866
+01:01:59,403 --> 01:02:02,633
+Beyond it, leading mutual
+information vanishes,
+
+867
+01:02:02,633 --> 01:02:05,026
+though quantum correlations can remain.
+
+868
+01:02:06,243 --> 01:02:10,433
+Now evaluate the joined
+partition function using gravity.
+
+869
+01:02:10,433 --> 01:02:15,533
+Assume a dominant classical solution
+with Euclidean action I and cyclic
+
+870
+01:02:15,533 --> 01:02:20,413
+symmetry between sheets, admitting
+smooth continuation near one copy.
+
+871
+01:02:20,940 --> 01:02:26,160
+Identifying the copies leaves a cone
+of opening angle two pi over n.
+
+872
+01:02:26,160 --> 01:02:29,910
+Einstein gravity relates
+the missing angle to eight pi
+
+873
+01:02:29,910 --> 01:02:33,801
+times Newton's constant
+times a localized tension.
+
+874
+01:02:34,357 --> 01:02:37,177
+The tension multiplies area in the action.
+
+875
+01:02:37,177 --> 01:02:42,057
+At one copy, tension vanishes,
+but its derivative survives.
+
+876
+01:02:42,057 --> 01:02:45,637
+Stationarity removes
+the smooth metric variation,
+
+877
+01:02:45,637 --> 01:02:49,478
+leaving area divided by four
+times Newton's constant.
+
+878
+01:02:50,743 --> 01:02:55,873
+In a changing spacetime a nearly
+lightlike curve can be misleadingly short.
+
+879
+01:02:55,873 --> 01:03:00,403
+The HRT prescription requires
+stationarity under both spatial
+
+880
+01:03:00,403 --> 01:03:04,613
+and temporal displacements
+before comparing eligible areas.
+
+881
+01:03:05,190 --> 01:03:10,010
+Quantum fields themselves carry
+entropy across a candidate surface.
+
+882
+01:03:10,010 --> 01:03:14,970
+Add that entropy to the geometric term,
+using consistently renormalized
+
+883
+01:03:14,970 --> 01:03:19,450
+couplings and including any required
+local geometric corrections.
+
+884
+01:03:20,023 --> 01:03:24,413
+First find surfaces where
+generalized entropy is stationary.
+
+885
+01:03:24,413 --> 01:03:27,783
+Then compare those values
+and choose the smallest.
+
+886
+01:03:27,783 --> 01:03:33,163
+Near a tie, even modest quantum corrections
+can change which bulk region wins.
+
+887
+01:03:34,410 --> 01:03:39,780
+Put the theory on a hot circle with a black
+hole dual. Keep almost the entire circle.
+
+888
+01:03:39,780 --> 01:03:43,650
+Could we use the short curve
+around the tiny remaining interval?
+
+889
+01:03:44,190 --> 01:03:47,540
+That shortcut and the long
+interval wind around the hole.
+
+890
+01:03:47,540 --> 01:03:50,820
+To enclose a region
+we must add the horizon.
+
+891
+01:03:50,820 --> 01:03:55,797
+When this candidate wins, the two
+entropies differ by the horizon entropy.
+
+892
+01:03:56,357 --> 01:03:59,347
+Purify the thermal state
+with a third system.
+
+893
+01:03:59,347 --> 01:04:04,537
+The entropy of one interval equals that
+of the other plus purifier taken jointly.
+
+894
+01:04:04,537 --> 01:04:09,170
+Subadditivity gives this bound,
+saturated here at leading order.
+
+895
+01:04:15,160 --> 01:04:18,490
+Imagine a detector deep inside AdS.
+
+896
+01:04:18,490 --> 01:04:22,840
+Could someone controlling a boundary
+interval reproduce its readings?
+
+897
+01:04:22,840 --> 01:04:28,347
+An encoding map called V translates the
+allowed bulk states into boundary states.
+
+898
+01:04:28,857 --> 01:04:32,167
+Think of recognizing tuning
+forks by their tones.
+
+899
+01:04:32,167 --> 01:04:38,557
+For a free scalar wave, separate frequency
+omega and spatial momentum of magnitude k.
+
+900
+01:04:38,557 --> 01:04:42,764
+The difference of their squares
+fixes the radial oscillation scale.
+
+901
+01:04:43,273 --> 01:04:46,733
+Switch off the external source.
+Near the boundary,
+
+902
+01:04:46,733 --> 01:04:51,183
+the normalizable field falls with depth
+raised to its scaling dimension.
+
+903
+01:04:51,183 --> 01:04:55,182
+Choose the boundary operator to be
+the coefficient of that power.
+
+904
+01:04:56,410 --> 01:05:00,660
+Pull out depth raised to half
+the boundary spacetime dimension.
+
+905
+01:05:00,660 --> 01:05:04,290
+The radial wave equation
+becomes Bessel's equation.
+
+906
+01:05:04,290 --> 01:05:09,011
+Its regular branch contains a Bessel
+function called J of order nu.
+
+907
+01:05:09,523 --> 01:05:14,503
+Near zero, that Bessel function starts
+with its argument raised to power nu.
+
+908
+01:05:14,503 --> 01:05:16,283
+Add the two powers of depth.
+
+909
+01:05:16,283 --> 01:05:20,774
+Their sum is precisely delta,
+the boundary dimension we required.
+
+910
+01:05:21,357 --> 01:05:26,287
+Weight each tone by its normalized
+radial profile and transform back.
+
+911
+01:05:26,287 --> 01:05:31,017
+This gives the HKLL smearing kernel.
+With dynamical gravity,
+
+912
+01:05:31,017 --> 01:05:35,641
+we must also specify the detector's
+location relationally.
+
+913
+01:05:36,910 --> 01:05:40,660
+Take the interval from minus
+R to R at time zero.
+
+914
+01:05:40,660 --> 01:05:44,240
+Light travels one coordinate
+unit per unit time.
+
+915
+01:05:44,240 --> 01:05:48,561
+The endpoint light rays bound
+the diamond determined by the interval.
+
+916
+01:05:49,107 --> 01:05:52,567
+Now include the space
+enclosed by its semicircle.
+
+917
+01:05:52,567 --> 01:05:57,567
+The bulk metric rescales every direction
+equally, preserving light cones.
+
+918
+01:05:57,567 --> 01:05:59,887
+The spacetime region determined
+
+919
+01:05:59,887 --> 01:06:03,154
+by that initial half disk
+is the entanglement wedge.
+
+920
+01:06:03,690 --> 01:06:07,700
+Here the wedge matches the region
+with two way causal contact.
+
+921
+01:06:07,700 --> 01:06:12,790
+Two nearby disjoint intervals can
+recover more through joint measurements.
+
+922
+01:06:12,790 --> 01:06:16,902
+Their entanglement wedge can bridge
+a gap between causal regions.
+
+923
+01:06:18,160 --> 01:06:20,320
+A qutrit has three basis states.
+
+924
+01:06:20,320 --> 01:06:23,840
+We'll encode one qutrit
+into three physical shares.
+
+925
+01:06:23,840 --> 01:06:28,965
+All digit arithmetic wraps around after
+two, like a clock with three positions.
+
+926
+01:06:29,523 --> 01:06:34,123
+For each logical digit, superpose
+three triples with equal amplitude,
+
+927
+01:06:34,123 --> 01:06:36,463
+one for each starting digit r.
+
+928
+01:06:36,463 --> 01:06:41,707
+Logical one gives zero one two,
+one two zero, and two zero one.
+
+929
+01:06:42,273 --> 01:06:46,503
+Two missing digits determine both
+the step and the starting value.
+
+930
+01:06:46,503 --> 01:06:50,293
+Only identical triples
+survive the partial trace.
+
+931
+01:06:50,293 --> 01:06:55,504
+Every surviving first digit is equally
+likely, independent of the secret.
+
+932
+01:06:56,743 --> 01:06:58,343
+Keep the first two shares.
+
+933
+01:06:58,343 --> 01:07:03,523
+Apply this reversible permutation
+coherently, without measuring anything.
+
+934
+01:07:03,523 --> 01:07:06,143
+The first output
+is the step between digits.
+
+935
+01:07:06,143 --> 01:07:09,699
+The second extrapolates
+the sequence by one place.
+
+936
+01:07:10,273 --> 01:07:13,633
+Pause and predict both outputs
+for the pair one and two.
+
+937
+01:07:13,633 --> 01:07:16,343
+Which digit carries the logical state,
+
+938
+01:07:16,343 --> 01:07:18,988
+and which one should match
+the missing third share?
+
+939
+01:07:21,273 --> 01:07:26,383
+The step is one. Twice two minus one
+gives three, which wraps to zero.
+
+940
+01:07:26,383 --> 01:07:30,233
+Across the superposition the first
+output carries the secret,
+
+941
+01:07:30,233 --> 01:07:33,354
+leaving a fixed entangled
+pair on the others.
+
+942
+01:07:34,577 --> 01:07:39,397
+Cyclically shifting the shares
+leaves every encoded state unchanged.
+
+943
+01:07:39,397 --> 01:07:43,967
+Any pair can decode, act on
+the secret, and undo the decoding.
+
+944
+01:07:43,967 --> 01:07:48,254
+These physical operations agree
+throughout the encoded subspace.
+
+945
+01:07:48,773 --> 01:07:52,163
+Every successful pair
+overlaps every other pair.
+
+946
+01:07:52,163 --> 01:07:56,473
+Two observers cannot claim independent
+copies from disjoint shares.
+
+947
+01:07:56,473 --> 01:08:01,654
+Outside the encoded states, different
+implementations can act quite differently.
+
+948
+01:08:02,190 --> 01:08:04,750
+Discard the third share after decoding.
+
+949
+01:08:04,750 --> 01:08:09,890
+The remaining state factors into
+the secret and one maximally mixed qutrit.
+
+950
+01:08:09,890 --> 01:08:14,665
+Entropies add, giving a fixed
+contribution plus the logical entropy.
+
+951
+01:08:15,910 --> 01:08:19,890
+Build a pure state by linking
+quantum maps into a network.
+
+952
+01:08:19,890 --> 01:08:23,780
+If a cut crosses m links
+with D possible labels each,
+
+953
+01:08:23,780 --> 01:08:27,682
+at most D to the m label
+combinations connect the sides.
+
+954
+01:08:28,190 --> 01:08:32,860
+Entropy cannot exceed the logarithm
+of the number of independent terms.
+
+955
+01:08:32,860 --> 01:08:36,300
+Seek the tightest bound
+by minimizing over cuts.
+
+956
+01:08:36,300 --> 01:08:40,685
+Special networks reach it.
+Generic networks can fall below it.
+
+957
+01:08:41,190 --> 01:08:43,590
+Gravity has constraints across a cut.
+
+958
+01:08:43,590 --> 01:08:47,880
+In ideal codes the area operator
+can belong to the center,
+
+959
+01:08:47,880 --> 01:08:51,340
+meaning it commutes with every
+regional observable.
+
+960
+01:08:51,340 --> 01:08:54,369
+Both sides can access
+this shared quantity.
+
+961
+01:08:55,577 --> 01:08:59,527
+Relative entropy averages
+the difference between two matrix
+
+962
+01:08:59,527 --> 01:09:03,797
+logarithms in the first state.
+It measures distinguishability.
+
+963
+01:09:03,797 --> 01:09:08,259
+Discarding information can only
+decrease it or leave it unchanged.
+
+964
+01:09:08,773 --> 01:09:12,483
+Losing one share cannot
+increase distinguishability.
+
+965
+01:09:12,483 --> 01:09:15,973
+Decoding the surviving pair
+cannot increase it either.
+
+966
+01:09:15,973 --> 01:09:19,053
+Since decoding restores
+the original states,
+
+967
+01:09:19,053 --> 01:09:22,312
+both inequalities must
+actually be equalities.
+
+968
+01:09:22,857 --> 01:09:26,097
+The JLMS relation gives a perturbative
+
+969
+01:09:26,097 --> 01:09:29,937
+counterpart for semiclassical
+states sharing a wedge.
+
+970
+01:09:29,937 --> 01:09:33,727
+Preserving distinguishability
+supports reconstruction.
+
+971
+01:09:33,727 --> 01:09:37,133
+It gives no promise
+that the decoder will run quickly.
+
+972
+01:09:38,410 --> 01:09:41,020
+Hold the reference state sigma fixed.
+
+973
+01:09:41,020 --> 01:09:45,460
+Its negative matrix logarithm
+is called the modular Hamiltonian.
+
+974
+01:09:45,460 --> 01:09:49,030
+For a thermal reference
+it equals inverse temperature
+
+975
+01:09:49,030 --> 01:09:52,190
+times energy plus
+a normalization constant.
+
+976
+01:09:52,773 --> 01:09:56,453
+Expand relative entropy
+using that definition.
+
+977
+01:09:56,453 --> 01:10:01,253
+The result is the change in modular
+energy minus the entropy change.
+
+978
+01:10:01,253 --> 01:10:06,450
+In the holographic code, matching area
+terms cancel between these changes.
+
+979
+01:10:07,023 --> 01:10:12,043
+At a full rank reference state,
+relative entropy has a minimum of zero.
+
+980
+01:10:12,043 --> 01:10:16,943
+Its first derivative vanishes along
+any smooth two sided perturbation.
+
+981
+01:10:16,943 --> 01:10:19,525
+This yields the first law of entanglement.
+
+982
+01:10:20,743 --> 01:10:23,533
+In a conformal vacuum ball of radius R,
+
+983
+01:10:23,533 --> 01:10:26,853
+symmetry gives this weight
+for energy density.
+
+984
+01:10:26,853 --> 01:10:30,193
+Multiply by the energy
+change and integrate.
+
+985
+01:10:30,193 --> 01:10:34,583
+This must match the linearized
+area change divided by four G.
+
+986
+01:10:35,107 --> 01:10:39,607
+A gravitational symmetry identity
+converts the discrepancy into
+
+987
+01:10:39,607 --> 01:10:43,967
+a weighted integral of the linearized
+Einstein equation's residual.
+
+988
+01:10:43,967 --> 01:10:47,087
+Multiply by radius and differentiate.
+
+989
+01:10:47,087 --> 01:10:51,430
+The moving edge contributes nothing
+because the weight vanishes there.
+
+990
+01:10:51,940 --> 01:10:55,300
+Like a medical scan,
+these integrals determine
+
+991
+01:10:55,300 --> 01:10:59,000
+the local residual under
+suitable boundary conditions.
+
+992
+01:10:59,000 --> 01:11:03,810
+Boosted frames and gravitational
+constraints complete the linearized
+
+993
+01:11:03,810 --> 01:11:08,919
+vacuum Einstein equations,
+assuming the area dictionary around AdS.
+
+994
+01:11:14,910 --> 01:11:18,210
+Imagine two laboratories
+that never interact.
+
+995
+01:11:18,210 --> 01:11:22,120
+Pair matching energy states
+of two identical quantum systems,
+
+996
+01:11:22,120 --> 01:11:24,320
+then add those pairs coherently.
+
+997
+01:11:24,320 --> 01:11:27,791
+Physicists call this pure
+state the thermofield double.
+
+998
+01:11:28,357 --> 01:11:30,807
+Beta means inverse temperature.
+
+999
+01:11:30,807 --> 01:11:34,367
+The coefficient of each pair
+includes half the usual Boltzmann
+
+1000
+01:11:34,367 --> 01:11:38,207
+exponent because probabilities
+square amplitudes.
+
+1001
+01:11:38,207 --> 01:11:42,343
+The partition function normalizes
+those probabilities to one.
+
+1002
+01:11:42,857 --> 01:11:47,917
+Tracing over the left system wipes out
+cross terms between distinct energy labels.
+
+1003
+01:11:47,917 --> 01:11:52,754
+Every possible measurement on the right
+now agrees with a thermal ensemble.
+
+1004
+01:11:53,993 --> 01:11:58,673
+Take minus the logarithm of each
+thermal probability, then average.
+
+1005
+01:11:58,673 --> 01:12:02,453
+You get inverse temperature
+times average energy,
+
+1006
+01:12:02,453 --> 01:12:05,148
+plus the logarithm
+of the partition function.
+
+1007
+01:12:05,690 --> 01:12:09,820
+When a large black hole dominates
+the gravitational description,
+
+1008
+01:12:09,820 --> 01:12:13,280
+the two laboratories
+correspond to two exteriors.
+
+1009
+01:12:13,280 --> 01:12:18,256
+The area of the throat between them
+gives this same entropy at leading order.
+
+1010
+01:12:18,773 --> 01:12:23,713
+Matched energies cancel when one clock
+advances and the other runs backward.
+
+1011
+01:12:23,713 --> 01:12:27,233
+Advance both clocks together
+and relative phases change,
+
+1012
+01:12:27,233 --> 01:12:31,155
+even while both laboratories
+individually look thermal.
+
+1013
+01:12:32,410 --> 01:12:36,870
+Ordinary reflecting boundaries
+in AdS send radiation back.
+
+1014
+01:12:36,870 --> 01:12:40,030
+Couple the theory
+to an external bath instead.
+
+1015
+01:12:40,030 --> 01:12:44,318
+Call the collected radiation R,
+and everything remaining B.
+
+1016
+01:12:44,857 --> 01:12:48,117
+Start with pure collapsing
+matter and a pure bath.
+
+1017
+01:12:48,117 --> 01:12:51,337
+Unitary evolution preserves joint purity.
+
+1018
+01:12:51,337 --> 01:12:55,217
+A Schmidt decomposition gives
+both reduced states the same
+
+1019
+01:12:55,217 --> 01:12:58,404
+nonzero eigenvalues,
+hence equal entropies.
+
+1020
+01:12:58,940 --> 01:13:03,200
+Entropy cannot exceed the logarithm
+of the available dimension.
+
+1021
+01:13:03,200 --> 01:13:07,060
+If only one vacuum remains
+and we collect everything,
+
+1022
+01:13:07,060 --> 01:13:10,284
+the final radiation
+must have zero entropy.
+
+1023
+01:13:11,493 --> 01:13:17,573
+Near a smooth horizon, an outgoing bosonic
+mode is entangled with an interior partner.
+
+1024
+01:13:17,573 --> 01:13:21,153
+Adding another quantum
+to each multiplies their joint
+
+1025
+01:13:21,153 --> 01:13:24,177
+probability by a thermal factor called q.
+
+1026
+01:13:24,690 --> 01:13:26,190
+Ignore the partner.
+
+1027
+01:13:26,190 --> 01:13:31,760
+The probability of finding a given
+occupation number decreases geometrically.
+
+1028
+01:13:31,760 --> 01:13:34,800
+Summing all powers of q tells us exactly
+
+1029
+01:13:34,800 --> 01:13:37,682
+which prefactor normalizes
+the distribution.
+
+1030
+01:13:38,190 --> 01:13:43,300
+Differentiate that geometric series
+to bring down each occupation number.
+
+1031
+01:13:43,300 --> 01:13:47,600
+Multiply by q and the normalization.
+The resulting average
+
+1032
+01:13:47,600 --> 01:13:52,697
+is precisely the thermal Bose
+distribution before exterior scattering.
+
+1033
+01:13:53,910 --> 01:13:58,010
+Label the early radiation E
+and the next packet lower case b.
+
+1034
+01:13:58,010 --> 01:14:04,003
+To return a mixed collection to purity,
+some late packets must reduce its entropy.
+
+1035
+01:14:04,523 --> 01:14:08,793
+Suppose the packet and an independent
+interior partner form a pure
+
+1036
+01:14:08,793 --> 01:14:13,163
+entangled pair. They cannot share
+correlations with anything else.
+
+1037
+01:14:13,163 --> 01:14:16,576
+Adding the packet actually
+increases the entropy.
+
+1038
+01:14:17,107 --> 01:14:20,177
+Strong subadditivity
+still forces growth when
+
+1039
+01:14:20,177 --> 01:14:23,247
+the partner entropy
+exceeds the pair entropy.
+
+1040
+01:14:23,247 --> 01:14:26,707
+The firewall puzzle asks
+whether smooth horizons
+
+1041
+01:14:26,707 --> 01:14:30,426
+and this assumption of independent
+systems can coexist.
+
+1042
+01:14:31,660 --> 01:14:35,450
+Prepare twelve qubits
+in a uniformly random pure state.
+
+1043
+01:14:35,450 --> 01:14:40,300
+Split them into smaller and larger
+subsystems of dimensions m and n.
+
+1044
+01:14:40,300 --> 01:14:42,973
+Their product gives the total dimension.
+
+1045
+01:14:43,523 --> 01:14:46,833
+To measure purity, prepare two identical
+
+1046
+01:14:46,833 --> 01:14:50,373
+copies and exchange only
+their smaller subsystems.
+
+1047
+01:14:50,373 --> 01:14:54,023
+This crosses the matrix
+indices exactly as multiplying
+
+1048
+01:14:54,023 --> 01:14:57,670
+two reduced density
+matrices and tracing would.
+
+1049
+01:14:58,190 --> 01:15:02,170
+Identical copies are symmetric
+under a full exchange.
+
+1050
+01:15:02,170 --> 01:15:07,520
+Uniform averaging gives the symmetric
+projector divided by its dimension.
+
+1051
+01:15:07,520 --> 01:15:11,784
+The two letters F denote swaps
+of the separate subsystems.
+
+1052
+01:15:12,993 --> 01:15:17,143
+A swap contributes to the trace
+only when its two labels agree.
+
+1053
+01:15:17,143 --> 01:15:20,003
+The smaller subsystem gives m choices.
+
+1054
+01:15:20,003 --> 01:15:24,450
+Each untouched larger subsystem
+contributes another factor of n.
+
+1055
+01:15:25,023 --> 01:15:28,243
+Multiply the averaged
+state by the smaller swap.
+
+1056
+01:15:28,243 --> 01:15:32,693
+Swapping twice cancels, leaving
+one trace for each subsystem.
+
+1057
+01:15:32,693 --> 01:15:36,775
+Adding both traces and normalizing
+gives the mean purity.
+
+1058
+01:15:37,357 --> 01:15:43,217
+Convexity of the negative logarithm turns
+mean purity into a lower entropy bound.
+
+1059
+01:15:43,217 --> 01:15:45,367
+When one side is much smaller,
+
+1060
+01:15:45,367 --> 01:15:49,131
+both bounds nearly equal
+the logarithm of its dimension.
+
+1061
+01:15:50,327 --> 01:15:52,867
+Hand over the qubits one at a time.
+
+1062
+01:15:52,867 --> 01:15:57,467
+After three transfers the collector
+can have at most three bits of entropy.
+
+1063
+01:15:57,467 --> 01:16:00,828
+After nine transfers
+the very same bound applies.
+
+1064
+01:16:01,357 --> 01:16:05,557
+At the midpoint each half has
+sixty four possible basis states.
+
+1065
+01:16:05,557 --> 01:16:09,257
+Page’s exact mean gives
+about five-point three bits.
+
+1066
+01:16:09,257 --> 01:16:12,839
+Pause and predict what
+receiving the final qubit does.
+
+1067
+01:16:15,107 --> 01:16:19,737
+Eleven qubits share almost one bit
+of entanglement with the last qubit.
+
+1068
+01:16:19,737 --> 01:16:22,827
+Receiving it removes
+that uncertainty completely.
+
+1069
+01:16:22,827 --> 01:16:26,782
+An almost maximally mixed qubit
+can make a collection pure.
+
+1070
+01:16:27,993 --> 01:16:32,673
+For an isolated Schwarzschild hole
+emitting only photons and gravitons,
+
+1071
+01:16:32,673 --> 01:16:36,863
+mass decreases at a rate
+proportional to inverse mass squared.
+
+1072
+01:16:36,863 --> 01:16:39,637
+Multiply by mass squared and integrate.
+
+1073
+01:16:40,190 --> 01:16:43,160
+Horizon entropy scales with mass squared.
+
+1074
+01:16:43,160 --> 01:16:46,560
+Raise the remaining lifetime
+fraction to the power two
+
+1075
+01:16:46,560 --> 01:16:50,166
+thirds to find the fraction
+of black hole entropy left.
+
+1076
+01:16:50,690 --> 01:16:54,480
+Page estimated radiation
+entropy at roughly one
+
+1077
+01:16:54,480 --> 01:16:58,020
+point four eight times
+the horizon entropy lost.
+
+1078
+01:16:58,020 --> 01:17:01,370
+Equating that with remaining
+entropy places the turnover
+
+1079
+01:17:01,370 --> 01:17:05,424
+about fifty four percent
+through this model’s lifetime.
+
+1080
+01:17:11,410 --> 01:17:14,370
+A collector can hold
+the outgoing radiation
+
+1081
+01:17:14,370 --> 01:17:17,120
+without holding anything
+behind the horizon.
+
+1082
+01:17:17,120 --> 01:17:21,720
+We want the entropy of exactly
+those collected degrees of freedom.
+
+1083
+01:17:21,720 --> 01:17:23,747
+That question never changes.
+
+1084
+01:17:24,273 --> 01:17:28,223
+In the semiclassical description,
+try including an interior
+
+1085
+01:17:28,223 --> 01:17:32,053
+region called an island.
+If both partners of an entangled
+
+1086
+01:17:32,053 --> 01:17:36,280
+pair now lie inside our region,
+that pair adds no entropy.
+
+1087
+01:17:36,857 --> 01:17:42,837
+Including an island costs its boundary area
+divided by four times Newton’s constant.
+
+1088
+01:17:42,837 --> 01:17:46,357
+Add this gravitational
+cost to the matter entropy.
+
+1089
+01:17:46,357 --> 01:17:49,293
+Their sum is called generalized entropy.
+
+1090
+01:17:50,493 --> 01:17:53,263
+Vary the boundary in space
+and time until small
+
+1091
+01:17:53,263 --> 01:17:56,563
+displacements produce
+no first-order change.
+
+1092
+01:17:56,563 --> 01:18:02,413
+Compare all admissible stationary answers,
+including the possibility of no island.
+
+1093
+01:18:02,940 --> 01:18:05,750
+Initially an island costs too much area.
+
+1094
+01:18:05,750 --> 01:18:10,930
+As the black hole shrinks, this cost can
+fall while the empty island answer grows.
+
+1095
+01:18:10,930 --> 01:18:13,482
+Their crossing produces a Page curve.
+
+1096
+01:18:14,023 --> 01:18:18,623
+When an island wins, it belongs
+to the radiation’s entanglement wedge.
+
+1097
+01:18:18,623 --> 01:18:22,963
+An interior field can already
+be encoded in radiation.
+
+1098
+01:18:22,963 --> 01:18:28,406
+Treating that field as another independent
+system would count its information twice.
+
+1099
+01:18:29,660 --> 01:18:34,580
+To calculate an island explicitly,
+use two-dimensional JT gravity.
+
+1100
+01:18:34,580 --> 01:18:37,220
+Its spacetime curvature is fixed.
+
+1101
+01:18:37,220 --> 01:18:41,406
+A scalar called the dilaton plays
+the role of transverse area.
+
+1102
+01:18:41,940 --> 01:18:46,060
+Attach flat baths to both
+exteriors of an eternal black hole.
+
+1103
+01:18:46,060 --> 01:18:49,040
+Let matter cross freely
+in both directions.
+
+1104
+01:18:49,040 --> 01:18:54,336
+Equal incoming and outgoing energy keep
+the gravitational entropy constant.
+
+1105
+01:18:54,857 --> 01:19:00,267
+Prepare the thermofield double. Advance
+both laboratory clocks by equal amounts,
+
+1106
+01:19:00,267 --> 01:19:04,857
+measuring time in units of inverse
+temperature divided by two pi.
+
+1107
+01:19:04,857 --> 01:19:07,216
+Collect the outer parts of both baths.
+
+1108
+01:19:08,410 --> 01:19:12,400
+With no island, purity allows
+us to calculate the entropy
+
+1109
+01:19:12,400 --> 01:19:15,730
+of the single interval connecting
+the two bath endpoints.
+
+1110
+01:19:15,730 --> 01:19:19,258
+Put each endpoint a distance
+b from its interface.
+
+1111
+01:19:19,773 --> 01:19:23,923
+In vacuum coordinates each
+separation adds two exponentials,
+
+1112
+01:19:23,923 --> 01:19:28,493
+one growing with time and one shrinking.
+Their product contains a squared
+
+1113
+01:19:28,493 --> 01:19:33,241
+hyperbolic cosine and a distance
+factor canceled by the cutoffs.
+
+1114
+01:19:33,773 --> 01:19:37,953
+The interval formula gives
+central charge over three times
+
+1115
+01:19:37,953 --> 01:19:42,143
+the logarithm of twice the hyperbolic
+cosine, plus a constant.
+
+1116
+01:19:42,143 --> 01:19:45,345
+At late times that logarithm
+grows linearly.
+
+1117
+01:19:46,577 --> 01:19:50,797
+At late times the two complementary
+intervals nearly decouple.
+
+1118
+01:19:50,797 --> 01:19:56,627
+Their separation factors contain minus the
+hyperbolic cosine of the clock difference.
+
+1119
+01:19:56,627 --> 01:19:59,907
+Equal times maximize that contribution.
+
+1120
+01:19:59,907 --> 01:20:02,316
+Bring the collectors to the interfaces.
+
+1121
+01:20:02,857 --> 01:20:04,977
+Call the island endpoint depth a.
+
+1122
+01:20:04,977 --> 01:20:09,777
+Each dilaton contributes phi
+times hyperbolic cotangent.
+
+1123
+01:20:09,777 --> 01:20:13,477
+The interval separation
+divided by the curved cutoff
+
+1124
+01:20:13,477 --> 01:20:16,908
+gives twice the hyperbolic
+tangent of half the depth.
+
+1125
+01:20:17,440 --> 01:20:21,580
+Differentiate with respect to depth.
+The gravitational slope
+
+1126
+01:20:21,580 --> 01:20:25,850
+is negative and proportional
+to inverse hyperbolic sine squared.
+
+1127
+01:20:25,850 --> 01:20:29,900
+The logarithm rises with one
+inverse hyperbolic sine.
+
+1128
+01:20:29,900 --> 01:20:32,564
+At stationarity those slopes cancel.
+
+1129
+01:20:33,827 --> 01:20:36,177
+Cancel one hyperbolic sine.
+
+1130
+01:20:36,177 --> 01:20:39,787
+Set phi to one hundred
+and the central charge to twenty.
+
+1131
+01:20:39,787 --> 01:20:44,837
+Pause and predict what the hyperbolic
+sine of the preferred depth must equal.
+
+1132
+01:20:47,107 --> 01:20:50,307
+Six hundred divided
+by twenty gives thirty.
+
+1133
+01:20:50,307 --> 01:20:55,437
+Taking the inverse hyperbolic sine
+gives a depth of about four-point one.
+
+1134
+01:20:55,437 --> 01:21:00,653
+This stationary solution minimizes
+spatially and maximizes temporally.
+
+1135
+01:21:01,190 --> 01:21:03,530
+The island answer stays constant.
+
+1136
+01:21:03,530 --> 01:21:09,470
+If two large endpoint constants dominate
+it, equate their sum to the rising entropy.
+
+1137
+01:21:09,470 --> 01:21:12,860
+This equilibrium
+calculation gives a plateau.
+
+1138
+01:21:12,860 --> 01:21:16,176
+Evaporation requires evolving geometry.
+
+1139
+01:21:17,410 --> 01:21:23,160
+Multiplying density matrices means sewing
+successive radiation indices together.
+
+1140
+01:21:23,160 --> 01:21:26,970
+Normalize by the partition
+function of separate copies.
+
+1141
+01:21:26,970 --> 01:21:31,737
+Minus the logarithmic derivative
+at one copy gives the entropy.
+
+1142
+01:21:32,273 --> 01:21:36,743
+Gravity allows the interiors
+of these mathematical copies to join.
+
+1143
+01:21:36,743 --> 01:21:41,603
+Here the replica wormhole has
+the topology of a sphere with n holes.
+
+1144
+01:21:41,603 --> 01:21:44,957
+Its Euler characteristic
+equals two minus n.
+
+1145
+01:21:45,523 --> 01:21:50,353
+Subtract the Euler characteristic
+of n separate disks in the exponent.
+
+1146
+01:21:50,353 --> 01:21:55,353
+Minus the logarithmic derivative
+gives twice the endpoint constant.
+
+1147
+01:21:55,353 --> 01:22:00,412
+This argument assumes a valid
+continuation away from integer copies.
+
+1148
+01:22:01,660 --> 01:22:06,440
+In a fixed boundary theory,
+independent thermal experiments factorize.
+
+1149
+01:22:06,440 --> 01:22:09,240
+Some gravitational models average both
+
+1150
+01:22:09,240 --> 01:22:12,190
+experiments over the same
+random Hamiltonian.
+
+1151
+01:22:12,190 --> 01:22:16,056
+Their shared draw can produce
+correlations between results.
+
+1152
+01:22:16,607 --> 01:22:20,307
+Suppose a source secretly
+chooses zero or one with equal
+
+1153
+01:22:20,307 --> 01:22:24,057
+probability and prepares
+that same pure state twice.
+
+1154
+01:22:24,057 --> 01:22:28,109
+Every trial has purity one,
+so the mean purity is one.
+
+1155
+01:22:28,690 --> 01:22:32,630
+Average the state first and you
+get two equal probabilities.
+
+1156
+01:22:32,630 --> 01:22:36,460
+Squaring and adding gives
+one half. A fixed CFT
+
+1157
+01:22:36,460 --> 01:22:41,407
+and an ensemble require different
+interpretations of connected geometries.
+
+1158
+01:22:42,660 --> 01:22:47,150
+A machine that erases everything
+can always return a pure state.
+
+1159
+01:22:47,150 --> 01:22:50,710
+Test recovery instead by dropping
+half an entangled pair
+
+1160
+01:22:50,710 --> 01:22:54,122
+into the black hole while
+keeping its partner outside.
+
+1161
+01:22:54,690 --> 01:22:58,500
+Decode a qubit from the radiation
+and test its joint state
+
+1162
+01:22:58,500 --> 01:23:03,240
+with the retained reference.
+Perfect recovery passes every time.
+
+1163
+01:23:03,240 --> 01:23:07,768
+A completely independent output
+passes only one time in four.
+
+1164
+01:23:08,273 --> 01:23:12,103
+Rapid mixing and access to early
+radiation can make a late
+
+1165
+01:23:12,103 --> 01:23:16,043
+message recoverable after
+little additional emission.
+
+1166
+01:23:16,043 --> 01:23:21,401
+Finding an efficient decoding circuit
+remains a separate computational problem.
+
+1167
+01:23:27,410 --> 01:23:31,760
+Suppose one person flips a spin
+and another flips a distant spin.
+
+1168
+01:23:31,760 --> 01:23:34,380
+Initially the order makes no difference.
+
+1169
+01:23:34,380 --> 01:23:38,817
+Choose Hermitian operations that each
+undo themselves when repeated.
+
+1170
+01:23:39,357 --> 01:23:43,847
+In the Heisenberg picture the state
+stays fixed while the probe evolves.
+
+1171
+01:23:43,847 --> 01:23:47,907
+The Hamiltonian can spread
+a simple operation over many spins.
+
+1172
+01:23:47,907 --> 01:23:50,441
+Now reversing the order might matter.
+
+1173
+01:23:51,023 --> 01:23:53,793
+Subtract one ordered
+product from the other.
+
+1174
+01:23:53,793 --> 01:23:57,753
+This difference is the commutator.
+When the two operations have
+
+1175
+01:23:57,753 --> 01:24:01,674
+identical effects on every state,
+the commutator vanishes.
+
+1176
+01:24:02,910 --> 01:24:06,070
+Multiply the commutator
+by its adjoint on the left,
+
+1177
+01:24:06,070 --> 01:24:08,350
+then take half the thermal average.
+
+1178
+01:24:08,350 --> 01:24:12,917
+The result measures a squared
+disagreement and can never be negative.
+
+1179
+01:24:13,440 --> 01:24:18,300
+Expand the product. Two terms
+reduce to the identity because each
+
+1180
+01:24:18,300 --> 01:24:22,900
+operation squares to one.
+The other terms are complex conjugates,
+
+1181
+01:24:22,900 --> 01:24:26,413
+leaving the real part
+of one alternating product.
+
+1182
+01:24:26,940 --> 01:24:31,500
+Each W carries the later time.
+Each V carries the earlier time.
+
+1183
+01:24:31,500 --> 01:24:36,400
+This alternating pattern explains the name,
+out-of-time-order correlator.
+
+1184
+01:24:36,400 --> 01:24:40,171
+Anticommuting probes give
+maximal disagreement of two.
+
+1185
+01:24:41,410 --> 01:24:46,000
+Let each Z operator assign opposite
+signs to the two spin states.
+
+1186
+01:24:46,000 --> 01:24:48,090
+Couple the signs with strength g.
+
+1187
+01:24:48,090 --> 01:24:51,675
+Our two probes are the spin
+flips on sites one and two.
+
+1188
+01:24:52,190 --> 01:24:58,090
+The sign product squares to one, so its
+exponential separates into cosine and sine.
+
+1189
+01:24:58,090 --> 01:25:02,570
+Conjugating the first spin flip
+creates a term involving both sites.
+
+1190
+01:25:02,570 --> 01:25:05,381
+The angle equals twice g times time.
+
+1191
+01:25:05,940 --> 01:25:10,940
+Only the term containing the second sign
+operator anticommutes with the second flip.
+
+1192
+01:25:10,940 --> 01:25:13,560
+Squaring gives twice the squared sine.
+
+1193
+01:25:13,560 --> 01:25:17,190
+The disagreement reaches two,
+then returns to zero.
+
+1194
+01:25:17,190 --> 01:25:19,885
+Growth alone cannot establish chaos.
+
+1195
+01:25:21,160 --> 01:25:25,030
+Near a smooth nonextremal
+horizon, surface gravity sets
+
+1196
+01:25:25,030 --> 01:25:29,610
+the conversion between exterior
+clock time and a local boost angle.
+
+1197
+01:25:29,610 --> 01:25:33,827
+Its value is two pi divided
+by the inverse temperature.
+
+1198
+01:25:34,357 --> 01:25:40,307
+Use a null coordinate equal to minus proper
+distance times a decaying exponential.
+
+1199
+01:25:40,307 --> 01:25:43,457
+Its partner grows
+with the opposite exponent.
+
+1200
+01:25:43,457 --> 01:25:48,443
+A time shift rescales them inversely,
+exactly like a Lorentz boost.
+
+1201
+01:25:49,023 --> 01:25:52,753
+Separate two pulses in exterior
+time and their relative
+
+1202
+01:25:52,753 --> 01:25:55,833
+boost near the horizon
+can grow exponentially.
+
+1203
+01:25:55,833 --> 01:26:00,877
+Even a weak gravitational shock can
+then appreciably shift a later probe.
+
+1204
+01:26:02,077 --> 01:26:05,507
+For the chaos bound we need
+a regulated correlator.
+
+1205
+01:26:05,507 --> 01:26:09,357
+Split the thermal density
+matrix into four equal roots,
+
+1206
+01:26:09,357 --> 01:26:14,648
+inserting one between successive probes
+around the imaginary time circle.
+
+1207
+01:26:15,190 --> 01:26:18,300
+Divide this correlator
+by its factorized value,
+
+1208
+01:26:18,300 --> 01:26:21,210
+the product of two thermal pair averages.
+
+1209
+01:26:21,210 --> 01:26:24,440
+A small initial deviation
+called epsilon can grow
+
+1210
+01:26:24,440 --> 01:26:27,639
+exponentially during
+an intermediate window.
+
+1211
+01:26:28,190 --> 01:26:32,220
+Set the growing correction equal
+to one and take logarithms.
+
+1212
+01:26:32,220 --> 01:26:34,320
+This estimates scrambling time.
+
+1213
+01:26:34,320 --> 01:26:38,220
+At separated sites we must
+also allow for propagation.
+
+1214
+01:26:38,220 --> 01:26:42,056
+A bounded signal cannot
+grow exponentially forever.
+
+1215
+01:26:43,327 --> 01:26:46,787
+In a simplified argument,
+allow complex times whose
+
+1216
+01:26:46,787 --> 01:26:51,067
+imaginary parts stay within
+a quarter of inverse temperature.
+
+1217
+01:26:51,067 --> 01:26:55,334
+Hyperbolic tangent maps this infinite
+strip into the unit disk.
+
+1218
+01:26:55,857 --> 01:26:59,597
+The Schwarz Pick inequality
+controls how much a bounded
+
+1219
+01:26:59,597 --> 01:27:03,597
+analytic function can stretch
+distances. Along real time,
+
+1220
+01:27:03,597 --> 01:27:08,488
+differentiating our map cancels
+its disk factor, leaving pi over beta.
+
+1221
+01:27:09,023 --> 01:27:13,953
+Near one, one minus the function
+squared is roughly twice its deficit.
+
+1222
+01:27:13,953 --> 01:27:17,633
+That gives the factor two.
+The physical bound also requires
+
+1223
+01:27:17,633 --> 01:27:21,855
+control of factorization errors
+and separated time scales.
+
+1224
+01:27:23,077 --> 01:27:26,457
+Suppose the correction begins
+at one millionth and the growth
+
+1225
+01:27:26,457 --> 01:27:29,857
+rate saturates the bound.
+Pause and estimate how many
+
+1226
+01:27:29,857 --> 01:27:33,867
+inverse temperature units
+it takes to reach order one.
+
+1227
+01:27:36,107 --> 01:27:40,257
+The natural logarithm of a million
+is about thirteen point eight.
+
+1228
+01:27:40,257 --> 01:27:43,607
+Divide by two pi and you
+get roughly two-point two
+
+1229
+01:27:43,607 --> 01:27:46,708
+thermal times in this idealized estimate.
+
+1230
+01:27:47,273 --> 01:27:50,713
+Suitable Einstein gravity
+limits reach this rate.
+
+1231
+01:27:50,713 --> 01:27:55,933
+Measuring it constrains how rapidly
+a disturbance spreads through correlations.
+
+1232
+01:27:55,933 --> 01:28:00,560
+The rate by itself cannot identify
+a unique gravitational dual.
+
+1233
+01:28:01,827 --> 01:28:06,747
+A left laboratory acting alone cannot
+signal through the eternal bridge.
+
+1234
+01:28:06,747 --> 01:28:11,277
+In the partial trace over the left,
+the unitary and its adjoint cancel,
+
+1235
+01:28:11,277 --> 01:28:14,087
+preserving every right hand probability.
+
+1236
+01:28:14,607 --> 01:28:17,627
+Briefly couple operators
+on both boundaries.
+
+1237
+01:28:17,627 --> 01:28:21,457
+With appropriate sign and timing,
+quantum fields can produce
+
+1238
+01:28:21,457 --> 01:28:25,517
+negative averaged energy
+along a horizon light ray.
+
+1239
+01:28:25,517 --> 01:28:29,613
+Changed gravitational focusing
+can open a causal route.
+
+1240
+01:28:30,190 --> 01:28:33,080
+The new interaction
+supplies communication,
+
+1241
+01:28:33,080 --> 01:28:38,140
+just as teleportation needs a classical
+message alongside entanglement.
+
+1242
+01:28:38,140 --> 01:28:41,320
+Simulating the protocol
+tests correlations.
+
+1243
+01:28:41,320 --> 01:28:45,878
+It cannot by itself establish
+a physical tunnel in the laboratory.
+
+1244
+01:28:47,077 --> 01:28:50,607
+While each exterior stays
+thermal, the bridge can grow.
+
+1245
+01:28:50,607 --> 01:28:55,387
+One proposed counterpart is circuit
+complexity, the fewest allowed gates
+
+1246
+01:28:55,387 --> 01:28:59,853
+preparing the target from a specified
+reference to chosen accuracy.
+
+1247
+01:29:00,357 --> 01:29:05,637
+One conjecture measures maximal
+spatial volume in gravitational units.
+
+1248
+01:29:05,637 --> 01:29:09,077
+Another uses the action
+of the Wheeler DeWitt patch,
+
+1249
+01:29:09,077 --> 01:29:14,391
+the region determined by an anchored slice.
+Both depend on additional choices.
+
+1250
+01:29:14,940 --> 01:29:17,900
+Measure a fading shear
+wave for relaxation.
+
+1251
+01:29:17,900 --> 01:29:21,030
+Compare two orders
+of operations for scrambling.
+
+1252
+01:29:21,030 --> 01:29:23,660
+Count preparation gates for complexity.
+
+1253
+01:29:23,660 --> 01:29:27,687
+A quiet local measurement leaves
+the last two questions open.
+
+1254
+01:29:33,660 --> 01:29:37,050
+Suppose you find a notebook
+listing scaling dimensions,
+
+1255
+01:29:37,050 --> 01:29:40,500
+spins, and the strengths
+of three-point correlations.
+
+1256
+01:29:40,500 --> 01:29:44,106
+Can you tell if the theory
+describes a smooth spacetime?
+
+1257
+01:29:44,690 --> 01:29:47,600
+Start with four measurements
+of the same scalar.
+
+1258
+01:29:47,600 --> 01:29:53,078
+Replace two nearby probes by a sum of local
+operators, then repeat for the other pair.
+
+1259
+01:29:53,607 --> 01:29:56,647
+Changing the pairing must
+give the same answer.
+
+1260
+01:29:56,647 --> 01:30:01,477
+Here, u and v denote two dimensionless
+combinations of the separations.
+
+1261
+01:30:01,477 --> 01:30:04,349
+This constraint is called
+crossing symmetry.
+
+1262
+01:30:05,577 --> 01:30:09,517
+Try a theory where all four-point
+correlations come from pairs.
+
+1263
+01:30:09,517 --> 01:30:13,680
+Divide by the contribution pairing
+one with two, and three with four.
+
+1264
+01:30:14,190 --> 01:30:17,890
+The other two pairings give
+powers of our distance ratios.
+
+1265
+01:30:17,890 --> 01:30:23,261
+Pause and ask yourself how you would check
+crossing without calculating any distances.
+
+1266
+01:30:25,523 --> 01:30:28,053
+Multiply by v to the power delta.
+
+1267
+01:30:28,053 --> 01:30:31,883
+Swapping the two variables
+now just reorders the terms.
+
+1268
+01:30:31,883 --> 01:30:35,341
+Interacting theories have
+to pass the same test.
+
+1269
+01:30:36,577 --> 01:30:42,237
+A large stress tensor normalization
+suggests weak gravitational fluctuations.
+
+1270
+01:30:42,237 --> 01:30:48,245
+Yet many independent free fields also give
+a large number. We need more evidence.
+
+1271
+01:30:48,773 --> 01:30:51,883
+In large matrix theories,
+normalized connected
+
+1272
+01:30:51,883 --> 01:30:54,733
+correlations of three
+or more probes shrink.
+
+1273
+01:30:54,733 --> 01:30:59,250
+This is the signature of particles
+whose interactions are becoming weak.
+
+1274
+01:30:59,773 --> 01:31:05,283
+Look for a large gap before the first new
+single particle states of spin above two.
+
+1275
+01:31:05,283 --> 01:31:09,344
+Pairs carrying orbital angular
+momentum do not count here.
+
+1276
+01:31:10,577 --> 01:31:13,567
+Think about the effect
+of a particle of mass M on
+
+1277
+01:31:13,567 --> 01:31:16,777
+an experiment at much smaller momentum p.
+
+1278
+01:31:16,777 --> 01:31:20,427
+Its Euclidean propagator
+has a simple expansion.
+
+1279
+01:31:20,940 --> 01:31:25,650
+Each power of momentum turns into
+a derivative in position space.
+
+1280
+01:31:25,650 --> 01:31:31,075
+A faraway energy threshold leaves a series
+of small corrections at the same point.
+
+1281
+01:31:31,607 --> 01:31:37,097
+A laboratory larger than the inverse gap,
+yet much smaller than the curvature radius,
+
+1282
+01:31:37,097 --> 01:31:41,797
+can see local, nearly flat physics
+if quantum gravity effects are small.
+
+1283
+01:31:42,993 --> 01:31:46,833
+Supersymmetry pairs many
+bosonic and fermionic states.
+
+1284
+01:31:46,833 --> 01:31:50,593
+The operator formed
+from a supercharge and its adjoint
+
+1285
+01:31:50,593 --> 01:31:54,763
+is positive because its expectation
+sums two squared lengths.
+
+1286
+01:31:55,273 --> 01:31:59,323
+Weight fermions negatively.
+Paired contributions cancel.
+
+1287
+01:31:59,323 --> 01:32:03,513
+What remains is a protected index.
+Five hundred and one bosons
+
+1288
+01:32:03,513 --> 01:32:07,952
+and four hundred and ninety nine
+fermions would contribute just two.
+
+1289
+01:32:08,523 --> 01:32:11,863
+Keep charges separate
+with chemical potentials.
+
+1290
+01:32:11,863 --> 01:32:15,603
+Complex saddle calculations
+recover leading entropy
+
+1291
+01:32:15,603 --> 01:32:18,963
+for important supersymmetric
+rotating black holes.
+
+1292
+01:32:18,963 --> 01:32:22,150
+A general hot black hole
+is a harder problem.
+
+1293
+01:32:23,410 --> 01:32:26,580
+In May, a study of five
+protected probes pushed
+
+1294
+01:32:26,580 --> 01:32:30,030
+beyond supergravity
+to the first string correction.
+
+1295
+01:32:30,030 --> 01:32:34,281
+Protection of each probe leaves
+room for new physics between probes.
+
+1296
+01:32:34,857 --> 01:32:38,497
+The proposed answer still
+contained one unknown number.
+
+1297
+01:32:38,497 --> 01:32:42,267
+That turns a broad question
+about string interactions into
+
+1298
+01:32:42,267 --> 01:32:45,748
+a search for a measurement
+sensitive to that coefficient.
+
+1299
+01:32:46,273 --> 01:32:50,413
+In June, a different study matched
+correlations for particular
+
+1300
+01:32:50,413 --> 01:32:53,973
+quotient geometries
+at leading order in inverse N.
+
+1301
+01:32:53,973 --> 01:32:58,731
+String theory can agree even when
+ordinary Einstein gravity fails.
+
+1302
+01:32:59,993 --> 01:33:04,413
+An August calculation selected
+twenty one families of matter fields,
+
+1303
+01:33:04,413 --> 01:33:06,943
+matching a string compactification.
+
+1304
+01:33:06,943 --> 01:33:11,243
+The result used a restricted set
+of functions alongside crossing.
+
+1305
+01:33:11,243 --> 01:33:12,933
+That assumption matters.
+
+1306
+01:33:13,440 --> 01:33:17,700
+In October, researchers found exact
+tree-level two-point functions
+
+1307
+01:33:17,700 --> 01:33:21,580
+for a particular deformation
+involving the stress tensor.
+
+1308
+01:33:21,580 --> 01:33:26,412
+Exact dependence on a deformation
+still leaves quantum loops open.
+
+1309
+01:33:26,940 --> 01:33:30,400
+A December paper let
+the boundary scale fluctuate.
+
+1310
+01:33:30,400 --> 01:33:35,060
+In its thermal regime the ratio shown
+falls to one half at dimensionless
+
+1311
+01:33:35,060 --> 01:33:39,454
+extrinsic curvature two and a half.
+The area rule survives.
+
+1312
+01:33:40,660 --> 01:33:45,850
+In flat space a massless particle has
+an energy and a direction on the sky.
+
+1313
+01:33:45,850 --> 01:33:49,310
+Celestial holography
+recasts scattering data
+
+1314
+01:33:49,310 --> 01:33:52,101
+using the conformal symmetry of that sky.
+
+1315
+01:33:52,607 --> 01:33:58,087
+This integral changes the energy basis
+into one labelled by scaling dimensions.
+
+1316
+01:33:58,087 --> 01:34:01,727
+Covariance under
+these transformations is promising.
+
+1317
+01:34:01,727 --> 01:34:05,422
+It still leaves a complete
+boundary theory to construct.
+
+1318
+01:34:05,940 --> 01:34:09,990
+In de Sitter space, conformal
+time replaces radial depth.
+
+1319
+01:34:09,990 --> 01:34:14,760
+Future infinity is a moment,
+with no boundary clock ticking there.
+
+1320
+01:34:14,760 --> 01:34:18,455
+Extending the dictionary
+to cosmology remains open.
+
+1321
+01:34:24,410 --> 01:34:28,920
+Heat a two-dimensional conformal
+field theory on an infinite line.
+
+1322
+01:34:28,920 --> 01:34:33,150
+How much extra entropy appears
+in one interval of length ℓ?
+
+1323
+01:34:33,150 --> 01:34:37,886
+Compare with the vacuum using precisely
+the same short-distance cutoff.
+
+1324
+01:34:38,440 --> 01:34:40,920
+Use beta for inverse temperature.
+
+1325
+01:34:40,920 --> 01:34:45,770
+The useful dimensionless variable
+is pi times interval length over beta.
+
+1326
+01:34:45,770 --> 01:34:48,140
+Small values probe the vacuum scale.
+
+1327
+01:34:48,140 --> 01:34:51,352
+Large values let thermal
+effects accumulate.
+
+1328
+01:34:51,857 --> 01:34:56,917
+Combine position and imaginary
+time into the complex coordinate w.
+
+1329
+01:34:56,917 --> 01:35:01,647
+Shifting imaginary time by beta turns
+this exponential through one full
+
+1330
+01:35:01,647 --> 01:35:06,384
+revolution, mapping the thermal
+cylinder onto a punctured plane.
+
+1331
+01:35:07,660 --> 01:35:10,930
+An interval beginning
+at zero maps to two points
+
+1332
+01:35:10,930 --> 01:35:14,810
+separated by the exponential
+of twice x minus one.
+
+1333
+01:35:14,810 --> 01:35:20,341
+A primary operator at each endpoint
+also acquires a local stretching factor.
+
+1334
+01:35:20,857 --> 01:35:25,327
+Multiply the two derivatives
+and divide by squared separation.
+
+1335
+01:35:25,327 --> 01:35:28,857
+Factor the exponential
+of x from the separation.
+
+1336
+01:35:28,857 --> 01:35:34,231
+What remains is twice the hyperbolic
+sine of x, and the exponentials cancel.
+
+1337
+01:35:34,773 --> 01:35:40,003
+Raise that ratio to the replica twist
+dimension and supply the cutoff factors.
+
+1338
+01:35:40,003 --> 01:35:44,623
+Differentiating the negative
+logarithm at one copy gives central
+
+1339
+01:35:44,623 --> 01:35:49,151
+charge over three times the logarithm
+of the effective length ratio.
+
+1340
+01:35:50,410 --> 01:35:54,080
+The thermal answer takes
+the vacuum logarithm and replaces
+
+1341
+01:35:54,080 --> 01:35:58,030
+the interval length by this effective
+length. In the cold limit,
+
+1342
+01:35:58,030 --> 01:36:02,826
+hyperbolic sine approaches its argument,
+restoring the original length.
+
+1343
+01:36:03,357 --> 01:36:05,277
+Subtract the vacuum answer.
+
+1344
+01:36:05,277 --> 01:36:09,347
+Identical cutoff factors
+and local constants disappear.
+
+1345
+01:36:09,347 --> 01:36:12,337
+The logarithm now contains a pure number.
+
+1346
+01:36:12,337 --> 01:36:18,016
+For positive x, hyperbolic sine exceeds x,
+so the excess is positive.
+
+1347
+01:36:18,523 --> 01:36:21,973
+Take central charge
+thirty and x equal to one.
+
+1348
+01:36:21,973 --> 01:36:26,583
+Hyperbolic sine of one
+is about one point one seven five.
+
+1349
+01:36:26,583 --> 01:36:31,015
+Ten times its logarithm gives
+roughly two-point three three bits.
+
+1350
+01:36:32,243 --> 01:36:35,043
+Now assume a classical gravity dual.
+
+1351
+01:36:35,043 --> 01:36:39,963
+Unwrap the angular direction
+of the BTZ black hole into a line.
+
+1352
+01:36:39,963 --> 01:36:44,659
+Smoothness fixes the horizon radius
+in terms of inverse temperature.
+
+1353
+01:36:45,190 --> 01:36:50,680
+Replace radial position by horizon
+radius times hyperbolic cosine of u.
+
+1354
+01:36:50,680 --> 01:36:53,940
+Rescale boundary position y into v.
+
+1355
+01:36:53,940 --> 01:37:00,090
+The spatial metric becomes a hyperbolic
+plane with the horizon at u equal to zero.
+
+1356
+01:37:00,607 --> 01:37:03,127
+Embed that plane as a hyperboloid.
+
+1357
+01:37:03,127 --> 01:37:06,967
+Its invariant inner product
+measures geodesic distance.
+
+1358
+01:37:06,967 --> 01:37:10,247
+Move one endpoint
+to the origin by symmetry.
+
+1359
+01:37:10,247 --> 01:37:15,612
+The other then has hyperbolic angle
+equal to distance over curvature radius.
+
+1360
+01:37:16,827 --> 01:37:20,407
+Set both endpoints at the same
+large cutoff radius.
+
+1361
+01:37:20,407 --> 01:37:23,207
+Their rescaled separation is twice x.
+
+1362
+01:37:23,207 --> 01:37:26,777
+Evaluating the inner product
+and using the double angle
+
+1363
+01:37:26,777 --> 01:37:30,425
+identity gives this relation
+for half the distance.
+
+1364
+01:37:30,940 --> 01:37:34,400
+For a large argument,
+inverse hyperbolic sine
+
+1365
+01:37:34,400 --> 01:37:37,740
+approaches the logarithm
+of twice that argument.
+
+1366
+01:37:37,740 --> 01:37:42,380
+Set the cutoff radius to curvature
+radius squared over epsilon.
+
+1367
+01:37:42,380 --> 01:37:46,851
+Divide the length by four G.
+The boundary logarithm returns.
+
+1368
+01:37:47,357 --> 01:37:51,637
+Normalize the sum of the endpoint
+vectors to find the midpoint.
+
+1369
+01:37:51,637 --> 01:37:56,597
+Its radius is the horizon radius
+times hyperbolic cotangent of x.
+
+1370
+01:37:56,597 --> 01:38:01,008
+For finite intervals
+that factor always exceeds one.
+
+1371
+01:38:02,243 --> 01:38:05,363
+Expand hyperbolic sine divided by x.
+
+1372
+01:38:05,363 --> 01:38:08,573
+The quadratic coefficient
+is one sixth and the quartic
+
+1373
+01:38:08,573 --> 01:38:12,063
+coefficient is one over
+one hundred twenty.
+
+1374
+01:38:12,063 --> 01:38:16,841
+Taking the logarithm subtracts half
+the squared quadratic contribution.
+
+1375
+01:38:17,357 --> 01:38:22,057
+Independently, integrate the vacuum
+modular weight over the interval.
+
+1376
+01:38:22,057 --> 01:38:28,327
+Multiply by the thermal energy density, pi
+times central charge over six beta squared.
+
+1377
+01:38:28,327 --> 01:38:32,005
+That reproduces the positive
+quadratic term exactly.
+
+1378
+01:38:32,523 --> 01:38:36,663
+Subtract the entropy change
+from that modular energy change.
+
+1379
+01:38:36,663 --> 01:38:41,783
+The quadratic pieces cancel, leaving
+positive quartic relative entropy.
+
+1380
+01:38:41,783 --> 01:38:47,508
+The opposite sign would have violated
+a fundamental inequality of quantum theory.
+
+1381
+01:38:48,743 --> 01:38:53,923
+For large x, log hyperbolic
+sine grows like x minus log two.
+
+1382
+01:38:53,923 --> 01:38:59,003
+The thermal entropy slope approaches
+a constant, exactly the proper horizon
+
+1383
+01:38:59,003 --> 01:39:03,581
+length per boundary length divided
+by four times Newton's constant.
+
+1384
+01:39:04,107 --> 01:39:07,317
+Pause and predict how
+to recover both unknowns
+
+1385
+01:39:07,317 --> 01:39:10,967
+from a graph shifted vertically
+by an unknown constant.
+
+1386
+01:39:10,967 --> 01:39:14,857
+At short resolved lengths,
+multiply the slope by length.
+
+1387
+01:39:14,857 --> 01:39:18,015
+Three times that product
+gives central charge.
+
+1388
+01:39:20,273 --> 01:39:24,663
+Divide pi times central charge
+by three times the long interval
+
+1389
+01:39:24,663 --> 01:39:28,413
+slope to recover beta.
+At length beta over pi,
+
+1390
+01:39:28,413 --> 01:39:32,470
+the slope must exceed its plateau
+by about thirty one percent.
+
+1391
+01:39:38,493 --> 01:39:41,523
+Let's turn the course
+into a usable dictionary.
+
+1392
+01:39:41,523 --> 01:39:43,913
+First, what experiment are you doing?
+
+1393
+01:39:43,913 --> 01:39:48,645
+Inserting a primary at the origin
+prepares an energy level on a sphere.
+
+1394
+01:39:49,190 --> 01:39:52,040
+If you're turning a dial,
+look for a source.
+
+1395
+01:39:52,040 --> 01:39:57,250
+In the usual scalar quantization,
+the dial sets one asymptotic coefficient.
+
+1396
+01:39:57,250 --> 01:40:00,271
+Interior regularity selects the response.
+
+1397
+01:40:00,857 --> 01:40:05,767
+If you keep only a region,
+specify a state and an allowed surface.
+
+1398
+01:40:05,767 --> 01:40:09,457
+A time-dependent situation
+requires extremality.
+
+1399
+01:40:09,457 --> 01:40:12,239
+At quantum order include the bulk entropy.
+
+1400
+01:40:13,493 --> 01:40:18,073
+A four-dimensional boundary has three
+spatial directions and one time.
+
+1401
+01:40:18,073 --> 01:40:19,583
+The bulk adds depth.
+
+1402
+01:40:19,583 --> 01:40:24,849
+Including an internal five sphere brings
+the full string theory to ten dimensions.
+
+1403
+01:40:25,357 --> 01:40:30,847
+Pause and predict the dimension of the bulk
+surface for a ball in that boundary theory.
+
+1404
+01:40:30,847 --> 01:40:34,514
+Start by counting the spatial
+dimensions of the ball itself.
+
+1405
+01:40:36,773 --> 01:40:38,583
+The ball has dimension three.
+
+1406
+01:40:38,583 --> 01:40:43,283
+Its edge is a two sphere, anchoring
+a three-dimensional bulk surface.
+
+1407
+01:40:43,283 --> 01:40:48,228
+Five dimensional Newton's constant has
+precisely those three length powers.
+
+1408
+01:40:49,493 --> 01:40:53,593
+N counts colors. The number
+of generators grows quadratically.
+
+1409
+01:40:53,593 --> 01:40:57,253
+The mathematical rank,
+meanwhile, is N minus one.
+
+1410
+01:40:57,253 --> 01:41:00,365
+Those are three different
+counts in the same theory.
+
+1411
+01:41:00,940 --> 01:41:03,990
+Lambda measures collective
+gauge interactions.
+
+1412
+01:41:03,990 --> 01:41:06,900
+The string coupling controls
+splitting and joining.
+
+1413
+01:41:06,900 --> 01:41:12,113
+Large lambda alone cannot guarantee
+that every quantum correction stays small.
+
+1414
+01:41:12,690 --> 01:41:17,890
+In this three-dimensional gravity formula,
+c is the boundary central charge.
+
+1415
+01:41:17,890 --> 01:41:22,406
+The speed of light has already been
+set to one. Read the units first.
+
+1416
+01:41:23,660 --> 01:41:27,280
+One mathematical pattern runs
+through the whole course.
+
+1417
+01:41:27,280 --> 01:41:30,210
+Change a candidate path by a tiny bump.
+
+1418
+01:41:30,210 --> 01:41:33,950
+Ask whether the quantity you care
+about changes at first order.
+
+1419
+01:41:34,523 --> 01:41:37,623
+For an integral depending
+on the path and its slope,
+
+1420
+01:41:37,623 --> 01:41:41,463
+integration by parts collects
+everything multiplying the bump.
+
+1421
+01:41:41,463 --> 01:41:46,771
+If arbitrary interior bumps give zero,
+this differential equation follows.
+
+1422
+01:41:47,357 --> 01:41:49,537
+Let the endpoint values change.
+
+1423
+01:41:49,537 --> 01:41:54,907
+The interior term vanishes on a solution,
+leaving a boundary contribution.
+
+1424
+01:41:54,907 --> 01:41:59,476
+That is the elementary version
+of how a source measures a response.
+
+1425
+01:42:00,743 --> 01:42:04,733
+A hyperbolic identity follows
+directly from exponentials.
+
+1426
+01:42:04,733 --> 01:42:06,633
+You can check it with algebra.
+
+1427
+01:42:06,633 --> 01:42:10,033
+It stays true whatever
+quantum theory you believe in.
+
+1428
+01:42:10,607 --> 01:42:15,467
+The viscosity ratio depends on assumptions
+about the bulk action and fluid.
+
+1429
+01:42:15,467 --> 01:42:20,227
+A precise coefficient can come
+with a restricted domain of validity.
+
+1430
+01:42:20,773 --> 01:42:25,753
+The strongest proposal matches all
+observables with compatible conditions.
+
+1431
+01:42:25,753 --> 01:42:27,943
+Many successful checks support it.
+
+1432
+01:42:27,943 --> 01:42:33,336
+A proof for the full quantum theories would
+have to account for every allowed source.
+
+1433
+01:42:39,327 --> 01:42:41,347
+When you open Bekenstein's paper,
+
+1434
+01:42:41,347 --> 01:42:45,647
+ask which part of the entropy law
+follows from protecting the second law.
+
+1435
+01:42:45,647 --> 01:42:49,900
+Notice that proportionality
+leaves a coefficient undetermined.
+
+1436
+01:42:50,440 --> 01:42:53,740
+Then read Hawking's particle
+creation calculation.
+
+1437
+01:42:53,740 --> 01:42:57,130
+Bring back the constants.
+Dividing the energy change
+
+1438
+01:42:57,130 --> 01:43:00,826
+by this temperature is what
+fixes the famous quarter.
+
+1439
+01:43:01,357 --> 01:43:05,707
+In Bousso's review, draw the four
+directions of light leaving a surface.
+
+1440
+01:43:05,707 --> 01:43:10,508
+Choose the nonexpanding ones before
+asking how much entropy may cross.
+
+1441
+01:43:11,743 --> 01:43:15,183
+Read section two
+of Maldacena's proposal twice.
+
+1442
+01:43:15,183 --> 01:43:19,933
+First follow the open strings.
+Then follow the gravitational clock.
+
+1443
+01:43:19,933 --> 01:43:23,858
+Underline everything held fixed
+as the string length shrinks.
+
+1444
+01:43:24,440 --> 01:43:29,470
+Compare the papers of Gubser, Klebanov
+and Polyakov, and of Witten. Translate
+
+1445
+01:43:29,470 --> 01:43:34,465
+both to the same source sign before you
+compare their correlation functions.
+
+1446
+01:43:35,023 --> 01:43:38,933
+Return to our opening puzzle.
+Can you derive both roots,
+
+1447
+01:43:38,933 --> 01:43:42,943
+and explain why the observed
+correlation selected dimension two?
+
+1448
+01:43:42,943 --> 01:43:46,082
+Rework the example without
+looking at the answer.
+
+1449
+01:43:47,327 --> 01:43:50,607
+Start with the short paper
+by Ryu and Takayanagi.
+
+1450
+01:43:50,607 --> 01:43:54,467
+Calculate the entropy increase
+when an interval doubles.
+
+1451
+01:43:54,467 --> 01:43:58,939
+Comparing differences removes
+the unknown short-distance constant.
+
+1452
+01:43:59,523 --> 01:44:04,503
+For the radiation problem, read
+the review by Almheiri and collaborators,
+
+1453
+01:44:04,503 --> 01:44:07,163
+then the replica wormhole calculation.
+
+1454
+01:44:07,163 --> 01:44:12,181
+Identify the radiation region
+before varying any island endpoint.
+
+1455
+01:44:12,690 --> 01:44:15,940
+When a new result appears,
+write down its inputs,
+
+1456
+01:44:15,940 --> 01:44:18,590
+approximation and independent prediction.
+
+1457
+01:44:18,590 --> 01:44:21,490
+Ask what measurement could have disagreed.
+
+1458
+01:44:21,490 --> 01:44:24,547
+The book's last chapter
+links the original sources.
+
+1459
+01:44:25,743 --> 01:44:27,793
+We began with two detectors.
+
+1460
+01:44:27,793 --> 01:44:31,173
+Their separation gave us
+access to a new direction.
+
+1461
+01:44:31,173 --> 01:44:35,760
+Short distance probes resolve the edge.
+Broad probes can reach deeper.
+
+1462
+01:44:36,273 --> 01:44:39,393
+We then varied which
+detectors we could access.
+
+1463
+01:44:39,393 --> 01:44:43,113
+Their shared information
+selected a geometric region.
+
+1464
+01:44:43,113 --> 01:44:48,189
+Even the same interior measurement could
+survive the loss of some detectors.
+
+1465
+01:44:48,773 --> 01:44:52,553
+The remarkable possibility
+is that a quantum system can tell
+
+1466
+01:44:52,553 --> 01:44:55,993
+a complete gravitational
+story in a different language.
+
+1467
+01:44:55,993 --> 01:45:00,801
+We have learned how to translate, and where
+the translation is still unfinished.

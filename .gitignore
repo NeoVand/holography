@@ -1,0 +1,19 @@
+# Generated site and local test artifacts
+/_site/
+/.course-build-*/
+/test-results/
+/playwright-report/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+
+# Keep original local copies out of Git. Only media pieces belong in commits.
+*.mp4
+*.m4v
+*.mov
+*.part
+*.log
+.env
+.env.*
