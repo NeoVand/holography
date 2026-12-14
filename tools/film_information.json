@@ -1,0 +1,104 @@
+[
+  {
+    "title": "One qubit or both?",
+    "lines": [
+      "Take two qubits in a uniformly random pure state.",
+      "One averages |0.481 bits| of entropy. Together they have zero."
+    ],
+    "params": {
+      "model": "qubits",
+      "qubits": 2,
+      "emitted": 1,
+      "compare": 1
+    },
+    "to": {
+      "emitted": 2
+    },
+    "ints": [
+      "emitted"
+    ],
+    "start": 0,
+    "end": 7
+  },
+  {
+    "title": "Predict the next step",
+    "lines": [
+      "With six of twelve qubits out, the mean is |5.279 bits|.",
+      "Will the seventh qubit raise or lower that entropy?"
+    ],
+    "params": {
+      "model": "qubits",
+      "qubits": 12,
+      "emitted": 6,
+      "compare": 1
+    },
+    "start": 7,
+    "end": 14
+  },
+  {
+    "title": "A drop of 0.459 bits",
+    "lines": [
+      "The seventh qubit brings the mean down to |4.820 bits|.",
+      "Its correlations help purify the earlier radiation."
+    ],
+    "params": {
+      "model": "qubits",
+      "qubits": 12,
+      "emitted": 7,
+      "compare": 1
+    },
+    "start": 14,
+    "end": 21
+  },
+  {
+    "title": "From qubits to gravity",
+    "lines": [
+      "Collect radiation as a black hole slowly evaporates.",
+      "The |least entropy cost| wins. When will the curve turn?"
+    ],
+    "params": {
+      "model": "islands",
+      "start": 0,
+      "at": 5,
+      "compare": 1
+    },
+    "to": {
+      "at": 45.566894604818266
+    },
+    "start": 21,
+    "end": 28
+  },
+  {
+    "title": "An island takes over",
+    "lines": [
+      "Two costs meet at |45.6%| of this model’s lifetime.",
+      "Counting interior partners now lowers the entropy."
+    ],
+    "params": {
+      "model": "islands",
+      "start": 0,
+      "at": 45.566894604818266,
+      "compare": 1
+    },
+    "to": {
+      "at": 95
+    },
+    "start": 28,
+    "end": 35
+  },
+  {
+    "title": "Miss the early radiation",
+    "lines": [
+      "Starting at 55% raises entropy at 95% from |0.136 to 0.723 S₀|.",
+      "This assumes slow evaporation with no scattering."
+    ],
+    "params": {
+      "model": "islands",
+      "start": 55,
+      "at": 95,
+      "compare": 1
+    },
+    "start": 35,
+    "end": 42
+  }
+]

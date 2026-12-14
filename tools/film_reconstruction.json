@@ -1,0 +1,92 @@
+[
+  {
+    "title": "Listen at the rim",
+    "lines": [
+      "|Sixteen sensors| record one instant of a wave on the left.",
+      "Can the right disk predict the rest from that one column?"
+    ],
+    "params": {
+      "wave": "packet",
+      "frames": 1,
+      "noise": 0,
+      "show": "fit"
+    },
+    "start": 0,
+    "end": 7
+  },
+  {
+    "title": "A twin fools the sensors",
+    "lines": [
+      "Watch the left disk change. Its first rim readings match.",
+      "The identical record gives the |same forecast| on the right."
+    ],
+    "params": {
+      "wave": "twin",
+      "frames": 1,
+      "noise": 0,
+      "show": "fit"
+    },
+    "start": 0,
+    "end": 7
+  },
+  {
+    "title": "Count independent clues",
+    "lines": [
+      "Four snapshots give 64 readings but only |28 useful clues|.",
+      "At seven clues per snapshot, how many would fix 42 unknowns?"
+    ],
+    "params": {
+      "wave": "packet",
+      "frames": 4,
+      "noise": 0,
+      "show": "fit"
+    },
+    "start": 7,
+    "end": 14
+  },
+  {
+    "title": "Six snapshots suffice here",
+    "lines": [
+      "Each frame separates seven angular patterns around the rim.",
+      "Six well-chosen times recover all |42 wave amplitudes|."
+    ],
+    "params": {
+      "wave": "packet",
+      "frames": 6,
+      "noise": 0,
+      "show": "fit"
+    },
+    "start": 14,
+    "end": 21
+  },
+  {
+    "title": "What if sensors are noisy?",
+    "lines": [
+      "Add 5% sensor noise. Now the right disk shows the error.",
+      "Over one cycle, the relative root-mean-square error is |6.2%|."
+    ],
+    "params": {
+      "wave": "packet",
+      "frames": 6,
+      "noise": 5,
+      "show": "diff"
+    },
+    "start": 14,
+    "end": 21
+  },
+  {
+    "title": "Test a longer recording",
+    "lines": [
+      "Twelve snapshots cut the relative RMS error to |2.4%| here.",
+      "The fit assumes a free wave with a fixed set of modes."
+    ],
+    "params": {
+      "wave": "packet",
+      "frames": 12,
+      "noise": 5,
+      "show": "fit"
+    },
+    "start": 21,
+    "end": 28
+  }
+]

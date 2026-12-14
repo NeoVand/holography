@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+Take two 60° arcs in the vacuum. Which pair of bulk
+curves enclosing them has the shortest total length?
+
+00:00:07.000 --> 00:00:14.000
+The solid curves win. As both arcs grow to 90°,
+the dashed pair catches up. At x = ½ the costs tie.
+
+00:00:14.000 --> 00:00:21.000
+Both minima include the teal caps. Only one adds
+the striped region. Predict what happens at 91°.
+
+00:00:21.000 --> 00:00:28.000
+At 91° the wedge joins. For leading mutual information I,
+divide the length saved by four times Newton’s constant.
+
+00:00:28.000 --> 00:00:35.000
+At 120° the cross ratio x is ¾, so x divided by 1 − x
+is 3. Per unit central charge, I/c = ln(3)/3 ≈ 0.366.
+
+00:00:35.000 --> 00:00:42.000
+Shrink both arcs. Below x = ½ the leading term is zero.
+Quantum fields can still correlate the two regions.
+

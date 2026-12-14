@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+Take two qubits in a uniformly random pure state.
+One averages 0.481 bits of entropy. Together they have zero.
+
+00:00:07.000 --> 00:00:14.000
+With six of twelve qubits out, the mean is 5.279 bits.
+Will the seventh qubit raise or lower that entropy?
+
+00:00:14.000 --> 00:00:21.000
+The seventh qubit brings the mean down to 4.820 bits.
+Its correlations help purify the earlier radiation.
+
+00:00:21.000 --> 00:00:28.000
+Collect radiation as a black hole slowly evaporates.
+The least entropy cost wins. When will the curve turn?
+
+00:00:28.000 --> 00:00:35.000
+Two costs meet at 45.6% of this model’s lifetime.
+Counting interior partners now lowers the entropy.
+
+00:00:35.000 --> 00:00:42.000
+Starting at 55% raises entropy at 95% from 0.136 to 0.723 S₀.
+This assumes slow evaporation with no scattering.
+

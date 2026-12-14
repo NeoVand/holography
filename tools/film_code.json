@@ -1,0 +1,122 @@
+[
+  {
+    "title": "A secret in three shares",
+    "lines": [
+      "A |qutrit| has three possible basis outcomes. We encode",
+      "each as a sum of triples shared among A, B and C."
+    ],
+    "params": {
+      "kept": "ABC",
+      "p0": 150,
+      "p1": 100,
+      "f1": 60,
+      "f2": -105
+    },
+    "start": 0,
+    "end": 7
+  },
+  {
+    "title": "Erase C and recover the state",
+    "lines": [
+      "A and B can still decode. Subtract A from B modulo three.",
+      "The first triple in row 2 gives |2 − 0 = 2|. Try the others."
+    ],
+    "params": {
+      "kept": "AB",
+      "p0": 150,
+      "p1": 100,
+      "f1": 60,
+      "f2": -105
+    },
+    "start": 7,
+    "end": 14
+  },
+  {
+    "title": "Recover phases, too",
+    "lines": [
+      "The decoder acts on all triples together. Change the |phases|.",
+      "Arrows turn in the output. The colored probabilities stay put."
+    ],
+    "params": {
+      "kept": "AB",
+      "p0": 100,
+      "p1": 100,
+      "f1": 0,
+      "f2": 0
+    },
+    "to": {
+      "f1": 120,
+      "f2": -120
+    },
+    "ints": [
+      "f1",
+      "f2"
+    ],
+    "start": 14,
+    "end": 21
+  },
+  {
+    "title": "What if only A survives?",
+    "lines": [
+      "A alone always gives |three equal chances| and no arrows.",
+      "Even changing the input probabilities leaves A unchanged."
+    ],
+    "params": {
+      "kept": "A",
+      "p0": 100,
+      "p1": 100,
+      "f1": 120,
+      "f2": -120
+    },
+    "to": {
+      "p0": 210,
+      "p1": 30
+    },
+    "ints": [
+      "p0",
+      "p1"
+    ],
+    "start": 21,
+    "end": 28
+  },
+  {
+    "title": "Try a different pair",
+    "lines": [
+      "Start again with the same input. This time lose B.",
+      "|C and A| recover the relative phases. The arrows return."
+    ],
+    "params": {
+      "kept": "AC",
+      "p0": 210,
+      "p1": 30,
+      "f1": 120,
+      "f2": -120
+    },
+    "start": 28,
+    "end": 35
+  },
+  {
+    "title": "Why the overlap matters",
+    "lines": [
+      "Any pair can decode. Every pair shares a register with",
+      "every other pair. This toy code models |overlapping access|."
+    ],
+    "params": {
+      "kept": "BC",
+      "p0": 210,
+      "p1": 30,
+      "f1": 120,
+      "f2": -120
+    },
+    "to": {
+      "f1": 0,
+      "f2": 105
+    },
+    "ints": [
+      "f1",
+      "f2"
+    ],
+    "start": 35,
+    "end": 42
+  }
+]

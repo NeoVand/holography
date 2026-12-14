@@ -40,3 +40,27 @@ body{background:radial-gradient(80vw 700px at 18% 19rem,#12243a65,transparent),v
 @media(max-width:920px){#studio{grid-template-columns:1fr;gap:14px}#desk{width:min(100%,630px);margin:auto}#board{height:clamp(400px,65vw,490px)}}
 @media(max-width:600px){#navigator{display:block;font-size:11px}#method{display:block}#question{margin:10px 0}#transport{gap:12px;font-size:12px}#notice{font-size:11px}#desk{font-size:14px}#readout{margin-bottom:14px}#desk label{margin-top:11px}#transport button{white-space:nowrap}}
 
+
+#watch{display:inline-flex;align-items:center;gap:8px;margin-left:auto;white-space:nowrap;color:var(--peach);font:14px var(--sans);padding:7px 0}
+#watch:hover,#cinema a:hover{color:white}
+#watch svg{width:14px;fill:currentColor}
+#cinema{padding:0;border:0;border-radius:19px;background:#0e1926;color:var(--ink);width:min(96vw,1100px,133vh);max-width:96vw;max-height:94dvh;box-shadow:0 30px 150px #000b}
+#cinema::backdrop{background:#03080ede;backdrop-filter:blur(8px)}
+#cinema .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px clamp(12px,2vw,23px)}
+#cinema h2{font-size:clamp(17px,2vw,25px);max-width:80%}
+#exit{width:34px;height:34px;font-size:28px;line-height:1}
+#clip{width:100%;aspect-ratio:16/9;display:block;background:#080d15}
+#cinema .bar a{color:var(--mint);font-size:15px}
+#shotName,#shots button{font:13px/1.6 var(--mono);white-space:pre-wrap;text-align:left}
+#shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;padding:4px clamp(12px,2vw,23px) 12px}
+#shots button{color:var(--muted);padding:4px 0}
+#shots button[aria-current=true],#shots button:hover{color:var(--peach)}
+#cinema .bar.last{font-size:13px;color:var(--muted);justify-content:flex-start}
+#cinema .bar.last a{font-size:13px}
+#cinema .last span{margin-right:auto}
+@media(max-width:740px){#navigator{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:11px}#method{order:3;width:100%}#watch{font-size:13px}#shots{grid-template-columns:1fr;gap:1px}#shots button{min-height:37px}#shotName{display:none}#cinema .bar.last span{width:100%}}
+@media(max-width:450px){.mast nav{gap:12px}.mast nav a:last-child{display:none}}
+
+#navigator{position:relative}
+#jump{top:100%;min-width:min(100%,295px);font:14px/1.5 var(--sans);color:var(--ink)}
+#captionText{padding:0 clamp(12px,2vw,23px) 13px;color:#dfebf7;font-size:15px;line-height:1.48;max-width:84ch}

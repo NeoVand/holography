@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+A qutrit has three possible basis outcomes. We encode
+each as a sum of triples shared among A, B and C.
+
+00:00:07.000 --> 00:00:14.000
+A and B can still decode. Subtract A from B modulo three.
+The first triple in row 2 gives 2 − 0 = 2. Try the others.
+
+00:00:14.000 --> 00:00:21.000
+The decoder acts on all triples together. Change the phases.
+Arrows turn in the output. The colored probabilities stay put.
+
+00:00:21.000 --> 00:00:28.000
+A alone always gives three equal chances and no arrows.
+Even changing the input probabilities leaves A unchanged.
+
+00:00:28.000 --> 00:00:35.000
+Start again with the same input. This time lose B.
+C and A recover the relative phases. The arrows return.
+
+00:00:35.000 --> 00:00:42.000
+Any pair can decode. Every pair shares a register with
+every other pair. This toy code models overlapping access.
+

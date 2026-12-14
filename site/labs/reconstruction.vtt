@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+Sixteen sensors record one instant of a wave on the left.
+Can the right disk predict the rest from that one column?
+
+00:00:07.000 --> 00:00:14.000
+Watch the left disk change. Its first rim readings match.
+The identical record gives the same forecast on the right.
+
+00:00:14.000 --> 00:00:21.000
+Four snapshots give 64 readings but only 28 useful clues.
+At seven clues per snapshot, how many would fix 42 unknowns?
+
+00:00:21.000 --> 00:00:28.000
+Each frame separates seven angular patterns around the rim.
+Six well-chosen times recover all 42 wave amplitudes.
+
+00:00:28.000 --> 00:00:35.000
+Add 5% sensor noise. Now the right disk shows the error.
+Over one cycle, the relative root-mean-square error is 6.2%.
+
+00:00:35.000 --> 00:00:42.000
+Twelve snapshots cut the relative RMS error to 2.4% here.
+The fit assumes a free wave with a fixed set of modes.
+

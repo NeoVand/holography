@@ -1,0 +1,116 @@
+[
+  {
+    "title": "Two arcs on a quantum circle",
+    "lines": [
+      "Take |two 60° arcs| in the vacuum. Which pair of bulk",
+      "curves enclosing them has the shortest total length?"
+    ],
+    "params": {
+      "a": 60,
+      "gap": 120,
+      "b": 60
+    },
+    "start": 0,
+    "end": 7
+  },
+  {
+    "title": "Watch the two lengths approach",
+    "lines": [
+      "The solid curves win. As both arcs grow to 90°,",
+      "the dashed pair catches up. At |x = ½| the costs tie."
+    ],
+    "params": {
+      "a": 60,
+      "gap": 120,
+      "b": 60
+    },
+    "to": {
+      "a": 90,
+      "gap": 90,
+      "b": 90
+    },
+    "ints": [
+      "a",
+      "gap",
+      "b"
+    ],
+    "start": 7,
+    "end": 14
+  },
+  {
+    "title": "Two candidates, equal length",
+    "lines": [
+      "Both minima include the teal caps. Only one adds",
+      "the |striped region|. Predict what happens at 91°."
+    ],
+    "params": {
+      "a": 90,
+      "gap": 90,
+      "b": 90
+    },
+    "start": 14,
+    "end": 21
+  },
+  {
+    "title": "One degree joins the wedge",
+    "lines": [
+      "At |91°| the wedge joins. For leading mutual information I,",
+      "divide the length saved by four times Newton’s constant."
+    ],
+    "params": {
+      "a": 91,
+      "gap": 89,
+      "b": 91
+    },
+    "to": {
+      "a": 120,
+      "gap": 60,
+      "b": 120
+    },
+    "ints": [
+      "a",
+      "gap",
+      "b"
+    ],
+    "start": 21,
+    "end": 28
+  },
+  {
+    "title": "Read off the shared information",
+    "lines": [
+      "At 120° the cross ratio x is ¾, so x divided by 1 − x",
+      "is 3. Per unit central charge, |I/c = ln(3)/3 ≈ 0.366|."
+    ],
+    "params": {
+      "a": 120,
+      "gap": 60,
+      "b": 120
+    },
+    "start": 28,
+    "end": 35
+  },
+  {
+    "title": "What survives the split?",
+    "lines": [
+      "Shrink both arcs. Below x = ½ the |leading term is zero|.",
+      "Quantum fields can still correlate the two regions."
+    ],
+    "params": {
+      "a": 120,
+      "gap": 60,
+      "b": 120
+    },
+    "to": {
+      "a": 60,
+      "gap": 120,
+      "b": 60
+    },
+    "ints": [
+      "a",
+      "gap",
+      "b"
+    ],
+    "start": 35,
+    "end": 42
+  }
+]

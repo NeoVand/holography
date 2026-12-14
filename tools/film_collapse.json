@@ -1,0 +1,92 @@
+[
+  {
+    "title": "A race in AdS₃",
+    "lines": [
+      "A gold shell falls inward. A |green flash| spreads out.",
+      "Time runs up the cylinder. The outer rim is infinity."
+    ],
+    "params": {
+      "mass": 1,
+      "emit": -0.5235987755982988,
+      "view": "cylinder",
+      "phase": 0
+    },
+    "start": 2.814092,
+    "end": 5.7129971
+  },
+  {
+    "title": "The early flash escapes",
+    "lines": [
+      "For mass parameter one, the final horizon radius is one.",
+      "The flash meets the shell at |radius √3| and escapes."
+    ],
+    "params": {
+      "mass": 1,
+      "emit": -0.5235987755982988,
+      "view": "rings",
+      "phase": 0
+    },
+    "start": 5.7129971,
+    "end": 9.8111691
+  },
+  {
+    "title": "What if the lamp waits?",
+    "lines": [
+      "Launch at time π/6. The light still moves outward.",
+      "It meets the shell at radius |1/√3|. Can it escape?"
+    ],
+    "params": {
+      "mass": 1,
+      "emit": 0.5235987755982988,
+      "view": "rings",
+      "phase": 0
+    },
+    "start": 3.2282079,
+    "end": 5.0583161
+  },
+  {
+    "title": "Even outgoing light turns back",
+    "lines": [
+      "Once the shell passes, the light ring shrinks.",
+      "It reaches the singularity at |t ≈ 2.888|."
+    ],
+    "params": {
+      "mass": 1,
+      "emit": 0.5235987755982988,
+      "view": "rings",
+      "phase": 0
+    },
+    "start": 5.0583161,
+    "end": 12.3731821
+  },
+  {
+    "title": "The critical flash",
+    "lines": [
+      "Launch at zero. The flash traces the |event horizon|.",
+      "It meets the shell at radius one and stays there."
+    ],
+    "params": {
+      "mass": 1,
+      "emit": 0,
+      "view": "rings",
+      "phase": 0
+    },
+    "start": 1.2857255,
+    "end": 9.6923922
+  },
+  {
+    "title": "A horizon in empty space",
+    "lines": [
+      "With mass parameter four, the horizon starts at |t ≈ −0.644|.",
+      "The shell leaves the boundary later, at time zero."
+    ],
+    "params": {
+      "mass": 4,
+      "emit": -0.6435011087932843,
+      "view": "cylinder",
+      "phase": 0
+    },
+    "start": 0.503426,
+    "end": 8.9413412
+  }
+]

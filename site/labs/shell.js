@@ -99,3 +99,53 @@ try{
   document.fonts.ready.then(invalidate);
 }catch(e){fail(e)}
 
+
+// A film is a sequence of real lab configurations. Reopen the current
+// frame as a paused simulation using the same time and parameters.
+import {shotAt} from './scene.js';
+document.addEventListener('focusin',e=>{if(!e.target.closest('#selector,#jump'))menu(false)});
+const dialog=$('cinema'), film=$('clip');
+let wasPlaying=false, shots;
+$('filmTitle').textContent=name;
+$('download').href=slug+'.mp4';
+$('vtt').href=slug+'.vtt';
+function syncClip(){
+  if(!shots)return;
+  const {i,params,clock}=shotAt(shots,film.currentTime);
+  $('captionText').textContent=shots[i].lines.join(' ').replaceAll('|','');
+  $('shotName').textContent=(i+1)+' / 6   '+shots[i].title.replaceAll('|','');
+  $('tryScene').href='?'+new URLSearchParams({lab:slug,...params,clock})+'#workbench';
+  $('tryScene').hidden=false;
+  for(const [j,btn] of [...$('shots').children].entries())btn.setAttribute('aria-current',String(i===j));
+}
+film.addEventListener('timeupdate',syncClip);
+film.addEventListener('seeked',syncClip);
+$('tryScene').addEventListener('click',()=>{film.pause();syncClip()});
+$('watch').onclick=async()=>{
+  wasPlaying=playing;run(false);
+  if(!film.hasAttribute('src')){
+    film.querySelector('track').src=slug+'.vtt';
+    film.src=slug+'.mp4';
+  }
+  dialog.showModal();
+  film.play().catch(()=>{ /* Native controls remain available. */ });
+  if(!shots){
+    try{
+      const story=await fetch(slug+'.json');
+      if(!story.ok)throw new Error('Missing storyboard');
+      shots=await story.json();
+      for(const [i,shot] of shots.entries()){
+        const btn=document.createElement('button');
+        btn.type='button';
+        btn.textContent='0:'+String(i*7).padStart(2,'0')+'   '+shot.title.replaceAll('|','');
+        btn.onclick=()=>{film.currentTime=i*7;syncClip()};
+        $('shots').append(btn);
+      }
+      syncClip();
+    }catch{$('shotName').textContent='Scene navigation unavailable'}
+  }
+};
+$('exit').onclick=()=>dialog.close();
+dialog.addEventListener('close',()=>{film.pause();run(wasPlaying&&!reduced.matches)});
+dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+

@@ -12,6 +12,7 @@ Thumbs.db
 # Keep original local copies out of Git. Only media pieces belong in commits.
 *.mp4
 !site/orbits/tour.mp4
+!site/labs/*.mp4
 *.m4v
 *.mov
 *.part

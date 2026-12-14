@@ -14,12 +14,13 @@
 <body>
 <header class="mast"><div class="frame">
 <a class="wordmark" href="../"><img src="../assets/mark.svg" width="31" height="31" alt="">Holography</a>
-<nav><a href="../#chapters">Course</a><a href="../#experiments">Experiments</a><a href="../orbits/paper.pdf">Paper ↗</a></nav>
+<nav><a href="../#chapters">Course</a><a href="../#experiments">Experiments</a><a href="../orbits/paper.pdf">Orbit paper ↗</a></nav>
 </div></header>
 <main class="frame">
 <section id="workbench">
-  <div id="navigator"><button id="selector" aria-controls="jump" aria-expanded="false">Experiments ⌄</button><span id="method"></span></div>
-  <div id="jump" hidden></div>
+  <div id="navigator"><button id="selector" aria-controls="jump" aria-expanded="false">Experiments ⌄</button><div id="jump" hidden></div><span id="method"></span>
+    <button id="watch" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 21 12 5 21Z"/></svg>Watch 0:42</button></div>
+
   <h1 id="title">Experiments</h1>
   <p id="question"></p>
   <div id="studio">
@@ -41,4 +42,12 @@
 <div id="further" class="further"></div>
 </main>
 <footer class="frame"><a href="../">← Course home</a><a href="#workbench">Back to the experiment ↑</a></footer>
+<dialog id="cinema" aria-labelledby="filmTitle">
+  <div class="bar"><h2 id="filmTitle">Film</h2><button id="exit" aria-label="Close film" autofocus>×</button></div>
+  <video id="clip" controls playsinline preload="none" aria-label="Silent film with on-screen explanations"><track kind="subtitles" label="English (on screen)" srclang="en"></video>
+  <div class="bar"><span id="shotName"></span><a id="tryScene" hidden>Explore this frame →</a></div>
+  <p id="captionText"></p>
+  <div id="shots" role="group" aria-label="Jump to a scene"></div>
+  <div class="bar last"><span>Silent film with on-screen text</span><a id="vtt" download>Captions ↓</a><a id="download" download>MP4 ↓</a></div>
+</dialog>
 </body></html>

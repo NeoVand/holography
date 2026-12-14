@@ -104,15 +104,27 @@ def prepare_materials(staging):
 LABS = ("collapse", "entanglement", "reconstruction", "code", "information")
 
 
+def prepare_stories(staging):
+    for lab in LABS:
+        source = ROOT / "tools" / ("film_" + lab + ".json")
+        story = json.loads(source.read_text(encoding="utf-8"))
+        caption = (staging / "labs" / (lab + ".vtt")).read_text(encoding="utf-8")
+        check(len(story) == caption.count(" --> ") == 6, f"Six scenes expected in {lab}")
+        for shot in story:
+            check(all(line.replace("|", "") in caption for line in shot["lines"]),
+                  f"Caption and storyboard disagree in {lab}")
+        shutil.copyfile(source, staging / "labs" / (lab + ".json"))
+
+
 def verify_course(staging):
     """Check every reference used by the chapter index and both study routes."""
     for path in SOURCE.rglob("*"):
         check(not path.is_symlink(), f"Symlink found in site at {path}")
         if path.is_file():
             check(path.stat().st_size < 50 * 1024**2, f"Large file outside media/ at {path}")
-            if path == SOURCE / "orbits" / "tour.mp4":
+            if path == SOURCE / "orbits" / "tour.mp4" or path in {SOURCE / "labs" / (lab + ".mp4") for lab in LABS}:
                 with path.open("rb") as clip:
-                    check(clip.read(8)[4:] == b"ftyp", "Invalid orbit film")
+                    check(clip.read(8)[4:] == b"ftyp", f"Invalid lab film at {path}")
             else:
                 check(path.suffix.lower() not in {".bin", ".mp4", ".zip"}, f"Unexpected file at {path}")
     for name in ("index.html", "lab.css", "lab.js", "physics.js", "render.js", "pair.js",
@@ -120,7 +132,8 @@ def verify_course(staging):
                  "paper.tex", "holonomy.tex", "pair.tex"):
         asset = staging / "orbits" / name
         check(asset.is_file() and asset.stat().st_size > 0, f"Missing {asset.name} from orbit lab")
-    for name in ("index.html", "shell.css", "shell.js", *(lab + ".js" for lab in LABS)):
+    for name in ("index.html", "shell.css", "shell.js", "scene.js",
+                 *(lab + ext for lab in LABS for ext in (".js", ".mp4", ".vtt", ".json"))):
         asset = staging / "labs" / name
         check(asset.is_file() and asset.stat().st_size > 0, f"Missing experiment asset {name}")
     for name, digest in MANIFEST["originals"].items():
@@ -174,6 +187,7 @@ def build():
     with tempfile.TemporaryDirectory(prefix=".course-build-", dir=ROOT) as tmp:
         staging = Path(tmp) / "site"
         prepare_materials(staging)
+        prepare_stories(staging)
         verify_course(staging)
         for film in MANIFEST["films"]:
             target = valid_path(staging / "media", film["file"])
@@ -205,6 +219,7 @@ def main():
         with tempfile.TemporaryDirectory(prefix=".course-build-", dir=ROOT) as tmp:
             staging = Path(tmp) / "site"
             prepare_materials(staging)
+            prepare_stories(staging)
             verify_course(staging)
         for film in MANIFEST["films"]:
             assemble(film)
