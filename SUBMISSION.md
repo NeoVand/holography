@@ -31,6 +31,8 @@ The application builds on [Hulík, Procházka and Raeymaekers](https://doi.org/1
 | --- | --- |
 | [paper.pdf](site/orbits/paper.pdf) and [paper.tex](site/orbits/paper.tex) | Main paper. All figure coordinates are embedded in the source. |
 | [supplement.pdf](site/orbits/supplement.pdf) and [supplement.tex](site/orbits/supplement.tex) | Full gravitational construction, validation and replication instructions. Requires [pair.tex](site/orbits/pair.tex) and [holonomy.tex](site/orbits/holonomy.tex). |
+| [students.pdf](site/orbits/students.pdf) and [students.tex](site/orbits/students.tex) | Student-only handout, compiled from the worksheet source with the solutions excluded. |
+| [Teaching kit](https://neovand.github.io/holography/orbits/teaching-kit.zip) and [numerical data](research/) | PDFs, TeX sources, worked notebook, numerical tables, verification scripts and a checksum manifest. |
 | [worksheet.pdf](site/orbits/worksheet.pdf) and [worksheet.tex](site/orbits/worksheet.tex) | Student pages 1–2 and instructor key on page 3. Separate the answer page before distribution. |
 | [Live orbit lab](https://neovand.github.io/holography/orbits/) and [offset activity](https://neovand.github.io/holography/orbits/#detectors) | Interactive companion. The printable activity also works offline. |
 | [Verification script](tools/verify_manuscript.py), [complex reference implementation](tools/test_pair.py) and [application checks](tools/test_orbits.mjs) | Numerical replication. Retain the relative directory structure of the repository. |
@@ -75,6 +77,8 @@ pdflatex -halt-on-error supplement.tex
 pdflatex -halt-on-error supplement.tex
 pdflatex -halt-on-error worksheet.tex
 pdflatex -halt-on-error worksheet.tex
+pdflatex -halt-on-error students.tex
+pdflatex -halt-on-error students.tex
 ```
 
 ## Items for human review before submission

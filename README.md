@@ -29,6 +29,7 @@ The orbit lab is included in the website and local preview. The original standal
 
 Begin with [the two-sensor exercise](https://neovand.github.io/holography/orbits/#detectors). Guess which run had one mass, then move the offsets and watch the contrast. Change the clock to see why the measurement can fail. The error bars show worst-case bounds.
 
+- [Teaching kit with notebook and data](https://neovand.github.io/holography/orbits/teaching-kit.zip) · [Student handout without answers](https://neovand.github.io/holography/orbits/students.pdf)
 - [Teaching paper](https://neovand.github.io/holography/orbits/paper.pdf) · [Technical supplement](https://neovand.github.io/holography/orbits/supplement.pdf) · [Worksheet and instructor key](https://neovand.github.io/holography/orbits/worksheet.pdf)
 - [Replication and journal preparation](SUBMISSION.md). This is an unsigned draft for critical review. No classroom outcomes are claimed.
 
@@ -107,6 +108,7 @@ For your own fork, choose **Settings → Pages → Build and deployment → Sour
 | --- | --- |
 | `site/index.html`, `home.css`, `home.js` | Course home, search, chapter navigation and downloads |
 | `site/watch.html`, `player.css`, `player.js` | Browser player, transcripts, timing and review controls |
+| `research/` | Reproduction data, instructor notebook and classroom directions |
 | `site/labs/` | Companion experiments, mathematical guides and scene players |
 | `site/assets/` | Lesson data, cue times, chapter catalog, fonts and artwork |
 | `site/orbits/` | Orbit lab, solver, study guide, comparison, paper and companion film |

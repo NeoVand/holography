@@ -21,6 +21,9 @@
   pdftitle={Which measurement would you trust? Student activity and instructor key},
   pdfsubject={An exercise about measurement, symmetry and energy flux},
   pdfauthor={},bookmarksnumbered=true}
+\ifdefined\studentedition
+\hypersetup{pdftitle={How many masses made those peaks? Student activity}}
+\fi
 \usepackage{bookmark}
 \newcommand{\lablink}{https://neovand.github.io/holography/orbits/}
 \newcommand{\kicker}[1]{{\sffamily\bfseries\footnotesize\color{sea}\MakeUppercase{#1}}}
@@ -194,6 +197,7 @@ Work individually. Return to the original instant, keep $w=0.0094$ and change $r
 \textbf{Decide.} Give the predicted value of your test for each hypothesis. Can these errors make the results overlap? State one change to the assumptions that could invalidate your rule. Show enough work for someone else to assess your reasoning.
 \linesfor{5}
 
+\ifdefined\studentedition\else
 \clearpage
 \pdfbookmark[1]{Instructor key}{instructor}
 {\fontsize{24}{27}\selectfont\bfseries Instructor key and scoring guide\par}
@@ -219,4 +223,5 @@ After the quarter-turn the single mass has zero flux everywhere. The two-mass pa
 \end{enumerate}
 
 Accept any equivalent rescaling or reversal of sign with consistent error bounds. This rubric is proposed for formative feedback. Its reliability and validity have yet to be assessed.
+\fi
 \end{document}

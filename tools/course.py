@@ -10,6 +10,8 @@ import sys
 import tempfile
 import zipfile
 
+from teaching_kit import write_kit
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "site"
 MEDIA = ROOT / "media"
@@ -130,7 +132,7 @@ def verify_course(staging):
     for name in ("index.html", "lab.css", "lab.js", "physics.js", "render.js", "pair.js",
                  "math.otf", "math-license.txt", "tour.mp4", "tour.vtt", "paper.pdf",
                  "paper.tex", "holonomy.tex", "pair.tex", "detectors.js", "supplement.pdf",
-                 "worksheet.pdf", "supplement.tex", "worksheet.tex"):
+                 "worksheet.pdf", "supplement.tex", "worksheet.tex", "students.pdf", "students.tex"):
         asset = staging / "orbits" / name
         check(asset.is_file() and asset.stat().st_size > 0, f"Missing {asset.name} from orbit lab")
     for name in ("index.html", "shell.css", "shell.js", "scene.js",
@@ -189,6 +191,7 @@ def build():
         staging = Path(tmp) / "site"
         prepare_materials(staging)
         prepare_stories(staging)
+        write_kit(staging / "orbits" / "teaching-kit.zip")
         verify_course(staging)
         for film in MANIFEST["films"]:
             target = valid_path(staging / "media", film["file"])
@@ -221,6 +224,7 @@ def main():
             staging = Path(tmp) / "site"
             prepare_materials(staging)
             prepare_stories(staging)
+            write_kit(staging / "orbits" / "teaching-kit.zip")
             verify_course(staging)
         for film in MANIFEST["films"]:
             assemble(film)

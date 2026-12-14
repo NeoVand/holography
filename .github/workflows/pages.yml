@@ -5,6 +5,9 @@ on:
     paths:
       - "site/**"
       - "media/**"
+      - "research/**"
+      - "SUBMISSION.md"
+      - ".github/workflows/pages.yml"
       - "tools/**"
   pull_request:
   workflow_dispatch:
@@ -106,7 +109,8 @@ jobs:
                   probe("orbits/physics.js", b"interiorRadius")
                   probe("orbits/pair.js", b"solvePair")
                   probe("orbits/detectors.js", b"detectorTest")
-                  for pdf in ("paper", "worksheet", "supplement"):
+                  probe("orbits/teaching-kit.zip", b"PK\x03\x04")
+                  for pdf in ("paper", "worksheet", "supplement", "students"):
                       probe("orbits/"+pdf+".pdf", b"%PDF-")
                   probe("orbits/tour.mp4", b"ftyp", 0)
                   probe("orbits/tour.mp4", b"", 2*1024**2)

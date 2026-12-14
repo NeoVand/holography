@@ -131,7 +131,8 @@
 <section id="detectors" aria-labelledby="sensorTitle">
   <div class="eyebrow">Try it · 2 detectors</div>
   <h3 id="sensorTitle">Which run had one mass?</h3>
-  <p>At time τ = π/2 we measured the flow of energy at opposite points on the rim. A technician shifted both readings by the same unknown amount in each run. One run had a single mass and the other had an equal pair. What can you work out without knowing the shifts?</p>
+  <p>Two sensors measure the flow of energy at opposite points on the rim. Both runs start at τ = π/2. A technician shifted both readings by the same unknown amount in each run. One run had a single mass and the other had an equal pair. What can you work out without knowing the shifts?</p>
+  <p id="setupLine"></p>
   <div class="sample" role="group" aria-label="Simulated flux measurements">
     <span>Run</span><span>At π/2</span><span>At 3π/2</span><span class="contrast">Contrast C</span>
     <b>A</b><output id="A1"></output><output id="A2"></output><output class="contrast" id="AC"></output>
@@ -144,7 +145,7 @@
     <p id="feedback" role="status"></p>
     <p>Call the readings R₁ and R₂. Take half their difference, <strong>C = (R₁ − R₂)/2</strong>. The common offset drops out. A half-turn swaps the two identical masses and leaves their flux unchanged. Their contrast is zero. A single mass crossing the centre gives opposite fluxes at these two sensors.</p>
     <h3>When does the test fail?</h3>
-    <p>Move the clock toward π or increase the error bound η. The bars show all possible contrasts if each sensor can err by up to η. The numbers above remain noiseless apart from the offsets and rounding.</p>
+    <p>Move the clock toward π or increase the error bound η. The shape r sets the disk radius for the pair and both boost parameters for the single mass. Each mass has the same deficit fraction δ. The bars show all possible contrasts if each sensor can err by up to η. The numbers above remain noiseless apart from the offsets and rounding.</p>
     <div class="knobs">
       <label>Shape r <output for="ar"></output><input id="ar" type="range" min="0.15" max="0.7" step="0.01" value="0.5"></label>
       <label>Mass per particle δ <output for="ad"></output><input id="ad" type="range" min="0.05" max="0.35" step="0.01" value="0.12"></label>
@@ -159,9 +160,13 @@
     </div>
     <p id="reliable" role="status"></p>
     <p id="whyBound">Each error can move the half-difference by at most η/2. Together they can move it by η. For a guaranteed decision, the gap between ideal contrasts must exceed 2η. Different offsets on the two sensors would spoil the cancellation.</p>
+    <p class="realViews">Check the unshifted flux at π/2 in the orbit lab. These links use the current clock, shape and mass.<br>
+      <a id="openOne" target="_blank" rel="noopener">One mass ↗</a>
+      <a id="openPair" target="_blank" rel="noopener">Orbiting pair ↗</a>
+    </p>
     <p class="trial-links"><button id="transfer">Worksheet case · r = 0.25</button><button id="blind">New blind trial</button><button id="resetTrial">Reset</button></p>
   </div>
-  <a href="worksheet.pdf">Worksheet and instructor key ↗</a>
+  <a href="students.pdf">Student worksheet ↗</a>
 </section>
 
 <p>For a single mass define the normalized, vacuum-subtracted weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>24</mn></mrow><annotation encoding="application/x-tex">w=\delta(2-\delta)/24</annotation></semantics></math>. Two real boost parameters <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math> set the motion. The spatial position <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> on the reference Klein disk is written as a complex number. Its real and imaginary parts give the two plotted coordinates.</p>
@@ -209,9 +214,12 @@
       <a class="cta" href="paper.pdf">Read the paper <svg><use href="#open"/></svg></a>
       <a href="#detectors">Try the sensors →</a>
       <div class="papers">
-        <a href="worksheet.pdf">Worksheet + key ↗</a>
+        <a href="students.pdf">Student worksheet ↗</a>
+        <a href="worksheet.pdf">Instructor key ↗</a>
         <a href="supplement.pdf">Technical supplement ↗</a>
         <a href="https://github.com/NeoVand/holography/blob/main/SUBMISSION.md">Source and replication ↗</a>
+        <a class="kit" href="teaching-kit.zip" download>Download teaching kit ↓</a>
+        <p class="kitnote">Includes the PDFs, source files, numerical data, worked notebook and verification scripts.</p>
       </div>
     </div>
     <div><span class="eyebrow">Back to the course</span>

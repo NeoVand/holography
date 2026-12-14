@@ -200,3 +200,8 @@ dialog div{font-size:12px;padding:9px}dialog h2{font-size:18px}
 
 
 .papers{display:flex;gap:9px 22px;flex-wrap:wrap;margin-top:16px}.papers a{color:var(--muted)}
+.papers .kit{color:var(--peach)}
+.papers .kitnote{font-size:14px;line-height:1.5}
+#detectors #setupLine{font:clamp(12px,2vw,15px)/1.7 var(--mono);color:var(--peach);white-space:pre-wrap}
+#detectors .realViews{font-size:15px}
+.realViews a{display:inline-block;margin:9px 24px 6px 0}

@@ -347,6 +347,11 @@ const sliders=Array.from(el('detectors').querySelectorAll('input'));
 let first=true, revealed=false;
 function measureBoth(){
   const [r,d,clock,eta,offsetA,offsetB]=sliders.map(e=>+e.value);
+  const tau=clock===50?'π/2':clock===100?'π':fmt(clock/100,2)+'π';
+  put('setupLine','τ = '+tau+'   ·   r = '+fmt(r,2)+'   ·   δ = '+fmt(d,2));
+  const options={t:Math.PI*clock/100,phi:Math.PI/2,field:'flux',view:'disk',d};
+  el('openOne').href='?'+new URLSearchParams({mode:'single',a:r,b:r,...options})+'#lab';
+  el('openPair').href='?'+new URLSearchParams({mode:'pair',r,...options})+'#lab';
   const experiment=detectorTest(r,d,Math.PI*clock/100,eta,first?offsetA:offsetB,first?offsetB:offsetA);
   const {one,two,gap,unique,B}=experiment;
   const readings=first?[one,two]:[two,one];
@@ -360,7 +365,7 @@ function measureBoth(){
   if(!revealed)return;
   for(const [i,e] of sliders.entries()){
     colorRange(e);
-    e.previousElementSibling.textContent=i===2?(clock===50?'π/2':clock===100?'π':fmt(clock/100,2)+'π'):fmt(+e.value,i>2?3:2);
+    e.previousElementSibling.textContent=i===2?tau:fmt(+e.value,i>2?3:2);
     e.setAttribute('aria-valuetext',e.previousElementSibling.textContent);
   }
   const domain=B+2*eta;
