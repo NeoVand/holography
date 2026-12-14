@@ -1,7 +1,7 @@
 // From the repository root run node --test tools/test_information.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {pageBits, islandInterval, readSettings} from '../site/labs/information.js';
+import {pageBits, pageLeadingBits, islandInterval, readSettings} from '../site/labs/information.js';
 
 function near(x,y,tol=1e-12) {
   assert.ok(Math.abs(x-y)<tol, `${x} differs from ${y}`);
@@ -23,6 +23,20 @@ test('Exact Page mean against a reverse finite sum, in bits', () => {
       near(pageBits(N,k), (sum-(m-1)/(2*n))/Math.LN2, 2e-12);
     }
   }
+});
+
+test('Leading Page estimate exposes finite-size corrections without replacing the exact mean', () => {
+  near(pageLeadingBits(2,1),1-1/(2*Math.LN2));
+  near(pageBits(2,1)-pageLeadingBits(2,1),0.20224586740746975);
+  near(pageBits(12,6)-pageLeadingBits(12,6),0.00020545405777472325);
+  for(let N=2;N<=20;N++)for(let k=0;k<=N;k++){
+    const leading=pageLeadingBits(N,k), exact=pageBits(N,k);
+    assert.ok(leading>=0 && leading<=exact+1e-12);
+    assert.equal(leading,pageLeadingBits(N,N-k));
+  }
+  const balanced=[2,4,6,8,10,12].map(N=>pageBits(N,N/2)-pageLeadingBits(N,N/2));
+  for(let i=1;i<balanced.length;i++)assert.ok(balanced[i]<balanced[i-1]);
+  assert.throws(()=>pageLeadingBits(1,0),RangeError);
 });
 
 test('All finite systems are symmetric, concave and obey both capacity bounds', () => {
@@ -104,4 +118,5 @@ test('Invalid physics inputs are rejected and malformed links have bounded contr
     assert.equal(islandInterval(s.start/100,s.at/100).winners.length,2);
   }
 });
+
 

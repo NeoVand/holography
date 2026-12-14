@@ -43,6 +43,17 @@ export function pageBits(N, k) {
   return (harmonicPower(N) - harmonicPower(v) - (2 ** u - 1) / (2 * 2 ** v)) / Math.LN2;
 }
 
+// Leading large-dimension expansion of Page's exact mean. This is a useful
+// approximation when both subsystem dimensions are large, not a replacement
+// for the finite harmonic-number formula above.
+export function pageLeadingBits(N, k) {
+  if (!Number.isInteger(N) || N < 2 || N > 20 || !Number.isInteger(k) || k < 0 || k > N)
+    throw new RangeError('Expected an integer 2 ≤ N ≤ 20 and an integer 0 ≤ k ≤ N');
+  const u = Math.min(k, N-k), v = N-u;
+  if (!u) return 0;
+  return u - 2 ** u / (2 * 2 ** v * Math.LN2);
+}
+
 // Time is a fraction of the lifetime. Entropies are divided by the initial
 // Bekenstein–Hawking entropy. See Hollowood et al., JHEP 11 (2021) 067,
 // eqs. (2.4), (2.8)–(2.13), (4.3)–(4.6). b = 1 is the formal limit.
@@ -142,17 +153,19 @@ export default function mount({canvas, controls, readout, params, update, invali
       chartLabel(`Collection starts at ${percent(start/100)} of the lifetime. At ${percent(at/100)}, the minimum is ${dec(entropy)} times the initial entropy. ${winner}.`);
     } else {
       const points = Array.from({length:N+1}, (_,j) => pageBits(N,j));
+      const leading = pageLeadingBits(N,k), residual = points[k]-leading;
       data = {points, entropy:points[k]};
       const diff = k ? points[k] - points[k-1] : 0;
       const change = !k ? '—' : Math.abs(diff)<1e-12 ? '0.000' : (diff > 0 ? '+' : '−') + dec(Math.abs(diff));
+      const finite = (residual < 0 ? '−' : '+') + dec(Math.abs(residual));
       readout.innerHTML = `<div class="caption">Mean radiation entropy</div>
         <p><strong>${dec(points[k])} bits</strong></p>${comparison(['Radiation capacity','Hole capacity','Page mean'],[capacity(k),capacity(N-k),dec(points[k])+' bits'],[2])}`;
       jump.textContent = 'Halfway';
       example.textContent = 'Two qubits';
-      compare.textContent = 'Bounds';
-      tip.textContent = k ? `The latest qubit changed the mean by ${change} bits. ${diff < -1e-9 ? 'The new qubit helps purify earlier radiation.' : 'Each point averages over pure states.'}`
+      compare.textContent = 'Bounds + estimate';
+      tip.textContent = k ? `Latest change ${change} bits. Leading large-dimension estimate ${dec(leading)} bits; exact minus leading ${finite} bits.`
         : 'All qubits are inside. Drag the graph to release them one at a time.';
-      chartLabel(`${k} of ${N} qubits emitted. Mean radiation entropy ${dec(points[k])} bits.`);
+      chartLabel(`${k} of ${N} qubits emitted. Exact mean ${dec(points[k])} bits. Leading large-dimension estimate ${dec(leading)} bits.`);
     }
     for (const el of models) el.setAttribute('aria-pressed', String(el.dataset.model === state.model));
     get('[data-part="qubits"]').hidden = g;
@@ -374,17 +387,19 @@ function drawExperiment(ctx,w,h,time,state,data) {
   // Legend. The heavy curve is always the entropy. Comparison curves are
   // dotted so that the minimum remains legible in monochrome.
   const labelY=.358*h;
-  const labels=gravity ? names : compact ? ['Radiation','Hole','Page mean'] : ['Radiation cap','Hole cap','Page mean'];
+  const labels=gravity ? names : compact ? ['Radiation','Hole','Exact','Leading'] : ['Radiation cap','Hole cap','Exact Page mean','Leading estimate'];
+  const legendColors=gravity ? colors : [apricot,iris,mint,ink];
   if(state.compare) {
     const sizes=labels.map(label=>{
       ctx.font=`${fs}px Inter,sans-serif`;
       return ctx.measureText(label).width+(compact?16:26);
     });
-    const gap=clamp((w-sizes.reduce((p,q)=>p+q,0)-2*pad)/2,3,42);
-    let x=(w-sizes.reduce((p,q)=>p+q,0)-gap*2)/2;
+    const gaps=labels.length-1;
+    const gap=clamp((w-sizes.reduce((p,q)=>p+q,0)-2*pad)/gaps,3,42);
+    let x=(w-sizes.reduce((p,q)=>p+q,0)-gap*gaps)/2;
     labels.forEach((label,i)=>{
       const len=compact?10:18;
-      line(x,labelY,x+len,labelY,colors[i],2.6,gravity||i!==2?[3,4]:[]);
+      line(x,labelY,x+len,labelY,legendColors[i],i===2?2.6:1.7,gravity||i!==2?[3,4]:[]);
       text(label,x+len+(compact?5:8),labelY,ink);
       x += sizes[i]+gap;
     });
@@ -429,7 +444,7 @@ function drawExperiment(ctx,w,h,time,state,data) {
       line(X(start),top,X(start),bottom,muted+'7a',1,[2,4]);
       if (X(start)-left>60) text('Skipped',X(start/2),top+.375*(bottom-top),muted,'center',fs-1);
     }
-  } else points=data.points.map((p,j)=>[j/N,p,j,N-j]);
+  } else points=data.points.map((p,j)=>[j/N,p,j,N-j,pageLeadingBits(N,j)]);
   const fill = ctx.createLinearGradient(0,top,0,bottom);
   fill.addColorStop(0,mint+'7c');fill.addColorStop(1,mint+'08');
   linePath(points,1);
@@ -440,6 +455,7 @@ function drawExperiment(ctx,w,h,time,state,data) {
       linePath(points,j+2);
       stroke(colors[j]+'bb',1.55,[[7,5],[3,5],[1,4]][j]);
     }
+    if(!gravity){linePath(points,4);stroke(ink+'a6',1.45,[2,5])}
   }
   if(gravity) {
     const i=points.findIndex(p=>p[0]===data.turn);
@@ -461,6 +477,7 @@ function drawExperiment(ctx,w,h,time,state,data) {
   if(state.compare) {
     const costs=gravity?data.costs:[k,N-k];
     costs.forEach((v,j)=>disk(mx,Y(v),3.2,colors[j]));
+    if(!gravity)disk(mx,Y(points[k][4]),2.8,ink);
   }
   halo(mx,my,15+2*Math.sin(time*2),ink,'4a');
   disk(mx,my,6.9,'#061320');disk(mx,my,5.2,ink);
@@ -515,6 +532,7 @@ export const lesson = `
 <p>The two Hilbert spaces have dimensions 2<sup>k</sup> and 2<sup>N−k</sup>. Call the smaller dimension m and the larger n. In a pure bipartite state both reduced density matrices have the same nonzero eigenvalues, the squares of the singular values of the coefficient matrix. At most m can be nonzero. Spreading the probabilities equally gives an upper bound of log₂ m bits. The two dashed lines are the separate capacity bounds. The circle’s area in this view tracks the number of qubits still inside.</p>
 <p><a href="https://doi.org/10.1103/PhysRevLett.71.1291">Page</a> conjectured the exact mean and <a href="https://doi.org/10.1103/PhysRevLett.72.1148">Foong and Kanno</a> proved it. Write H<sub>j</sub> = 1 + 1/2 + ⋯ + 1/j. The factor ln 2 converts natural-log entropy to bits.</p>
 <math display="block"><mi>𝔼</mi><mi>S</mi><mo>=</mo><mfrac><mrow><msub><mi>H</mi><mrow><mi>m</mi><mi>n</mi></mrow></msub><mo>−</mo><msub><mi>H</mi><mi>n</mi></msub><mo>−</mo><mfrac><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn><mi>n</mi></mrow></mfrac></mrow><mrow><mi>ln</mi><mn>2</mn></mrow></mfrac><mo>.</mo></math>
+<p>When both dimensions are large, expanding the harmonic numbers gives the leading estimate <math display="inline"><mi>𝔼</mi><mi>S</mi><mo>≈</mo><msub><mi>log</mi><mn>2</mn></msub><mi>m</mi><mo>−</mo><mfrac><mi>m</mi><mrow><mn>2</mn><mi>n</mi><mi>ln</mi><mn>2</mn></mrow></mfrac></math>. The white dotted curve shows this approximation. It underestimates the exact two-qubit mean by about 0.202 bits, but at the balanced split of twelve qubits the residual is only about 0.000205 bits. The difference is a finite-size correction, not numerical error.</p>
 <p>For <strong>Two qubits</strong> split one each, m = n = 2. The numerator is 1/3 + 1/4 − 1/4 = 1/3. Dividing by ln 2 gives 0.481 bits. A maximally entangled pair reaches one bit. The mean includes weakly entangled pairs too. Each dot evaluates the exact finite formula. The connecting lines guide the eye between integer steps.</p>
 <p><strong>Why average in that order?</strong> Each random state is pure, so every individual entropy at k = N vanishes. Averaging the density matrices first instead gives the maximally mixed state by unitary symmetry. Its entropy is N bits. That extra uncertainty comes from forgetting which state we prepared. The curve takes the entropy first, then the average.</p>
 <details><summary>Predict the change when the seventh of twelve qubits arrives.</summary>

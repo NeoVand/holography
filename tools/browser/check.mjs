@@ -112,6 +112,11 @@ try{
     assert.equal(await get('#checkOptions button').count(),3);
     await get('#checkOptions button').nth(checkpointAnswers[slug]).click();
     assert.match(await get('#checkFeedback').innerText(),/^Correct\./);
+    if(slug==='information'){
+      await get('[data-model=qubits]').click();
+      await change('#info-qubits',2);await change('#info-emitted',1);
+      assert.match(await get('[data-tip]').innerText(),/estimate 0\.279 bits; exact minus leading \+0\.202 bits/);
+    }
     await layout(1366);
     await layout(360);
     await get('#watch').click();

@@ -103,6 +103,7 @@ jobs:
                   probe("labs/shell.js", b"checkpointFields")
                   for lab in ("collapse","entanglement","reconstruction","code","information"):
                       probe("labs/"+lab+".js", b"export const status")
+                  probe("labs/information.js", b"pageLeadingBits")
                   for lab in ("collapse","entanglement","reconstruction","code","information"):
                       probe("labs/"+lab+".mp4", b"ftyp", 0)
                       probe("labs/"+lab+".vtt", b"WEBVTT")
