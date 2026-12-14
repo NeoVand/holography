@@ -2,6 +2,8 @@
 
 [**Start the course**](https://neovand.github.io/holography/) · [Part I](https://neovand.github.io/holography/watch.html?part=1) · [Part II](https://neovand.github.io/holography/watch.html?part=2) · [Textbook](https://neovand.github.io/holography/Holography-and-AdS-CFT.pdf) · [Experiments](https://neovand.github.io/holography/#experiments) · [20 exercises](https://neovand.github.io/holography/Holography-Lab.html)
 
+[Learning atlas](https://neovand.github.io/holography/atlas.html) · Follow six routes through both films and their textbook pages. In the [thermal interval experiment](https://neovand.github.io/holography/atlas.html#thermal-interval), widen a boundary interval and compare the exact CFT entropy change with the turning depth of a classical BTZ geodesic.
+
 What could two sensors on the edge of a space tell us about gravity in its interior? Work through the mathematics, follow the physics and test the assumptions behind one of quantum gravity’s central conjectures.
 
 | Part | Starting point | Chapters | Lessons | Film |

@@ -32,6 +32,7 @@
     <div class="frame">
       <a href="#top" class="wordmark" aria-label="Holography"><img src="assets/mark.svg" alt="" width="31" height="31">Holography</a>
       <nav aria-label="Course">
+        <a href="watch.html?part=1">Start course</a>
         <a href="#experiments">Experiments</a>
         <a href="#chapters">Chapters</a>
         <a href="Holography-and-AdS-CFT.pdf" class="booklink">Textbook ↗</a>
@@ -44,10 +45,10 @@
       <div class="herotext">
         <div class="micro">An interactive course in quantum gravity</div>
         <h1 id="title">Holography<br><span>and AdS/CFT</span></h1>
-        <p>Can a circle describe an entire universe? Follow two masses through curved spacetime and see what the quantum theory on the rim can tell you.</p>
+        <p>Can you tell what’s orbiting inside a circle by measuring energy along its rim? Follow two masses through curved spacetime and try it.</p>
         <div class="actions">
           <a class="launch" href="./orbits/">Open the orbit lab <svg aria-hidden="true"><use href="#arr"/></svg></a>
-          <a class="solid" href="watch.html?part=1"><svg aria-hidden="true"><use href="#play"/></svg>Start the course</a>
+          <a class="solid" href="atlas.html">Learning atlas <svg aria-hidden="true"><use href="#arr"/></svg></a>
         </div>
       </div>
       <figure id="art">
@@ -56,8 +57,8 @@
         </a>
         <figcaption>
           <button id="motion" aria-label="Pause animation"><svg aria-hidden="true"><use href="#pause"/></svg></button>
-          <label title="δ is the fraction of a full turn missing around each mass" for="mass">Mass δ <output id="dval" for="mass">0.20</output></label>
-          <input type="range" id="mass" min="5" max="35" value="20" aria-label="Mass of each particle as a percentage of a turn">
+          <label title="δ is the fraction of a full turn missing around each mass" for="mass">Deficit δ <output id="dval" for="mass">0.20</output></label>
+          <input type="range" id="mass" min="5" max="35" value="20" aria-label="Missing angle per particle, in percent of a turn">
           <span title="Total boundary energy above the vacuum, in units of c/L">Energy <output id="E"></output></span>
         </figcaption>
         <p class="units">δ is the missing fraction of a turn around each mass. Energy is the total above vacuum, ΔEL/c.</p>

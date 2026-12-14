@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#080d15">
+<meta name="description" content="A concept-by-concept guide to the Holography course, its film chapters, exercises and six scientific laboratories.">
+<title>Learning atlas · Holography</title>
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="atlas.css">
+<script src="assets/catalog.js"></script><script type="module" src="atlas.js"></script>
+</head><body id="top">
+<header class="mast"><div class="frame">
+<a class="wordmark" href="./"><img src="assets/mark.svg" width="31" height="31" alt="">Holography</a>
+<nav aria-label="Course"><a href="./#experiments">Experiments</a><a href="./#chapters">Chapters</a><a href="Holography-and-AdS-CFT.pdf">Textbook ↗</a></nav>
+</div></header>
+<main class="frame">
+  <section class="atlas-intro" aria-labelledby="atlas-title">
+    <div>
+      <h1 id="atlas-title">The learning atlas</h1>
+      <p>Choose a question, watch the chapter or open the book to the corresponding page. Try a prediction before you move a slider.</p>
+      <nav id="routeNav" aria-label="Learning routes"></nav>
+    </div>
+    <section id="thermal-interval" aria-labelledby="challenge" hidden>
+      <a class="back" href="watch.html?part=2&amp;chapter=17">Part II · A thermal interval, three ways ↗</a>
+      <h2 id="challenge">Can you reach the horizon?</h2>
+      <p>Widen the mint interval on the boundary. Its shortest path through space dips deeper. Find the first setting that takes it past 90% of the horizon depth.</p>
+      <figure>
+        <figcaption>Boundary · depth 0</figcaption>
+        <svg viewBox="0 0 560 180" role="img" aria-label="Equal-time geodesic beneath a boundary interval. The dashed line marks the horizon.">
+          <defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#76f6da" stop-opacity=".28"/><stop offset="1" stop-color="#9c91ff" stop-opacity=".06"/></linearGradient></defs>
+          <path d="M0 10H560 M0 90H560" stroke="#889db644"/>
+          <path id="wash" fill="url(#fade)"/>
+          <path id="geodesic" fill="none" stroke="#b6a8ff" stroke-width="3"/>
+          <line id="segment" y1="10" y2="10" stroke="#79edd5" stroke-width="6" stroke-linecap="round"/>
+          <path d="M0 170H560" stroke="#ffbf84" stroke-dasharray="6 5" stroke-width="2"/>
+        </svg>
+        <div class="horizon">Horizon · depth 1</div>
+      </figure>
+      <label for="width">Half-width in horizon units <output id="size" for="width"></output></label>
+      <input id="width" type="range" min="0.1" max="2.5" step="0.01" value="0.8">
+      <output for="width" class="measurements"><span>Deepest point <b id="depth"></b></span><span>Extra entropy ΔS/c <b id="entropy"></b></span></output>
+      <p id="hint" role="status"></p>
+      <details>
+        <summary>Why does the curve stop short?</summary>
+        <p>On this time slice of a planar BTZ black hole, the deepest point has coordinate depth tanh(u). It reaches 90% at u ≈ 1.472 and approaches 1 only as the interval grows without bound. The plot stretches the vertical axis and shows coordinates. A ruler on the screen cannot measure the path’s physical length.</p>
+        <p>Set the speed of light, ℏ and Boltzmann’s constant to one. At temperature T, the horizon lies at zₕ = 1/(2πT). An interval of length ℓ has half-width u = ℓ/(2zₕ) = πℓT. At horizontal position x in units of zₕ from the midpoint, the path has the following profile.</p>
+        <div class="rule">(z/zₕ)² = 1 − cosh²(x)/cosh²(u).</div>
+        <p><strong>Exact CFT result.</strong> Compare the interval with the same length in the vacuum of a 1+1 dimensional conformal field theory on an infinite line. Subtracting cancels the shared short-distance cutoff. The central charge c measures the field theory’s degrees of freedom. Using natural logarithms gives the entropy change in nats per unit of c.</p>
+        <div class="rule">ΔS/c = ⅓ ln[sinh(u)/u].</div>
+        <p>For a short interval, sinh(u) ≈ u + u³/6, so ΔS/c ≈ u²/18. Double u from 0.10 to 0.20 and look for a nearly fourfold increase.</p>
+        <p><strong>Classical gravity interpretation.</strong> For a CFT with a classical Einstein gravity dual, subtracting the vacuum geodesic length and dividing by four times the bulk Newton constant reproduces this entropy difference at leading order. The shaded area plays no role.</p>
+        <p><a href="https://arxiv.org/pdf/hep-th/0405152#page=9">Calabrese &amp; Cardy, Eq. 18</a> · <a href="https://arxiv.org/pdf/hep-th/0605073#page=32">Ryu &amp; Takayanagi, Fig. 5</a></p>
+      </details>
+    </section>
+  </section>
+  <div id="routes"></div>
+  <noscript><p>Open the <a href="./#chapters">chapter index</a>, <a href="./#experiments">six companion labs</a>, or <a href="Holography-Lab.html">20 practice exercises</a>. Enable JavaScript for the complete atlas.</p></noscript>
+</main>
+<footer class="frame"><a href="./">← Course home</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

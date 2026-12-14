@@ -122,6 +122,7 @@ h1{font-size:clamp(45px,10vw,80px);margin-block:17px 22px}
 h1{font-size:min(13vw,62px)}.launch{padding:10px 15px}.stats{font-size:12px}
 }
 @media(max-width:399px){.mast nav{gap:10px;font-size:12px}.mast nav .dl{display:none}.micro{font-size:10px}.actions{gap:12px}.launch{padding-inline:12px}.intro p{max-width:90%}.film{gap:10px}.mast .wordmark{font-size:17px}figcaption{gap:7px}.actions a{min-height:42px}.launch svg{display:none}}
+@media(max-width:630px){.mast nav a[href="watch.html?part=1"]{display:none}}
 
 
 #art .units{max-width:52ch;margin:6px auto 0;text-align:center;text-wrap:balance;color:var(--muted);font:12px/1.52 var(--sans)}
