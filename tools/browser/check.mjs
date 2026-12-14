@@ -93,6 +93,11 @@ try{
 
   for(const slug of ['collapse','entanglement','reconstruction','code','information']){
     await go('labs/?lab='+slug);
+    assert.equal(await get('#statusCard summary').isVisible(),true);
+    await get('#statusCard summary').click();
+    assert.equal(await get('#statusCard dd').count(),4);
+    assert.match(await get('#statusSource').getAttribute('href'),/^https:\/\/doi\.org\//);
+    assert.ok((await get('#statusTag').innerText()).length>4);
     await layout(1366);
     await layout(360);
     await get('#watch').click();
@@ -134,4 +139,5 @@ try{
   preview.kill();
   await browser?.close();
 }
+
 

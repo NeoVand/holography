@@ -35,7 +35,7 @@ Begin with [the two-sensor exercise](https://neovand.github.io/holography/orbits
 
 ## Five companion experiments
 
-Each includes a mathematical guide, a 42-second visual explanation, a shareable simulation and figure export. While watching the film, choose **Explore this frame** to continue the calculation yourself. A change of screen size can change the layout.
+Each includes a mathematical guide, a 42-second visual explanation, a shareable simulation and figure export. While watching the film, choose **Explore this frame** to continue the calculation yourself. Open **Method and limits** above each workbench to see what is exact, numerical, semiclassical or only a teaching model—and what the calculation does not establish. A change of screen size can change the layout.
 
 | Experiment | Question | Scope |
 | --- | --- | --- |
@@ -123,3 +123,4 @@ The two full-length MP4s exceed [GitHub's individual Git file limit](https://doc
 ## Attribution
 
 The textbook lists the sources for each subject. The illustrations, animations and narration were produced with AI assistance. Lora, Inter and DM Mono are distributed with their [SIL Open Font License notices](site/assets/FONT-LICENSES.txt). The orbit lab uses [Latin Modern Math](site/orbits/math-license.txt) for its MathML equations. The standalone applications also include their font notices.
+

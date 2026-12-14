@@ -23,6 +23,16 @@
 
   <h1 id="title">Experiments</h1>
   <p id="question"></p>
+  <details id="statusCard">
+    <summary><span id="statusTag"></span><strong id="statusTitle">How to read this result</strong><span class="disclose">Method and limits ↓</span></summary>
+    <dl>
+      <div><dt>Calculated here</dt><dd id="statusResult"></dd></div>
+      <div><dt>How it is obtained</dt><dd id="statusMethod"></dd></div>
+      <div><dt>Assumptions</dt><dd id="statusAssumptions"></dd></div>
+      <div><dt>Outside the claim</dt><dd id="statusLimits"></dd></div>
+    </dl>
+    <p class="statusSource">Primary source <a id="statusSource" target="_blank" rel="noopener"></a></p>
+  </details>
   <div id="studio">
     <div id="vista">
       <canvas id="board" tabindex="0" aria-label="Simulation"></canvas>
@@ -51,3 +61,4 @@
   <div class="bar last"><span>Silent film with on-screen text</span><a id="vtt" download>Captions ↓</a><a id="download" download>MP4 ↓</a></div>
 </dialog>
 </body></html>
+

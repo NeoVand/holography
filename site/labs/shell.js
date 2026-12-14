@@ -11,6 +11,7 @@ const params=new URLSearchParams(location.search);
 const current=Math.max(1,labs.findIndex(([id])=>id===params.get('lab')));
 const [slug,name,chapter]=labs[current];
 const href=i=>i?'?lab='+labs[i][0]:'../orbits/';
+const statusFields=['tag','title','result','method','assumptions','limits','source','sourceLabel'];
 $('selector').textContent='Experiment 0'+(current+1)+' / 06  ⌄';
 $('jump').innerHTML=labs.map(([k,title],i)=>'<a href="'+href(i)+'" '+(i===current?'aria-current="page"':'')+'>0'+(i+1)+' &nbsp; '+title+'</a>').join('');
 function menu(open){$('jump').hidden=!open;$('selector').setAttribute('aria-expanded',String(open))}
@@ -90,9 +91,17 @@ document.addEventListener('visibilitychange',()=>{before=0;invalidate()});
 reduced.addEventListener('change',()=>{if(reduced.matches)run(false)});
 try{
   const mod=await import('./'+slug+'.js');
+  if(!mod.status || statusFields.some(key=>typeof mod.status[key]!=='string'||!mod.status[key].trim())) {
+    throw new TypeError('Missing result-status description for '+slug);
+  }
   document.title=mod.title+' · Holography';
   $('title').textContent=mod.title;$('question').textContent=mod.question;
   $('method').textContent=mod.scope;$('lesson').innerHTML=mod.lesson;
+  for(const key of ['Tag','Title','Result','Method','Assumptions','Limits']) {
+    $('status'+key).textContent=mod.status[key.toLowerCase()];
+  }
+  $('statusSource').textContent=mod.status.sourceLabel;
+  $('statusSource').href=mod.status.source;
   canvas.setAttribute('aria-label',mod.title+'. '+mod.question);
   lab=mod.default({canvas,controls,readout,params,update,invalidate});
   run(playing);paint();
@@ -148,4 +157,5 @@ $('watch').onclick=async()=>{
 $('exit').onclick=()=>dialog.close();
 dialog.addEventListener('close',()=>{film.pause();run(wasPlaying&&!reduced.matches)});
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+
 

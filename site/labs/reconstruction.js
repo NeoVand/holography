@@ -3,6 +3,16 @@
 export const title = 'Rebuild a wave from the rim';
 export const question = 'Can two different waves give exactly the same readings all around the boundary?';
 export const scope = 'Free scalar in global AdS₃ · 42 real coefficients · synthetic boundary data';
+export const status = {
+  tag: "Exact finite model",
+  title: "Exact linear algebra in a truncated free field",
+  result: "Within the displayed 21-mode basis, noiseless boundary samples determine the shown coefficients exactly when the sampling matrix has full rank.",
+  method: "Project 16 angular sensors onto seven harmonics, then solve the time samples with a two-pass QR factorization. Short records use the minimum-norm solution.",
+  assumptions: "A real source-free massless scalar on fixed global AdS₃, 42 real coefficients, ideal sensor positions and the stated synthetic noise model.",
+  limits: "Mode truncation, interactions, gravitational backreaction and detector systematics are omitted. The lab demonstrates linear reconstruction, not full interacting bulk recovery.",
+  source: "https://doi.org/10.1103/PhysRevD.74.066009",
+  sourceLabel: "Hamilton, Kabat, Lifschytz and Lowe (2006)"
+};
 
 const {PI, sin, cos, sqrt, hypot, abs} = Math;
 const turn = 2*PI, sensors = 16, dt = PI/12;
@@ -567,3 +577,4 @@ export const lesson = `
 <p>The six-frame result depends on a strict limit on the allowed modes, complete angular coverage, known background geometry and free evolution. A general field has infinitely many unknowns. Reconstructing interacting quantum operators or recovering the geometry itself requires additional information.</p>
 <p>For the original global mode expansion and boundary limit, see equations 4 and 5 of <a href="https://doi.org/10.1103/PhysRevD.74.066009">Hamilton, Kabat, Lifschytz and Lowe, Physical Review D 74, 066009 (2006)</a>. The finite sampling and twin packets are teaching choices in this lab. For why stability depends on which boundary data are available, see <a href="https://doi.org/10.1103/PhysRevD.88.064057">Bousso and collaborators, Physical Review D 88, 064057 (2013)</a>.</p>
 `;
+

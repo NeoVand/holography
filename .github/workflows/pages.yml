@@ -99,8 +99,9 @@ jobs:
                   probe("Holography-and-AdS-CFT.pdf", b"%PDF-")
                   probe("Holography-Lab.html", b"lab")
                   probe("labs/", b"shell.js")
-                  for lab in ("shell","collapse","entanglement","reconstruction","code","information"):
-                      probe("labs/"+lab+".js", b"export")
+                  probe("labs/shell.js", b"statusFields")
+                  for lab in ("collapse","entanglement","reconstruction","code","information"):
+                      probe("labs/"+lab+".js", b"export const status")
                   for lab in ("collapse","entanglement","reconstruction","code","information"):
                       probe("labs/"+lab+".mp4", b"ftyp", 0)
                       probe("labs/"+lab+".vtt", b"WEBVTT")
@@ -129,3 +130,4 @@ jobs:
                   time.sleep(18)
           print("Published", url)
           PY
+

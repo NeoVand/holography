@@ -1,6 +1,16 @@
 export const title = 'Black hole information';
 export const question = 'Why can collecting more Hawking radiation lower its entropy?';
 export const scope = 'Exact Haar mean · Semiclassical islands in slow evaporation';
+export const status = {
+  tag: "Exact + semiclassical",
+  title: "Two calculations with different authority",
+  result: "The qubit view evaluates Page’s exact finite-dimensional Haar average. The island view evaluates a leading semiclassical saddle formula for a slowly evaporating Schwarzschild black hole.",
+  method: "For qubits, use the proved harmonic-number expression. For islands, compare three generalized-entropy candidates and keep the least stationary cost.",
+  assumptions: "Random pure qubit states in one view. In the other, slow evaporation, a radial channel of massless fields, perfect transmission and intervals containing many thermal excitations.",
+  limits: "The island endpoint is an extrapolation and short intervals can leave the approximation. Neither view gives a decoding algorithm or proves a microscopic AdS/CFT model of evaporation.",
+  source: "https://doi.org/10.1007/JHEP11(2021)067",
+  sourceLabel: "Hollowood, Kumar, Legramandi and Talwar (2021)"
+};
 
 // H_{2^j} for j = 0,...,20. Compensated addition keeps the small finite-size
 // correction visible. Only do this work the first time the model is used.
@@ -504,4 +514,5 @@ export const lesson = `
 <details><summary>Predict the change when the seventh of twelve qubits arrives.</summary>
 <p>At six qubits the mean is 5.279 bits. At seven it is 4.820 bits. Their difference, −0.459 bits, is the mean conditional entropy of the new qubit given the previous six. A negative value is possible with quantum entanglement. By symmetry the entropy at seven equals the entropy at five.</p></details>
 <p><a href="https://doi.org/10.1103/PhysRevLett.71.3743">Page’s radiation model</a> motivates the partition into emitted and remaining systems. The qubit count and the Schwarzschild lifetime are different clocks. One calculation averages over states, the other compares semiclassical gravitational solutions. Both illustrate why the entropy of all the radiation can fall. Neither supplies an algorithm for reconstructing a message hidden among the correlations.</p>`;
+
 

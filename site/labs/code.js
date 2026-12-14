@@ -3,6 +3,16 @@
 export const title = "Quantum error correction";
 export const question = "Can you erase a share and still recover a quantum state, including its phases?";
 export const scope = "Exact three-qutrit erasure code · A model of overlapping reconstruction";
+export const status = {
+  tag: "Exact toy model",
+  title: "An exact code and a limited holographic analogy",
+  result: "The three-qutrit encoding and decoder exactly recover any logical qutrit after one known erasure. Every single surviving share is maximally mixed.",
+  method: "Encode the state in a three-dimensional subspace, trace out erased shares and apply an explicit reversible permutation to an authorized pair.",
+  assumptions: "Ideal qutrits, exact gates, a known erased share and states restricted to the code subspace.",
+  limits: "The disk is an access diagram. This model has no gravity, spacetime dynamics or area law, and it does not establish that a particular CFT realizes this code.",
+  source: "https://doi.org/10.1007/JHEP04(2015)163",
+  sourceLabel: "Almheiri, Dong and Harlow (2015)"
+};
 
 const ABC = "ABC", DIGITS = [0, 1, 2], TURN = 2 * Math.PI;
 const mod = n => ((n % 3) + 3) % 3;
@@ -512,3 +522,4 @@ export const lesson = `
 <h3>Read the original arguments</h3>
 <p><a href="https://doi.org/10.1103/PhysRevLett.83.648">Cleve, Gottesman and Lo (1999)</a> introduce quantum secret sharing and the three-qutrit example. <a href="https://doi.org/10.1007/JHEP04(2015)163">Almheiri, Dong and Harlow (2015)</a> work through the decoder in section 3.1 and explain the connection to operator reconstruction in AdS/CFT.</p>
 `;
+

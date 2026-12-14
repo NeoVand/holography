@@ -1,6 +1,16 @@
 export const title = "The birth of a black hole";
 export const question = "Can a flash of light get trapped before the falling shell reaches it?";
 export const scope = "Exact AdS₃ null-shell collapse to a nonrotating BTZ black hole";
+export const status = {
+  tag: "Exact classical solution",
+  title: "Exact inside the stated shell model",
+  result: "The shell spacetime, radial light rays, event horizon, apparent horizon and critical emission time follow from closed formulas.",
+  method: "Join global AdS₃ to a nonrotating BTZ exterior across an infinitesimally thin circular null shell, then integrate radial null rays.",
+  assumptions: "Classical 2+1-dimensional gravity, exact circular symmetry, zero rotation, positive final mass and a test flash with negligible backreaction.",
+  limits: "Evaporation, finite shell thickness, nonsymmetric disturbances and quantum corrections are omitted. A laboratory realization in a holographic CFT is a separate question.",
+  source: "https://doi.org/10.1007/JHEP03(2014)097",
+  sourceLabel: "Hubeny and Maxfield (2014)"
+};
 
 const edge = Math.PI / 2;
 const tau = 2 * Math.PI;
@@ -544,3 +554,4 @@ export const lesson = `<h2>Can a lamp outrun a falling shell?</h2>
 <p>The solution is classical, circularly symmetric and fixed once the shell is specified. We stop the flash at first arrival, neglect its own gravity and leave out evaporation. The shell is a continuous distribution of radiation. Two colliding point particles form a separate gravitational system. They too can produce a BTZ black hole at sufficient energy, as <a href="https://doi.org/10.1088/0264-9381/16/3/032">Matschull showed in 1999</a>.</p>
 <h3>Primary sources</h3>
 <p>Start with <a href="https://doi.org/10.1103/PhysRevLett.69.1849">Bañados, Teitelboim and Zanelli (1992)</a> for the black hole and <a href="https://doi.org/10.1103/PhysRevD.48.1506">Bañados and colleagues (1993)</a> for its global geometry. <a href="https://doi.org/10.1103/PhysRevD.52.6860">Husain (1995)</a> treats circular null-fluid collapse and apparent horizons. Section 2 and Appendix A of <a href="https://doi.org/10.1007/JHEP03(2014)097">Hubeny and Maxfield (2014)</a> develop the spacetime coordinates, collapsing-shell model and holographic probes used here.</p>`;
+

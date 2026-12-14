@@ -2,6 +2,16 @@
 export const title = "The entanglement wedge";
 export const question = "When do two separate arcs of a circle share one connected region of space?";
 export const scope = "Vacuum on a circle · static AdS₃ · leading large-c entropy";
+export const status = {
+  tag: "Leading large-c result",
+  title: "Analytic geometry, semiclassical entropy",
+  result: "The competing geodesic lengths and their connected–disconnected switch are analytic in a fixed slice of pure AdS₃. Entropy uses the leading Ryu–Takayanagi term.",
+  method: "Compare the two allowed pairings of boundary-anchored geodesics and keep the smaller total length.",
+  assumptions: "A static vacuum CFT on a circle with a classical AdS₃ dual, distinct endpoints and large central charge. The shared cutoff cancels from the comparison.",
+  limits: "Bulk quantum entropy, 1/c corrections, time dependence and excited states are excluded. The switch shown here is a result for this state and region geometry.",
+  source: "https://doi.org/10.1103/PhysRevLett.96.181602",
+  sourceLabel: "Ryu and Takayanagi (2006)"
+};
 
 const {PI, sin, cos, atan2, hypot, sqrt, abs, min, max} = Math;
 const deg = PI / 180, tau = 2 * PI, floorArc = 18;
@@ -498,3 +508,4 @@ export const lesson = `
 <h3>What does the switch mean physically?</h3>
 <p>In the semiclassical setting of <a href="https://doi.org/10.1103/PhysRevLett.117.021601">Dong, Harlow and Wall</a>, an observer with joint access to A and B can reconstruct suitable bulk observables inside their entanglement wedge within a restricted family of states. In the joined phase this can include points that neither arc could reach by itself. No traversable passage or faster-than-light signal follows from the picture.</p>
 <p>The plotted result keeps the contribution proportional to c. In the split region, <a href="https://doi.org/10.1007/JHEP11(2013)074">quantum entanglement of fields in the bulk</a> can still produce mutual information of order one. A zero on the graph therefore leaves room for real, measurable correlations. Near a tie, subleading terms can matter for the choice of surface itself.</p>`;
+
