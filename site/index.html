@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#030e12">
+  <meta name="theme-color" content="#080d15">
   <title>Holography and the AdS/CFT correspondence · A two-part physics course</title>
-  <meta name="description" content="Learn holography from first principles. Start with elementary algebra and build up to quantum fields, gravity and AdS/CFT in two films, a textbook and two interactive labs.">
+  <meta name="description" content="Learn holography from first principles. Start with elementary algebra and build up to quantum fields, gravity and AdS/CFT in two films, a textbook and six interactive experiments.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/lora.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/inter-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="studio.css">
   <link rel="stylesheet" href="home.css">
+  <script type="module" src="sky.js"></script>
   <script defer src="assets/catalog.js"></script>
   <script defer src="home.js"></script>
 </head>
@@ -26,52 +28,77 @@
     <symbol id="planet" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11.5" ry="5.5" transform="rotate(-34 12 12)" stroke-width="1.5"/><circle cx="12" cy="12" r="2.6" fill="#ffcb88" stroke="none"/><circle cx="6.3" cy="10.2" r="1.8" fill="currentColor" stroke="none"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
   </svg>
-  <header>
-    <div class="wrap bar">
-      <a href="#top" class="brand" aria-label="Holography"><img src="assets/mark.svg" alt="" width="35" height="35"><span>Holography</span></a>
+  <header class="mast">
+    <div class="frame">
+      <a href="#top" class="wordmark" aria-label="Holography"><img src="assets/mark.svg" alt="" width="31" height="31">Holography</a>
       <nav aria-label="Course">
+        <a href="#experiments">Experiments</a>
         <a href="#chapters">Chapters</a>
-        <a href="Holography-and-AdS-CFT.pdf">Book <svg aria-hidden="true"><use href="#up"/></svg></a>
-        <a href="Holography-Lab.html">Course lab <svg aria-hidden="true"><use href="#up"/></svg></a>
-        <a href="./orbits/" class="orbit-nav"><svg aria-hidden="true"><use href="#planet"/></svg>Orbit lab</a>
+        <a href="Holography-and-AdS-CFT.pdf" class="booklink">Textbook ↗</a>
         <a href="#downloads" class="dl" aria-label="Downloads"><svg aria-hidden="true"><use href="#get"/></svg><span>Downloads</span></a>
       </nav>
     </div>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="title">
-      <img fetchpriority="high" class="disk" src="assets/holography.webp" alt="">
-      <div class="wrap">
-        <div class="eyebrow">A two-part physics course</div>
-        <h1 id="title">Holography <span>and the <em>AdS/CFT</em> correspondence</span></h1>
-        <p>Could everything inside a region of space be described on its boundary? Start with basic algebra and work your way to quantum gravity.</p>
+    <section id="orbit" class="hero frame" aria-labelledby="title">
+      <div class="herotext">
+        <div class="micro">An interactive course in quantum gravity</div>
+        <h1 id="title">Holography<br><span>and AdS/CFT</span></h1>
+        <p>Can a circle describe an entire universe? Follow two masses through curved spacetime and see what the quantum theory on the rim can tell you.</p>
         <div class="actions">
-          <a class="solid" href="watch.html?part=1"><svg aria-hidden="true"><use href="#play"/></svg>Start Part I</a>
-          <a class="browse" href="#chapters">Browse chapters <svg aria-hidden="true"><use href="#arr"/></svg></a>
-        </div>
-      </div>
-    </section>
-    <section id="orbit" aria-labelledby="orbit-title">
-      <div class="wrap orbit-layout">
-        <div class="orbit-copy">
-          <div class="eyebrow">Interactive experiment</div>
-          <h2 id="orbit-title">The orbit lab</h2>
-          <p>Follow two gravitating masses in <span>three-dimensional</span> <span>anti-de Sitter</span> spacetime (AdS₃). Measure the energy around the boundary. Can two numbers from a loop tell you how far apart the masses are?</p>
           <a class="launch" href="./orbits/">Open the orbit lab <svg aria-hidden="true"><use href="#arr"/></svg></a>
+          <a class="solid" href="watch.html?part=1"><svg aria-hidden="true"><use href="#play"/></svg>Start the course</a>
         </div>
-        <figure class="orbit-picture" hidden>
-          <a class="orbit-art" href="./orbits/" title="Open the orbit lab" tabindex="-1">
-            <canvas id="binary" width="640" height="440" role="img" aria-label="Two equal masses trace opposite helices up a spacetime cylinder. The gold bars on its rim show energy density above the vacuum, computed numerically for a coordinate radius of half the disk radius and a deficit of 12 percent of a turn per mass."></canvas>
-          </a>
-          <button type="button" id="motion" hidden aria-label="Pause orbit animation">
-            <svg aria-hidden="true"><use href="#pause"/></svg>
-          </button>
-        </figure>
+      </div>
+      <figure id="art">
+        <a href="./orbits/" aria-label="Explore the animated orbit diagram" tabindex="-1">
+          <canvas id="binary" width="720" height="600" role="img" aria-label="Two masses trace helices through AdS. The mint bars along the rim show the changing boundary energy."></canvas>
+        </a>
+        <figcaption>
+          <button id="motion" aria-label="Pause animation"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+          <label for="mass">Mass δ <output id="dval" for="mass">0.20</output></label>
+          <input type="range" id="mass" min="5" max="35" value="20" aria-label="Mass of each particle as a percentage of a turn">
+          <span>Energy <output id="E"></output></span>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="frame experiments" id="experiments">
+      <div class="lead"><h2>Experiments</h2><a href="Holography-Lab.html">20 more exercises ↗</a></div>
+      <div class="gallery">
+        <a class="lab" href="./orbits/">
+          <canvas width="720" height="330" data-graphic="0" aria-hidden="true"></canvas>
+          <h3>The orbit lab<svg aria-hidden="true"><use href="#up"/></svg></h3><p>Measure two masses from the rim.</p>
+        </a>
+        <a class="lab" href="./labs/?lab=collapse">
+          <canvas width="720" height="330" data-graphic="1" aria-hidden="true"></canvas>
+          <h3>Gravitational collapse<svg aria-hidden="true"><use href="#up"/></svg></h3><p>Can light escape a falling shell?</p>
+        </a>
+        <a class="lab" href="./labs/?lab=entanglement">
+          <canvas width="720" height="330" data-graphic="2" aria-hidden="true"></canvas>
+          <h3>Entanglement geometry<svg aria-hidden="true"><use href="#up"/></svg></h3><p>Pull two arcs apart and watch a region split.</p>
+        </a>
+        <a class="lab" href="./labs/?lab=reconstruction">
+          <canvas width="720" height="330" data-graphic="3" aria-hidden="true"></canvas>
+          <h3>Bulk reconstruction<svg aria-hidden="true"><use href="#up"/></svg></h3><p>Recover a wave from boundary measurements.</p>
+        </a>
+        <a class="lab" href="./labs/?lab=code">
+          <canvas width="720" height="330" data-graphic="4" aria-hidden="true"></canvas>
+          <h3>Quantum error correction<svg aria-hidden="true"><use href="#up"/></svg></h3><p>Erase a share. Can you still recover the state?</p>
+        </a>
+        <a class="lab" href="./labs/?lab=information">
+          <canvas width="720" height="330" data-graphic="5" aria-hidden="true"></canvas>
+          <h3>Black hole information<svg aria-hidden="true"><use href="#up"/></svg></h3><p>See when more radiation means less entropy.</p>
+        </a>
       </div>
     </section>
-    <section id="chapters" class="wrap" aria-labelledby="course-title">
+    <div class="frame focus">
+      <div><span class="micro">From the research notebook</span><h2>One mass or two?</h2></div>
+      <div><p>Two different systems can give almost identical energy curves once their averages are removed. Can a second measurement tell them apart?</p>
+        <a href="orbits/#note3">Try the comparison →</a><a href="orbits/paper.pdf">Read the draft ↗</a></div>
+    </div>
+    <section id="chapters" class="frame" aria-labelledby="course-title">
       <div class="course-head">
-        <h2 id="course-title">Chapters</h2>
+        <h2 id="course-title">The course</h2>
         <p class="stats">306 lessons <span>·</span> 3 h 24 min</p>
         <label hidden id="searchbox">
           <svg aria-hidden="true"><use href="#find"/></svg>
@@ -103,22 +130,22 @@
       </div>
       <noscript>Use the film links to watch either part. Enable JavaScript to jump straight to a chapter.</noscript>
     </section>
-    <section class="wrap split" id="study" aria-labelledby="study-title">
+    <section class="frame split" id="study" aria-labelledby="study-title">
       <h2 id="study-title">Study materials</h2>
       <div>
         <a class="resource" href="Holography-and-AdS-CFT.pdf">
           <svg aria-hidden="true"><use href="#book"/></svg>
-          <span>Read the book <small>Follow the derivations and check your answers against worked solutions in the PDF.</small></span>
+          <span>Read the textbook <small>Follow the derivations and check your answers against worked solutions in the PDF.</small></span>
           <svg aria-hidden="true"><use href="#up"/></svg>
         </a>
         <a class="resource" href="Holography-Lab.html">
           <svg aria-hidden="true"><use href="#lab"/></svg>
-          <span>Open the course lab <small>Change the parameters of an experiment and see how the physics responds.</small></span>
+          <span>Practice with 20 exercises <small>Change the parameters of an experiment and see how the physics responds.</small></span>
           <svg aria-hidden="true"><use href="#up"/></svg>
         </a>
       </div>
     </section>
-    <section class="wrap split" id="downloads" aria-labelledby="download-title">
+    <section class="frame split" id="downloads" aria-labelledby="download-title">
       <div>
         <h2 id="download-title">Downloads</h2>
         <p>Full HD films with separate English subtitle files.</p>
@@ -142,7 +169,7 @@
       </div>
     </section>
   </main>
-  <footer class="wrap">
+  <footer class="frame">
     <a href="#top"><img src="assets/mark.svg" alt="" width="26" height="26">Back to top</a>
     <a href="https://github.com/NeoVand/holography">Source on GitHub <svg aria-hidden="true"><use href="#up"/></svg></a>
   </footer>

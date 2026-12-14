@@ -1,0 +1,514 @@
+// The three-qutrit erasure code. See Cleve, Gottesman & Lo (1999) and
+// Almheiri, Dong & Harlow (2015), section 3.1. All digit arithmetic is mod 3.
+export const title = "Quantum error correction";
+export const question = "Can you erase a share and still recover a quantum state, including its phases?";
+export const scope = "Exact three-qutrit erasure code · A model of overlapping reconstruction";
+
+const ABC = "ABC", DIGITS = [0, 1, 2], TURN = 2 * Math.PI;
+const mod = n => ((n % 3) + 3) % 3;
+const mag = z => Math.hypot(z[0], z[1]);
+const unit = n => Math.min(1, Math.max(0, n));
+const zero = n => Array.from({length: n}, () => Array.from({length: n}, () => [0, 0]));
+const timesConjugate = ([a,b], [u,v]) => [a*u+b*v, b*u-a*v];
+const add = (z, q) => { z[0] += q[0]; z[1] += q[1]; };
+const percent = p => (unit(p)*100).toFixed(1).replace(/\.0$/, "") + "%";
+
+// Integer units allow both thirds and hundredths without slider drift.
+const TOTAL = 300;
+const PRESETS = [
+  {name: "Basis 0", p0: 300, p1: 0, f1: 0, f2: 0},
+  {name: "Equal", p0: 100, p1: 100, f1: 0, f2: 0},
+  {name: "Twist", p0: 100, p1: 100, f1: 120, f2: -120},
+];
+const INITIAL = {kept:"AB", p0: 150, p1: 100, f1: 60, f2: -105};
+
+export function settings(params) {
+  function value(key, lo, hi) {
+    const s = params.get(key);
+    const n = s && s.trim() && Number.isFinite(+s) ? Math.round(+s) : INITIAL[key];
+    return Math.max(lo, Math.min(hi, n));
+  }
+  const p0 = value("p0", 0, TOTAL);
+  const shares = params.get("kept");
+  const kept = shares === "none" ? "" : shares && /^A?B?C?$/.test(shares) ? shares : INITIAL.kept;
+  return {kept, p0, p1: value("p1", 0, TOTAL-p0), f1: value("f1", -180, 180), f2: value("f2", -180, 180)};
+}
+
+export function prepare({p0, p1, f1, f2}) {
+  return [p0, p1, TOTAL - p0 - p1].map((count, i) => {
+    const length = Math.sqrt(count / TOTAL);
+    const phase = [0, f1, f2][i] * TURN / 360;
+    return [length * Math.cos(phase), length * Math.sin(phase)];
+  });
+}
+
+// The nine possible nonzero entries of the state vector in dimension 27.
+export function encode(psi) {
+  return DIGITS.flatMap(i => DIGITS.map(j => ({
+    i,
+    digits: [j, mod(j+i), mod(j-i)],
+    amplitude: psi[i].map(x => x / Math.sqrt(3))
+  })));
+}
+
+// Explicitly sum the partial trace. Separate ket and bra allow testing
+// the erasure channel on off-diagonal matrix units as well as pure states.
+export function reduce(ket, indices, bra = ket) {
+  const lost = DIGITS.filter(k => !indices.includes(k));
+  const index = word => indices.reduce((n,k) => n*3+word.digits[k], 0);
+  const rho = zero(3**indices.length);
+  for (const x of ket) for (const y of bra) {
+    if (lost.every(k => x.digits[k] === y.digits[k])) {
+      add(rho[index(x)][index(y)], timesConjugate(x.amplitude, y.amplitude));
+    }
+  }
+  return rho;
+}
+
+// On an ordered pair AB, BC or CA this permutation sends digits (a,b)
+// to (logical label, unused digit). All nine basis pairs are distinct.
+export function permutation(a, b) {
+  return [mod(b-a), mod(-a-b)];
+}
+const DECODER = DIGITS.flatMap(a => DIGITS.map(b => permutation(a,b)));
+
+export function decode(pairMatrix) {
+  const out = zero(3);
+  DECODER.forEach(([i, aux], a) => DECODER.forEach(([j, other], b) => {
+    if (aux === other) add(out[i][j], pairMatrix[a][b]);
+  }));
+  return out;
+}
+
+export function inspect(psi, kept) {
+  const words = encode(psi);
+  const start = DIGITS.find(k => kept.includes(ABC[k]) && kept.includes(ABC[mod(k+1)]));
+  const pair = start === undefined ? null : [start, mod(start+1)];
+  const single = kept.length === 1 ? ABC.indexOf(kept) : null;
+  const group = pair ? mod(start+2) : single;
+  // With all shares in hand we deliberately use just AB. One survivor
+  // is displayed unchanged. No surviving system has no qutrit output.
+  const out = pair ? decode(reduce(words, pair)) :
+              single !== null ? reduce(words, [single]) : null;
+  if (!out) return {words, pair, group, out, fidelity:null, plus:null};
+  let fidelity = 0, plus = 0;
+  for (const i of DIGITS) for (const j of DIGITS) {
+    const [a,b] = out[i][j], [c,d] = timesConjugate(psi[i], psi[j]);
+    fidelity += a*c + b*d; // Tr(ρ |ψ⟩⟨ψ|)
+    plus += a/3;           // ⟨+|ρ|+⟩
+  }
+  return {words, pair, group, out, fidelity:unit(fidelity), plus:unit(plus)};
+}
+
+const INK="#f3f5f8", MINT="#79edd5", SUN="#ffbf84", VIOLET="#ac9aff", GRAY="#a7bacb";
+const DARK="#071019", FAINT="#395366", TONES=[MINT, SUN, VIOLET];
+const degree = a => (a < 0 ? "−" : "") + Math.abs(a) + "°";
+
+function entryText(index, out, short=false) {
+  const i=Math.floor(index/3), j=index%3;
+  const [a,b]=out[i][j];
+  const sign = x => x<0 ? "−" : "";
+  const fmt = x=>Math.abs(x).toFixed(short ? 2 : 3);
+  const parts = Math.abs(a)>.0005 || Math.abs(b)<.0005 ? sign(a)+fmt(a) : "";
+  const extra = Math.abs(b)<.0005 ? "" : (parts ? (b<0 ? " − " : " + ") : sign(b))+fmt(b)+"i";
+  const subscript = "₀₁₂";
+  return "ρ"+subscript[i]+subscript[j]+" = "+parts+extra;
+}
+
+function paint(ctx, w, h, t, state, result, cell) {
+  const {pair, out, words, group} = result;
+  const {kept} = state;
+  // Flexible layout. The top half compares supports with the actual
+  // output matrix. The lower table links each logical amplitude to words.
+  const small = w < 475, tiny = w < 344;
+  const inset = Math.max(10, Math.min(35, w*.042));
+  const usable = w-2*inset;
+  const topH = h-Math.min(216, Math.max(154, h*.358));
+  const split = w*.502;
+  const left = split*.5, right = (w+split)*.5;
+  const middle = topH*.506;
+  const r = Math.min(w*.181, (topH-111)*.50);
+  const node = Math.min(21, Math.max(14, r*.215));
+  const tags = tiny ? 12 : small ? 13 : 15;
+  const wide = w > 685;
+  const focus = Math.floor(t/3)%3;
+  const pulse = t/3 - Math.floor(t/3);
+  const hit = [];
+
+  function label(s,x,y,size,color=INK,align="center",face="Inter",weight=400) {
+    ctx.font = weight+" "+size+"px "+face+", sans-serif";
+    ctx.textAlign=align;ctx.textBaseline="middle";ctx.fillStyle=color;
+    ctx.fillText(s,x,y);
+  }
+  function stroke(a,b,col,width=1,dash=[]) {
+    ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);
+    ctx.setLineDash(dash);ctx.strokeStyle=col;ctx.lineWidth=width;ctx.stroke();ctx.setLineDash([]);
+  }
+  function circle(x,y,radius,col,width=0,begin=0,end=TURN) {
+    if (radius <= 0) return;
+    ctx.beginPath();ctx.arc(x,y,radius,begin,end);
+    if (width) {ctx.strokeStyle=col;ctx.lineWidth=width;ctx.stroke();}
+    else {ctx.fillStyle=col;ctx.fill();}
+  }
+  function glow(x,y,radius,col,amount=.22) {
+    const g = ctx.createRadialGradient(x,y,0,x,y,radius);
+    g.addColorStop(0,col);g.addColorStop(1,col+"00");
+    ctx.save();ctx.globalAlpha*=amount;circle(x,y,radius,g);ctx.restore();
+  }
+  function ray(x,y,angle,length,color,width=1.7) {
+    const u=Math.cos(angle), v=-Math.sin(angle);
+    const end=[x+length*u,y+length*v];
+    stroke([x,y],end,color,width);
+    const d=Math.min(5, length*.4);
+    for (const sign of [-1,1]) stroke(end, [end[0]-d*u+sign*.65*d*v,end[1]-d*v-sign*.65*d*u],color,width);
+  }
+
+  ctx.save();
+  ctx.lineCap="round";ctx.lineJoin="round";
+  const headerY = Math.max(19, topH*.063);
+  label("Shares", left, headerY, small ? 18:21, INK, "center", "Lora");
+  label(pair ? "Decoded state" : out ? "Single share" : "No output",
+        right, headerY, small ? 18:21, INK, "center", "Lora");
+
+  // Each boundary sector is a physical register. A pulse indicates the
+  // chosen joint operation, not a measurement or an independent copy.
+  const centerY = middle + r*.073;
+  const pos=(a,d=r)=>[left+d*Math.cos(a),centerY+d*Math.sin(a)];
+  glow(left,centerY,r*1.36,pair?MINT:VIOLET,pair ? .13 : .065);
+  for (let j=1;j<=4;j++) circle(left,centerY,r*j/4,FAINT+"69",1);
+  circle(left,centerY,r+6,FAINT+"57",1);
+  const angles=[-Math.PI/2,Math.PI/6,5*Math.PI/6];
+  for (let k=0;k<3;k++) {
+    const a=angles[k], selected=kept.includes(ABC[k]), used=pair?.includes(k);
+    const [x,y]=pos(a);
+    const track=selected ? MINT : "#60778a";
+    const from=a-Math.PI/3+.056, to=a+Math.PI/3-.056;
+    if (selected) {
+      ctx.beginPath();ctx.arc(left,centerY,r,from,to);ctx.lineTo(left,centerY);ctx.closePath();
+      ctx.fillStyle=MINT+"0c";ctx.fill();
+    }
+    for(let j=-6;j<=6;j++) {
+      const s=a+j*TURN/42;
+      stroke(pos(s,r-6),pos(s,r-(j%3===0?12:9)),selected?"#649e9f":"#435669",1.25);
+    }
+    if (!selected) ctx.setLineDash([4,5]);
+    circle(left,centerY,r,track,selected?3.2:2.1,from,to);
+    ctx.setLineDash([]);
+    if (used) {
+      const [cx,cy]=pos(a+.52,r*.57);
+      const at = q => {
+        const p=1-q;
+        return [p*p*x+2*p*q*cx+q*q*left, p*p*y+2*p*q*cy+q*q*centerY];
+      };
+      ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(cx,cy,left,centerY);
+      ctx.lineWidth=6;ctx.strokeStyle=MINT+"18";ctx.stroke();
+      ctx.lineWidth=1.7;ctx.strokeStyle=MINT+"bd";ctx.stroke();
+      const [px,py]=at(.12+.8*pulse);
+      glow(px,py,11,MINT,.42);circle(px,py,2.55,INK);
+    } else stroke([left,centerY],[x,y], FAINT, 1.25,[3,5]);
+    if (selected) glow(x,y,node*2.4,MINT,.29);
+    circle(x,y,node+2,DARK);
+    circle(x,y,node,selected ? MINT : "#192838");
+    if (!selected) circle(x,y,node,"#61758b",1.2);
+    label(ABC[k],x,y+.3,node*.97,selected ? DARK : GRAY,"center","Inter",700);
+    if (!selected) {
+      // Mark an erasure without obscuring the share letter.
+      const px=x+node*.81,py=y-node*.81;
+      circle(px,py,7.2,DARK);
+      stroke([px-3,py-3],[px+3,py+3],SUN,1.8);
+      stroke([px-3,py+3],[px+3,py-3],SUN,1.8);
+    }
+    hit.push({x,y,k,r:Math.max(23,node+7)});
+  }
+  const core = Math.min(r*.32, 30);
+  circle(left,centerY,core+3,DARK);
+  circle(left,centerY,core,pair ? "#123f46" : "#132333");
+  circle(left,centerY,core,pair ? MINT : "#536c7c",1.55);
+  label("ψ", left,centerY-1,core*1.18,pair ? MINT : GRAY);
+  label(kept ? (small?"Kept ":"Shares kept   ")+kept.split("").join(" + ") : "All erased",
+        left, topH-19, tags, GRAY);
+
+  // Diagonal area is probability. Off-diagonal arrows show complex
+  // coherences. A positive phase turns counterclockwise on screen.
+  if (out) {
+    const side = Math.min(usable*.15, (topH-109)/3, 86);
+    const mx=right+8, my=middle+7;
+    const ring=side*.399;
+    for(const j of DIGITS) {
+      label(String(j),mx+(j-1)*side,my-1.5*side-9,tags,GRAY,"center","Mono");
+      label(String(j),mx-1.5*side-10,my+(j-1)*side,tags,GRAY,"center","Mono");
+    }
+    for(const i of DIGITS) for(const j of DIGITS) {
+      const q=out[i][j], length=mag(q);
+      const x=mx+(j-1)*side,y=my+(i-1)*side;
+      const tint=i===j ? TONES[i] : "#c5dbe9";
+      const index=3*i+j;
+      hit.push({x,y,r:side*.488,index});
+      if (cell===index) {
+        circle(x,y,ring+3.2,MINT,1.45);
+        glow(x,y,ring+7,MINT,.25);
+      }
+      circle(x,y,ring,"#102432");
+      circle(x,y,ring,i===j ? tint+"8c" : "#355266",1.15);
+      if (i===j) {
+        glow(x,y,ring*1.3,tint,.19*length);
+        circle(x,y,ring*Math.sqrt(length),tint);
+      } else {
+        stroke([x-.75*ring,y],[x+.75*ring,y],"#304757");
+        stroke([x,y-.75*ring],[x,y+.75*ring],"#304757");
+        if (length>1e-8) {
+          const angle=Math.atan2(q[1],q[0]);
+          circle(x,y,1.9,tint);
+          ray(x,y,angle,ring*2*length,tint,small ? 1.6 : 2);
+        }
+      }
+    }
+    if (cell!==null) {
+      label(entryText(cell,out,small),right,topH-19,tiny?11:tags,MINT);
+    } else {
+      label(small ? "Tap a cell" : "Area = chance     Arrow = coherence",
+        right,topH-19,small ? tags : 13,GRAY);
+    }
+  } else {
+    circle(right,middle,r*.62,FAINT,1.2);
+    stroke([right-r*.43,middle+r*.43],[right+r*.43,middle-r*.43],GRAY,2);
+    label(small?"Restore a share":"Restore A, B or C to inspect it",right,topH-19,tags,GRAY);
+  }
+
+  // One bright term in each populated row has the highlighted digit in
+  // common. The display groups terms but never samples or measures them.
+  stroke([inset,topH],[w-inset,topH],"#244152");
+  const tx = f => inset+f*usable;
+  const headerSize = small ? 11.5 : wide ? 15 : 13;
+  const yHeader = topH+20;
+  const colPhase=small ? .394 : .33, colP=small ? .201 : .175;
+  label(small?"In":"Input",tx(.058),yHeader,headerSize,GRAY);
+  label(small?"P":"Chance",tx(colP),yHeader,headerSize,GRAY);
+  label("Phase",tx(colPhase),yHeader,headerSize,GRAY);
+  const groupLabel=group===null ? "ABC triples" :
+    (small || w<540 ? "ABC · " : "ABC · match ")+ABC[group]+" = "+focus;
+  label(groupLabel,tx(small ? .76 : .619),yHeader,headerSize,GRAY);
+  if (!small) label("Magnitude",tx(.904),yHeader,headerSize,GRAY);
+  const step=(h-topH-40)/3;
+  for(const i of DIGITS) {
+    const y=topH+34+step*(i+.5);
+    const p=[state.p0,state.p1,TOTAL-state.p0-state.p1][i]/TOTAL;
+    const d=[0,state.f1,state.f2][i], tone=TONES[i];
+    const fs=small ? (tiny?12:13.5) : wide?18:16;
+    label("|"+i+"⟩",tx(.058),y,fs+2,tone);
+    label(percent(p),tx(colP),y,fs,INK,"center","Mono");
+    if (!small) {
+      const x=tx(.280), radius=Math.min(step*.37,usable*.027);
+      circle(x,y,radius,FAINT,1.05);
+      circle(x,y,1.6,tone);
+      if (p) ray(x,y,d*TURN/360, radius*Math.sqrt(p),tone,1.9);
+    }
+    label(p ? degree(d) : "—",tx(small?colPhase:.371),y,fs,p?INK:GRAY,"center","Mono");
+    if (!small) label(mag(words[i*3].amplitude).toFixed(3),tx(.904),y,fs,p ? tone : GRAY,"center","Mono");
+    for(let j=0;j<3;j++) {
+      const item=words[i*3+j], x=tx(small ? .595+j*.165 : .502+j*.117);
+      const active=group!==null && item.digits[group]===focus;
+      if (active && p>0) {
+        glow(x,y,Math.min(step*.68, usable*.083),tone,.18);
+        stroke([x-fs*.87,y+.75*fs],[x+fs*.87,y+.75*fs],tone,1.65);
+      }
+      label(item.digits.join(""),x,y,fs+.6,p ? active ? tone : INK : "#718499","center","Mono");
+    }
+  }
+  ctx.restore();
+  return hit;
+}
+
+export default function mount({canvas, controls, readout, params, update}) {
+  let state = settings(params), result, hit=[];
+  let cell = /^[0-8]$/.test(params.get("cell") ?? "") ? Number(params.get("cell")) : null;
+  canvas.setAttribute("aria-keyshortcuts","A B C ArrowUp ArrowDown ArrowLeft ArrowRight Escape");
+  const ranges=[
+    ["p0","Chance of 0",0,TOTAL], ["p1","Chance of 1",0,TOTAL],
+    ["f1","Phase of 1",-180,180], ["f2","Phase of 2",-180,180]
+  ];
+  readout.setAttribute("aria-live","polite");
+  readout.setAttribute("aria-atomic","true");
+  controls.innerHTML =
+    '<div class="caption" id="q-keep">Keep these shares</div>'+
+    '<div class="choices" role="group" aria-labelledby="q-keep">'+
+    DIGITS.map(i=>'<button style="min-width:60px" type="button" data-k="'+i+'" aria-label="Keep share '+ABC[i]+'"></button>').join("")+
+    '</div><div class="caption" style="margin-top:11px" id="q-input">Prepare a qutrit</div>'+
+    '<div class="choices" role="group" aria-labelledby="q-input">'+
+    PRESETS.map((p,i)=>'<button type="button" data-preset="'+i+'">'+p.name+'</button>').join("")+
+    '</div>'+ranges.map(([key,name,min,max])=>
+    '<label style="margin-top:7px" for="q-'+key+'">'+name+'<output aria-live="off" for="q-'+key+'"></output></label>'+
+    '<input id="q-'+key+'" type="range" min="'+min+'" max="'+max+'" step="1">').join("")+
+    '<p class="hint" id="q-rest"></p>';
+
+  const keepButtons = Array.from(controls.querySelectorAll("[data-k]"));
+  const presetButtons = Array.from(controls.querySelectorAll("[data-preset]"));
+  const fields = ranges.map(([key])=>({
+    key, input:controls.querySelector("#q-"+key),
+    box:controls.querySelector('output[for="q-'+key+'"]')
+  }));
+  function refresh(save=true) {
+    const {kept,p0,p1}=state;
+    const p2=TOTAL-p0-p1;
+    result=inspect(prepare(state), kept);
+    const {out,pair,plus,fidelity}=result;
+    const status = pair ? "Exact recovery" : out ? "No information" : "All shares erased";
+    const description = pair ? "Decode "+ABC[pair[0]]+" and "+ABC[pair[1]]+" together." :
+        out ? "Share "+kept+" alone is maximally mixed." : "Restore any two shares to decode.";
+    if (!out) cell=null;
+    const metrics = out ? "Fidelity "+fidelity.toFixed(3)+" &nbsp; · &nbsp; P(+) "+percent(plus) : "No qutrit remains to measure.";
+    readout.innerHTML='<strong>'+status+'</strong><p>'+description+'</p><p>'+metrics+'</p>';
+    keepButtons.forEach((button,i)=>{
+      const keptHere=kept.includes(ABC[i]);
+      button.textContent=(keptHere?"✓ ":"+ ")+ABC[i];
+      button.title=(keptHere?"Erase share ":"Restore share ")+ABC[i];
+      button.setAttribute("aria-pressed",String(keptHere));
+    });
+    presetButtons.forEach((button,i)=>{
+      button.setAttribute("aria-pressed",String(ranges.every(([key])=>state[key]===PRESETS[i][key])));
+    });
+    for(const {key,input,box} of fields) {
+      const disabled = key==="p1" && p0===TOTAL || key==="f1" && !p1 || key==="f2" && !p2;
+      if (key==="p1") input.max=Math.max(1,TOTAL-p0);
+      input.value=state[key];
+      input.disabled=disabled;
+      input.style.opacity=disabled?".36":"1";
+      input.style.cursor=disabled?"default":"";
+      box.textContent=key[0]==="p" ? percent(state[key]/TOTAL) : disabled ? "—" : degree(state[key]);
+      input.setAttribute("aria-valuetext",disabled&&key[0]==="f" ? "Zero amplitude" : box.textContent);
+    }
+    controls.querySelector("#q-rest").textContent="Outcome 2 gets the remaining "+percent(p2/TOTAL)+".";
+    const numbers = out ? out.map(row=>row.map(([a,b])=>
+      (Math.abs(a)<1e-10?0:a).toFixed(3)+(Math.abs(b)<1e-10?"":" "+(b<0?"minus ":"plus ")+Math.abs(b).toFixed(3)+" i")).join(", ")).join(". ") : "";
+    canvas.setAttribute("aria-label", "Three-qutrit code. "+description+" Input probabilities "+
+      [p0,p1,p2].map(p=>percent(p/TOTAL)).join(", ")+". "+
+      (out ? "Output density matrix by rows. "+numbers+". " : "")+
+      "Press A, B or C to toggle shares. Use arrows to inspect matrix entries.");
+    if (cell!==null) {
+      const excerpt=document.createElement("span");
+      excerpt.style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)";
+      excerpt.textContent="Selected matrix entry "+entryText(cell,out);
+      readout.append(excerpt);
+    }
+    if(save) update({...state, kept:kept || "none", cell});
+  }
+  function toggle(i) {
+    const was = state.kept;
+    state.kept=DIGITS.filter(k=>(k===i)!==was.includes(ABC[k])).map(k=>ABC[k]).join("");
+    refresh();
+  }
+  keepButtons.forEach((button,i)=>{button.onclick=()=>toggle(i);});
+  presetButtons.forEach((button,i)=>{
+    button.onclick=()=>{for (const [key] of ranges) state[key]=PRESETS[i][key]; refresh();};
+  });
+  for (const {key,input} of fields) {
+    input.oninput=()=>{
+      state[key]=input.valueAsNumber;
+      if (key==="p0") state.p1=Math.min(state.p1,TOTAL-state.p0);
+      refresh();
+    };
+  }
+  const locate=e=>{
+    const box=canvas.getBoundingClientRect();
+    const x=(e.clientX-box.left)*canvas.clientWidth/box.width;
+    const y=(e.clientY-box.top)*canvas.clientHeight/box.height;
+    return hit.find(p=>Math.hypot(x-p.x,y-p.y)<=p.r);
+  };
+  canvas.addEventListener("pointermove",e=>{
+    const p=locate(e);
+    canvas.style.cursor=p?"pointer":"";
+    canvas.title=!p ? "" : p.index!==undefined && result.out ? entryText(p.index,result.out) :
+      (state.kept.includes(ABC[p.k])?"Erase ":"Restore ")+ABC[p.k];
+  });
+  canvas.addEventListener("click",e=>{
+    const p=locate(e);
+    canvas.title="";
+    if (p?.k!==undefined) {toggle(p.k);return;}
+    cell=p && cell!==p.index && result.out ? p.index : null;
+    refresh();
+  });
+  canvas.addEventListener("keydown",e=>{
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const share=ABC.indexOf(e.key.toUpperCase());
+    if (share>=0 && !e.repeat) {e.preventDefault();toggle(share);return;}
+    const steps={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]};
+    if (e.key==="Escape") cell=null;
+    else if (result.out && Object.hasOwn(steps,e.key)) {
+      const [di,dj]=steps[e.key];
+      cell=cell===null ? 0 : mod(Math.floor(cell/3)+di)*3+mod(cell%3+dj);
+    } else return;
+    e.preventDefault();
+    refresh();
+  });
+  refresh(false);
+  return {
+    draw(ctx,w,h,time) { hit=paint(ctx,w,h,time,state,result,cell); },
+    reset(){ state={...INITIAL};cell=null;refresh(); }
+  };
+}
+
+export const lesson = `
+<h2>Try losing the wrong piece</h2>
+<p>Imagine giving three people, A, B and C, one piece each of a quantum message. Any two can recover the entire message together. Even with unlimited computing power, a person holding one piece alone can learn nothing about the message. Where does its information live?</p>
+<ol>
+<li>Keep A and B. Choose <strong>Equal</strong>, then <strong>Twist</strong>. Watch the arrows in the grid and the number P(+). The three colored disks stay the same size.</li>
+<li>Tap B to erase it. Switch between the two inputs again. Now even the arrows fail to distinguish them.</li>
+<li>Restore C. The phases reappear. A different pair just recovered the same information.</li>
+</ol>
+<p>Each change reruns the experiment from the displayed input. Restoring a share means trying a fresh encoding under a different loss scenario.</p>
+
+<h3>Read the input as three arrows</h3>
+<p>A <strong>qutrit</strong> is a quantum system with three distinguishable basis states, written |0⟩, |1⟩ and |2⟩. The vertical line and angle bracket enclose a state label. A general pure state, denoted by the Greek letter ψ, combines the three basis states.</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo stretchy="false" form="prefix">|</mo><mi>ψ</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><msub><mi>a</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">|</mo></mrow><mn>0</mn><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><mrow><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">|</mo></mrow><mn>2</mn><mo stretchy="false" form="postfix">⟩</mo></mrow></math>
+<p>Each coefficient is a complex <strong>amplitude</strong>. Picture it as an arrow of length √p, turned counterclockwise by an angle called its phase. Squaring the length gives the chance p of that basis outcome. Probabilities sum to one. Set the chance of 0 first. The next slider splits the remaining probability between 1 and 2. An extra turn applied equally to every amplitude has no measurable effect. We take the phase of the first amplitude to be zero.</p>
+<p>The <strong>density matrix</strong> in the upper right describes the qutrit available after the chosen loss and any decoding. A disk on the diagonal fills a fraction of its circle equal to the corresponding probability. An arrow off the diagonal represents a <strong>coherence</strong>, a complex number that governs interference. A vanishing coherence leaves an empty crosshair.</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ρ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>a</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><msubsup><mi>a</mi><mi>j</mi><mo>*</mo></msubsup></mrow></math>
+<p>This formula applies to the pure input and to a perfectly recovered output. The star conjugates an amplitude, reversing its phase. Entry i, j therefore points along the difference of the two phases. Its length on the display is twice its magnitude in units of the circle radius. The largest possible coherence occurs when two outcomes each have probability one half. The factor of two lets this arrow just reach the edge.</p>
+<p><strong>Try a cell.</strong> Tap a circle in the matrix to reveal its complex value. Tap again to dismiss it. With the figure focused, the arrow keys move through the grid, Escape clears the selection and A, B or C toggles that share. Watch the same entry change as you turn a phase slider.</p>
+
+<details><summary>Predict why a phase change can take P(+) from 100% to zero</summary>
+<p>The plus state is the equally weighted sum of all three basis states, with their phases aligned. P(+) asks how often a test for that state succeeds. For a pure state, add the three amplitudes before squaring.</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>+</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><msup><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>a</mi><mn>0</mn></msub><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">|</mo></mrow><mn>2</mn></msup><mn>3</mn></mfrac></mrow></math>
+<p>With <strong>Equal</strong>, each arrow has length 1/√3. Together they reach √3, giving probability one. With <strong>Twist</strong>, the angles are 0°, 120° and −120°. The arrows form a closed triangle, giving probability zero. A measurement in the original basis would give each outcome one third of the time in either case. That is why an erasure code has to preserve relative phases as well as chances.</p>
+</details>
+
+<h2>Follow one amplitude into the code</h2>
+<p>The input qutrit is called <strong>logical</strong> because it carries the message. Three <strong>physical</strong> qutrits store it jointly. Each string in the table is a basis label for these three shares in ABC order. For example, 120 means |1⟩ on A, |2⟩ on B and |0⟩ on C.</p>
+<p>Use arithmetic modulo three, like a clock with just the digits 0, 1 and 2. A step past 2 returns to 0, while −1 means 2. For logical digit s, cycle a starting digit j through that clock. Put j in A, j + s in B and j − s in C. The encoding map V superposes all three possibilities.</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>V</mi><mrow><mo stretchy="false" form="prefix">|</mo><mi>s</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>3</mn></msqrt></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mn>2</mn></munderover><mo stretchy="false" form="postfix">|</mo></mrow><mi>j</mi><mo>,</mo><mspace width="0.167em"></mspace><mi>j</mi><mo>+</mo><mi>s</mi><mo>,</mo><mspace width="0.167em"></mspace><mi>j</mi><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">⟩</mo></mrow></math>
+<p>For s = 1, this gives 012, 120 and 201. Every triple in that row receives the same amplitude a₁/√3. The phase stays unchanged. Its magnitude is √(p₁/3), where p₁ is the input chance of 1. At the starting settings p₁ = 1/3, so the magnitude of each of these three terms is 1/3 and its individual probability is 1/9. The table shows the original encoding, including the shares you later erase.</p>
+<p>All nine triples are distinct. Each input probability splits into three equal parts and their sum remains one. The three normalized, mutually perpendicular encoded basis states span a three-dimensional <strong>code subspace</strong> inside the 27-dimensional space of the three shares.</p>
+
+<h3>Recover the message without reading the digits</h3>
+<p>Suppose C is lost. For every AB label, apply the following reversible rearrangement to the two digits a and b.</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi><mrow><mo stretchy="false" form="prefix">|</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="postfix">|</mo></mrow><mi>b</mi><mo>−</mo><mi>a</mi><mo>,</mo><mspace width="0.167em"></mspace><mo>−</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">⟩</mo></mrow></math>
+<p>Substitute a = j and b = j + s. The first result is s. The second is −2j − s, which equals j − s modulo three. That is precisely the missing digit on C. The rule permutes the nine basis labels. A quantum device applies the permutation to all amplitudes together, preserving their relative phases. Reading the two digits separately would disturb a superposition.</p>
+<p>The moving lights identify the pair used by the decoder. If all three survive, the device chooses AB. With AB selected, underlines group triples with the same C digit. When the header shows C = 0, look for 000, 120 and 210. Their AB parts transform together.</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>00</mn><mo>→</mo><mn>00</mn><mo>,</mo><mspace width="1.0em"></mspace><mn>12</mn><mo>→</mo><mn>10</mn><mo>,</mo><mspace width="1.0em"></mspace><mn>21</mn><mo>→</mo><mn>20</mn></mrow></math>
+<p>The second output is always zero in this group. The other two groups work identically with second outputs one and two. The highlighting is a way to read the sum. No measurement occurs.</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">|</mo><mi>ψ</mi><mo stretchy="false" form="postfix">⟩</mo><mo>⊗</mo><mfrac><mrow><mrow><mo stretchy="false" form="prefix">|</mo><mn>00</mn><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><mo stretchy="false" form="postfix">|</mo></mrow><mn>11</mn><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><mo stretchy="false" form="prefix">|</mo><mn>22</mn><mo stretchy="false" form="postfix">⟩</mo></mrow><msqrt><mn>3</mn></msqrt></mfrac></mrow></math>
+<p>This is the resulting three-system state if we include the inaccessible C in the bookkeeping. The tensor product sign ⊗ means the recovered qutrit factors out independently of the remaining pair. The pair itself is entangled. Nothing in the decoding acted on C, so losing C before the operation gives the very same recovered state. Cycling the labels gives the decoders for BC and CA. The order CA matters for the subtraction.</p>
+
+<details><summary>Predict the decoder output for AC when the triple is 201</summary>
+<p>Read C first, then A. The ordered pair is 12. The first output is 2 − 1 = 1 and the second is −1 − 2 = 0 modulo three. The output 10 identifies logical row 1 and has the unused B digit 0 as its second component.</p>
+</details>
+
+<h3>Why one share knows nothing</h3>
+<p>Suppose only A survives. To obtain its state, sum over the inaccessible B and C labels. This operation, the <strong>partial trace</strong>, keeps a product of amplitudes only when the two discarded labels match. Each BC pair occurs exactly once in the table. No cross term between different triples survives.</p>
+<p>In each logical row, A takes each of its three values once. For any fixed A digit the probability is therefore (p₀ + p₁ + p₂)/3 = 1/3. Underlines now show groups with that same surviving digit. The result is the <strong>maximally mixed</strong> state. I is the three-dimensional identity matrix.</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ρ</mi><mi>A</mi></msub><mo>=</mo><mfrac><mi>I</mi><mn>3</mn></mfrac></mrow></math>
+<p>Every possible input produces exactly this matrix. Every measurement on A has input-independent statistics, including P(+) = 1/3. The same holds for either other single share. With no shares left there is no output qutrit to inspect.</p>
+<p>The lab compares the available state ρ with the original pure state using the squared <strong>fidelity</strong>.</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>F</mi><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>ψ</mi><mrow><mo stretchy="false" form="prefix">|</mo><mi>ρ</mi><mo stretchy="false" form="postfix">|</mo></mrow><mi>ψ</mi><mo stretchy="false" form="postfix">⟩</mo></mrow></math>
+<p>Think of this as the chance of passing a test for the original state. A decoded pair gives one. A lone share, displayed unchanged, gives one third for every input. That one-third overlap is a baseline for a completely mixed qutrit. It gives no way to tell which message was sent.</p>
+
+<h2>Why this matters for holography</h2>
+<p>Consider a logical operation that gives basis state |s⟩ a phase of 120° times s. One way to do it is to subtract 120° times A’s digit and add 120° times B’s digit. Their difference is s modulo three. Doing the same with BC or CA has exactly the same effect on every encoded state.</p>
+<details><summary>Predict whether those operations still agree outside the code</summary>
+<p>Try 001, which appears in no encoded row. The AB difference is zero and the BC difference is one. To detect that phase difference, superpose 001 with 000 and compare the outgoing relative phases. The physical operations agree only on a restricted set of states.</p>
+</details>
+<p>This is the useful analogy. In a suitable sector of a holographic theory, the same interior observable can have representations supported on different overlapping boundary regions. Here any two authorized pairs share a physical qutrit. The overlap prevents two independent receivers from decoding separate copies of an unknown state, as required by the <a href="https://doi.org/10.1038/299802a0">no-cloning theorem</a>.</p>
+<p>The disk is a diagram of access to three registers. The example has no spacetime dynamics, gravitational equations or area law. Its exact guarantee covers one <strong>known erasure</strong>, where the receiver knows which share is missing. An unknown corruption is a different problem.</p>
+<h3>Read the original arguments</h3>
+<p><a href="https://doi.org/10.1103/PhysRevLett.83.648">Cleve, Gottesman and Lo (1999)</a> introduce quantum secret sharing and the three-qutrit example. <a href="https://doi.org/10.1007/JHEP04(2015)163">Almheiri, Dong and Harlow (2015)</a> work through the decoder in section 3.1 and explain the connection to operator reconstruction in AdS/CFT.</p>
+`;

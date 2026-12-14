@@ -1,0 +1,101 @@
+const $=id=>document.getElementById(id);
+const labs=[
+  ['orbit','The orbit lab',3],
+  ['collapse','Gravitational collapse',9],
+  ['entanglement','Entanglement geometry',11],
+  ['reconstruction','Bulk reconstruction',12],
+  ['code','Quantum error correction',12],
+  ['information','Black hole information',14]
+];
+const params=new URLSearchParams(location.search);
+const current=Math.max(1,labs.findIndex(([id])=>id===params.get('lab')));
+const [slug,name,chapter]=labs[current];
+const href=i=>i?'?lab='+labs[i][0]:'../orbits/';
+$('selector').textContent='Experiment 0'+(current+1)+' / 06  ⌄';
+$('jump').innerHTML=labs.map(([k,title],i)=>'<a href="'+href(i)+'" '+(i===current?'aria-current="page"':'')+'>0'+(i+1)+' &nbsp; '+title+'</a>').join('');
+function menu(open){$('jump').hidden=!open;$('selector').setAttribute('aria-expanded',String(open))}
+$('selector').onclick=()=>menu($('jump').hidden);
+document.addEventListener('click',e=>{if(!e.target.closest('#selector,#jump'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('jump').hidden){menu(false);$('selector').focus()}});
+const next=(current+1)%labs.length;
+$('further').innerHTML='<a href="../watch.html?part=2&chapter='+chapter+'"><span>Part II  /  Chapter '+chapter+'</span>Explore the theory ↗</a><a href="'+href(next)+'"><span>Next experiment</span>'+labs[next][1]+' →</a>';
+const canvas=$('board'),ctx=canvas.getContext('2d'),readout=$('readout'),controls=$('controls');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let playing=!reduced.matches&&!params.has('clock'),running=true,handle=0,before=0,lab;
+let time=Math.min(1e6,Math.max(0,Number(params.get('clock'))||0));
+function fail(e){console.error(e);$('problem').hidden=false;$('studio').hidden=true;running=false}
+function paint(){
+  if(!lab)return;
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h)return;
+  const ratio=Math.min(2.5,window.devicePixelRatio||1);
+  if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
+    canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+  }
+  ctx.save();
+  try{
+    ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
+    lab.draw(ctx,w,h,time);
+  }catch(e){fail(e)}finally{ctx.restore()}
+}
+function tick(now){
+  handle=0;
+  if(!running||document.hidden||!lab)return;
+  if(!playing||!before||now-before>=32){
+    if(before&&playing)time+=Math.min(.15,(now-before)/1000);
+    before=now;paint();
+  }
+  if(playing&&running)handle=requestAnimationFrame(tick);
+}
+function invalidate(){
+  for(const e of controls.querySelectorAll('input[type=range]'))e.style.setProperty('--fill',100*(e.value-e.min)/((e.max||100)-e.min)+'%');
+  if(!handle&&running&&!document.hidden)handle=requestAnimationFrame(tick);
+}
+function run(on){
+  playing=on;before=0;
+  $('play').setAttribute('aria-label',on?'Pause':'Play');
+  $('play').querySelector('svg').innerHTML=on?'<path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="4"/>':'<path d="M6 4 20 12 6 20Z"/>';
+  invalidate();
+}
+function update(values){
+  for(const [key,value] of Object.entries(values||{})){
+    if(value==null)params.delete(key);else params.set(key,String(value));
+  }
+  invalidate();
+}
+$('play').onclick=()=>run(!playing);
+$('reset').onclick=()=>{time=before=0;lab.reset();invalidate()};
+controls.addEventListener('input',invalidate);
+controls.addEventListener('change',invalidate);
+$('share').onclick=async()=>{
+  run(false);
+  const s=new URLSearchParams(params);s.set('lab',slug);s.set('clock',time.toFixed(4));
+  const url=new URL(location.href);url.search=s;url.hash='workbench';
+  try{await navigator.clipboard.writeText(url.href);$('share').textContent='Copied';setTimeout(()=>$('share').textContent='Copy view',2000)}
+  catch{window.prompt('Copy this link',url.href)}
+};
+$('export').onclick=()=>{
+  run(false);paint();
+  const c=document.createElement('canvas'),w=c.width=canvas.width,scale=w/canvas.clientWidth;
+  c.height=canvas.height+Math.ceil(scale*102);
+  const a=c.getContext('2d');a.fillStyle='#09131f';a.fillRect(0,0,w,c.height);
+  a.drawImage(canvas,0,Math.round(56*scale));
+  a.scale(scale,scale);a.fillStyle='white';a.font='700 20px Inter';a.fillText(name,12,31,canvas.clientWidth-24);
+  a.font='12px Mono';a.fillStyle='#79edd5';a.fillText('neovand.github.io/holography/labs/?lab='+slug,12,canvas.clientHeight+81,canvas.clientWidth-24);
+  c.toBlob(blob=>{const a=document.createElement('a');a.download=slug+'.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),12000)});
+};
+new ResizeObserver(invalidate).observe(canvas);
+new IntersectionObserver(([e])=>{running=e.isIntersecting;before=0;invalidate()}).observe($('studio'));
+document.addEventListener('visibilitychange',()=>{before=0;invalidate()});
+reduced.addEventListener('change',()=>{if(reduced.matches)run(false)});
+try{
+  const mod=await import('./'+slug+'.js');
+  document.title=mod.title+' · Holography';
+  $('title').textContent=mod.title;$('question').textContent=mod.question;
+  $('method').textContent=mod.scope;$('lesson').innerHTML=mod.lesson;
+  canvas.setAttribute('aria-label',mod.title+'. '+mod.question);
+  lab=mod.default({canvas,controls,readout,params,update,invalidate});
+  run(playing);paint();
+  document.fonts.ready.then(invalidate);
+}catch(e){fail(e)}
+

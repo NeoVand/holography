@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080d15">
+<meta name="description" content="Play with the equations behind the AdS/CFT correspondence, from gravitational collapse and quantum information to entanglement and reconstruction.">
+<title>Experiments · Holography</title>
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../studio.css">
+<link rel="stylesheet" href="shell.css">
+<script type="module" src="shell.js"></script>
+</head>
+<body>
+<header class="mast"><div class="frame">
+<a class="wordmark" href="../"><img src="../assets/mark.svg" width="31" height="31" alt="">Holography</a>
+<nav><a href="../#chapters">Course</a><a href="../#experiments">Experiments</a><a href="../orbits/paper.pdf">Paper ↗</a></nav>
+</div></header>
+<main class="frame">
+<section id="workbench">
+  <div id="navigator"><button id="selector" aria-controls="jump" aria-expanded="false">Experiments ⌄</button><span id="method"></span></div>
+  <div id="jump" hidden></div>
+  <h1 id="title">Experiments</h1>
+  <p id="question"></p>
+  <div id="studio">
+    <div id="vista">
+      <canvas id="board" tabindex="0" aria-label="Simulation"></canvas>
+      <div id="transport">
+        <button id="play" aria-label="Pause" title="Play or pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="4"/></svg></button>
+        <button id="reset">Reset</button>
+        <span id="notice" role="status"></span>
+        <button id="share">Copy view</button><button id="export" title="Save figure as PNG">Figure ↓</button>
+      </div>
+    </div>
+    <div id="desk"><div id="readout"></div><div id="controls"></div></div>
+  </div>
+  <p id="problem" hidden role="alert">The experiment could not load. <a href="">Reload the page</a> or <a href="../#experiments">choose another lab</a>.</p>
+  <noscript>Turn on JavaScript to run the experiment. <a href="../Holography-and-AdS-CFT.pdf">Read the textbook</a>.</noscript>
+</section>
+<article id="lesson" class="reading"></article>
+<div id="further" class="further"></div>
+</main>
+<footer class="frame"><a href="../">← Course home</a><a href="#workbench">Back to the experiment ↑</a></footer>
+</body></html>

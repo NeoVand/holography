@@ -101,6 +101,9 @@ def prepare_materials(staging):
                 f.write(pack.read(member))
 
 
+LABS = ("collapse", "entanglement", "reconstruction", "code", "information")
+
+
 def verify_course(staging):
     """Check every reference used by the chapter index and both study routes."""
     for path in SOURCE.rglob("*"):
@@ -117,9 +120,12 @@ def verify_course(staging):
                  "paper.tex", "holonomy.tex", "pair.tex"):
         asset = staging / "orbits" / name
         check(asset.is_file() and asset.stat().st_size > 0, f"Missing {asset.name} from orbit lab")
+    for name in ("index.html", "shell.css", "shell.js", *(lab + ".js" for lab in LABS)):
+        asset = staging / "labs" / name
+        check(asset.is_file() and asset.stat().st_size > 0, f"Missing experiment asset {name}")
     for name, digest in MANIFEST["originals"].items():
         check(hash_file(valid_path(staging, name)) == digest, f"Changed course file {name}")
-    for name in ("index.html", "home.css", "home.js", "watch.html", "player.js",
+    for name in ("index.html", "home.css", "home.js", "sky.js", "studio.css", "watch.html", "player.js",
                  "player.css", "assets/mark.svg", "assets/lora.ttf", "assets/mono.ttf",
                  "assets/inter.ttf", "assets/inter-bold.ttf", "assets/FONT-LICENSES.txt"):
         check((staging / name).is_file(), f"Missing {name}")

@@ -23,10 +23,10 @@ jobs:
           persist-credentials: false
       - name: Check scripts
         run: |
-          for script in site/*.js site/orbits/*.js site/assets/catalog.js; do node --check "$script"; done
+          for script in site/*.js site/orbits/*.js site/labs/*.js site/assets/catalog.js; do node --check "$script"; done
           python3 -m compileall -q tools
-      - name: Test boundary observables, inverse maps and paper examples
-        run: node --test tools/test_orbits.mjs
+      - name: Test all six experiments and the paper examples
+        run: node --test tools/test_*.mjs
       - name: Verify lessons and rebuild the exact MP4 files
         run: python3 tools/course.py build
       - name: Package only the static site
@@ -90,6 +90,9 @@ jobs:
                   probe("watch.html?part=2", b"player.js")
                   probe("Holography-and-AdS-CFT.pdf", b"%PDF-")
                   probe("Holography-Lab.html", b"lab")
+                  probe("labs/", b"shell.js")
+                  for lab in ("shell","collapse","entanglement","reconstruction","code","information"):
+                      probe("labs/"+lab+".js", b"export")
                   probe("orbits/", b"lab.js")
                   probe("orbits/physics.js", b"interiorRadius")
                   probe("orbits/pair.js", b"solvePair")
