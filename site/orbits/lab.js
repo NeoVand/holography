@@ -1,5 +1,5 @@
 import {turn,clamp,pair,single,binary,split,recover} from './physics.js';
-import {bulk,plot,heatmap,scale} from './render.js';
+import {bulk,plot,heatmap,scale,massView} from './render.js';
 
 const el=id=>document.getElementById(id), group=key=>document.querySelectorAll('[data-'+key+']');
 const put=(id,str)=>{if(el(id).textContent!==str)el(id).textContent=str};
@@ -9,7 +9,9 @@ const params=new URLSearchParams(location.search);
 const num=(key,d,a,b)=>params.has(key)&&Number.isFinite(+params.get(key))?clamp(+params.get(key),a,b):d;
 const modes=['pair','single','binary'];
 const initial=modes.includes(params.get('mode'))?params.get('mode'):'pair';
+const pinned={pair:num('ref',.05,.05,.35),single:num('ref',.05,.05,.70)};
 const scene={
+  fixed:params.get('scale')!=='fit',
   t:num('t',.23,0,turn),probe:num('phi',.5* Math.PI,0,turn),yaw:num('yaw',-.35,-turn,turn),
   tilt:num('tilt',.29,.12,.57),field:params.get('field')==='flux'?'flux':'energy',
   view:params.get('view')==='disk'?'disk':'tube'
@@ -18,7 +20,7 @@ let model,map,playing=!reduce.matches&&!params.has('t'),frame,visible=true,last=
 const start=()=>({pair:{r:.5,d:.12},single:{a:0,b:.52,d:.2},binary:{sum:1/3,fraction:.25,D:Math.asinh(Math.sqrt(.5/(2*Math.sin(Math.PI/12)*Math.sin(Math.PI/4))))}});
 const choices=start();
 const limits={
-  pair:{r:['Disk radius r',.15,.75],d:['Mass of each δ',.05,.35]},
+  pair:{r:['Disk radius r',.15,.75],d:['Mass per particle δ',.05,.35]},
   single:{b:['Right boost b',0,.7],a:['Left boost a',0,.7],d:['Mass δ',.05,.7]},
   binary:{fraction:['Share of A',.18,.82],sum:['Total δ',.10,.70],D:['Distance D',.00001,4]}
 };
@@ -32,7 +34,7 @@ function switchUI(){
   }
   const inv=mode==='binary';
   for(const id of ['field','plot','grad','readout'])el(id).hidden=inv;
-  el('equal').hidden=!inv;
+  el('equal').hidden=!inv;el('massbar').hidden=inv;
   put('observable',inv?'Two loop measurements':scene.field==='energy'?'Boundary energy':'Energy flux');
   put('key',mode==='single'?'One mass':'Two masses');
   put('wall',inv?'Equal-mass orbit':scene.field==='energy'?'Energy on the rim':'Signed flux on the rim');
@@ -73,7 +75,7 @@ function inspect(){
   if(mode==='pair'){
     const ok=m.q>-1+1e-7;
     head='The inverse problem';title='How far apart are the masses?';
-    tip='This numerical solution shows two equal masses and the boundary stress they produce. Move across the graph to read the rim at angle φ. Each bar shows magnitude. Orange marks negative flux.';
+    tip='Drag the mass slider. The orbit keeps its coordinate radius, while the missing angle and boundary energy change. Pin a mass to compare it with another at the same radius.';
     info='With the two masses known, carry a mathematical frame around the boundary once. Its change reveals a distance D between the masses, measured in AdS radii. The second calculation takes the path through the interior. Both use the same numerical solution.';
     info+=ok?' Now see what happens when you only know the sum of the masses.':' Here one loop is outside the elliptic sector. Reduce the mass or radius to try the inverse experiment.';
     rows=[['D from boundary',fmt(m.D,9)],['D through bulk',fmt(m.Db,9)],['Absolute difference',m.gap.toExponential(2)],
@@ -115,10 +117,25 @@ function updateMap(){
   switchUI();
   if(!model)return;
   if(mode!=='binary'){
-    const f=scene.field,lim=scale(model,f),flux=f==='flux';
-    map=heatmap(model,f);
+    const f=scene.field,flux=f==='flux';
+    const {reference,limit}=massView(model,f,pinned[mode],scene.fixed);
+    scene.ref=scene.fixed?reference:null;
+    scene.limit=limit;
+    const lim=limit;
+    put('scaling',scene.fixed?'Fixed scale':'Fit curve');
+    el('scaling').setAttribute('aria-pressed',String(scene.fixed));
+    el('scaling').title=scene.fixed?'Mass scale locked. Click to fit just the current curve.':'Click to compare masses on a fixed scale.';
+    el('cone').style.setProperty('--angle',model.d+'turn');
+    put('missing',fmt(model.d*360,1)+'°');
+    put('energySum',fmt(model.E,5));
+    put('change',fmt(model.E/reference.E,2)+'×');
+    put('refkey','Reference δ = '+fmt(reference.d,2));
+    el('refkey').classList.toggle('noline',!scene.fixed);
+    put('pin',Math.abs(model.d-reference.d)<1e-10?'Pinned ✓':'Pin current mass');
+    el('pin').disabled=Math.abs(model.d-reference.d)<1e-10;
+    map=heatmap(model,f,lim);
     put('low',flux?fmt(-lim,3):'0');put('high',fmt(lim,3));
-    put('unit',flux?'signed · 2π/c':'above vacuum · 2π/c');
+    put('unit',flux?'flux · 2π/c':'2π/c');
     el('grad').querySelector('i').style.background=flux?'linear-gradient(to right,#f89e73,#0e2835,#82fde0)':'';
   }
   draw();
@@ -175,10 +192,12 @@ for(const btn of group('mode'))btn.onclick=()=>change(btn.dataset.mode);
 for(const btn of group('field'))btn.onclick=()=>{scene.field=btn.dataset.field;updateMap()};
 for(const btn of group('view'))btn.onclick=()=>{scene.view=btn.dataset.view;switchUI();draw()};
 el('toggle').onclick=()=>playback(!playing);
+el('pin').onclick=()=>{pinned[mode]=model.d;scene.fixed=true;updateMap()};
+el('scaling').onclick=()=>{scene.fixed=!scene.fixed;updateMap()};
 el('scrub').oninput=()=>{playback(false);scene.t=turn*el('scrub').value/2000;draw()};
 el('resetAll').onclick=()=>{
   Object.assign(scene,{t:.23,probe:Math.PI/2,yaw:-.35,tilt:.29,view:'tube',field:'energy'});
-  el('speed').value='1';choices[mode]=start()[mode];change(mode);
+  scene.fixed=true;if(mode!=='binary')pinned[mode]=.05;el('speed').value='1';choices[mode]=start()[mode];change(mode);
 };
 el('expandView').onclick=()=>{
   const wide=document.body.classList.toggle('wide');
@@ -220,6 +239,7 @@ function viewURL(){
   const u=new URL(location.href);
   u.search='';u.hash='lab';
   for(const [k,v] of Object.entries({mode,...choices[mode],t:scene.t,phi:scene.probe,yaw:scene.yaw,tilt:scene.tilt,field:scene.field,view:scene.view}))u.searchParams.set(k,v);
+  if(mode!=='binary'){u.searchParams.set('ref',pinned[mode]);u.searchParams.set('scale',scene.fixed?'fixed':'fit')}
   return u.href;
 }
 let timer;
@@ -261,8 +281,9 @@ el('picture').onclick=()=>{
   const canvas=document.createElement('canvas');canvas.width=2000;canvas.height=1125;
   const c=canvas.getContext('2d');c.scale(1.6,1.6);
   c.fillStyle='#04141c';c.fillRect(0,0,1250,710);
-  c.fillStyle='#f4fbf9';c.font='33px Lora';c.fillText('The orbit lab   /   '+document.querySelector('[data-mode][aria-pressed=true]').textContent,45,60);
+  c.fillStyle='#f4fbf9';c.font='bold 32px Inter';c.fillText('The orbit lab   /   '+document.querySelector('[data-mode][aria-pressed=true]').textContent,45,60);
   const text=(s,x,y,col='#b0c8cc')=>{c.fillStyle=col;c.font='15px Mono';c.fillText(s,x,y)};
+  if(mode!=='binary'&&scene.fixed)text('Dashed reference   δ = '+fmt(scene.ref.d,2),686,539,'#cbb8ff');
   text(el('method').textContent+'   ·   AdS₃ / CFT₂',865,55,'#7ef0cf');
   const place=(id,x,y,w,h)=>{
     const a=el(id),g=Math.min(w/a.width,h/a.height);

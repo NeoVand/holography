@@ -1,4 +1,4 @@
-import {turn,clamp} from './physics.js';
+import {turn,clamp,pair,single} from './physics.js';
 const {PI,cos,sin,abs,min,max,round}=Math;
 const mint='#83fbe0',gold='#ffd18a',gray='#98b9c3',ink='#eaf9f4';
 function line(c,points,color,width=1,dash=[]){
@@ -37,15 +37,25 @@ export const scale=(m,field)=>field==='energy'?m.max:
   m.mode==='single'?max(m.active(0)-m.other(PI),m.other(0)-m.active(PI)):
   max(m.active(0)-m.quiet,m.quiet-m.active(PI/2));
 const norm=(m,f)=>Math.max(scale(m,f),1e-14);
+// The vertical scale depends on geometry, never the selected mass. For the
+// single-source family the only mass factor is d(2-d). For the binary the
+// two endpoint envelopes are checked on the full slider grid in CI.
+export function massView(m,field,pinned=.05,fixed=true){
+  const atMass=d=>m.mode==='pair'?pair(m.r,d):single(m.a,m.b,d);
+  const reference=atMass(pinned);
+  const largest=atMass(m.mode==='pair'?.35:.7);
+  const limit=fixed?max(scale(largest,field),scale(m,field),scale(reference,field)):scale(m,field);
+  return {reference,limit};
+}
 const rimColor=(v,alpha=1)=>'rgba('+tone(v).join(',')+','+alpha+')';
 
 // Unroll one exact period of the cylinder. Pixel rows are samples of
 // increasing look-back time. Moving the cut keeps the mesh stationary.
-export function heatmap(m,field){
+export function heatmap(m,field,ceiling=norm(m,field)){
   const el=document.createElement('canvas');
-  const w=el.width=768,h=el.height=512;
+  const w=el.width=680,h=el.height=400;
   const c=el.getContext('2d'),image=c.createImageData(w,h),data=image.data;
-  const limit=norm(m,field),colors=sample(1024,u=>tone(2*u-1));
+  const limit=max(ceiling,1e-14),colors=sample(1024,u=>tone(2*u-1));
   for(let j=0,i=0;j<h;j++)for(let k=0;k<w;k++){
     const v=m[field](turn*(k+.5)/w,-turn*(j+.5)/h)/limit;
     const rgb=colors[clamp(round((v+1)*512),0,1024)];
@@ -56,7 +66,7 @@ export function heatmap(m,field){
 
 export function plot(el,m,s,heat){
   const [c,w,h]=canvas(el),{t,field:f,probe}=s;
-  const signed=f==='flux',limit=norm(m,f);
+  const signed=f==='flux',limit=max(s.limit??norm(m,f),1e-14);
   const x=38,y=12,r=w-10,W=r-x,H=round(h*.44)-17;
   const top=H+49,bottom=h-23,ht=bottom-top;
   if(ht<3)return;
@@ -74,10 +84,14 @@ export function plot(el,m,s,heat){
   for(const u of [0,.5,1]){
     const v=limit*(1-(signed?2:1)*u);
     line(c,[[x,y+u*H],[r,y+u*H]],v===0?'#567483':'#314750',.8);
-    const str=abs(v)<1e-12?'0':v.toFixed(limit<.025?3:2);
-    label(c,str,x-4,y+u*H,gray,'right','9.5px Mono, monospace');
+    const str=abs(v)<1e-12?'0':v.toFixed(limit<.1?3:2);
+    label(c,str,x-4,y+u*H,gray,'right','10px Mono, monospace');
     line(c,[[x,top+u*ht],[r,top+u*ht]],'#a7e1d944',.7);
     label(c,['now','−π','−2π'][2*u],x-6,top+u*ht,gray,'right','10px Mono, monospace');
+  }
+  if(s.ref&&abs(s.ref.d-m.d)>1e-10){
+    const ref=sample(480,a=>[X(a*turn),Y(s.ref[f](a*turn,t))]);
+    line(c,ref,'#c0adffdc',1.8,[5,5]);
   }
   const curve=sample(480,a=>[X(a*turn),Y(m[f](a*turn,t))]);
   for(const sign of signed?[1,-1]:[1]){
@@ -91,7 +105,7 @@ export function plot(el,m,s,heat){
     c.lineTo(r,Y(0));c.lineTo(x,Y(0));c.closePath();c.fillStyle=gr;c.fill();
     if(signed)c.restore();
   }
-  label(c,'One turn of history',x,H+32,ink,'left','12px Inter,sans-serif');
+  label(c,'Past cycle',x,H+32,ink,'left','12px Inter,sans-serif');
   if(w>330)label(c,'angle φ →',r,H+32,gray,'right');
   const xp=X(probe), yp=Y(m[f](probe,t));
   line(c,[[xp,y-3],[xp,y+H]],gold,1,[3,4]);
@@ -104,14 +118,14 @@ export function bulk(el,m,s){
   const [c,w,h]=canvas(el),{t,yaw,tilt,probe,field:f,view}=s;
   const disc=view==='disk',binary=m.mode==='binary';
   const small=w<435,xc=w/2,y0=small?52:57,foot=small?42:46;
-  const R=disc?min(.35*w,(h-y0-foot)/2.32):min(.36*w,(h-y0-foot)*.474);
+  const R=disc?min(.35*w,(h-y0-foot)/2.42):min(.36*w,(h-y0-foot)*.515);
   const ry=disc?R:tilt*R;
   const height=disc?0:h-y0-foot-2*ry;
   const yc=disc?(h+y0-foot)/2:y0+ry;
   const point=([x,y],u=0)=>[xc+R*(x*cos(yaw)+y*sin(yaw)),yc+height*u-ry*(y*cos(yaw)-x*sin(yaw))];
   const at=(p,u=0,r=1)=>[xc+r*R*cos(p-yaw),yc+height*u-r*ry*sin(p-yaw)];
   const ring=(u,r=1)=>sample(120,a=>at(a*turn,u,r));
-  const limit=binary?1:norm(m,f);
+  const limit=binary?1:max(s.limit??norm(m,f),1e-14);
   const dist=(p,u=0)=>binary?0:m[f](p,t-u*turn)/limit;
   const count=binary||m.mode==='pair'?2:1;
   // Vessel. Shading is a depth cue. Subject data are confined to the
@@ -138,8 +152,8 @@ export function bulk(el,m,s){
     if(!binary){
       // Thin courses of the boundary cylinder carry samples of the
       // actual field. Keep the front translucent so the bulk is legible.
-      for(let k=0;k<96;k++){
-        const p=k*turn/96;
+      for(let k=0;k<76;k++){
+        const p=k*turn/76;
         const pts=sample(42,u=>[at(p,u),dist(p,u)]);
         for(let j=1;j<pts.length;j++){
           const a=pts[j-1],b=pts[j],v=(a[1]+b[1])/2;
@@ -151,10 +165,10 @@ export function bulk(el,m,s){
     line(c,[[xc,yc+height],[xc,yc]],'#bcdbdb55',1,[2,5]);
     for(let k=0;k<count;k++){
       const path=sample(220,u=>point(m.position(t-u*turn)[k],u));
-      const col=k?'#ffa765':'#ffdb8f';
+      const col=k?'#ff935c':'#ffe3ad';
       const grad=c.createLinearGradient(0,yc-ry,0,yc+height+ry);
       grad.addColorStop(0,col);grad.addColorStop(.55,col+'e8');grad.addColorStop(1,col+'60');
-      for(const [width,alpha] of [[14,.04],[7,.12],[2.6,1]]){
+      for(const [width,alpha] of [[21,.028],[10,.07],[5,.14],[2.6,1]]){
         c.globalAlpha=alpha;line(c,path,grad,width);
       }
       c.globalAlpha=1;
@@ -168,16 +182,19 @@ export function bulk(el,m,s){
   c.beginPath();c.ellipse(xc,yc,R,ry,0,0,turn);c.fillStyle=wash;c.fill();
   for(let j=1;j<=4;j++)line(c,ring(0,j/4),'#8bcacd4d',.8);
   for(let j=0;j<16;j++)line(c,[[xc,yc],at(j*PI/8)],'#94e4e633',.7);
-  line(c,ring(0),'#62afc1b0',1.4);
+  line(c,ring(0),'#83fbe039',7);line(c,ring(0),'#83e8edcd',1.2);
   if(binary)line(c,ring(0,m.refRadius),'#84ffe3cc',1.5,[4,4]);
   if(disc||binary)line(c,sample(144,u=>point(m.position(t+u*turn)[0])),'#ffe4ad99',1.5,[2,4]);
   dot(c,[xc,yc],2,'#efffffaa');
   const pos=m.position(t);
   for(let k=0;k<pos.length;k++){
     const p=point(pos[k]),col=k?'#ffa163':'#ffdc8c';
-    const size=binary?4+7*Math.sqrt((k?m.d2:m.d1)/m.sum):small?6:7;
+    const size=(small?12:15)*Math.sqrt((binary?(k?m.d2:m.d1):m.d)/.7);
     line(c,[[xc,yc],p],'#ffdf9caa',1.15);
-    glow(c,p,size*4,col);dot(c,p,size+2,'#54382180');dot(c,p,size,col);dot(c,p,.59*size,'#fff3d1');
+    glow(c,p,size*4.6,col);
+    const body=c.createRadialGradient(p[0]-.26*size,p[1]-.28*size,0,p[0],p[1],size);
+    body.addColorStop(0,'#fffef4');body.addColorStop(.63,col);body.addColorStop(1,k?'#e87342':'#ed963e');
+    dot(c,p,size,body);
     if(binary)label(c,k?'B':'A',p[0]+(p[0]<xc?-19:19),p[1],'#ffe9bb','center','bold 13px Inter');
   }
   for(let j=0;j<120;j++){
@@ -187,9 +204,9 @@ export function bulk(el,m,s){
     const n=260;
     for(let j=0;j<n;j++){
       const p=j*turn/n,v=dist(p);
-      const col=v>=0?mint:'#ff9966', out=at(p,0,1+abs(v)*.14);
+      const col=v>=0?mint:'#ff9966', out=at(p,0,1+abs(v)*.175);
       line(c,[at(p),out],col+'80',1.6);
-      line(c,[out,at(p+turn/n,0,1+.14*abs(dist(p+turn/n)))],col,1.5);
+      line(c,[out,at(p+turn/n,0,1+.175*abs(dist(p+turn/n)))],col,1.5);
     }
     const sensor=at(probe);
     line(c,[[xc,yc],sensor],'#ffe6ab99',1,[4,4]);

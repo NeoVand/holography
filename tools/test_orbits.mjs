@@ -257,3 +257,27 @@ test('Figure 1 renders with shared axes and marked angles for all three quantiti
     else globalThis.window=before;
   }
 });
+
+import {massView,scale} from '../site/orbits/render.js';
+test('one calibration covers the mass slider for energy and signed flux',()=>{
+  // Test all solver inputs without repeating each shooting solve for both fields.
+  for(let i=15;i<=75;i++){
+    const r=i/100;
+    const high=pair(r,.35);
+    for(let j=5;j<=35;j++){
+      const m=pair(r,j/100);
+      for(const field of ['energy','flux'])
+        assert.ok(scale(m,field)<=scale(high,field)+1e-12);
+    }
+  }
+  for(const make of [d=>pair(.5,d), d=>single(.15,.55,d)]){
+    const light=make(.05),heavy=make(.35);
+    for(const field of ['energy','flux']){
+      const low=massView(light,field,.12),high=massView(heavy,field,.12);
+      assert.equal(low.limit,high.limit);
+      assert.equal(low.reference.E,high.reference.E);
+      assert.ok(scale(heavy,field)/high.limit>4*scale(light,field)/low.limit);
+      assert.equal(massView(light,field,.05,false).limit,scale(light,field));
+    }
+  }
+});
