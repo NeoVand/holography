@@ -228,3 +228,32 @@ test('invalid defect parameters are rejected', () => {
     assert.throws(() => binary(...args), RangeError);
   }
 });
+
+// Exercise the same drawing paths as the interactive Figure 1. Record
+// numeric coordinates as well as labels without requiring a DOM in CI.
+import {compare} from '../site/orbits/render.js';
+test('Figure 1 renders with shared axes and marked angles for all three quantities', () => {
+  const before=globalThis.window;
+  globalThis.window={devicePixelRatio:2};
+  try {
+    for(const w of [278,720])for(const key of ['centered','energy','flux']){
+      let points=0;const labels=[];
+      const finite=(...values)=>assert.ok(values.every(Number.isFinite));
+      const noop=()=>{};
+      const c={
+        setTransform:noop, clearRect:noop, beginPath:noop, setLineDash:noop,
+        stroke:noop, fill:noop, lineTo:finite, arc(x,y,r){finite(x,y,r);points++},
+        fillText(text,x,y){finite(x,y);labels.push(text)}
+      };
+      const canvas={clientWidth:w,clientHeight:220,getContext:()=>c};
+      compare(canvas,single(.5,.5,.12),pair(.5,.12),key);
+      assert.equal(points,2);
+      assert.equal(labels.length,10);
+      assert.ok(labels.includes('3π/2'));
+      assert.equal(canvas.width,2*w);
+    }
+  }finally{
+    if(before===undefined)delete globalThis.window;
+    else globalThis.window=before;
+  }
+});

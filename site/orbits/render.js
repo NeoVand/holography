@@ -223,7 +223,7 @@ export function compare(canvasEl,single,pair,key){
     const v=a+j*(b-a)/4,xx=X(j*PI/2);
     line(c,[[x,Y(v)],[right,Y(v)]],abs(v)<1e-9?'#698094':'#284451');
     line(c,[[xx,y],[xx,y+H]],j===3?'#f6eed4aa':'#284451',1,[2,3]);
-    label(c,v.toFixed(limit<.025?3:2),x-7,Y(v),gray,'right');
+    label(c,v.toFixed(2),x-7,Y(v),gray,'right');
     label(c,['0','π/2','π','3π/2','2π'][j],xx,h-10,gray,'center');
   }
   for(const [m,color,dash] of [[single,mint,[]],[pair,gold,[7,7]]]){
