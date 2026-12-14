@@ -1,0 +1,137 @@
+// Test the exact staged site, including real decoded video frames. This
+// browser runs only against a temporary loopback HTTP server.
+import {strict as assert} from 'node:assert';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {fileURLToPath} from 'node:url';
+import {chromium} from 'playwright-core';
+
+const labsOnly=process.argv.includes('--labs-only');
+const root=fileURLToPath(new URL('../../', import.meta.url));
+const preview=spawn('python3',['-u','-c',
+  'import sys;sys.path.insert(0,"tools");from preview import serve;serve(sys.argv[1],0)',
+  labsOnly?'site':'_site'],{cwd:root,stdio:['ignore','pipe','ignore']});
+let browser;
+try{
+  const started=await Promise.race([
+    once(preview.stdout,'data').then(([chunk])=>String(chunk)),
+    once(preview,'exit').then(()=>{throw Error('Preview failed to start')})
+  ]);
+  const base=started.match(/http:\/\/127\.0\.0\.1:\d+\/holography\//)?.[0];
+  assert.ok(base,started);
+  browser=await chromium.launch(process.env.CHROME_PATH ?
+    {executablePath:process.env.CHROME_PATH} : {channel:'chrome'});
+  const page=await browser.newPage({viewport:{width:1380,height:960},reducedMotion:'reduce'});
+  page.setDefaultTimeout(15000);
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
+  const get=sel=>page.locator(sel);
+  const go=async path=>{
+    await page.goto(new URL(path,base).href,{waitUntil:'load'});
+    await page.evaluate(()=>document.fonts.ready);
+  };
+  const change=async(sel,v)=>get(sel).evaluate((e,x)=>{
+    e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}));
+  },v);
+  const layout=async width=>{
+    await page.setViewportSize({width,height:940});
+    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
+    const metrics=await page.evaluate(()=>{
+      const ids=Array.from(document.querySelectorAll('[id]'),e=>e.id);
+      return {overflow:document.documentElement.scrollWidth-window.innerWidth,
+        duplicate:ids.filter((x,i)=>ids.indexOf(x)!==i)};
+    });
+    assert.deepEqual(metrics,{overflow:0,duplicate:[]},page.url()+' at '+width+'px '+JSON.stringify(metrics));
+    assert.deepEqual(errors,[]);
+  };
+  const frame=async(sel,minTime,height)=>{
+    await page.waitForFunction(({sel,minTime})=>{
+      const v=document.querySelector(sel);
+      return v.error||(!v.seeking && v.currentTime>minTime && v.readyState>=2);
+    },{sel,minTime},{timeout:30000});
+    const info=await get(sel).evaluate(v=>{
+      v.pause();
+      return {height:v.videoHeight,time:v.currentTime,error:v.error?.message??null};
+    });
+    assert.equal(info.error,null);
+    if(height)assert.equal(info.height,height);
+    else assert.ok(info.height>0);
+    console.log('Decoded '+info.height+'p at '+info.time.toFixed(1)+'s', page.url());
+  };
+
+  await go('');
+  await layout(1380);
+  assert.equal(await get('.parts ol li a').count(),39);
+  await change('#mass',35);
+  const route=await get('.launch').getAttribute('href');
+  assert.equal(new URL(route,base).searchParams.get('d'),'0.35');
+  await layout(360);
+  await go(route);
+  assert.equal(await get('#missing').textContent(),'126.0°');
+  assert.equal(await get('#change').textContent(),'5.48×');
+  await get('#pin').click();
+  await change('#set-d',.05);
+  assert.equal(await get('#missing').textContent(),'18.0°');
+  assert.equal(await get('#scaling').textContent(),'Fixed scale');
+  await layout(360);
+  if(!labsOnly){
+    await get('#tour').click();
+    await frame('#cinema video',0);
+    await page.keyboard.press('Escape');
+  }
+  await go('orbits/#detectors');
+  await get('[data-guess=A]').click();
+  assert.match(await get('#feedback').innerText(),/Correct/);
+  await get('#transfer').click();
+  assert.match(await get('#reliable').innerText(),/0.02273/);
+  await change('#atau',100);
+  assert.match(await get('#reliable').innerText(),/vanish/);
+  await get('#resetTrial').click();
+  await get('#guess').waitFor();
+  await layout(320);
+
+  for(const slug of ['collapse','entanglement','reconstruction','code','information']){
+    await go('labs/?lab='+slug);
+    await layout(1366);
+    await layout(360);
+    await get('#watch').click();
+    await get('#shots button').nth(4).click();
+    await frame('#clip',27,720);
+    await get('#tryScene').click();
+    await page.waitForURL(url=>url.searchParams.has('clock'));
+    await get('#readout').waitFor();
+    assert.equal(await get('#play').getAttribute('aria-label'),'Play');
+    assert.equal(await get('#problem').isVisible(),false);
+    await layout(360);
+  }
+  if(!labsOnly){
+    for(const part of [1,2]){
+      await go('watch.html?part='+part+'&chapter=12');
+      await get('#sceneTitle').waitFor();
+      await layout(360);
+      await layout(1400);
+      assert.equal(await get('#steps img').count(),3);
+      await get('#steps img').evaluateAll(nodes=>Promise.all(nodes.map(e=>e.decode())));
+      await get('#choose').click();
+      await frame('#video',120,1080);
+      const state=await get('#cc').getAttribute('aria-pressed');
+      await get('#cc').click();
+      assert.notEqual(await get('#cc').getAttribute('aria-pressed'),state);
+      const film=await get('#video').evaluate(v=>v.currentSrc);
+      assert.equal(film,await get('#downloadFilm').evaluate(a=>a.href));
+      await get('#cc').evaluate(button=>{if(button.getAttribute('aria-pressed')!=='true')button.click()});
+      assert.equal(await get('#video').evaluate(v=>v.textTracks[0].cues.length),part===1?1359:1467);
+      const was=await get('#video').evaluate(v=>v.currentTime);
+      await get('#steps button').last().click();
+      await frame('#video',was,1080);
+      await layout(1366);
+    }
+  }
+  assert.deepEqual(errors,[]);
+  console.log(labsOnly?'Experiment browser checks passed.':'Course browser checks passed.');
+}finally{
+  preview.kill();
+  await browser?.close();
+}
+

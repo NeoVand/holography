@@ -86,6 +86,17 @@ python3 tools/course.py build
 
 The static output is in `_site/`. Serve it over HTTP so the hosted player can fetch the selected lesson list. For a single file that opens directly from disk, use `_site/Holography-Study-Player.html` with the films in `_site/media/`.
 
+### Browser checks
+
+After building the local copy, run the same browser checks as the release workflow with Node, npm and Chrome installed. The test starts a temporary loopback server. Set `CHROME_PATH` if Chrome is outside its default installation location.
+
+```sh
+npm ci --prefix tools/browser --ignore-scripts --no-audit --no-fund
+node tools/browser/check.mjs
+```
+
+The test decodes video in the assembled edition, follows two chapter links, checks the corresponding equations and caption counts, compares the playback and download URLs, and exercises one frame-to-lab transfer per short film. It also tests the homepage mass control, the worksheet and small screens. No npm packages are served to course visitors.
+
 ## How publishing works
 
 The [Pages workflow](.github/workflows/pages.yml) validates the scripts and course index, reconstructs each original file, verifies every checksum and publishes only the generated site. Updates to the course source, materials or build tools on the default branch trigger a release. Pull requests run the build checks without deploying. The final job checks the live orbit experiment, paper and course URLs, including byte-range requests on all eight MP4s.
