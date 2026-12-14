@@ -1,0 +1,629 @@
+% Build from this directory with pdfLaTeX twice. Requires pair.tex and
+% holonomy.tex, which are supplied alongside this document. All figures
+% are vector drawings generated here. No external files or shell escape.
+\documentclass[11pt,a4paper]{article}
+% Keep the PDF reproducible across local pdfLaTeX runs.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=24pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{array,booktabs,enumitem,mathtools,tikz,titlesec,fancyhdr,caption}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{182E3D}
+\definecolor{sea}{HTML}{006965}
+\definecolor{ember}{HTML}{AD441D}
+\definecolor{faint}{HTML}{EAF4F1}
+\definecolor{ash}{HTML}{465D6B}
+\definecolor{line}{HTML}{CDDCD9}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={What can the boundary see? Two orbiting masses in three-dimensional anti-de Sitter gravity},
+  pdfsubject={A research tutorial on holographic stress tensors and conical defects in AdS3},
+  pdfauthor={},bookmarksnumbered=true}
+\usepackage{bookmark}
+\newcommand{\lablink}{https://neovand.github.io/holography/orbits/}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\footnotesize\color{sea}\MakeUppercase{#1}}}
+\newcommand{\smallprint}[1]{{\sffamily\small\color{ash}#1}}
+\newcommand{\pointer}[1]{\textsf{\textbf{\color{sea}#1}}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\kicker{Holography\enspace/\enspace Orbits}}
+\fancyhead[R]{\smallprint{Research tutorial\enspace\textperiodcentered\enspace Draft for review}}
+\fancyfoot[L]{\footnotesize\sffamily\href{\lablink}{neovand.github.io/holography/orbits/}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ash}AdS$_3$ gravity\quad\textcolor{sea}{\textbf{\thepage}}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\LARGE}{\textcolor{sea}{\thesection}}{.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{sea}\large}{\thesubsection}{.65em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{ink}\normalsize}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{3pt}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=sea},labelsep=period,justification=raggedright,singlelinecheck=false,skip=5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,nosep}
+\setlength{\emergencystretch}{1em}
+\setlength{\jot}{4pt}
+\raggedbottom
+\linespread{1.035}\selectfont
+\clubpenalty=8000
+\widowpenalty=8000
+\newcommand{\mean}[1]{\left\langle #1\right\rangle}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\halfpi}{\tfrac{\pi}{2}}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{What can the boundary see?}{front}
+{\fontsize{29}{32}\selectfont\bfseries What can the boundary see?\par}
+{\fontsize{16}{19}\selectfont\color{sea}Two orbiting masses in three-dimensional anti-de Sitter gravity\par}
+\vspace{.55em}
+
+Imagine a ring of detectors around a universe. Each measures the local energy density. At the same instant, the readings peak at two opposite points. \emph{How many objects are inside?}
+
+\textbf{One object is enough.} A single point mass passing through the center can give two energy peaks at opposite angles. Two masses moving in a circle can do almost the same. Add a measurement of the direction of energy flow and the two examples below separate immediately.
+
+\begin{center}
+% Plots in this document use inline samples of the displayed formulas.
+% Figure 1 samples every 2 degrees. Figure 4 samples the mass fraction
+% from .025 to .975 in steps of .005, by the inverse equation in Sec. 4.
+% At tau=pi/2, with a=b=r=1/2 and delta=0.12. The prefactor of
+% 1/(1.25 +/- sin phi)^2 is 0.0094*(1-0.25)^2=0.0052875.
+\begin{tikzpicture}[x=1cm,y=1cm,
+  every node/.style={font=\sffamily\footnotesize,text=ink}]
+\draw[sea,line width=1.45pt] (3.15,1.06)--(3.93,1.06);
+\node[anchor=west] at (4.02,1.06) {One mass crossing the center};
+\draw[ember,line width=1.35pt,dash pattern=on 4pt off 2pt] (9.32,1.06)--(10.1,1.06);
+\node[anchor=west] at (10.2,1.06) {Two orbiting masses};
+\foreach \start/\heading in {0/{Energy relative to its mean},7.73/{Signed energy flux}}{
+\begin{scope}[shift={(\start,0)}]
+  \node[anchor=west,font=\sffamily\small\bfseries] at (0.77,0.35) {\heading};
+  \fill[faint!65] (0.89,-.04) rectangle (7.14,-3.83);
+  \foreach \h/\tick in {-.08/-.08,-.04/-.04,0/0,.04/.04,.08/.08}{
+    \draw[line] (.89,{20*\h-1.93})--(7.14,{20*\h-1.93});
+    \node[anchor=east,font=\footnotesize,text=ash] at (.84,{20*\h-1.93}) {$\tick$};
+  }
+  \foreach \a/\tick in {0/0,90/\halfpi,180/\pi,270/\tfrac{3\pi}{2},360/2\pi}{
+    \draw[line] ({.89+\a/57.6},-.04)--({.89+\a/57.6},-3.83);
+    \node[anchor=north,text=ash] at ({.89+\a/57.6},-3.88) {$\tick$};
+  }
+  \draw[ash!60,thin] (.89,-1.93)--(7.14,-1.93);
+  \begin{scope}[shift={(.89,-1.93)},x=0.017361cm,y=20cm]
+    \ifdim\start pt=0pt\relax
+     \draw[sea,line width=1.9pt] plot[smooth] coordinates {
+      (0,-0.0245653) (2,-0.0245495) (4,-0.0245018) (6,-0.0244217) (8,-0.0243083)
+      (10,-0.0241605) (12,-0.0239767) (14,-0.0237547) (16,-0.0234922) (18,-0.0231863)
+      (20,-0.0228336) (22,-0.0224301) (24,-0.0219712) (26,-0.0214518) (28,-0.0208659)
+      (30,-0.0202068) (32,-0.0194670) (34,-0.0186380) (36,-0.0177104) (38,-0.0166739)
+      (40,-0.0155168) (42,-0.0142268) (44,-0.0127905) (46,-0.0111934) (48,-0.0094206)
+      (50,-0.0074568) (52,-0.0052868) (54,-0.0028963) (56,-0.0002725) (58,0.0025946)
+      (60,0.0057105) (62,0.0090748) (64,0.0126792) (66,0.0165049) (68,0.0205209)
+      (70,0.0246813) (72,0.0289241) (74,0.0331703) (76,0.0373245) (78,0.0412775)
+      (80,0.0449099) (82,0.0480992) (84,0.0507270) (86,0.0526885) (88,0.0539009)
+      (90,0.0543111) (92,0.0539009) (94,0.0526885) (96,0.0507270) (98,0.0480992)
+      (100,0.0449099) (102,0.0412775) (104,0.0373245) (106,0.0331703) (108,0.0289241)
+      (110,0.0246813) (112,0.0205209) (114,0.0165049) (116,0.0126792) (118,0.0090748)
+      (120,0.0057105) (122,0.0025946) (124,-0.0002725) (126,-0.0028963) (128,-0.0052868)
+      (130,-0.0074568) (132,-0.0094206) (134,-0.0111934) (136,-0.0127905) (138,-0.0142268)
+      (140,-0.0155168) (142,-0.0166739) (144,-0.0177104) (146,-0.0186380) (148,-0.0194670)
+      (150,-0.0202068) (152,-0.0208659) (154,-0.0214518) (156,-0.0219712) (158,-0.0224301)
+      (160,-0.0228336) (162,-0.0231863) (164,-0.0234922) (166,-0.0237547) (168,-0.0239767)
+      (170,-0.0241605) (172,-0.0243083) (174,-0.0244217) (176,-0.0245018) (178,-0.0245495)
+      (180,-0.0245653) (182,-0.0245495) (184,-0.0245018) (186,-0.0244217) (188,-0.0243083)
+      (190,-0.0241605) (192,-0.0239767) (194,-0.0237547) (196,-0.0234922) (198,-0.0231863)
+      (200,-0.0228336) (202,-0.0224301) (204,-0.0219712) (206,-0.0214518) (208,-0.0208659)
+      (210,-0.0202068) (212,-0.0194670) (214,-0.0186380) (216,-0.0177104) (218,-0.0166739)
+      (220,-0.0155168) (222,-0.0142268) (224,-0.0127905) (226,-0.0111934) (228,-0.0094206)
+      (230,-0.0074568) (232,-0.0052868) (234,-0.0028963) (236,-0.0002725) (238,0.0025946)
+      (240,0.0057105) (242,0.0090748) (244,0.0126792) (246,0.0165049) (248,0.0205209)
+      (250,0.0246813) (252,0.0289241) (254,0.0331703) (256,0.0373245) (258,0.0412775)
+      (260,0.0449099) (262,0.0480992) (264,0.0507270) (266,0.0526885) (268,0.0539009)
+      (270,0.0543111) (272,0.0539009) (274,0.0526885) (276,0.0507270) (278,0.0480992)
+      (280,0.0449099) (282,0.0412775) (284,0.0373245) (286,0.0331703) (288,0.0289241)
+      (290,0.0246813) (292,0.0205209) (294,0.0165049) (296,0.0126792) (298,0.0090748)
+      (300,0.0057105) (302,0.0025946) (304,-0.0002725) (306,-0.0028963) (308,-0.0052868)
+      (310,-0.0074568) (312,-0.0094206) (314,-0.0111934) (316,-0.0127905) (318,-0.0142268)
+      (320,-0.0155168) (322,-0.0166739) (324,-0.0177104) (326,-0.0186380) (328,-0.0194670)
+      (330,-0.0202068) (332,-0.0208659) (334,-0.0214518) (336,-0.0219712) (338,-0.0224301)
+      (340,-0.0228336) (342,-0.0231863) (344,-0.0234922) (346,-0.0237547) (348,-0.0239767)
+      (350,-0.0241605) (352,-0.0243083) (354,-0.0244217) (356,-0.0245018) (358,-0.0245495)
+      (360,-0.0245653)};
+     \draw[ember,line width=1.2pt,dash pattern=on 4pt off 2.5pt] plot[smooth] coordinates {
+      (0,-0.0245277) (2,-0.0245119) (4,-0.0244643) (6,-0.0243844) (8,-0.0242714)
+      (10,-0.0241240) (12,-0.0239406) (14,-0.0237193) (16,-0.0234575) (18,-0.0231524)
+      (20,-0.0228005) (22,-0.0223980) (24,-0.0219402) (26,-0.0214221) (28,-0.0208375)
+      (30,-0.0201799) (32,-0.0194417) (34,-0.0186145) (36,-0.0176888) (38,-0.0166543)
+      (40,-0.0154995) (42,-0.0142119) (44,-0.0127780) (46,-0.0111837) (48,-0.0094138)
+      (50,-0.0074531) (52,-0.0052864) (54,-0.0028994) (56,-0.0002792) (58,0.0025841)
+      (60,0.0056960) (62,0.0090562) (64,0.0126564) (66,0.0164778) (68,0.0204895)
+      (70,0.0246455) (72,0.0288841) (74,0.0331262) (76,0.0372766) (78,0.0412259)
+      (80,0.0448552) (82,0.0480417) (84,0.0506673) (86,0.0526271) (88,0.0538385)
+      (90,0.0542483) (92,0.0538385) (94,0.0526271) (96,0.0506673) (98,0.0480417)
+      (100,0.0448552) (102,0.0412259) (104,0.0372766) (106,0.0331262) (108,0.0288841)
+      (110,0.0246455) (112,0.0204895) (114,0.0164778) (116,0.0126564) (118,0.0090562)
+      (120,0.0056960) (122,0.0025841) (124,-0.0002792) (126,-0.0028994) (128,-0.0052864)
+      (130,-0.0074531) (132,-0.0094138) (134,-0.0111837) (136,-0.0127780) (138,-0.0142119)
+      (140,-0.0154995) (142,-0.0166543) (144,-0.0176888) (146,-0.0186145) (148,-0.0194417)
+      (150,-0.0201799) (152,-0.0208375) (154,-0.0214221) (156,-0.0219402) (158,-0.0223980)
+      (160,-0.0228005) (162,-0.0231524) (164,-0.0234575) (166,-0.0237193) (168,-0.0239406)
+      (170,-0.0241240) (172,-0.0242714) (174,-0.0243844) (176,-0.0244643) (178,-0.0245119)
+      (180,-0.0245277) (182,-0.0245119) (184,-0.0244643) (186,-0.0243844) (188,-0.0242714)
+      (190,-0.0241240) (192,-0.0239406) (194,-0.0237193) (196,-0.0234575) (198,-0.0231524)
+      (200,-0.0228005) (202,-0.0223980) (204,-0.0219402) (206,-0.0214221) (208,-0.0208375)
+      (210,-0.0201799) (212,-0.0194417) (214,-0.0186145) (216,-0.0176888) (218,-0.0166543)
+      (220,-0.0154995) (222,-0.0142119) (224,-0.0127780) (226,-0.0111837) (228,-0.0094138)
+      (230,-0.0074531) (232,-0.0052864) (234,-0.0028994) (236,-0.0002792) (238,0.0025841)
+      (240,0.0056960) (242,0.0090562) (244,0.0126564) (246,0.0164778) (248,0.0204895)
+      (250,0.0246455) (252,0.0288841) (254,0.0331262) (256,0.0372766) (258,0.0412259)
+      (260,0.0448552) (262,0.0480417) (264,0.0506673) (266,0.0526271) (268,0.0538385)
+      (270,0.0542483) (272,0.0538385) (274,0.0526271) (276,0.0506673) (278,0.0480417)
+      (280,0.0448552) (282,0.0412259) (284,0.0372766) (286,0.0331262) (288,0.0288841)
+      (290,0.0246455) (292,0.0204895) (294,0.0164778) (296,0.0126564) (298,0.0090562)
+      (300,0.0056960) (302,0.0025841) (304,-0.0002792) (306,-0.0028994) (308,-0.0052864)
+      (310,-0.0074531) (312,-0.0094138) (314,-0.0111837) (316,-0.0127780) (318,-0.0142119)
+      (320,-0.0154995) (322,-0.0166543) (324,-0.0176888) (326,-0.0186145) (328,-0.0194417)
+      (330,-0.0201799) (332,-0.0208375) (334,-0.0214221) (336,-0.0219402) (338,-0.0223980)
+      (340,-0.0228005) (342,-0.0231524) (344,-0.0234575) (346,-0.0237193) (348,-0.0239406)
+      (350,-0.0241240) (352,-0.0242714) (354,-0.0243844) (356,-0.0244643) (358,-0.0245119)
+      (360,-0.0245277)};
+    \else
+     \draw[sea,line width=1.5pt] plot[smooth] coordinates {
+      (0,0.0000000) (2,0.0003785) (4,0.0007601) (6,0.0011479) (8,0.0015451)
+      (10,0.0019551) (12,0.0023814) (14,0.0028276) (16,0.0032977) (18,0.0037961)
+      (20,0.0043274) (22,0.0048966) (24,0.0055093) (26,0.0061718) (28,0.0068907)
+      (30,0.0076735) (32,0.0085284) (34,0.0094645) (36,0.0104918) (38,0.0116213)
+      (40,0.0128648) (42,0.0142353) (44,0.0157465) (46,0.0174133) (48,0.0192508)
+      (50,0.0212747) (52,0.0235004) (54,0.0259427) (56,0.0286143) (58,0.0315255)
+      (60,0.0346820) (62,0.0380837) (64,0.0417222) (66,0.0455791) (68,0.0496233)
+      (70,0.0538091) (72,0.0580746) (74,0.0623409) (76,0.0665127) (78,0.0704808)
+      (80,0.0741259) (82,0.0773255) (84,0.0799613) (86,0.0819284) (88,0.0831442)
+      (90,0.0835556) (92,0.0831442) (94,0.0819284) (96,0.0799613) (98,0.0773255)
+      (100,0.0741259) (102,0.0704808) (104,0.0665127) (106,0.0623409) (108,0.0580746)
+      (110,0.0538091) (112,0.0496233) (114,0.0455791) (116,0.0417222) (118,0.0380837)
+      (120,0.0346820) (122,0.0315255) (124,0.0286143) (126,0.0259427) (128,0.0235004)
+      (130,0.0212747) (132,0.0192508) (134,0.0174133) (136,0.0157465) (138,0.0142353)
+      (140,0.0128648) (142,0.0116213) (144,0.0104918) (146,0.0094645) (148,0.0085284)
+      (150,0.0076735) (152,0.0068907) (154,0.0061718) (156,0.0055093) (158,0.0048966)
+      (160,0.0043274) (162,0.0037961) (164,0.0032977) (166,0.0028276) (168,0.0023814)
+      (170,0.0019551) (172,0.0015451) (174,0.0011479) (176,0.0007601) (178,0.0003785)
+      (180,0.0000000) (182,-0.0003785) (184,-0.0007601) (186,-0.0011479) (188,-0.0015451)
+      (190,-0.0019551) (192,-0.0023814) (194,-0.0028276) (196,-0.0032977) (198,-0.0037961)
+      (200,-0.0043274) (202,-0.0048966) (204,-0.0055093) (206,-0.0061718) (208,-0.0068907)
+      (210,-0.0076735) (212,-0.0085284) (214,-0.0094645) (216,-0.0104918) (218,-0.0116213)
+      (220,-0.0128648) (222,-0.0142353) (224,-0.0157465) (226,-0.0174133) (228,-0.0192508)
+      (230,-0.0212747) (232,-0.0235004) (234,-0.0259427) (236,-0.0286143) (238,-0.0315255)
+      (240,-0.0346820) (242,-0.0380837) (244,-0.0417222) (246,-0.0455791) (248,-0.0496233)
+      (250,-0.0538091) (252,-0.0580746) (254,-0.0623409) (256,-0.0665127) (258,-0.0704808)
+      (260,-0.0741259) (262,-0.0773255) (264,-0.0799613) (266,-0.0819284) (268,-0.0831442)
+      (270,-0.0835556) (272,-0.0831442) (274,-0.0819284) (276,-0.0799613) (278,-0.0773255)
+      (280,-0.0741259) (282,-0.0704808) (284,-0.0665127) (286,-0.0623409) (288,-0.0580746)
+      (290,-0.0538091) (292,-0.0496233) (294,-0.0455791) (296,-0.0417222) (298,-0.0380837)
+      (300,-0.0346820) (302,-0.0315255) (304,-0.0286143) (306,-0.0259427) (308,-0.0235004)
+      (310,-0.0212747) (312,-0.0192508) (314,-0.0174133) (316,-0.0157465) (318,-0.0142353)
+      (320,-0.0128648) (322,-0.0116213) (324,-0.0104918) (326,-0.0094645) (328,-0.0085284)
+      (330,-0.0076735) (332,-0.0068907) (334,-0.0061718) (336,-0.0055093) (338,-0.0048966)
+      (340,-0.0043274) (342,-0.0037961) (344,-0.0032977) (346,-0.0028276) (348,-0.0023814)
+      (350,-0.0019551) (352,-0.0015451) (354,-0.0011479) (356,-0.0007601) (358,-0.0003785)
+      (360,-0.0000000)};
+     \draw[ember,line width=1.45pt,dash pattern=on 4pt off 2.5pt] plot[smooth] coordinates {
+      (0,-0.0108885) (2,-0.0108727) (4,-0.0108251) (6,-0.0107452) (8,-0.0106322)
+      (10,-0.0104848) (12,-0.0103014) (14,-0.0100801) (16,-0.0098183) (18,-0.0095132)
+      (20,-0.0091613) (22,-0.0087588) (24,-0.0083011) (26,-0.0077829) (28,-0.0071983)
+      (30,-0.0065407) (32,-0.0058025) (34,-0.0049753) (36,-0.0040496) (38,-0.0030151)
+      (40,-0.0018603) (42,-0.0005727) (44,0.0008612) (46,0.0024555) (48,0.0042254)
+      (50,0.0061861) (52,0.0083527) (54,0.0107398) (56,0.0133600) (58,0.0162233)
+      (60,0.0193352) (62,0.0226954) (64,0.0262955) (66,0.0301170) (68,0.0341287)
+      (70,0.0382847) (72,0.0425233) (74,0.0467654) (76,0.0509157) (78,0.0548651)
+      (80,0.0584943) (82,0.0616809) (84,0.0643064) (86,0.0662663) (88,0.0674777)
+      (90,0.0678875) (92,0.0674777) (94,0.0662663) (96,0.0643064) (98,0.0616809)
+      (100,0.0584943) (102,0.0548651) (104,0.0509157) (106,0.0467654) (108,0.0425233)
+      (110,0.0382847) (112,0.0341287) (114,0.0301170) (116,0.0262955) (118,0.0226954)
+      (120,0.0193352) (122,0.0162233) (124,0.0133600) (126,0.0107398) (128,0.0083527)
+      (130,0.0061861) (132,0.0042254) (134,0.0024555) (136,0.0008612) (138,-0.0005727)
+      (140,-0.0018603) (142,-0.0030151) (144,-0.0040496) (146,-0.0049753) (148,-0.0058025)
+      (150,-0.0065407) (152,-0.0071983) (154,-0.0077829) (156,-0.0083011) (158,-0.0087588)
+      (160,-0.0091613) (162,-0.0095132) (164,-0.0098183) (166,-0.0100801) (168,-0.0103014)
+      (170,-0.0104848) (172,-0.0106322) (174,-0.0107452) (176,-0.0108251) (178,-0.0108727)
+      (180,-0.0108885) (182,-0.0108727) (184,-0.0108251) (186,-0.0107452) (188,-0.0106322)
+      (190,-0.0104848) (192,-0.0103014) (194,-0.0100801) (196,-0.0098183) (198,-0.0095132)
+      (200,-0.0091613) (202,-0.0087588) (204,-0.0083011) (206,-0.0077829) (208,-0.0071983)
+      (210,-0.0065407) (212,-0.0058025) (214,-0.0049753) (216,-0.0040496) (218,-0.0030151)
+      (220,-0.0018603) (222,-0.0005727) (224,0.0008612) (226,0.0024555) (228,0.0042254)
+      (230,0.0061861) (232,0.0083527) (234,0.0107398) (236,0.0133600) (238,0.0162233)
+      (240,0.0193352) (242,0.0226954) (244,0.0262955) (246,0.0301170) (248,0.0341287)
+      (250,0.0382847) (252,0.0425233) (254,0.0467654) (256,0.0509157) (258,0.0548651)
+      (260,0.0584943) (262,0.0616809) (264,0.0643064) (266,0.0662663) (268,0.0674777)
+      (270,0.0678875) (272,0.0674777) (274,0.0662663) (276,0.0643064) (278,0.0616809)
+      (280,0.0584943) (282,0.0548651) (284,0.0509157) (286,0.0467654) (288,0.0425233)
+      (290,0.0382847) (292,0.0341287) (294,0.0301170) (296,0.0262955) (298,0.0226954)
+      (300,0.0193352) (302,0.0162233) (304,0.0133600) (306,0.0107398) (308,0.0083527)
+      (310,0.0061861) (312,0.0042254) (314,0.0024555) (316,0.0008612) (318,-0.0005727)
+      (320,-0.0018603) (322,-0.0030151) (324,-0.0040496) (326,-0.0049753) (328,-0.0058025)
+      (330,-0.0065407) (332,-0.0071983) (334,-0.0077829) (336,-0.0083011) (338,-0.0087588)
+      (340,-0.0091613) (342,-0.0095132) (344,-0.0098183) (346,-0.0100801) (348,-0.0103014)
+      (350,-0.0104848) (352,-0.0106322) (354,-0.0107452) (356,-0.0108251) (358,-0.0108727)
+      (360,-0.0108885)};
+    \fi
+  \end{scope}
+\end{scope}}
+\end{tikzpicture}
+\captionof{figure}{\textbf{Two peaks in each experiment.} The horizontal axis is the angle $\phi$ around the boundary at time $\tau=\pi/2$. The left curves overlap to within $0.000063$ after subtracting their different means. At $\phi=3\pi/2$ the fluxes have opposite signs. The single mass has $a=b=0.50$, the pair has disk radius $r=0.50$, and every mass has deficit fraction $\delta=0.12$. Section~\ref{sec:checks} reproduces the comparison.}\label{fig:opening}
+\end{center}
+
+\subsection*{The calculation in brief}
+We study classical Einstein gravity with two space dimensions, one time dimension and a negative cosmological constant. Outside the particles the geometry is locally empty anti-de Sitter space (AdS). A loop around a mass still detects a missing angle. Holography lets us ask how that global information appears in the stress tensor of a two-dimensional conformal field theory (CFT) on the boundary.
+
+We first derive the exact moving one-body solution. For the orbiting pair we use the multi-center construction of Hul\'ik, Proch\'azka and Raeymaekers~\cite{hpr}. Reflection symmetry reduces the remaining numerical task to tuning one real number. We then use the two-body holonomies studied by Gundlach~\cite{gundlach} to recover a separation from the boundary, and exhibit two different mass splits consistent with the same two loop measurements.
+
+\pointer{Scope.} This is a worked application of established physics. The symmetric reduction, numerical checks and interactive comparisons are teaching tools. We make no priority claim or claim of a unique microscopic reconstruction.
+
+\smallskip
+\pointer{Pause at the second peak}\quad
+\href{https://neovand.github.io/holography/orbits/?mode=single&a=.5&b=.5&d=.12&t=1.570796327&phi=4.71238898&field=flux&view=disk\#lab}{\sffamily One mass $\longrightarrow$}\qquad
+\href{https://neovand.github.io/holography/orbits/?mode=pair&r=.5&d=.12&t=1.570796327&phi=4.71238898&field=flux&view=disk\#lab}{\sffamily Two masses $\longrightarrow$}
+\clearpage
+
+\section{What do the detectors measure?}\label{sec:setup}
+
+Let $L$ be the AdS curvature radius and $G$ the three-dimensional Newton constant. In units with light speed and $\hbar$ equal to one, $G$ has units of length and a mass has units of inverse length. We reserve $c$ for the dimensionless Brown--Henneaux central charge, a measure of the normalization of stress fluctuations in the boundary theory~\cite{bh}.
+
+Take the boundary circle to have unit radius, with angle $\phi$ of period $2\pi$. Its time $\tau$ runs over the real line. Our conventions are
+\begin{equation}\label{eq:boundary}
+ \Lambda=-1/L^2,\qquad c=\frac{3L}{2G},\qquad
+ \tau=t/L,\qquad x=\phi-\tau,\qquad y=\phi+\tau .
+\end{equation}
+Here $\Lambda$ is the cosmological constant and $t$ is time in length units. The boundary metric is $-d\tau^2+d\phi^2=dx\,dy$. A peak at fixed $x$ moves toward increasing $\phi$.
+
+\subsection{Two channels, one conservation law for each}
+
+Write $T_{ij}$ for the expectation value of the boundary stress tensor and $\Delta T_{ij}$ for its value above the cylinder vacuum. On this flat cylinder tracelessness gives $T_{xy}=0$. Conservation leaves $\partial_y T_{xx}=\partial_x T_{yy}=0$. The two resulting functions and our plotted observables are
+\begin{align}
+ u(x)&=\frac{2\pi}{c}\Delta T_{xx},&
+ v(y)&=\frac{2\pi}{c}\Delta T_{yy},\label{eq:channels}\\
+ \E&=\frac{2\pi}{c}\Delta T_{\tau\tau}=u+v,&
+ \F&=-\frac{2\pi}{c}\Delta T_{\tau\phi}=u-v .\label{eq:signals}
+\end{align}
+The minus sign makes a pulse traveling toward increasing $\phi$ carry positive flux. Direct differentiation gives $\partial_\tau\E+\partial_\phi\F=0$ and $\partial_\tau\F+\partial_\phi\E=0$. A snapshot of both functions determines $u=(\E+\F)/2$ and $v=(\E-\F)/2$ and hence their full time evolution.
+
+Define $\mean{Q}=(2\pi)^{-1}\int_0^{2\pi}Q\,d\phi$. For total energy $M$ and angular momentum $J$ in this boundary frame, the dimensionless charges are
+\begin{equation}\label{eq:charges}
+ e=\mean{\E}=\frac{ML+c/12}{c},\qquad
+ j=\mean{\F}=\frac{J}{c}.
+\end{equation}
+The offset removes the negative cylinder vacuum energy $M_{\rm vac}L=-c/12$.
+
+\subsection{Calibrate with a static mass}
+
+A spinless point mass $m$ removes an angle $2\pi\delta$, with $\delta=4Gm$ and $0\leq\delta<1$~\cite{hpr,gundlach}. Write $\alpha=1-\delta$. With circumference radius $LR'$, the static metric is
+\begin{equation}\label{eq:rest}
+ \frac{ds^2}{L^2}=-(R'^2+\alpha^2)d\tau'^2+
+ \frac{dR'^2}{R'^2+\alpha^2}+R'^2d\phi'^2 .
+\end{equation}
+A small ring has circumference $2\pi LR'$ and proper radius approximately $LR'/\alpha$, giving the remaining angle $2\pi\alpha$. The change to $R'/\alpha,\alpha\tau',\alpha\phi'$ gives the empty AdS metric locally. Its angular coordinate now has period $2\pi\alpha$. One may picture cutting out a wedge and joining the faces. A finite rotational quotient works for special openings such as $\alpha=1/n$ with integer $n$.
+
+\pointer{Why is empty space so restrictive?} Away from the tips the vacuum Einstein equation gives $R_{\mu\nu}=-2g_{\mu\nu}/L^2$. In three dimensions this Ricci tensor determines all of the curvature. Every small vacuum patch therefore looks like AdS. The global identifications can still carry information about the particles.
+
+\clearpage
+\section{One moving defect, exactly}\label{sec:single}
+\subsection{Read off the rest energy}
+
+Near infinity set $R'=\zeta^{-1}-\alpha^2\zeta/4$. This puts the radial part of~\eqref{eq:rest} into $d\zeta^2/\zeta^2$. Writing $ds^2/L^2=\zeta^{-2}(d\zeta^2+g_{ij}\,dx^i dx^j)$, the two tangential components become
+\[
+ g_{\tau'\tau'}=-(1+\alpha^2\zeta^2/4)^2,\qquad
+ g_{\phi'\phi'}=(1-\alpha^2\zeta^2/4)^2 .
+\]
+Thus $g=g_{(0)}+\zeta^2g_{(2)}+O(\zeta^4)$ with $g_{(0)}=\operatorname{diag}(-1,1)$ and $g_{(2)}=-(\alpha^2/2)\operatorname{diag}(1,1)$. The renormalized stress tensor in this Fefferman--Graham expansion is~\cite{bk,fg}
+\begin{equation}\label{eq:bk}
+ T_{ij}=\frac{c}{12\pi}
+ \left(g_{(2)ij}-g_{(0)ij}\operatorname{tr}_{g_{(0)}}g_{(2)}\right).
+\end{equation}
+The trace with $g_{(0)}$ vanishes because the time and space contributions cancel. Since $\partial_{x'}=(\partial_{\phi'}-\partial_{\tau'})/2$, we have $2\pi T_{x'x'}/c=-\alpha^2/24$ and the same value in the other channel. Subtract the $\alpha=1$ vacuum to obtain
+\begin{equation}\label{eq:weight}
+ u_{\rm rest}=v_{\rm rest}=w_\alpha,\qquad
+ w_\alpha=\frac{1-\alpha^2}{24}=\frac{\delta(2-\delta)}{24}.
+\end{equation}
+Equation~\eqref{eq:charges} then gives $M_{\rm rest}=-\alpha^2/(8G)$. The cost above the vacuum is $m(1-2Gm)$, already nonlinear for one source. This is the first warning against adding stress profiles as though the sources were independent.
+
+\subsection{Move the entire geometry}
+
+Use empty AdS as a reference coordinate grid. Introduce two complex coordinates and a matrix
+\[
+ Z=\sqrt{1+R^2}\,e^{i\tau},\qquad W=R\,e^{i\phi},\qquad
+ X=\begin{pmatrix}Z&W\\ \overline W&\overline Z\end{pmatrix}.
+\]
+An overbar denotes complex conjugation. The constraint $\det X=|Z|^2-|W|^2=1$ gives the AdS hyperboloid. Its ambient metric $-|dZ|^2+|dW|^2$ induces~\eqref{eq:rest} with $\alpha=1$ in unprimed coordinates. We continuously unwrap the phase of $Z$ so time never closes.
+
+For real $|a|,|b|<1$ define two boosts by
+\begin{equation}\label{eq:boost}
+ B(s)=\frac{1}{\sqrt{1-s^2}}\begin{pmatrix}1&s\\s&1\end{pmatrix},
+ \qquad X'=B(-a)X B(-b).
+\end{equation}
+These matrices belong to $SU(1,1)$, a complex representation of $SL(2,\mathbb R)$, the group of real $2\times2$ matrices of determinant one. Left and right multiplication preserve the determinant of both $X$ and $dX$, so they preserve the reference AdS metric. Extract $R'=|W'|$, $\tau'=\arg Z'$, $\phi'=\arg W'$ and substitute in the \emph{full} metric~\eqref{eq:rest}. An equivalent form for the moving solution is
+\begin{equation}\label{eq:pullback}
+ \frac{ds^2-ds^2_{\rm AdS}}{L^2}
+ =(1-\alpha^2)\left[d\tau'^2+
+ \frac{dR'^2}{(R'^2+\alpha^2)(R'^2+1)}\right].
+\end{equation}
+The transformation moves the singularity and its identification together. It acts nontrivially at infinity, so observers keeping the original boundary clock and angle can measure the change.
+\clearpage
+
+\subsection{Where is the tip?}
+
+Set $W'=0$. On the tip worldline, put $s=\tau'$ and $N=\sqrt{(1-a^2)(1-b^2)}$. Inverting~\eqref{eq:boost} gives
+\[
+ X=B(a)\begin{pmatrix}e^{is}&0\\0&e^{-is}\end{pmatrix}B(b),
+ \qquad Z=\frac{e^{is}+ab\,e^{-is}}{N},\qquad
+ W=\frac{b\,e^{is}+a\,e^{-is}}{N}.
+\]
+The proper time increment there is $L\alpha\,ds$. In general $s$ differs from the boundary clock $\tau=\arg Z$. To eliminate $s$, take real and imaginary parts of $Z$ and $W$. On the reference Klein disk, the position is
+\begin{equation}\label{eq:ellipse}
+ \boxed{\quad k=\frac{W}{|Z|}
+ =\frac{R}{\sqrt{1+R^2}}e^{i\phi}
+ =\frac{a+b}{1+ab}\cos\tau+i\,\frac{b-a}{1-ab}\sin\tau .\quad}
+\end{equation}
+For example, $\operatorname{Re} Z=(1+ab)\cos s/N$ while $\operatorname{Re} W=(a+b)\cos s/N$. Dividing the second equation by $|Z|$ immediately yields the first axis of the ellipse. Both axes lie inside the unit disk since $(1\pm ab)^2-(a\pm b)^2=N^2>0$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\foreach \cx/\aa/\name in {0/0/{Circle},5.10/0.25/{Ellipse},10.20/0.50/{Diameter}}{
+ \begin{scope}[shift={(\cx,0)}]
+  \pgfmathsetmacro{\uax}{1.7*(.50+\aa)/(1+.50*\aa)}
+  \pgfmathsetmacro{\vax}{1.7*(.50-\aa)/(1-.50*\aa)}
+  \node[font=\sffamily\small\bfseries,text=ink] at (0,2.12) {\name};
+  \fill[sea!4] (0,0) circle (1.7);
+  \draw[line,thin] (-1.7,0)--(1.7,0) (0,-1.7)--(0,1.7);
+  \draw[line,thin,densely dashed] (0,0) circle (.85);
+  \draw[ash!70,semithick] (0,0) circle (1.7);
+  \draw[sea,line width=1.16pt] plot[domain=0:360,smooth,samples=93] ({\uax*cos(\x)},{\vax*sin(\x)});
+  \draw[sea,line width=1.22pt,-{Stealth[length=1.7mm]}] plot[domain=42:75,samples=8] ({\uax*cos(\x)},{\vax*sin(\x)});
+  \foreach \angle in {0,30,60,90,120,150,180,210,240,270,300,330}{
+   \fill[sea] ({\uax*cos(\angle)},{\vax*sin(\angle)}) circle (.036);
+  }
+  \fill[ember] (\uax,0) circle (.083);
+  \draw[sea,thick,fill=white] (0,\vax) circle (.067);
+  \node[font=\small,text=ash] at (0,-2.10) {$a=\aa,\quad b=0.50$};
+ \end{scope}
+}
+\end{tikzpicture}
+\captionof{figure}{\textbf{One worldline in three experiments.} The filled orange point is the position at $\tau=0$, the open point at $\tau=\pi/2$. Small dots mark steps of $\pi/6$ in boundary time. For $a=b$ the object traverses the diameter in both directions. The dashed reference circle has disk radius $1/2$.}
+\end{center}
+
+For $a=0$ and $b>0$ the object follows $\phi=\tau$ at constant $R=b/\sqrt{1-b^2}$. Setting $b=0$ instead reverses the sense of rotation for positive $a$. Setting $a=b$ collapses the ellipse to a line and makes the mass pass through the origin twice per period.
+
+\pointer{Which part is physical?} Equation~\eqref{eq:ellipse} specifies a coordinate track. It uses a projection of a spatial slice of the \emph{reference} metric. Even on that slice the Poincar\'e disk coordinate would be $k/(1+\sqrt{1-|k|^2})$. In the massive spacetime the intrinsic metric is modified by~\eqref{eq:pullback}. One can move the plotted track by changing interior coordinates while fixing the entire boundary. To test the model we need an observable tied to the chosen boundary frame.
+
+\subsection*{A check on the clock}
+The rate at which the laboratory clock advances follows from differentiating the phase of $Z$,
+\[
+ \frac{d\tau}{ds}=\operatorname{Im}\frac{dZ/ds}{Z}
+ =\frac{1-a^2b^2}{1+2ab\cos(2s)+a^2b^2}.
+\]
+This rate stays positive and equals $(1-ab)/(1+ab)$ at $s=0$. Dots equally spaced in boundary time generally represent unequal intervals on the object's own clock.
+
+\clearpage
+\subsection{From two boosts to two traveling profiles}
+
+At infinity $W/Z\to e^{ix}$ and $W/\overline Z\to e^{iy}$. Multiplying the matrices in~\eqref{eq:boost} and taking these ratios gives
+\begin{equation}\label{eq:maps}
+ e^{ix'}=\frac{e^{ix}-b}{1-b e^{ix}},\qquad
+ e^{iy'}=\frac{e^{iy}-a}{1-a e^{iy}}.
+\end{equation}
+To see why the two parameters separate, divide the leading large-$R$ entries of $X$ by $R$. Its second row is then the first multiplied by $e^{-iy}$. A left boost rescales the first row without changing the ratio $W/Z$. A right boost acts on that ratio by the first fractional linear map in~\eqref{eq:maps}. The column ratio $W/\overline Z$ gives the second map.
+
+For the first map write $x'=F_b(x)$. Its angular derivative is the Poisson kernel
+\[
+ F_b'(x)=P_b(x)=\frac{1-b^2}{1-2b\cos x+b^2}.
+\]
+For $b>0$ the map stretches angles most near $x=0$. How strongly does it concentrate the energy? The CFT stress has two lower indices, suggesting a factor of $P_b^2$. Restoring the unit cylinder metric after the coordinate change also produces the conformal anomaly. For $t_x=(2\pi/c)T_{xx}$ the finite law is~\cite{bk,orbit}
+\begin{equation}\label{eq:anomaly}
+ t_x(x)=F'(x)^2\,t_{x'}(F(x))-\frac1{12}\{F,x\},
+ \qquad
+ \{F,x\}=\frac{F'''}{F'}-\frac32\left(\frac{F''}{F'}\right)^2 .
+\end{equation}
+The braces denote the Schwarzian derivative. For $F=F_b$, direct differentiation gives $\{F,x\}=(1-F'^2)/2$. Thus a vacuum input $t_{x'}=-1/24$ gives $t_x=-1/24$ everywhere. Subtracting this common vacuum leaves just the squared derivative. The result in the two sectors is
+\begin{equation}\label{eq:pulses}
+ \boxed{\qquad u(x)=w_\alpha P_b(x)^2,\qquad
+ v(y)=w_\alpha P_a(y)^2 .\qquad}
+\end{equation}
+Both signals travel at boundary light speed even when the object moves slowly through the center. They are the conserved stress components of the state. Interpreting them as two bursts of radiation emitted by the mass would give a mistaken picture of the dynamics.
+
+\subsection{An exact inverse check}
+
+The geometric series gives $P_b(x)=\sum_{n\in\mathbb Z}b^{|n|}e^{inx}$. In the angular mean of $P_b^2$ only opposite Fourier modes survive, so $C_b=\mean{P_b^2}=1+2\sum_{n\ge1}b^{2n}=(1+b^2)/(1-b^2)$. Consequently,
+\begin{equation}\label{eq:onecharges}
+ e=w_\alpha(C_b+C_a),\qquad j=w_\alpha(C_b-C_a).
+\end{equation}
+
+\pointer{Try it.} Assume one circular source with $a=0$ and $b>0$. Suppose the measured mean energy is $e=0.040$ and the mean flux is $j=0.010$. What disk radius and mass fraction do these imply?
+
+\pointer{Solution.} Equation~\eqref{eq:onecharges} gives $b^2=j/e=1/4$ and $w_\alpha=(e-j)/2=0.015$. Hence $b=1/2$ and $\delta=1-\sqrt{1-24w_\alpha}=0.20$. A second test becomes possible. The ratio $u(0)/u(\pi)=[(1+b)/(1-b)]^4$ must be $81$. This is the contrast of the moving component alone. A detector measuring $\E$ includes the constant contribution $v$ as well.
+
+\href{https://neovand.github.io/holography/orbits/?mode=single&a=0&b=.5&d=.2&t=0&phi=0&view=disk\#lab}{\sffamily Test the inferred circular orbit $\longrightarrow$}
+
+For two finite masses, moving the whole metric by one isometry can never create a second tip. We now build a geometry that has both singularities from the start.
+
+\clearpage
+\input{pair}
+\clearpage
+\input{holonomy}
+\begin{center}
+\begin{tikzpicture}[x=11.1cm,y=3.5cm]
+\fill[sea!4] (0,.8) rectangle (1,1.93);
+\foreach \x/\lab in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}{
+ \draw[line] (\x,.8)--(\x,1.93);
+ \node[below=.06cm,font=\small,text=ash] at (\x,.8) {$\lab$};
+}
+\foreach \y in {.8,1.0,1.2,1.4,1.6,1.8}{
+ \draw[line] (0,\y)--(1,\y);
+ \node[left=.05cm,font=\small,text=ash] at (0,\y) {$\y$};
+}
+\node[rotate=90,font=\sffamily\small\bfseries,text=ink] at (-.116,1.35) {Separation $D$};
+\node[font=\sffamily\small\bfseries,text=ink] at (.5,.49) {Mass fraction $m_1/(m_1+m_2)$};
+\draw[sea,line width=1.3pt] plot[smooth] coordinates {
+  (0.025,1.922754) (0.03,1.837311) (0.035,1.765901) (0.04,1.704749) (0.045,1.651423)
+  (0.05,1.604260) (0.055,1.562078) (0.06,1.524000) (0.065,1.489365) (0.07,1.457656)
+  (0.075,1.428466) (0.08,1.401464) (0.085,1.376383) (0.09,1.352999) (0.095,1.331127)
+  (0.1,1.310609) (0.105,1.291311) (0.11,1.273117) (0.115,1.255928) (0.12,1.239656)
+  (0.125,1.224226) (0.13,1.209570) (0.135,1.195629) (0.14,1.182350) (0.145,1.169685)
+  (0.15,1.157593) (0.155,1.146035) (0.16,1.134976) (0.165,1.124386) (0.17,1.114236)
+  (0.175,1.104500) (0.18,1.095155) (0.185,1.086179) (0.19,1.077552) (0.195,1.069257)
+  (0.2,1.061275) (0.205,1.053592) (0.21,1.046194) (0.215,1.039066) (0.22,1.032198)
+  (0.225,1.025576) (0.23,1.019191) (0.235,1.013033) (0.24,1.007091) (0.245,1.001359)
+  (0.25,0.995826) (0.255,0.990487) (0.26,0.985333) (0.265,0.980358) (0.27,0.975555)
+  (0.275,0.970920) (0.28,0.966445) (0.285,0.962127) (0.29,0.957959) (0.295,0.953938)
+  (0.3,0.950058) (0.305,0.946317) (0.31,0.942709) (0.315,0.939231) (0.32,0.935880)
+  (0.325,0.932653) (0.33,0.929545) (0.335,0.926555) (0.34,0.923679) (0.345,0.920915)
+  (0.35,0.918260) (0.355,0.915712) (0.36,0.913269) (0.365,0.910928) (0.37,0.908688)
+  (0.375,0.906547) (0.38,0.904502) (0.385,0.902553) (0.39,0.900698) (0.395,0.898934)
+  (0.4,0.897261) (0.405,0.895678) (0.41,0.894183) (0.415,0.892775) (0.42,0.891453)
+  (0.425,0.890216) (0.43,0.889063) (0.435,0.887993) (0.44,0.887005) (0.445,0.886099)
+  (0.45,0.885274) (0.455,0.884529) (0.46,0.883864) (0.465,0.883279) (0.47,0.882772)
+  (0.475,0.882344) (0.48,0.881995) (0.485,0.881723) (0.49,0.881529) (0.495,0.881412)
+  (0.5,0.881374) (0.505,0.881412) (0.51,0.881529) (0.515,0.881723) (0.52,0.881995)
+  (0.525,0.882344) (0.53,0.882772) (0.535,0.883279) (0.54,0.883864) (0.545,0.884529)
+  (0.55,0.885274) (0.555,0.886099) (0.56,0.887005) (0.565,0.887993) (0.57,0.889063)
+  (0.575,0.890216) (0.58,0.891453) (0.585,0.892775) (0.59,0.894183) (0.595,0.895678)
+  (0.6,0.897261) (0.605,0.898934) (0.61,0.900698) (0.615,0.902553) (0.62,0.904502)
+  (0.625,0.906547) (0.63,0.908688) (0.635,0.910928) (0.64,0.913269) (0.645,0.915712)
+  (0.65,0.918260) (0.655,0.920915) (0.66,0.923679) (0.665,0.926555) (0.67,0.929545)
+  (0.675,0.932653) (0.68,0.935880) (0.685,0.939231) (0.69,0.942709) (0.695,0.946317)
+  (0.7,0.950058) (0.705,0.953938) (0.71,0.957959) (0.715,0.962127) (0.72,0.966445)
+  (0.725,0.970920) (0.73,0.975555) (0.735,0.980358) (0.74,0.985333) (0.745,0.990487)
+  (0.75,0.995826) (0.755,1.001359) (0.76,1.007091) (0.765,1.013033) (0.77,1.019191)
+  (0.775,1.025576) (0.78,1.032198) (0.785,1.039066) (0.79,1.046194) (0.795,1.053592)
+  (0.8,1.061275) (0.805,1.069257) (0.81,1.077552) (0.815,1.086179) (0.82,1.095155)
+  (0.825,1.104500) (0.83,1.114236) (0.835,1.124386) (0.84,1.134976) (0.845,1.146035)
+  (0.85,1.157593) (0.855,1.169685) (0.86,1.182350) (0.865,1.195629) (0.87,1.209570)
+  (0.875,1.224226) (0.88,1.239656) (0.885,1.255928) (0.89,1.273117) (0.895,1.291311)
+  (0.9,1.310609) (0.905,1.331127) (0.91,1.352999) (0.915,1.376383) (0.92,1.401464)
+  (0.925,1.428466) (0.93,1.457656) (0.935,1.489365) (0.94,1.524000) (0.945,1.562078)
+  (0.95,1.604260) (0.955,1.651423) (0.96,1.704749) (0.965,1.765901) (0.97,1.837311)
+  (0.975,1.922754)
+};
+\draw[ember,dashed] (.25,.8)--(.25,.995826) (.5,.8)--(.5,.881374);
+\fill[ember] (.25,.995826) circle [radius=2.2pt] (.5,.881374) circle [radius=2.2pt];
+\draw[ash!75] (.25,1.03)--(.28,1.35);
+\draw[ash!75] (.50,.92)--(.55,1.19);
+\node[font=\sffamily\small,text=ink] at (.285,1.44) {$m_2=3m_1$};
+\node[font=\sffamily\small,text=ink] at (.59,1.28) {Equal masses};
+\end{tikzpicture}
+\captionof{figure}{\textbf{One pair of traces, a continuum of solutions.} At fixed $(q_-,q_+)=(1/2,0)$,~\eqref{eq:orbit-inverse} gives the shortest separation at equal masses. Exchanging the labels mirrors the curve about its minimum. As either mass goes to zero, the required separation diverges.}
+\end{center}
+\subsection*{When is the inversion fragile?}
+Holding the masses fixed and differentiating~\eqref{eq:orbit-traces} gives
+\[
+ \frac{dq_+}{dD}=-2\sin\nu_1\sin\nu_2\sinh(2D).
+\]
+At short distances the change in $q_+$ is quadratic in $D$. A small absolute error in a loop measurement can then give a large relative error in the inferred separation. The formula is exact even where a measurement would be poorly conditioned.
+
+\href{https://neovand.github.io/holography/orbits/?mode=binary&fraction=.25&sum=.3333333333333333&D=.995826195&t=0&view=disk\#lab}{\sffamily Compare the unequal and equal mass solutions $\longrightarrow$}
+
+\clearpage
+\section{Reproducing the measurement}\label{sec:checks}
+
+\subsection{Why the first two curves nearly coincide}
+
+Return to Figure~\ref{fig:opening}. Let $a=b=r=1/2$ in the single-source experiment and keep the same $r$ in the pair. Use $\delta=0.12$ for each mass. At $\tau=\pi/2$ we have $y=x+\pi$. Thus $P_r(y)=P_{-r}(x)$, and $w_\alpha=\epsilon/6=0.0094$. Equations~\eqref{eq:pulses} and~\eqref{eq:pair-stress} give
+\[
+ \E_{\rm one}=w_\alpha\left[P_r(x)^2+P_{-r}(x)^2\right],\qquad
+ \E_{\rm pair}=\E_{\rm one}+v_{\rm pair}+\frac{K}{6D_+D_-}.
+\]
+Here $v_{\rm pair}=0.0176$. The constant disappears when we subtract the respective means. Write $\widetilde{\E}=\E-\mean{\E}$. Since $D_+D_-=(1+r^2)^2-4r^2\cos^2x$, the difference is
+\begin{equation}\label{eq:near}
+ \widetilde{\E}_{\rm pair}-\widetilde{\E}_{\rm one}
+ =\frac{K}{6}\left[\frac{1}{(1+r^2)^2-4r^2\cos^2x}-\frac{1}{1-r^4}\right].
+\end{equation}
+The bracket ranges from $-0.42667$ to $0.71111$ to the indicated precision. With $K\simeq-0.000529555$ from~\eqref{eq:pair-F}, the largest absolute difference is about $0.00006276$. The mean energies are quite different. Removing the mean discards useful information.
+
+\begin{center}
+\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& $\mean{\E}$ & $\mean{\F}$ & $\F(\phi=\pi/2)$ & $\F(\phi=3\pi/2)$\\
+\midrule
+One mass & $0.031333$ & $0$ & $+0.083556$ & $-0.083556$\\
+Two masses & $0.048839$ & $0.013639$ & $+0.067888$ & $+0.067888$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\pointer{Predict the next frame.} Advance by another quarter period, to $\tau=\pi$. In the single-source experiment the two kernels coincide, so $\E$ has one maximum and $\F$ vanishes everywhere. In the pair the profile has simply turned by $\pi/2$ and retains both maxima. A time series of the energy alone can distinguish these examples.
+
+\subsection{Two routes to the same invariant}
+
+For this same pair, integrating the boundary equation~\eqref{eq:orbit-hill} gives $q_+\simeq0.0724160052$ and the quiet channel gives $q_-=\cos(0.24\pi)$. Substitution in~\eqref{eq:orbit-inverse} gives $D\simeq1.225653865$. For the second route, use $z=r(1-e^{-\ell})$ in the interior equation for $E,O$. The tip sits at $\ell\to\infty$, and either solution $Y$ obeys
+\[
+ Y_{\ell\ell}+Y_\ell+(r-z)^2T(z)Y=0 .
+\]
+Use $(E,E_\ell)=(1,0)$ and $(O,O_\ell)=(0,r)$ at $\ell=0$. The factor $(r-z)^2$ removes the divergent double pole. Forming the ratio $\lambda O/E$ toward the tip and using~\eqref{eq:orbit-distance} again gives $D\simeq1.225653865$. In contrast, substituting the plotted radius directly would give $2\operatorname{artanh}(0.5)\simeq1.09861$. The difference measures the importance of the solved geometry in this example.
+
+The local powers $\delta/2$ and $1-\delta/2$ found in Section~\ref{sec:binary} differ by $\alpha$. The leading power cancels from $O/E$, leaving a correction of order $e^{-\alpha\ell}$. This explains why evaluating at a large finite $\ell$ is effective.
+
+\subsection*{Reproduction notes}
+The \href{\lablink}{companion experiment} implements the shooting calculation in \href{https://neovand.github.io/holography/orbits/pair.js}{\textsf{pair.js}} and both transport calculations in \href{https://neovand.github.io/holography/orbits/physics.js}{\textsf{physics.js}}. For the comparison above, the boundary integration starts at the identity and uses 1536 equal steps. The interior transport uses 3072 steps to $\ell=44$. Numerical tolerances and mesh changes give empirical checks without certifying an error bound.
+
+\clearpage
+\section{What has been reconstructed?}
+
+The local stress functions contain more information than the two integrated charges. Transport around the circle extracts two traces that survive a change of the starting frame. With the assumption of a circular pair and known individual masses, those quantities determine a separation. Without that assumption, the inference changes.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}@{}}
+\toprule
+\pointer{Available data}&\pointer{What follows}&\pointer{What still matters}\\
+\midrule
+Energy at one time & Sum of the two traveling profiles & Their split and relative flux\\\addlinespace[4pt]
+Energy and flux on the circle & Both profiles and both transport traces & The allowed family of interiors\\\addlinespace[4pt]
+Two traces for a circular binary & Sum of deficits and a minimum separation & Individual mass fractions\\\addlinespace[4pt]
+Traces and both masses in that family & Separation $LD$ in the developed chart & Choice of coordinates for the plot\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\pointer{A final check.} A circular test body can share the rotating pattern without changing the stress. In the rest coordinates of~\eqref{eq:rest}, set $R'=p>0$ and $\phi'=\tau'+\phi_0$ for a constant $\phi_0$. The tangent $\partial_{\tau'}+\partial_{\phi'}$ is Killing and has constant squared norm $-L^2\alpha^2$, hence is geodesic. In the probe approximation we neglect the body's stress tensor and follow its orbit on the fixed background. For a second finite source the local deficit and global matching return. Counting peaks cannot replace solving that problem.
+
+\subsection*{Limits of the model}
+The calculation treats classical three-dimensional gravity, idealized spinless point sources and a specific asymptotic frame. It does not model inspiral, collisions, Hawking radiation or the full quantum state. In particular, a rotating stress profile by itself supplies no evidence of gravitational radiation in the bulk.
+
+\begingroup
+\small
+\renewcommand{\refname}{Primary sources}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{hpr}
+O.~Hul\'ik, T.~Proch\'azka and J.~Raeymaekers,
+\href{https://doi.org/10.1007/JHEP03(2017)129}{Multi-centered AdS$_3$ solutions from Virasoro conformal blocks},
+\emph{JHEP} \textbf{03} (2017) 129.
+\href{https://arxiv.org/abs/1612.03879}{arXiv:1612.03879}.
+\bibitem{gundlach}
+C.~Gundlach,
+\href{https://doi.org/10.1103/PhysRevD.110.045023}{Two-body problem in $2+1$ spacetime dimensions with a negative cosmological constant: Two point particles},
+\emph{Phys.\ Rev.\ D} \textbf{110} (2024) 045023.
+\href{https://arxiv.org/abs/2407.04853}{arXiv:2407.04853}.
+\bibitem{bh}
+J.~D.~Brown and M.~Henneaux,
+\href{https://doi.org/10.1007/BF01211590}{Central charges in the canonical realization of asymptotic symmetries: An example from three dimensional gravity},
+\emph{Commun.\ Math.\ Phys.} \textbf{104} (1986) 207--226.
+\bibitem{bk}
+V.~Balasubramanian and P.~Kraus,
+\href{https://doi.org/10.1007/s002200050764}{A stress tensor for anti-de Sitter gravity},
+\emph{Commun.\ Math.\ Phys.} \textbf{208} (1999) 413--428.
+\href{https://arxiv.org/abs/hep-th/9902121}{arXiv:hep-th/9902121}.
+\bibitem{fg}
+S.~de Haro, K.~Skenderis and S.~N.~Solodukhin,
+\href{https://doi.org/10.1007/s002200100381}{Holographic reconstruction of spacetime and renormalization in the AdS/CFT correspondence},
+\emph{Commun.\ Math.\ Phys.} \textbf{217} (2001) 595--622, Eq.~(3.10).
+\href{https://arxiv.org/abs/hep-th/0002230}{arXiv:hep-th/0002230}.
+\bibitem{orbit}
+M.~M.~Sheikh-Jabbari and H.~Yavartanoo,
+\href{https://doi.org/10.1140/epjc/s10052-016-4326-z}{On 3d bulk geometry of Virasoro coadjoint orbits: Orbit invariant charges and Virasoro hair on locally AdS$_3$ geometries},
+\emph{Eur.\ Phys.\ J.\ C} \textbf{76} (2016) 493.
+\href{https://arxiv.org/abs/1603.05272}{arXiv:1603.05272}.
+\end{thebibliography}
+\endgroup
+\end{document}

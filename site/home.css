@@ -36,10 +36,13 @@ nav a svg,footer a svg { width:.88em; height:.88em; color:var(--muted) }
 nav .dl { padding-left:clamp(1.2rem,2.55vw,3rem); position:relative }
 .dl:before { content:""; position:absolute; left:0; background:var(--rule); height:1.3rem; width:1px }
 nav .dl svg { color:var(--teal); width:1.24em; height:1.24em }
+.orbit-nav { color:var(--teal) }
+.orbit-nav:hover { color:#fff }
+.orbit-nav svg { width:1.35em; height:1.35em; color:inherit }
 
 /* A panoramic plate, with the far side of the disk extending beyond the edge. */
 .hero { position:relative; isolation:isolate; overflow:hidden; background:#020e11; border-bottom:1px solid var(--rule) }
-.hero .wrap { padding-block:clamp(70px,6.8vw,120px) clamp(72px,7.2vw,124px) }
+.hero .wrap { padding-block:clamp(54px,4.5vw,86px) clamp(60px,5.1vw,92px) }
 .disk { z-index:-1; position:absolute; width:min(65%,1110px); top:50%; right:max(-9%,calc(50% - 1000px)); transform:translateY(-50%); mask-image:linear-gradient(to right,transparent 0%,#0009 15%,#000 35%),linear-gradient(transparent,#000 21% 78%,transparent); mask-composite:intersect }
 .eyebrow { display:flex; align-items:center; gap:1em; font-size:.72rem; text-transform:uppercase; font-weight:700; letter-spacing:.18em; color:var(--accent,var(--gold)) }
 .eyebrow:before { content:""; display:block; width:2.25rem; height:1px; background:currentColor }
@@ -52,6 +55,37 @@ h1 em { color:var(--gold); font-style:normal }
 .solid:hover { background:#a1f3e7 }
 .browse { font-size:.94em }
 .browse svg { transform:rotate(90deg); color:var(--teal) }
+
+/* The orbit lab. The diagram and the pitch form one continuous spread. */
+#orbit {
+  --accent:var(--teal);
+  background:radial-gradient(ellipse 40% 100% at 28% 38%, #0a2e37 0%, transparent 80%),
+             linear-gradient(110deg,#04141d,#05111e 68%,#06151d);
+  border-bottom:1px solid var(--rule);
+  overflow:hidden;
+}
+.orbit-layout { display:grid; grid-template-columns:52% 1fr; gap:4%; align-items:center }
+.orbit-copy { grid-column:2; padding-block:clamp(2.6rem,4vw,5rem) }
+.orbit-copy h2 { margin:.27em 0 .35em -.03em; font-size:clamp(2.6rem,4.7vw,4.9rem); letter-spacing:-.043em }
+.orbit-copy p { color:#c5d3da; max-width:29em; font-size:clamp(1rem,1.2vw,1.18rem); line-height:1.7 }
+.orbit-copy p span { white-space:nowrap }
+.launch {
+  display:inline-flex; align-items:center; gap:1em; font-size:.96rem; color:var(--teal);
+  border:1px solid #69d9c6a8; padding:.78em 1.3em; margin-top:1.65em; border-radius:7px;
+  font-weight:700; background:#0c272f;
+}
+.launch:hover { background:var(--teal); color:#032129 }
+.orbit-picture { position:relative; grid-area:1/1; margin:0 0 0 -4% }
+.orbit-art { display:block }
+.orbit-layout:has(.orbit-picture[hidden]) .orbit-copy { grid-column:1/-1 }
+.orbit-layout:has(.orbit-picture[hidden]) p { max-width:42em }
+#binary { display:block; width:100%; height:auto; aspect-ratio:640/440 }
+#motion {
+  display:grid; place-items:center; width:44px; height:44px; position:absolute; left:4%; bottom:7%;
+  border:1px solid #80adaf6b; border-radius:50%; color:#bbd9dc; background:#04151b70;
+}
+#motion:hover { background:#183948; color:white }
+#motion svg { width:17px; height:17px }
 
 /* Chapter index */
 #chapters { padding-block:clamp(2.5rem,4.2vw,5rem) clamp(3rem,5.5vw,6rem) }
@@ -116,11 +150,15 @@ footer { border-top:1px solid var(--rule); padding:1.4rem 0 2rem; font-size:.88r
   .intro:before { opacity:.6 }
   #part2 .intro:before { opacity:.5 }
   li a { font-size:.9rem }
+  .orbit-layout { grid-template-columns:51% 1fr; gap:2% }
+  .orbit-copy p { font-size:.95rem }
+  .orbit-picture { margin-inline:-6% -1% }
+  #motion { bottom:0 }
 }
 @media (max-width:800px) {
   :root { --margin:clamp(19px,5vw,40px) }
   .bar { min-height:66px }
-  nav { gap:1.25rem; font-size:.85rem }
+  nav { gap:1rem; font-size:.85rem }
   .brand { font-size:1.2rem }
   .brand img { width:29px; height:29px }
   nav a svg { display:none }
@@ -139,6 +177,11 @@ footer { border-top:1px solid var(--rule); padding:1.4rem 0 2rem; font-size:.88r
   .split { gap:2rem }
   .split h2+p { max-width:100% }
   .resource { font-size:1.38rem }
+  .orbit-copy { padding-block:2rem }
+  .orbit-copy h2 { font-size:2.3rem }
+  .orbit-copy p { font-size:.91rem }
+  .orbit-copy .eyebrow { font-size:.61rem }
+  .launch { font-size:.9rem; margin-top:1.2em }
 }
 @media (max-width:650px) {
   .bar { min-height:62px; gap:clamp(.8rem,5vw,1.8rem) }
@@ -166,6 +209,20 @@ footer { border-top:1px solid var(--rule); padding:1.4rem 0 2rem; font-size:.88r
   .resource small,.split p { font-size:.93rem }
   .film,.download-row { gap:.85rem; row-gap:0 }
   .download-row,.offline { font-size:.89rem }
+  #orbit { background:radial-gradient(ellipse 75% 50% at 49% 23%,#0b3038,transparent 88%),#051420 }
+  .orbit-layout { grid-template-columns:100%; gap:0; padding-block:2.1rem 2.6rem }
+  .orbit-copy { display:contents }
+  .orbit-copy h2 { font-size:clamp(2.4rem,10vw,3.1rem) }
+  .orbit-copy .eyebrow { font-size:.65rem }
+  .orbit-copy p { font-size:.97rem }
+  .launch { margin-top:1.5em; justify-self:start }
+  .orbit-picture { grid-area:3/1; width:min(108%,470px); margin:0 0 1rem; justify-self:center }
+  #motion { bottom:3% }
+}
+@media (max-width:500px) {
+  nav .dl span { display:none }
+  nav .dl { padding-inline:8px; margin-right:-8px }
+  nav .dl svg { width:1.45em; height:1.45em }
 }
 @media (max-width:370px) {
   .actions { font-size:.84rem; gap:.85rem }
@@ -175,7 +232,8 @@ footer { border-top:1px solid var(--rule); padding:1.4rem 0 2rem; font-size:.88r
   .film { font-size:.86rem }
   .intro p { max-width:100% }
   nav,footer,.download-row { font-size:.8rem }
-  nav .dl svg { display:none }
+  nav { font-size:.75rem }
+  .bar { gap:.7rem }
 }
 @media (prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth }

@@ -107,7 +107,16 @@ def verify_course(staging):
         check(not path.is_symlink(), f"Symlink found in site at {path}")
         if path.is_file():
             check(path.stat().st_size < 50 * 1024**2, f"Large file outside media/ at {path}")
-            check(path.suffix.lower() not in {".bin", ".mp4", ".zip"}, f"Unexpected file at {path}")
+            if path == SOURCE / "orbits" / "tour.mp4":
+                with path.open("rb") as clip:
+                    check(clip.read(8)[4:] == b"ftyp", "Invalid orbit film")
+            else:
+                check(path.suffix.lower() not in {".bin", ".mp4", ".zip"}, f"Unexpected file at {path}")
+    for name in ("index.html", "lab.css", "lab.js", "physics.js", "render.js", "pair.js",
+                 "math.otf", "math-license.txt", "tour.mp4", "tour.vtt", "paper.pdf",
+                 "paper.tex", "holonomy.tex", "pair.tex"):
+        asset = staging / "orbits" / name
+        check(asset.is_file() and asset.stat().st_size > 0, f"Missing {asset.name} from orbit lab")
     for name, digest in MANIFEST["originals"].items():
         check(hash_file(valid_path(staging, name)) == digest, f"Changed course file {name}")
     for name in ("index.html", "home.css", "home.js", "watch.html", "player.js",

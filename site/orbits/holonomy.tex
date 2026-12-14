@@ -1,0 +1,103 @@
+\section{What a loop around both particles can tell us}\label{sec:binary}
+
+Imagine carrying an AdS coordinate chart once around both defects. The isometry needed to match the returning chart to the starting one is a \emph{holonomy}. Changing the starting frame conjugates its matrices, so their traces survive. We will calculate the two traces, recover them from boundary data and see exactly how much of the orbit they determine.
+
+\subsection{Which distance does the disk measure?}
+
+Use a \emph{developing chart}, a local copy of empty AdS into which we unfold a patch joining the two worldlines. Write its dimensionless time and angle as $\hat\tau,\hat\phi$, its radial distance in units of $L$ as $\chi$, and put $\theta=\hat\phi-\hat\tau$. Completing the square gives
+\begin{align*}
+L^{-2}ds^2
+ &= -\cosh^2\chi\,d\hat\tau^2+d\chi^2+\sinh^2\chi\,d\hat\phi^2\\
+ &= -(d\hat\tau-\sinh^2\chi\,d\theta)^2
+    +\underbrace{d\chi^2+\tfrac14\sinh^2(2\chi)\,d\theta^2}_{|d\zeta|^2/(1-|\zeta|^2)^2},
+ \quad \zeta=\tanh\chi\,e^{-i\theta}.
+\end{align*}
+The last two terms measure distances on the space of helices. This base has curvature $-4$ in these units. Its radial lengths agree with those on a constant-$\hat\tau$ slice, whose curvature is $-1$.
+
+For equal defects at $z=\pm r$, develop the connecting segment with $\zeta=f(z)$ as in the disk construction of \cite{hpr}. Fix $f(0)=0$ and $f'(0)>0$. Reflection and half-turn symmetry make $f$ real and odd there. Its derivative stays positive on the open segment since the developing map is locally invertible. Taking endpoint limits from within the segment gives
+\begin{equation}\label{eq:orbit-distance}
+ D=2\int_0^r\frac{f'(s)}{1-f(s)^2}\,ds
+   =2\operatorname{artanh} f(r),\qquad f(r)=\tanh(D/2).
+\end{equation}
+Thus the developed Klein radius on the spatial slice is $f(r)$. Using the input $r$ instead would ignore the distortion due to the masses.
+
+For either mass split, choose the midpoint of the developed segment as origin. The helices have $\chi=D/2$ and $\hat\phi=\hat\tau$ or $\hat\tau+\pi$. Their common tangent $\partial_{\hat\tau}+\partial_{\hat\phi}$ is Killing with constant norm squared $-L^2$, so its integral curves are geodesics. Relative to static observers each speed is $\sinh\chi/\cosh\chi$. The tangential velocities point oppositely after parallel transport along the diameter, so the rapidities add to $Z=2\chi=D$.
+
+\subsection{Multiplying the two rotations}
+
+Set $\nu_i=\pi\delta_i=4\pi Gm_i$ for spinless rest masses $m_i$. Each deficit angle is $2\nu_i$. Use a fresh set of matrices
+\[
+ A=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+ B=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ C=AB,\qquad R(a)=e^{aA},\quad P(s)=e^{sB}.
+\]
+Write $I$ for the identity matrix. Since $A^2=-I$ and $B^2=I$, these exponentials are $I\cos a+A\sin a$ and $I\cosh s+B\sinh s$. In the local $SL(2,\mathbb R)$ model of AdS, a point is represented by
+\[
+ X=\cosh\chi\,R(\hat\tau)
+     +\sinh\chi\,(B\cos\hat\phi+C\sin\hat\phi).
+\]
+The two trajectories factor as $X_i=R(\hat\tau)P(s_i)$ with $s_1=D/2$ and $s_2=-D/2$. At the origin, conjugation by $R(\nu_i)$ rotates the transverse plane through twice the matrix angle. Moving that identification to $s_i$ gives
+\[
+ X\longmapsto U_i^{-1}X V_i,\qquad
+ U_i=R(\nu_i),\qquad V_i=P(-s_i)R(\nu_i)P(s_i).
+\]
+Substitution gives $U_i^{-1}X_i V_i=X_i$ at every time, as required for zero intrinsic spin. We choose the lift approaching $+I$ as the mass vanishes.
+
+The midpoint need not be the center of mass. Shifting both $s_i$ by a common number simply conjugates both $V_i$ by the same matrix. In particular, for $0<\nu_i<\pi/2$, the center-of-mass convention of \cite[Eq.~(137)]{gundlach} uses positive radii $a_1+a_2=D$ satisfying
+$\tan\nu_1\sinh(2a_1)=\tan\nu_2\sinh(2a_2)$. The solution is unique by monotonicity and has equal radii only for equal masses.
+
+Write $\operatorname{tr}_2=\tfrac12\operatorname{tr}$. Since $P(-s)AP(s)=A\cosh(2s)+C\sinh(2s)$, the half-trace of the product of two such conjugated $A$'s is $-\cosh(2s_1-2s_2)$. Hence
+\begin{equation}\label{eq:orbit-traces}
+\begin{aligned}
+ q_-&=\operatorname{tr}_2(U_1U_2)=\cos(\nu_1+\nu_2),\\
+ q_+&=\operatorname{tr}_2(V_1V_2)
+     =\cos\nu_1\cos\nu_2-\sin\nu_1\sin\nu_2\cosh(2D)\\
+    &=q_- -2\sin\nu_1\sin\nu_2\sinh^2 D .
+\end{aligned}
+\end{equation}
+This recovers the $\cosh(Z\pm D)$ factors in \cite[Eqs.~(142)--(144)]{gundlach} at $Z=D$. Our $x=\phi-\tau$ sector is active ($+$), the $y=\phi+\tau$ sector quiet ($-$). Reversing the orbit interchanges the sectors.
+
+\subsection{Recovering the traces from the boundary}
+
+For a disk solution $\psi''(z)+T(z)\psi(z)=0$, set $z=e^{-ix}$ and $p(x)=e^{ix/2}\psi(e^{-ix})$. Twice differentiating gives Hill's equation, using $z^2T(z)=6u(x)$. Let $H_u$ transport the column $(p,p')^{\mathsf T}$ through $2\pi$. Then
+\begin{equation}\label{eq:orbit-hill}
+ p''+\bigl(\tfrac14-6u(x)\bigr)p=0,\qquad
+ q_+=-\operatorname{tr}_2 H_u,\qquad q_-=-\operatorname{tr}_2 H_v .
+\end{equation}
+To see the sign, near each defect the two powers of $z-z_i$ solving the disk equation have exponents $\delta_i/2$ and $1-\delta_i/2$. Thus a circuit gives eigenvalues $e^{\pm i\nu_i}$ and a rotation fixing the corresponding developed center. The boundary loop encloses both centers. Its disk half-trace is $q_+$, unchanged if we reverse the loop since a determinant-one matrix and its inverse have equal trace. The prefactor $e^{ix/2}$ changes sign in one circuit, giving the extra minus sign in \eqref{eq:orbit-hill}. The quiet equation uses $v(y)$ in place of $u(x)$. In vacuum $H_u=H_v=-I$, giving $q_\pm=1$ as a sign check.
+
+Restrict to $\nu_i>0$, $\Sigma=\nu_1+\nu_2<\pi$ and $-1<q_\pm<1$. On this open, elliptic branch define
+\[
+ \alpha_\pm=\frac{\arccos(-q_\pm)}{\pi}
+           =1-\frac{\arccos q_\pm}{\pi}.
+\]
+Choose the constant stress profile on this branch with the indicated principal angles. This choice fixes the ambiguity in adding whole turns to a rotation with a given trace. Gundlach's dimensionless metric parameters are $\mathcal M_*=8GM_*$ and $\mathcal J_*=8GJ_*/L$. Equations (85) and (143) of \cite{gundlach} give
+\[
+ \mathcal M_*\pm\mathcal J_*=-\alpha_\pm^2,
+ \qquad
+ u_*=\frac{h_*}{c}=\frac{1-\alpha_+^2}{24},
+ \qquad
+ v_*=\frac{\bar h_*}{c}=\frac{1-\alpha_-^2}{24}.
+\]
+The weights follow from $h_* - c/24=(M_*L+J_*)/2$, its opposite-sign partner and $c=3L/(2G)$. Equivalently a constant $u_*$ gives Hill frequency $\alpha_+/2$. For $D>0$ one has $\alpha_+<\alpha_-$ and $J_*>0$. At $q_+=-1$ this branch ends, giving $D_{\max}=\operatorname{arsinh}\sqrt{(1+q_-)/(2\sin\nu_1\sin\nu_2)}$. For $q_+<-1$ with $q_-$ still elliptic, the two metric combinations have opposite signs, the overspinning regime. For example, the pair at $r=0.50$, $\delta=0.20$ gives $q_+\simeq-1.78155$. The distance still follows from the hyperbolic sine in~\eqref{eq:orbit-traces}. Extending the real inverse cosine past this threshold would be invalid.
+
+\clearpage
+\subsection{Two answers to the inverse problem}
+
+The distance calculation itself extends through the threshold since \eqref{eq:orbit-traces} involves no inverse cosine. For given masses with $0<\Sigma<\pi$, $q_-$ checks their sum and $q_+\le q_-$ determines a unique nonnegative separation,
+\begin{equation}\label{eq:orbit-inverse}
+ D=\operatorname{arsinh}\sqrt{\frac{q_- -q_+}{2\sin\nu_1\sin\nu_2}} .
+\end{equation}
+With only the traces given, $\Sigma=\arccos q_-$ fixes the sum. Vary $\nu_1$ and set $\nu_2=\Sigma-\nu_1$. The identity $2\sin\nu_1\sin\nu_2=\cos(\nu_1-\nu_2)-\cos\Sigma$ shows that equal masses minimize $D$ for fixed $q_+<q_-$.
+
+For example, fix $(q_-,q_+)=(1/2,0)$. Both rows give $(u_*,v_*)=(1/32,5/216)$.
+\[
+\begin{array}{ccc}
+ \toprule
+ (\nu_1,\nu_2)&\sinh^2D&D\\ \midrule
+ (\pi/6,\pi/6)&1&0.88137\\
+ (\pi/12,\pi/4)&(1+\sqrt3)/2&0.99583\\
+ \bottomrule
+\end{array}
+\]
+A smaller product of sines is offset by wider separation. A loop around just one particle resolves the ambiguity through its half-trace $\cos\nu_i$. The two total traces alone leave the boundary profile, its general-frame zero modes and the microscopic quantum state undetermined. For example, at $r=0.30$ and $\delta=0.15$ the symmetric disk solution gives $q_+\simeq0.28645$ and $u_*\simeq0.027041$, while \eqref{eq:pair-charges} gives $\langle u\rangle\simeq0.027185$.

@@ -1,0 +1,306 @@
+\section{Two equal masses from one real shooting problem}\label{sec:pair}
+
+To see what changes when both particles gravitate, fix two equal spinless masses
+at $z=\pm r$ on the unit disk.  Each removes an angle $2\pi\delta$, where
+$\delta=4Gm$, $\alpha=1-\delta$ and
+$\epsilon=(1-\alpha^2)/4$.  We use $0<2\delta<1$. The two centers share a
+helical symmetry. Their positions in this chart stay fixed even as their
+boundary pattern rotates. The calculation below specializes the stationary
+Einstein equations of Hul\'ik, Proch\'azka and Raeymaekers
+\cite[Secs.~2--4]{hpr}. Their worked two-center example expands in one
+light mass. Here reflection symmetry lets us shoot for a single real
+number at finite equal masses. The field equations in this reduction are
+exact. Their numerical solution has finite precision.
+
+\subsection{Which quantity has to be determined?}
+
+Write the metric in terms of a dimensionless fiber time $t_{\rm H}$ and
+a real function $\Phi$ on the disk,
+\begin{align}
+ L^{-2}ds^2&=-(dt_{\rm H}-A)^2+e^{-2\Phi}|dz|^2, \\
+ A&=\operatorname{Im}\!\left(\partial_z\Phi\,dz+dB\right),&
+ B(z)&=-\frac{\delta}{2}\log\frac{z^2-r^2}{1-r^2z^2}.
+ \label{eq:pair-connection}
+\end{align}
+Here $|dz|^2=dX^2+dY^2$ for $z=X+iY$, and $\partial_z=(\partial_X-i\partial_Y)/2$. The logarithmic term cancels the singular circulation of the first term
+at each center. This is the spinless choice $b=1$ of \cite{hpr}.
+Integral curves at fixed $z$ follow a Killing field of constant timelike
+norm, hence are geodesic away from the sources. With $U=-\Phi$ and
+$\Delta=4\partial_z\partial_{\bar z}$ the remaining equation and data are
+\begin{align*}
+ \Delta U&=4e^{2U} \quad(z\ne\pm r),\qquad
+ U=-\delta\log|z-p|+O(1)\quad (p=\pm r),\\
+ U-U_0&=O(h^2),\qquad h=1-|z|^2,\qquad U_0=-\log h .
+\end{align*}
+The boundary condition is taken as $h\to0$.  It fixes the empty-disk
+normalization. The holomorphic function
+$T=U_{zz}-U_z^2$ is the Liouville stress. Holomorphicity follows directly
+by differentiating the equation for $U$. Its double-pole coefficient at
+either source is $\delta/2-\delta^2/4=\epsilon$.
+
+The boundary condition makes $z^2T(z)$ real on $|z|=1$. Circle reflection
+therefore continues $T$ to the sphere by
+$T(z)=z^{-4}\overline{T(1/\bar z)}$. There are image poles at
+$\pm1/r$ and $T=O(z^{-4})$ at infinity. Subtract two exact single-source
+terms with the correct double poles. Multiplying the remainder by the four
+linear pole factors gives a bounded entire function, hence a constant.
+Reality on the real axis makes that constant real. In our normalization,
+\begin{equation}
+ T(z)=\epsilon\sum_{p=\pm r}
+ \left[\frac{1-r^2}{(z-p)(1-pz)}\right]^2
+ +\frac{K}{(z^2-r^2)(1-r^2z^2)} .
+ \label{eq:pair-T}
+\end{equation}
+The \emph{accessory parameter} $K$ changes the simple poles while
+leaving the two local deficit angles unchanged. Dropping it would amount to
+adding two isolated profiles without imposing the global geometry.
+
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small,text=ink,>=Stealth]
+\begin{scope}[x=1.5cm,y=1.5cm]
+ \fill[sea!4] (0,0) circle (1);
+ \draw[line] (-1.18,0)--(1.18,0) (0,-1.04)--(0,1.06);
+ \draw[ash,semithick] (0,0) circle (1);
+ \foreach \p/\lab in {-.5/{-r},.5/{r}}{
+  \fill[ember] (\p,0) circle (.044);
+  \node[below=.02cm] at (\p,0) {$\lab$};
+ }
+ \draw[sea,line width=1.2pt,-{Stealth[length=1.6mm]}] (0,0)--(0,.98);
+ \node[anchor=east,text=sea] at (-.03,.46) {$is$};
+ \node[anchor=west,text=sea] at (.03,1.03) {$i$};
+ \fill[ink] (0,0) circle (.024);
+ \node[below=.025cm] at (0,0) {$0$};
+ \draw[ember,dashed,semithick] (-.5,0)--(.5,0);
+\end{scope}
+\node[anchor=west,font=\sffamily\small\bfseries,text=sea] at (2.14,1.04) {The shooting path};
+\node[anchor=west] at (2.14,.5) {Follow the imaginary radius from $0$ to $i$.};
+\node[anchor=west] at (2.14,.06) {It misses both singularities.};
+\node[anchor=west,font=\sffamily\small\bfseries,text=ember] at (2.14,-.62) {The connecting segment};
+\node[anchor=west] at (2.14,-1.16) {Its proper length needs the solved metric.};
+\end{tikzpicture}
+\captionof{figure}{\textbf{Two paths on the same disk.} The vertical path fixes the boundary condition in Section~\ref{sec:pair}. The horizontal one gives the separation in Section~\ref{sec:binary}.}
+\end{center}
+
+\subsection{From a circle to one endpoint}
+
+Let $E,O$ solve $\psi''+T\psi=0$ with $(E,E')(0)=(1,0)$ and
+$(O,O')(0)=(0,1)$. They are even and odd, respectively, with real
+Taylor coefficients. Their Wronskian $EO'-E'O$ is one. The developing
+map $f$ gives local coordinates in the constant-curvature disk. Choose
+$f(0)=0$ and $f'(0)=\lambda>0$. The half-turn symmetry makes $f$ odd
+and conjugation makes it real on the central real segment. The
+Schwarzian equation $\{f,z\}=2T$ then gives
+\begin{equation}
+ f=\lambda O/E,\qquad f'=\lambda/E^2,\qquad
+ e^{U}=\frac{|f'|}{1-|f|^2}
+       =\frac{\lambda}{|E|^2-\lambda^2|O|^2}.
+ \label{eq:pair-f}
+\end{equation}
+In particular $\lambda=e^{U(0)}$. We use the branch mapping into the
+disk. On its boundary $|f|=1$.
+
+In the following shooting problem the symbols $a,b$ denote functions, independent of the boosts of Section~\ref{sec:single}. Along the imaginary radius $z=is$, $0\le s\le1$, write
+$E(is)=a(s)$ and $O(is)=i b(s)$.  Both real functions solve
+\begin{align}
+ w''&=q(s)w,\quad (a,a')(0)=(1,0),\quad (b,b')(0)=(0,1),\\
+ P(s)&=(r^2+s^2)(1+r^2s^2), \nonumber\\
+ q(s)&=T(is)=
+ \frac{2\epsilon(1-r^2)^2
+ [r^2(1-s^2)^2-(1+r^2)^2s^2]}{P(s)^2}-\frac{K}{P(s)} .
+ \label{eq:pair-q}
+\end{align}
+Here primes on $a,b,w$ differentiate with respect to $s$. The sign
+change in the equation comes from $i^2=-1$. Since the physical map has
+no pole on this radius, $a>0$. Then $(b/a)'=1/a^2$ implies $b>0$ for
+$s>0$. Imposing $f(i)=i$ fixes the scale. One more condition fixes $K$,
+\begin{equation}
+ \boxed{\quad \lambda=\frac{a(1)}{b(1)},\qquad
+ F(K)=\frac{a'(1)}{a(1)}+\frac{b'(1)}{b(1)}-1=0 .\quad}
+ \label{eq:pair-F}
+\end{equation}
+
+Why does one derivative condition suffice for the whole circle?
+Reflection sends a solution $\psi$ to another solution
+$(R\psi)(z)=z\overline{\psi(1/\bar z)}$. At $i$, $RO$ has value $b(1)$
+and derivative $i[b'(1)-b(1)]$, while $E'(i)=-ia'(1)$.
+Thus \eqref{eq:pair-F} matches both initial data for $E=\lambda RO$.
+Conversely, $|E|=\lambda|O|$ on the circle implies this identity locally
+once the phases are fixed. Indeed $f=1/\overline{f(1/\bar z)}$ there
+extends to a holomorphic identity. The two solution pairs giving this
+same ratio differ by a common constant fixed at $i$ by the Wronskian
+and normalization. Uniqueness of the linear equation carries the
+identity along the boundary. Conjugation gives the corresponding match
+at $-i$.
+
+To encircle $+r$, compare the branches reaching the same arc
+near $1$ through the upper and lower half-disks. Both satisfy
+$E=z\lambda\bar O$ on that arc. The constant matrix relating
+$(E,\lambda O)$ on the two branches therefore respects conjugation
+with interchange of the two entries. Its determinant is one by the
+Wronskian, so it belongs to $\mathrm{SU}(1,1)$ and preserves
+$|E|^2-\lambda^2|O|^2$. The arc near $-1$ works for $-r$.
+This is how the metric remains single-valued although $f$ can change
+after a loop.
+
+There is a useful uniqueness test. Differentiate $w''=qw$ in $K$
+at fixed initial data and integrate
+$(w\,\partial_K w'-w'\partial_K w)'=-w^2/P$. It gives
+\begin{equation}
+ F'(K)=-\int_0^1\left[
+ \frac{a(s)^2}{a(1)^2}+\frac{b(s)^2}{b(1)^2}\right]\frac{ds}{P(s)}<0 .
+ \label{eq:pair-monotone}
+\end{equation}
+Decreasing $K$ increases $q$, which by the same Wronskian comparison
+preserves positivity of solutions already positive on $(0,1]$.
+Consequently the nodeless range is an interval and has at most one root.
+Zeros would invalidate a search based on signs of ratios alone.
+
+\subsection{Single-cone bounds and the physical branch}
+
+An independent comparison identifies which root can represent the
+geometry. For $p=\pm r$ let $g_p=(z-p)/(1-pz)$ and write the one-cone
+solution as
+\[
+ e^{U_p}=\frac{\alpha |g'_p||g_p|^{-\delta}}
+                    {1-|g_p|^{2\alpha}},\qquad
+ \frac{e^{U_p}}{e^{U_0}}=
+ \frac{\alpha\sinh t_p}{\sinh(\alpha t_p)}\ge1,\qquad
+ t_p=-\log|g_p| .
+\]
+The last inequality follows from convexity of $\sinh t$ for $t\ge0$.
+Putting $U_\pm=U_{\pm r}$, the two-source solution obeys
+\begin{equation}
+ \max(U_+,U_-)\le U\le U_++U_--U_0 .
+ \label{eq:pair-barriers}
+\end{equation}
+Indeed the maximum is a lower solution of $\Delta U=4e^{2U}$ in the
+weak sense, with an upward derivative jump at a crossing. The sum on
+the right is an upper solution because $A+B-1\le AB$ for
+$A=e^{2(U_+-U_0)}\ge1$ and $B=e^{2(U_--U_0)}\ge1$.
+
+For completeness, these barriers also give an existence argument for
+the disk equation. Excise small circles about the two poles and cut
+the outer disk off just inside the rim. On each resulting domain start
+with the lower solution and iterate
+$(-\Delta+C)U_{n+1}=CU_n-4e^{2U_n}$ with the lower solution as fixed
+boundary data. Choose $C$ above the maximum of $8e^{2U_{\rm upper}}$
+there. The right side is increasing throughout the allowed range, so
+the maximum principle keeps the iterates increasing and bounded between
+the barriers. Interior elliptic estimates give a solution on this
+domain and then a subsequential limit on every compact subset as the
+circles shrink and the cutoff recedes. The barriers have the same
+leading cone logarithms and both differ from $U_0$ by $O(h^2)$ near
+the rim. Two such solutions have bounded difference at the cones and
+zero difference at the rim. Where their difference is positive it is
+subharmonic, and its positive part extends subharmonically across the
+isolated punctures by boundedness. The maximum principle, applied in
+both orders, proves uniqueness. In particular the solution inherits the
+two symmetries used above. This argument concerns the spatial
+Liouville equation and gives no general criterion for the causal
+structure of the entire spacetime.
+
+\subsection{Synchronizing the clock and reading the boundary}
+
+Our angle reverses the one in \cite{hpr}. Its light-cone coordinates
+are $X_+=\tau-\phi=-x$ and $X_-=\tau+\phi=y$, with $z=e^{iX_+}$ at
+the rim. In the gauge \eqref{eq:pair-connection}, the leading
+Fefferman--Graham time transformation of \cite[Eq.~(4.7)]{hpr} is
+\begin{align}
+ t_{\rm H}\big|_{\rm rim}
+ &=\tfrac12[X_++(1-2\delta)X_-]-iB(e^{iX_+}) \nonumber\\
+ &=(1-2\delta)\tau+\delta\arg(1-r^2 e^{2iX_+}).
+ \label{eq:pair-clock}
+\end{align}
+The continuous boundary phase of the fraction inside the logarithm
+is $2X_+-2\arg(1-r^2e^{2iX_+})$. Its winding cancels the apparent
+angular shift in time. One smooth extension into the disk uses
+$\zeta=e^{i\tau}\bar z$ and
+$t_{\rm H}=(1-2\delta)\tau+\delta\arg(1-r^2z^2)$.
+The argument is single-valued since $|r^2z^2|<1$. This extension
+labels the centers by $\zeta=\pm r e^{i\tau}$ and gives
+$dt_{\rm H}=(1-2\delta)d\tau$ along either one. It is a choice of
+simultaneity in the interior. The coordinate $r$ measures position
+on the quotient disk, while a physical length requires the metric.
+At $2\delta=1$ the time transformation degenerates.
+
+Define $D_\pm=1+r^2\pm2r\cos x$. Evaluation of
+\eqref{eq:pair-T} on $z=e^{-ix}$ gives the real function
+\begin{align}
+ S(x)&=z^2T(z)
+ =\epsilon(1-r^2)^2(D_+^{-2}+D_-^{-2})+\frac{K}{D_+D_-},\\
+ u(x)&=\frac{S(x)}6,\qquad
+ v(y)=\frac{1-(1-2\delta)^2}{24}.
+ \label{eq:pair-stress}
+\end{align}
+Equation~\eqref{eq:pair-stress} uses \cite[Eqs.~(4.8)--(4.9)]{hpr} with the cylinder
+vacuum subtracted. Their chiral cylinder functions include a factor
+$2\pi$ relative to local tensor densities, so the units here are
+$(2\pi/c)\Delta T_{xx}$ and $(2\pi/c)\Delta T_{yy}$. Both are
+dimensionless on the unit cylinder. The on-screen energy and positive
+angular flux are $u+v$ and $u-v$. Averaging the Poisson kernel over
+a period gives $\langle D_\pm^{-1}\rangle=(1-r^2)^{-1}$.
+Differentiation or Fourier expansion gives
+$\langle D_\pm^{-2}\rangle=(1+r^2)/(1-r^2)^3$. Adding the two
+reciprocals gives $\langle(D_+D_-)^{-1}\rangle=(1-r^4)^{-1}$.
+Hence
+\begin{equation}
+ \langle u\rangle=\frac16\left[
+ 2\epsilon\frac{1+r^2}{1-r^2}+\frac{K}{1-r^4}\right],\qquad
+ e=\langle u\rangle+v,\quad j=\langle u\rangle-v .
+ \label{eq:pair-charges}
+\end{equation}
+
+The near-boundary expansion of \cite[Eqs.~(4.1)--(4.2)]{hpr} reads
+$U-U_0=h^2 S/6+O(h^3)$. Apply \eqref{eq:pair-barriers} at $x=0$:
+$S(0)$ lies between the larger single-source contribution and their
+sum. Apply the same comparison at $z=0$ to bound $\lambda$. The result
+is
+\begin{equation}
+ -\epsilon(1-r)^4\le K\le0,\qquad
+ A_0\le\lambda\le A_0^2,\qquad
+ A_0=\frac{\alpha(1-r^2)r^{-\delta}}{1-r^{2\alpha}} .
+ \label{eq:pair-bounds}
+\end{equation}
+These checks are sensitive to the sign of the accessory term.
+
+\subsection{Numerical checks and scope}
+
+For $0.15\le r\le0.75$ and $0.05\le\delta\le0.35$ the implementation
+checks a sign bracket $[-2\epsilon(1-r)^4,0]$ at every resolution.
+It integrates \eqref{eq:pair-q} by classical fourth-order Runge--Kutta
+and uses false position followed, if needed, by bisection. Starting
+with 64 intervals it doubles the mesh up to 2048. It requires positive
+sampled $a,b$ for $s>0$, $|F|\le3\times10^{-14}$, endpoint Wronskian
+within $10^{-10}$ of one, and \eqref{eq:pair-bounds} within the same
+absolute tolerance. The displayed mesh change is
+$\max(|K_{2N}-K_N|,|\lambda_{2N}-\lambda_N|)$ and must be at most
+$10^{-10}$. This is an empirical convergence check. The much smaller
+shooting residual tests only the discrete endpoint equation.
+Failures stop the calculation.
+
+At $r=0.5$ and $\delta=0.2$ one finds
+$K\simeq-0.00134933603$, $\lambda\simeq1.057067408$,
+$\langle u\rangle\simeq0.0497601180$ and $v=2/75$.
+In the coincident limit the single cone has total fraction $2\delta$,
+so matching the double pole gives $2\epsilon+K\to\delta(1-\delta)$
+and $K\to-\delta^2/2$. The two chiral stresses then agree and $j\to0$.
+The coincident configuration itself lies outside the numerical controls.
+
+An independent test continues the complex equation around each
+puncture and checks the preserved Hermitian form and the local trace
+$2\cos(\pi\delta)$. Our additional bulk--boundary diagnostic in
+Section~\ref{sec:binary} compares the Hill monodromy $H_u$ over a
+full $2\pi$ with the two rotations computed using the base separation
+$LD$. In the notation of that section,
+\[
+ q_+=-\tfrac12\operatorname{tr}H_u
+ =\cos^2(\pi\delta)-\cosh(2D)\sin^2(\pi\delta),\qquad
+ D=2\operatorname{artanh} f(r^-).
+\]
+The minus sign accounts for the change of sign of the square root
+of the circle Jacobian over a full turn. Agreement checks two ways
+of calculating a shared invariant. It cannot establish that a generic
+binary orbit or a time-dependent merger has the symmetry assumed here.
+
+\pointer{Reproducible tests.} The companion test suite exercises $61\times31=1891$ input pairs on a grid with spacing $0.01$ in both variables. At twelve selected points, an independent adaptive integrator uses the complex equation to check both puncture loops and five paths to the boundary. The checks sample the domain and complement the real-axis bounds above.

@@ -190,3 +190,7 @@ dialog p{margin-top:15px;font-size:13px;color:var(--muted)}
 #pending a{color:var(--cyan)}
 @media(max-width:465px){.top .mark{display:block}.home{padding-right:3px}.top{gap:1px}.top .ghost{padding-inline:5px}}
 @media(max-width:365px){#toc .icon{display:none}.top .ghost{padding-inline:4px}}
+
+.orbit-study{margin:22px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-block:1px solid var(--line);padding:14px 0;color:var(--gold);font:20px CourseTitle,serif;text-decoration:none}
+.orbit-study span{font:14px var(--sans);color:var(--cyan)}
+.orbit-study:hover span{text-decoration:underline;text-underline-offset:3px}

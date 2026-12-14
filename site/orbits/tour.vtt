@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Two equal masses orbit in anti-de Sitter space.
+Could a measurement at its edge reveal their motion?
+
+00:00:06.000 --> 00:00:14.000
+Each mass makes a conical defect, like a missing wedge.
+Here r gives a position on the map. Geometry sets the distances.
+
+00:00:14.000 --> 00:00:22.000
+Stack the disks with later times above earlier ones.
+Each mass traces a helix through spacetime.
+
+00:00:22.000 --> 00:00:30.000
+Freeze time. Read the energy density above the vacuum
+at each angle around the boundary. Plot it as a height.
+
+00:00:30.000 --> 00:00:38.000
+Advance time τ. The profile depends on φ − τ,
+so its peaks turn at the same rate as the masses.
+
+00:00:38.000 --> 00:00:42.000
+Make a prediction. The masses are identical.
+What turn would restore the graph?
+
+00:00:42.000 --> 00:00:48.000
+After half a turn, each mass takes the other’s place.
+Every point on the graph returns to its original height.
+
+00:00:48.000 --> 00:00:56.000
+We solved the classical equations numerically for this pair.
+One contribution stays uniform. The other rotates.
+
+00:00:56.000 --> 00:01:04.000
+This energy pattern reveals motion in a symmetric family.
+A one-point average alone cannot specify the full quantum state.
+

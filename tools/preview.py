@@ -26,6 +26,8 @@ class StaticHandler(BaseHTTPRequestHandler):
             return
         if not path.startswith(PREFIX):
             return self.send_error(404)
+        if path.endswith("/"):
+            path += "index.html"
         target = (self.server.root / (path[len(PREFIX):] or "index.html")).resolve()
         if self.server.root not in target.parents or not target.is_file() or target.name.startswith("."):
             return self.send_error(404)
