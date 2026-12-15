@@ -282,7 +282,7 @@ try{
       let work=await get('[data-work-body]').innerText();
       assert.match(work,/P = sin\(a\/2\) sin\(b\/2\) = 0\.500000/);
       assert.match(work,/Q = sin\(g\/2\) sin\(h\/2\) = 0\.500000/);
-      assert.match(work,/x = P\/(P \+ Q) = 0\.500000/);
+      assert.match(work,/x = P\/\(P \+ Q\) = 0\.500000/);
       assert.match(work,/equal leading saddles/i);
       await get('#ent-joined').click();
       assert.match(await get('#liveClaimText').innerText(),/connected RT pairing/);
