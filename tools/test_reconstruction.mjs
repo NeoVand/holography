@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {
   boundary, field, forecastError, measure, measuredResidual, preset, radial, reconstruct, relativeError,
-  reconstructionClaim, reconstructionWorkings,
+  reconstructionClaim, reconstructionWorkings, snapshotSchedule,
 } from '../site/labs/reconstruction.js';
 
 const {sin,cos,PI,sqrt,abs} = Math;
@@ -214,3 +214,32 @@ test('decoder rejects malformed, nonfinite and unsupported measurements', () => 
   }
 });
 
+
+test('strobe rank agrees with elimination on all 96 sensor rows at each spacing',()=>{
+  for (const [d,expected] of [[12,42],[6,27],[3,21],[1,7]]) {
+    const {times,rank}=snapshotSchedule(d);
+    assert.equal(times.length,6);
+    assert.equal(rank,expected);
+    const basis=Array.from({length:42},(_,k)=>Array.from({length:42},(_,j)=>Number(j===k)));
+    const matrix=times.flatMap((t,i)=>{
+      close(t,i*PI/d);
+      const difference=boundary(preset('ground'),t,0)-boundary(preset('overtone'),t,0);
+      if (d<=3) close(difference,0);
+      else if (i===1) assert.ok(abs(difference)>.3);
+      return Array.from({length:16},(_,j)=>basis.map(c=>boundary(c,t,j*turn/16)));
+    });
+    let pivots=0;
+    for(let col=0;col<42;col++){
+      let p=pivots;
+      for(let k=p+1;k<matrix.length;k++) if(abs(matrix[k][col])>abs(matrix[p][col])) p=k;
+      if(abs(matrix[p][col])<1e-9) continue;
+      const pivot=matrix[p];
+      [matrix[p],matrix[pivots]]=[matrix[pivots],pivot];
+      for(const row of matrix.slice(++pivots)){
+        const factor=row[col]/pivot[col];
+        for(let j=col;j<42;j++) row[j]-=factor*pivot[j];
+      }
+    }
+    assert.equal(pivots,rank);
+  }
+});

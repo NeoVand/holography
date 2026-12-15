@@ -194,6 +194,23 @@ try{
   await change('#rec-noise',0);
   await get('[data-count="6"]').click();
   assert.match(await get('#rec-forecast-error').innerText(),/≈ 0%/);
+  await get('#rec-pair a[href="#timing"]').click();
+  await layout(320);
+  const rows=()=>get('#timing .samples').evaluateAll(rows=>rows.map(row=>Array.from(row.children,s=>s.textContent)));
+  const [slow,fast]=await rows();
+  assert.deepEqual(slow,['1','−0.5','−0.5','1','−0.5','−0.5']);
+  assert.deepEqual(slow,fast);
+  assert.ok(await get('#timing svg').first().isHidden());
+  await get('#timing input').check();
+  assert.ok(await get('#timing svg').first().isVisible());
+  for(const [d,rank] of [[6,27],[12,42],[1,7],[3,21]]){
+    await get('[data-spacing="'+d+'"]').click();
+    assert.ok((await get('#timing [data-result]').innerText()).startsWith(rank+' independent'));
+    const [a,b]=await rows();
+    assert.equal(a[1]===b[1],d<=3);
+    assert.equal(await get('#rec-frames').inputValue(),'6');
+  }
+  await get('#timing a[href="#workbench"]').click();
   await get('#share').click();
   await go(await page.evaluate(()=>window.__practiceShare));
   await get('#rec-pair').waitFor();

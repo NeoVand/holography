@@ -214,7 +214,7 @@ export function reconstructionClaim(frames, noise) {
   };
   if (noise === 0) return {
     tag: 'Exact within the finite basis', tone: 'exact',
-    text: 'Six or more noiseless snapshots give full rank and recover all 42 displayed coefficients to numerical roundoff.'
+    text: 'At π/12 spacing, six or more noiseless snapshots give full rank and recover all 42 displayed coefficients to numerical roundoff.'
   };
   return {
     tag: 'Numerical least squares', tone: 'numerical',
@@ -530,7 +530,66 @@ export function waveScene(c,w,h,cam,truth,other,t,state,preview=false){
   return 'This is a field graph—not curved spacetime. Drag to rotate both disks. Height gives the signed field on a shared scale. Mint is positive, amber negative.'+guide+' Numbers sample the white dots. Move them in Probes.';
 }
 
+// Six consecutive samples at spacing π/d. Each angular sector has its own
+// six-column Vandermonde problem. Integer residues avoid a rank tolerance.
+const schedules = new Map([
+  [3, 'Both rows repeat 1, −½, −½. Between flashes the overtone makes twice as many cycles. Try π/6 to catch it.'],
+  [6, 'The second flash separates the pair. Another possible signal, sin(6τ), still reads zero at every flash. Try π/12.'],
+  [12, 'This is the lab spacing. Even sin(6τ) reaches 1 at the second flash. All 42 amplitudes are recoverable in this noiseless finite model.'],
+  [1, 'Both waves complete whole cycles between flashes. Every sine term vanishes, and each angular pattern supplies only one independent number.']
+]);
+
+export function snapshotSchedule(d) {
+  if (!schedules.has(d)) throw new RangeError('Unknown snapshot spacing');
+  const ranks=Array.from({length:7},(_,g)=>{
+    const residues=new Set();
+    for (let n=0;n<3;n++) {
+      const w=2+harmonic(g)+2*n;
+      residues.add(w%(2*d));
+      residues.add((2*d-w%(2*d))%(2*d));
+    }
+    return residues.size;
+  });
+  const times=Array.from({length:6},(_,j)=>j*PI/d);
+  return {times,ranks,rank:ranks.reduce((a,b)=>a+b,0)};
+}
+
+function mountTiming(root) {
+  const plot=root.querySelector('[data-traces]');
+  const buttons=root.querySelectorAll('[data-spacing]');
+  const reveal=root.querySelector('[data-reveal]');
+  function draw(d) {
+    const {times,ranks,rank}=snapshotSchedule(d);
+    for (const b of buttons) b.setAttribute('aria-pressed',+b.dataset.spacing===d);
+    root.querySelector('[data-span]').textContent='τ = 0 to 5π'+(d===1?'':'/'+d);
+    plot.innerHTML=['ground','overtone'].map((mode,i)=>{
+      const c=preset(mode);
+      const sample=t=>boundary(c,t,0);
+      const height=v=>50-42*v;
+      const path=Array.from({length:481},(_,k)=>
+        (k?'L':'M')+k+' '+height(sample(times[5]*k/480)).toFixed(3)).join('');
+      const readings=times.map(sample);
+      return `<div class="trace">
+        <div>${i?'Overtone · cos(4τ)':'Fundamental · cos(2τ)'}</div>
+        <div class="signal" aria-hidden="true">
+          <svg viewBox="0 0 480 100" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+          ${readings.map((v,j)=>`<span style="left:${j*20}%"><i style="top:${height(v)}%"></i></span>`).join('')}
+        </div>
+        <div class="samples">${readings.map(v=>`<span>${String(+v.toFixed(3)).replace('-','−')}</span>`).join('')}</div>
+      </div>`;
+    }).join('');
+    root.querySelector('[data-ranks]').textContent=ranks.join(' + ')+' = '+rank;
+    root.querySelector('[data-result]').innerHTML=`<strong>${rank} independent constraints from 96 readings.</strong> ${schedules.get(d)}`;
+  }
+  for (const b of buttons) b.onclick=()=>draw(+b.dataset.spacing);
+  reveal.onchange=()=>plot.classList.toggle('sample-only',!reveal.checked);
+  draw(3);
+  // The lesson arrives by dynamic import, sometimes after fragment navigation.
+  if (location.hash==='#timing') requestAnimationFrame(()=>root.scrollIntoView());
+}
+
 export default function mount({canvas, controls, readout, params, update, claim}) {
+  mountTiming(document.getElementById('timing'));
   const state=settings(params), color=colorScale();
   let truth,fit,readings,difference,forecast,box,width,height,clock=0,side,raster;
   controls.innerHTML=`
@@ -554,6 +613,7 @@ export default function mount({canvas, controls, readout, params, update, claim}
         }).join('')}</tbody>
       </table>
       <p id="rec-reason" role="status"></p>
+      <a href="#timing">Can six snapshots still fool you? ↓</a>
     </div>
     <label for="rec-frames">Boundary snapshots <output id="rec-n"></output></label>
     <input type="range" min="1" max="12" step="1" id="rec-frames">
@@ -688,6 +748,27 @@ export const lesson = `
 <h2>Two waves, one snapshot</h2>
 <p>Imagine trying to hear the shape of a vibrating drum using microphones only around its edge. A single recording can mix several patterns of vibration. Their different frequencies give you a way to separate them. In this experiment the drum is a curved space, and the microphones sample a particular limit of a field at its boundary.</p>
 <p><a href="?lab=reconstruction&amp;wave=ground&amp;frames=1&amp;px=0&amp;py=0&amp;clock=0">Start with a single standing wave</a>. Select <strong>Overtone</strong> in the table. A ring where the field stays zero, called a node, separates an amber center from a mint outer region. Why does the fit stay the same? The solver gets only the rim column. Switch to <strong>Two</strong> snapshots to give it a second instant. Pressing Play moves the picture through time while the recorded data stay fixed.</p>
+<section id="timing" aria-labelledby="timing-title" tabindex="-1">
+<h3 id="timing-title">Can six snapshots still fool you?</h3>
+<p>A strobe light freezes two waves at the same six instants. Can you tell them apart from the dots alone? Reveal the curves, then change the time between flashes.</p>
+<div class="timing-bar">
+  <div role="group" aria-label="Time between flashes">
+    <span>Spacing</span>
+    ${[12,6,3,1].map(d=>`<button type="button" data-spacing="${d}">π${d===1?'':'/'+d}</button>`).join('')}
+  </div>
+  <label><input type="checkbox" data-reveal autocomplete="off"> Show between flashes</label>
+</div>
+<div data-span></div>
+<div class="sample-only" data-traces></div>
+<p role="status" data-result></p>
+<p>Each row shows one sensor’s readings, rounded to three decimals. For either wave every sensor gives the same row. The count includes all 16 sensors and all 21 modes. Only the timing here changes. The <a href="#workbench">3D solver</a> keeps its π/12 spacing.</p>
+<details><summary>How can we count the missing information?</summary>
+<p>Each angular pattern carries six unknown amplitudes. Its three frequencies are 2 + m, 4 + m and 6 + m, where m counts cycles around the rim. A cosine and a sine at each frequency can be written as two waves rotating in opposite directions. Count both signs.</p>
+<p>Write the spacing as π/d. Frequencies that differ by 2d accumulate a phase difference of 2d × π/d = 2π per flash, one full turn. They give identical samples forever. This confusion is called <strong>aliasing</strong>. At π/3, for instance, +4 and −2 differ by 6. And a cosine looks the same running backward, so cos(4τ) and cos(2τ) agree at every flash.</p>
+<p>Count the distinct rotations for each pattern in order (m = 0, 1, 1, 2, 2, 3, 3). Each nonzero m occurs twice because it has both a sine and a cosine around the rim. Six flashes suffice to separate the distinct rotations by the <a href="#six-times">argument below</a>. Adding their counts gives the rank.</p>
+<strong data-ranks></strong>
+</details>
+</section>
 <h3>Try the harder case</h3>
 <ol>
 <li><a href="?lab=reconstruction&amp;frames=1&amp;clock=0&amp;display=diagram">Freeze packet A in Probes at time zero with one snapshot</a>. The white dot sits three quarters of the way from the center to the right edge. Read the field there.</li>
@@ -736,7 +817,7 @@ export const lesson = `
 <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><msubsup><mi>P</mi><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>s</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mi>.</mi></mrow></semantics></math></div>
 </details>
 
-<h3>Why six snapshots work here</h3>
+<h3 id="six-times">Why six snapshots work here</h3>
 <p>The lab allows seven angular patterns. There is one constant and a cosine and sine for each of m = 1, 2, 3. For each pattern we keep n = 0, 1, 2. Each vibration has a cosine amplitude and a sine amplitude in time. That makes 7 × 3 × 2 = <strong>42 real unknowns</strong>.</p>
 <p>At every snapshot, sixteen equally spaced readings separate the seven angular patterns by a discrete Fourier transform. Multiply the readings by the chosen pattern and average around the circle. Other patterns cancel. We scale the nonconstant angular functions by √2 so each pattern has mean square one. For a chosen angular pattern Y(θ), label the time factor of each radial mode by b<sub>n</sub>. Its two unknown coefficients are C<sub>n</sub> and D<sub>n</sub>. The sensor signal for that angular pattern is their sum over radial modes.</p>
 <div class="equation"><math style="font-size:clamp(15px,4.75vw,24px)" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>n</mi></msub><mo>=</mo><msub><mi>C</mi><mi>n</mi></msub><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ω</mi><mrow><mi>m</mi><mi>n</mi></mrow></msub><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>D</mi><mi>n</mi></msub><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ω</mi><mrow><mi>m</mi><mi>n</mi></mrow></msub><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow></semantics></math></div>
