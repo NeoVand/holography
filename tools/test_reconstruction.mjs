@@ -12,6 +12,27 @@ const close=(x,y,tol=1e-11) => assert.ok(Number.isFinite(x) && abs(x-y)<=tol,
   'got '+x+', expected '+y+' ± '+tol);
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
 
+test('A second snapshot distinguishes the two standing waves but leaves a nonunique full fit',()=>{
+  const a=preset('ground'),b=preset('overtone');
+  assert.deepEqual(measure(a,1),measure(b,1));
+  assert.deepEqual(reconstruct(measure(a,1)),reconstruct(measure(b,1)));
+  for (const t of [0,PI/12,.42,2.3]) for(const angle of [0,.31,1.72]) {
+    close(boundary(a,t,angle),cos(2*t));
+    close(boundary(b,t,angle),cos(4*t));
+    for (const r of [0,1/sqrt(3),.8,1]) {
+      close(field(a,t,r,angle),(1-r*r)*cos(2*t));
+      close(field(b,t,r,angle),(1-r*r)*(3*r*r-1)*cos(4*t)/2);
+    }
+  }
+  for (const [c,second] of [[a,sqrt(3)/2],[b,.5]]) {
+    const readings=measure(c,2), fit=reconstruct(readings);
+    for (const value of readings[1]) close(value,second);
+    close(measuredResidual(readings,fit),0);
+    assert.ok(relativeError(c,fit)>.1);
+    close(relativeError(c,reconstruct(measure(c,6))),0);
+  }
+});
+
 test('all twelve radial shapes obey the massless Klein–Gordon equation', () => {
   for (let m=0;m<=3;m++) for (let n=0;n<=2;n++) {
     const w=2+m+2*n;

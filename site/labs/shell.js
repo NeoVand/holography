@@ -67,7 +67,7 @@ function run(on){
   invalidate();
 }
 function compareWithBook(){
-  if (!originLesson || !labMeta) return;
+  if (!originLesson || originLesson.modelChange || !labMeta) return;
   const {same,text}=compare(originLesson,params,labMeta);
   if ($('bookResult').textContent!==text) $('bookResult').textContent=text;
   $('bookRestore').disabled=same;
@@ -186,6 +186,8 @@ try{
     back.href=originLesson.back;
     back.hidden=false;
     $('question').textContent=originLesson.question;
+  }
+  if(originLesson && !originLesson.modelChange){
     // Keep the comparison beside the controls, ahead of the longer derivation.
     controls.querySelector('[data-workings]').before($('bookCompare'));
     $('bookCompare').hidden=false;

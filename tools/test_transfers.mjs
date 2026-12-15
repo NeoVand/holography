@@ -17,8 +17,15 @@ function launch(id,x) {
   assert.equal(page.leaf.id,id);
   assert.equal(page.value,x);
   assert.equal(back.pathname,'/holography/book.html');
-  const mod=ref.lab==='entanglement'?wedge:info;
-  assert.ok(compare(ref,params,mod).same);
+  if (ref.modelChange) {
+    assert.equal(id,'#dictionary/3');
+    assert.equal(params.get('wave'),'ground');
+    assert.equal(params.get('frames'),'1');
+    assert.equal(params.get('clock'),'0');
+  } else {
+    const mod=ref.lab==='entanglement'?wedge:info;
+    assert.ok(compare(ref,params,mod).same);
+  }
   return params;
 }
 
@@ -36,7 +43,7 @@ test('All transferable book settings reopen the intended experiment and return t
       count++;
     }
   }
-  assert.equal(count,140);
+  assert.equal(count,149);
 });
 
 test('The wedge lab preserves the actual endpoints and the symmetric switch',()=>{
@@ -89,7 +96,8 @@ test('The lifetime URL retains both winning saddles at one third of the area los
 });
 
 test('The comparison ignores mismatched origins and unrecognized return addresses',()=>{
-  for(const query of ['lab=information','lab=collapse&lesson=blackholes/1&tick=2',
+  for(const query of ['lab=reconstruction&lesson=dictionary/3&tick=2.4',
+    'lab=information','lab=collapse&lesson=blackholes/1&tick=2',
     'lab=information&lesson=blackholes/3&tick=','lab=information&lesson=blackholes/3&tick=3.5',
     'lab=information&lesson=blackholes/1&tick=9','lab=information&lesson=https://example.org&tick=0'])
     assert.equal(reference(new URLSearchParams(query)),null);

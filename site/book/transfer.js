@@ -9,6 +9,17 @@ const choices = new Map([
 const percent = fraction => Number((100*fraction).toFixed(1))+'%';
 
 export function transfer(id, x) {
+  // The same mass rule in a different dimension. Save Δ for the trip
+  // back, never pass it to the fixed massless AdS₃ solver as a parameter.
+  if (id==='#dictionary/3') {
+    if (!Number.isFinite(x) || x<2 || x>4 || !Number.isInteger(4*x)) return null;
+    const lab='reconstruction';
+    const query=new URLSearchParams({lab,wave:'ground',frames:1,clock:0,px:0,py:0,lesson:id.slice(1),tick:x});
+    return {id,lab,number:'4.3',label:'AdS₄ with Δ = '+x,modelChange:true,
+      invite:'Compare two massless waves in AdS₃',
+      question:'In the book, a massless field in AdS₄ has Δ = 3. Here the boundary has one space direction and one time direction, so Δ(Δ − 2) = 0. Both waves decay with Δ = 2. Can you tell them apart from the rim?',
+      href:'labs/?'+query,back:'../book.html'+id+'?x='+x};
+  }
   const spec = choices.get(id);
   if (!spec || !Number.isInteger(x) || x<spec[1] || x>spec[2]) return null;
   const [lab,,,number] = spec;
@@ -41,7 +52,7 @@ export function transfer(id, x) {
 // paired with the right experiment and a tick on the original slider.
 export function reference(params) {
   const raw = params.get('tick');
-  if (!raw || !/^\d{1,3}$/.test(raw)) return null;
+  if (!raw || !/^\d{1,3}(?:\.\d{1,2})?$/.test(raw)) return null;
   const ref = transfer('#'+params.get('lesson'),Number(raw));
   return ref && ref.lab===params.get('lab') ? ref : null;
 }

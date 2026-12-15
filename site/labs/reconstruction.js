@@ -55,7 +55,9 @@ export function preset(name) {
     return packet.map((v,i) => (i%2 ? -1 : 1)*packet[i+4-4*Math.floor((i%6)/2)]);
   }
   const c = new Array(42).fill(0);
-  if (name === 'pulse') c.splice(0,6, .72,0, -1.05,0, .84,0);
+  if (name === 'ground') c[0]=1;
+  else if (name === 'overtone') c[2]=1;
+  else if (name === 'pulse') c.splice(0,6, .72,0, -1.05,0, .84,0);
   else if (name === 'turn') c[18] = c[25] = 1.8;
   else return packet.slice();
   return c;
@@ -482,7 +484,7 @@ function settings(params) {
   }
   const px=number('px',-1,1), py=number('py',-1,1), norm=Math.max(1,hypot(px,py)/.988);
   return {
-    wave:['packet','twin','turn','pulse'].includes(params.get('wave'))?params.get('wave'):'packet',
+    wave:['packet','twin','turn','pulse','ground','overtone'].includes(params.get('wave'))?params.get('wave'):'packet',
     frames:Math.round(number('frames',1,12)),
     noise:Math.round(2*number('noise',0,12))/2,
     show:params.get('show')==='diff'?'diff':'fit',
@@ -501,14 +503,16 @@ export function waveScene(c,w,h,cam,truth,other,t,state,preview=false){
   const probes=values.map(f=>f(hypot(px,py),Math.atan2(py,px)));
   // Use one common vertical scale. Enlarge the range only if needed for
   // an ill-conditioned noisy fit. Keep zero at the rim of both plots.
-  const n=56,m=20;
-  const grids=values.map(f=>sample(m,v=>sample(n,u=>f(v,u*turn))));
+  const n=56,m=20,node=1/sqrt(3),overtone=state.wave==='overtone';
+  // Put a mesh row exactly on the analytic node, on both graphs for comparison.
+  const radius=v=>(overtone || state.wave==='ground') && Math.round(v*m)===Math.round(node*m) ? node : v;
+  const grids=values.map(f=>sample(m,v=>sample(n,u=>f(radius(v),u*turn))));
   const limit=Math.max(1.5,...grids.flat(2).map(Math.abs),...probes.map(Math.abs));
   const Z=v=>v*.65/limit;
   grids.forEach((grid,i)=>{
     const x=stacked?0:i*W,y=stacked?i*H:0;
     const s=new Scene(c,W,H-(preview?0:24),cam,{x,y:y+(preview?0:22),round:true,box:[1,1,.65],pad:preview?13:8});
-    s.mesh((u,v)=>polar(v,u*turn,Z(grid[Math.round(v*m)][Math.round(u*n)])),n,m,(u,v)=>{
+    s.mesh((u,v)=>polar(radius(v),u*turn,Z(grid[Math.round(v*m)][Math.round(u*n)])),n,m,(u,v)=>{
       const i=Math.floor(v*m),j=Math.floor(u*n);
       const q=(grid[i][j]+grid[i+1][j]+grid[i][j+1]+grid[i+1][j+1])/4;
       const k=Math.min(4,Math.round(10*Math.abs(q)));
@@ -517,11 +521,13 @@ export function waveScene(c,w,h,cam,truth,other,t,state,preview=false){
     },.65,.33);
     s.flush();
     s.curve(u=>polar(1,u*turn,0),'#b9e3ffad',1.3);
+    if (overtone && i===0) s.curve(u=>polar(node,u*turn,0),white,1.45,120,[4,4]);
     const p=[px,py,Z(probes[i])];
     s.line([[px,py,0],p],white,1,[2,3]);s.point(p,white,3.7);
     if(!preview)text(c,x+W/2,y+14,(i?state.show==='diff'?'Error':'Fit':'Original')+'   '+signed(probes[i]),white,13);
   });
-  return 'This is a field graph—not curved spacetime. Drag to rotate both disks. Height gives the signed field on a shared scale. Mint is positive, amber negative. Numbers sample the white dots. Move them in Probes.';
+  const guide=overtone?' The dashed ring marks the original wave’s node. At r = 1/√3 the field stays zero throughout the cycle.':'';
+  return 'This is a field graph—not curved spacetime. Drag to rotate both disks. Height gives the signed field on a shared scale. Mint is positive, amber negative.'+guide+' Numbers sample the white dots. Move them in Probes.';
 }
 
 export default function mount({canvas, controls, readout, params, update, claim}) {
@@ -532,13 +538,27 @@ export default function mount({canvas, controls, readout, params, update, claim}
     <select id="rec-wave" style="width:100%;margin-top:5px">
       <option value="packet">Wave packet A</option>
       <option value="twin">Wave packet B · same first reading</option>
+      <option value="ground">Fundamental · no interior node</option>
+      <option value="overtone">Overtone · one interior node</option>
       <option value="pulse">Concentric pulse</option>
       <option value="turn">Rotating quadrupole</option>
     </select>
+    <div id="rec-pair" hidden>
+      <table>
+        <caption>Ideal values · only the rim is measured</caption>
+        <thead><tr><th scope="col">Wave</th><th scope="col">Center<br>τ = 0</th><th scope="col">Rim<br>τ = 0</th><th scope="col">Rim<br>τ = π/12</th></tr></thead>
+        <tbody>${[['ground','Fundamental'],['overtone','Overtone']].map(([name,label])=>{
+          const c=preset(name);
+          return `<tr><th scope="row"><button type="button" data-mode="${name}">${label}</button></th>
+            <td>${field(c,0,0,0)}</td><td>${boundary(c,0,0)}</td><td data-next="${boundary(c,dt,0).toFixed(3)}"></td></tr>`;
+        }).join('')}</tbody>
+      </table>
+      <p id="rec-reason" role="status"></p>
+    </div>
     <label for="rec-frames">Boundary snapshots <output id="rec-n"></output></label>
     <input type="range" min="1" max="12" step="1" id="rec-frames">
     <div class="choices" role="group" aria-label="Observation presets">
-      <button data-count="1">One</button><button data-count="6">Six</button><button data-count="12">Twelve</button>
+      <button data-count="1">One</button><button data-count="2">Two</button><button data-count="6">Six</button><button data-count="12">Twelve</button>
     </div>
     <label for="rec-noise">Sensor noise <output id="rec-sigma"></output></label>
     <input type="range" min="0" max="12" step="0.5" id="rec-noise">
@@ -582,6 +602,17 @@ export default function mount({canvas, controls, readout, params, update, claim}
     controls.querySelector('[data-work-body]').innerHTML=workingsHTML(
       reconstructionWorkings(frames,noise),{observed,predicted,bulk:metric});
     get('wave').value=wave;
+    get('pair').hidden=wave!=='ground' && wave!=='overtone';
+    if (!get('pair').hidden) {
+      for (const cell of get('pair').querySelectorAll('[data-next]'))
+        cell.textContent=frames>1?cell.dataset.next:'?';
+      const message=frames===1 ?
+        'Switch waves. The center flips sign but both rim signals start at 1. Which falls faster? Choose Two.' :
+        'The overtone oscillates twice as fast. At the second snapshot, cos(π/3) is below cos(π/6).';
+      get('reason').textContent=message+(noise?' The table omits sensor noise.':
+        frames===1?'':frames<6?' That separates this pair. The full fit still has '+(42-rank)+' free choices.':
+        ' Now all 42 coefficients are fixed within this model.');
+    }
     get('frames').value=frames;
     get('n').value=frames+' / 12';
     get('noise').value=noise;
@@ -590,7 +621,8 @@ export default function mount({canvas, controls, readout, params, update, claim}
       input.style.setProperty('--fill', (input.value-input.min)/(input.max-input.min)*100+'%');
     }
     for (const b of controls.querySelectorAll('button')) {
-      b.setAttribute('aria-pressed',b.dataset.show ? b.dataset.show===show : Number(b.dataset.count)===frames);
+      b.setAttribute('aria-pressed',b.dataset.mode ? b.dataset.mode===wave :
+        b.dataset.show ? b.dataset.show===show : Number(b.dataset.count)===frames);
     }
   }
   function change(key,value) {
@@ -600,8 +632,11 @@ export default function mount({canvas, controls, readout, params, update, claim}
   get('wave').onchange=e=>change('wave',e.target.value);
   get('frames').oninput=e=>change('frames',+e.target.value);
   get('noise').oninput=e=>change('noise',+e.target.value);
-  for (const b of controls.querySelectorAll('button')) b.onclick=()=>b.dataset.show ?
-    change('show',b.dataset.show):change('frames',+b.dataset.count);
+  for (const b of controls.querySelectorAll('button')) b.onclick=()=>{
+    if (b.dataset.mode) change('wave',b.dataset.mode);
+    else if (b.dataset.show) change('show',b.dataset.show);
+    else change('frames',+b.dataset.count);
+  };
 
   function move(px,py) {
     const norm=Math.max(1,hypot(px,py)/.988);
@@ -652,8 +687,10 @@ export default function mount({canvas, controls, readout, params, update, claim}
 export const lesson = `
 <h2>Two waves, one snapshot</h2>
 <p>Imagine trying to hear the shape of a vibrating drum using microphones only around its edge. A single recording can mix several patterns of vibration. Their different frequencies give you a way to separate them. In this experiment the drum is a curved space, and the microphones sample a particular limit of a field at its boundary.</p>
+<p><a href="?lab=reconstruction&amp;wave=ground&amp;frames=1&amp;px=0&amp;py=0&amp;clock=0">Start with a single standing wave</a>. Select <strong>Overtone</strong> in the table. A ring where the field stays zero, called a node, separates an amber center from a mint outer region. Why does the fit stay the same? The solver gets only the rim column. Switch to <strong>Two</strong> snapshots to give it a second instant. Pressing Play moves the picture through time while the recorded data stay fixed.</p>
+<h3>Try the harder case</h3>
 <ol>
-<li><a href="?lab=reconstruction&amp;frames=1&amp;clock=0">Freeze packet A at time zero with one snapshot</a>. The white dot sits three quarters of the way from the center to the right edge. Read the field there.</li>
+<li><a href="?lab=reconstruction&amp;frames=1&amp;clock=0&amp;display=diagram">Freeze packet A in Probes at time zero with one snapshot</a>. The white dot sits three quarters of the way from the center to the right edge. Read the field there.</li>
 <li>Switch <strong>Hidden wave</strong> to packet B. Watch the left disk, the measured column and the prediction. Which of them changes?</li>
 <li>Press play. Increase the number of snapshots to six, then select <strong>Difference</strong>. Add sensor noise before trying twelve snapshots.</li>
 </ol>
@@ -661,7 +698,7 @@ export const lesson = `
 <p>At time zero, A gives about +0.822 and B gives −0.304. Yet the first boundary readings agree at <em>every</em> angle. The right disk predicts +0.177 for both. The solver has no way to choose between them from that first frame. Even infinitely many microphones around the rim at that instant would leave the ambiguity intact.</p>
 <p>The two packets swap their lowest and highest radial amplitudes within each angular pattern and reverse their initial velocities. The swap preserves the sum visible at the rim. The velocity terms vanish at the first instant. Deeper inside, each radial pattern has a different shape, so swapping them changes the field.</p></details>
 
-<h3>How to read the picture</h3>
+<h3>How to read Probes</h3>
 <p>Amber means negative, teal means positive, and the darkest blue means close to zero. The two disks use the same scale. White dots read the same point in each. The right disk shows either the fitted wave or the signed difference, fit minus original. Fine contours mark steps of one eighth in field amplitude. Color intensity compresses large values, so use the probes for numbers.</p>
 <p>The thin band outside each disk shows its rescaled boundary signal. Its color scale covers four times the amplitude range of the interior. Below, read one vertical column from angle zero at the bottom to a full turn at the top. The two ends repeat the same sensor. Time increases to the right. Only the blocks before the mint divider enter the fit. The smooth region beyond it is the forecast. The moving white cursor selects the instant shown above. The measurement window stays fixed while you watch.</p>
 <p>The three scores ask different questions. <strong>Seen-data residual</strong> checks only the colored blocks supplied to the solver. <strong>Unseen-rim error</strong> checks the smooth forecast against withheld synthetic readings through the rest of the displayed period. <strong>Bulk error</strong> compares the fields throughout the disk and a full period. The latter two use the known teaching example only for scoring; the solver never sees that answer.</p>
@@ -674,13 +711,17 @@ export const lesson = `
 <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo>,</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>lim</mo><mrow><mi>ρ</mi><mo>→</mo><mi>π</mi><mi>/</mi><mn>2</mn></mrow></munder><mfrac><mrow><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo>,</mo><mi>ρ</mi><mo>,</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msup><mo>cos</mo><mn>2</mn></msup><mi>ρ</mi></mrow></mfrac></mrow></semantics></math></div>
 <p>The result B is what the sensors read. In the usual holographic dictionary it is proportional to the expectation value of a dimension-two boundary operator. We choose units that absorb the proportionality constant. A classical wave can have a nonzero response even with the external source switched off.</p>
 
+<details><summary>Why did Δ change from the book?</summary>
+<p>The <a href="../book.html#dictionary/3?x=3">massless example in Book 4.3</a> has three boundary spacetime directions. Here the boundary is a circle evolving in time. Count those directions as <i>d</i>. In the book’s near-boundary equation the flux factor becomes (L/z)<sup>d−1</sup>. A depth power z<sup>Δ</sup> then gives Δ(Δ − 1) − (d − 1)Δ = Δ(Δ − d) = m²L², where m is the scalar mass.</p>
+<p>For zero mass, the constant branch would turn on a boundary source. We keep the decaying branch Δ = d. Here d = 2, so the wave falls as cos²ρ = 1 − r². The field itself tends to zero. Its coefficient can still vary with time. See <a href="https://arxiv.org/abs/hep-th/9905104">Klebanov and Witten, section 2</a>.</p></details>
 <h3>Finding the radial information in time</h3>
 <p>Pick an angular pattern. The simplest is constant around the rim. Other patterns use the cosine or sine of <em>m</em> times the angle, so <em>m</em> counts oscillations in a full turn. Each can vibrate with different numbers of radial nodes. If <em>n</em> counts these interior zeros along a radius, the allowed angular frequency is</p>
 <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mrow><mi>m</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>2</mn><mo>+</mo><mi>m</mi><mo>+</mo><mn>2</mn><mi>n</mi><mi>.</mi></mrow></semantics></math></div>
 <p>Consider two circularly symmetric patterns with <em>m</em> = 0. The first has no radial node and frequency 2. The second has one node and frequency 4. Their radial profiles are</p>
 <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>00</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo>,</mo></mrow></semantics></math></div>
 <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>01</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mfrac><mrow><mn>3</mn><msup><mi>r</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mi>.</mi></mrow></semantics></math></div>
-<p>After dividing by 1 − r², both approach one at the rim. Give the two modes unit amplitudes and zero initial velocities. At τ = 0 they give a combined boundary reading of two. At the center the field is only 1 − 1/2 = 1/2.</p>
+<p>Take each wave separately with unit amplitude and zero initial velocity. Divide by 1 − r² and let r approach one. Both radial factors now tend to one. Only the time factors remain. The fundamental gives cos(2τ) and the overtone gives cos(4τ). At τ = π/12 these are √3/2 and 1/2. That difference would identify the wave if you knew it had to be one of these two. Our numerical solver allows a mixture of all 21 modes, so it needs more data.</p>
+<p>Now add the two waves. At τ = 0 they give a combined boundary reading of two. At the center the field is only 1 − 1/2 = 1/2.</p>
 <details><summary>Predict the rim and center readings at τ = π/2</summary>
 <p>The first cosine becomes cos π = −1. The second becomes cos 2π = 1. They cancel on the rim, yet at the center they add to −1 − 1/2 = −3/2. A zero boundary reading at one instant is compatible with considerable interior motion.</p></details>
 <details><summary>Derive the mode shapes from the wave equation</summary>

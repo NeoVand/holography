@@ -152,9 +152,59 @@ try{
   if (!labsOnly) {
     await go('watch.html?part=2&chapter=6');
     await get('#playable[href="book.html#dictionary/3"]').click();
-    await get('#lab[href="labs/?lab=reconstruction"]').waitFor();
+    await get('#lab[href^="labs/?lab=reconstruction&wave=ground"]').waitFor();
     await layout(320);
   }
+
+  // Resolve two modes while keeping the book's different spacetime dimension explicit.
+  await go('book.html#dictionary/3');
+  await get('#dial').waitFor();
+  await change('#dial',3.25);
+  await get('#lab').click();
+  await get('#rec-pair').waitFor();
+  await layout(320);
+  assert.match(await get('#question').innerText(),/Δ\(Δ − 2\) = 0/);
+  assert.ok(await get('#bookCompare').isHidden());
+  assert.deepEqual(await get('#rec-pair [data-next]').allTextContents(),['?','?']);
+  // At phone width the original and fit are stacked. With just one frame
+  // the top surface changes but the entire lower plot must stay identical.
+  const surfaces=()=>get('.space-board').evaluate(c=>{
+    const half=document.createElement('canvas');
+    half.width=c.width;half.height=Math.floor(c.height/2);
+    return [0,half.height].map(y=>{
+      const g=half.getContext('2d');
+      g.clearRect(0,0,half.width,half.height);
+      g.drawImage(c,0,-y);
+      return half.toDataURL();
+    });
+  });
+  const [ground,firstFit]=await surfaces();
+  await get('[data-mode="overtone"]').click();
+  await layout(320);
+  assert.match(await get('.space-note').innerText(),/1\/√3/);
+  const [overtone,secondFit]=await surfaces();
+  assert.ok(overtone!==ground,'3D surface did not change');
+  assert.ok(firstFit===secondFit,'Identical readings should display identical fits');
+  assert.equal(await get('#rec-wave').inputValue(),'overtone');
+  await get('[data-count="2"]').click();
+  assert.deepEqual(await get('#rec-pair [data-next]').allTextContents(),['0.866','0.500']);
+  assert.match(await get('#rec-reason').innerText(),/28 free choices/);
+  await change('#rec-noise',2);
+  assert.match(await get('#rec-reason').innerText(),/omits sensor noise/);
+  await change('#rec-noise',0);
+  await get('[data-count="6"]').click();
+  assert.match(await get('#rec-forecast-error').innerText(),/≈ 0%/);
+  await get('#share').click();
+  await go(await page.evaluate(()=>window.__practiceShare));
+  await get('#rec-pair').waitFor();
+  assert.equal(await get('#rec-wave').inputValue(),'overtone');
+  assert.equal(await get('#rec-frames').inputValue(),'6');
+  await layout(1280);
+  await get('#reset').click();
+  assert.ok(await get('#rec-pair').isHidden());
+  await get('#bookReturn').click();
+  await get('#dial').waitFor();
+  assert.equal(await get('#dial').inputValue(),'3.25');
 
   // Transfer a changed book setting into the lab, retain it as a reference
   // after sharing another configuration, then return to the original page.
