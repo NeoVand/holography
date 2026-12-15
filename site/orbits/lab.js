@@ -41,6 +41,9 @@ function switchUI(){
     btn.setAttribute('aria-pressed',String(btn.dataset[key]===(key==='mode'?mode:scene[key])));
   }
   const inv=mode==='binary';
+  put('question',mode==='single'?'Can one mass produce two peaks in the energy along the rim?':
+    inv?'Can different pairs of masses give the same two loop measurements?':
+    'How much can you learn about two orbiting masses from the energy along the rim?');
   for(const id of ['field','plot','grad','readout'])el(id).hidden=inv;
   el('equal').hidden=!inv;el('massbar').hidden=inv;
   put('observable',inv?'Two loop measurements':scene.field==='energy'?'Boundary energy':'Energy flux');
@@ -51,11 +54,33 @@ function switchUI(){
 }
 function playback(on){
   playing=on;last=0;
+  peakControls();
   el('toggle').setAttribute('aria-label',playing?'Pause':'Play');
   el('toggle').querySelector('use').setAttribute('href',playing?'#pause':'#play');
   cancelAnimationFrame(frame);
   if(on&&visible&&!document.hidden)frame=requestAnimationFrame(animate);
 }
+// Use π for the merged peak so the plot's cut at 0 ≡ 2π cannot split it.
+const radial=()=>mode==='single' && model?.a>0 && model.a===model.b;
+const comparingPeaks=()=>radial() && scene.field==='energy' &&
+  Math.abs(Math.cos(scene.t))<1e-10 && !playing;
+function peakControls(){
+  const hidden=!radial() || scene.field!=='energy';
+  if(el('peakTime').hidden!==hidden)el('peakTime').hidden=hidden;
+  if(mode!=='single')return;
+  const merge=comparingPeaks();
+  put('peakTime',merge?'See one peak':'See two peaks');
+  put('next',merge?'Bring the peaks together →':'Show the two peaks →');
+}
+function switchPeaks(){
+  const merge=comparingPeaks();
+  playback(false);
+  scene.t=merge?Math.PI:Math.PI/2;
+  scene.probe=scene.t;
+  scene.field='energy';
+  if(!radial())choices.single={a:.45,b:.45,d:model.d};
+}
+el('peakTime').onclick=()=>{switchPeaks();draw()};
 function draw(){
   if(!model)return;
   bulk(el('bulk'),model,scene);
@@ -65,6 +90,7 @@ function draw(){
     put('probe','φ = '+fmt(scene.probe/Math.PI,3)+'π');
   }
   put('phase','τ = '+fmt(scene.t/Math.PI,2)+'π');
+  peakControls();
   el('scrub').value=scene.t*2000/turn;
   el('scrub').setAttribute('aria-valuetext',fmt(scene.t/Math.PI,3)+' π');
   colorRange(el('scrub'));
@@ -96,11 +122,11 @@ function inspect(){
   }else if(mode==='single'){
     const ratio=(m.active(0)/m.active(Math.PI))**.25;
     head='A solvable inverse';title='Can one mass make two peaks?';
-    tip='This single-mass solution has a closed formula. Choose Radial and pause at τ = 0.5π. The mass is at the center, while two peaks travel in opposite directions.';
+    tip='Choose Radial and watch the energy. Two contributions travel around the rim in opposite directions. At τ = π/2 the mass crosses the center and the peaks sit at π/2 and 3π/2. At τ = π they meet at angle π. Check that the total energy stays the same.';
     info='The right-moving part of the energy is half the sum of energy and flux. Measure its maximum and minimum around the circle. Their ratio gives the right boost b, even when the left-moving part overlaps it. Two peaks alone do not count the sources.';
     rows=[['Right component · max',fmt(m.active(0),7)],['Right component · min',fmt(m.active(Math.PI),7)],['Fourth root of ratio',fmt(ratio)],['Recovered b',fmt((ratio-1)/(ratio+1))]];
     action='Show the two peaks →';
-    el('next').onclick=()=>{playback(false);scene.t=Math.PI/2;scene.field='energy';choices.single={a:.45,b:.45,d:m.d};change('single',true)};
+    el('next').onclick=()=>{switchPeaks();change('single',true)};
   }else{
     head='A limit on reconstruction';title='Same measurements, different orbits';
     tip='The dotted ring marks the equal-mass orbit with the same traces. These closed formulas describe loop data in a local AdS chart centered on the midpoint. A full boundary profile needs a choice of boundary coordinates.';

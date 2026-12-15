@@ -289,6 +289,55 @@ try{
   assert.ok(await get('#bookReturn').isHidden());
   assert.ok(await get('#bookCompare').isHidden());
 
+  // Gallery trials should open at the promised physical state. Search from
+  // a nested page must resolve to the very same setup, including book ticks.
+  await go('#experiments');
+  await get('.gallery .trial').first().waitFor();
+  const trials=await get('.gallery .trial').evaluateAll(links=>links.map(a=>a.href));
+  assert.equal(new Set(trials).size,6);
+  for(const width of [320,550,768,1024,1366]){
+    await layout(width);
+    assert.ok(await get('.gallery .trial').evaluateAll(links=>links.every(a=>{
+      const rect=a.getBoundingClientRect();
+      return rect.height>=44 && rect.width>0 && rect.top>=a.previousElementSibling.getBoundingClientRect().bottom-1;
+    })));
+  }
+  await layout(320);
+  await get('.gallery .trial').first().click();
+  await get('#preset').waitFor();
+  assert.equal(await get('#preset').inputValue(),'Radial');
+  assert.match(await get('#phase').innerText(),/0\.50π/);
+  assert.equal(await get('#toggle').getAttribute('aria-label'),'Play');
+  const totalEnergy=await get('#energySum').innerText();
+  const peakValue=Number(await get('#value').innerText());
+  await get('#peakTime').click();
+  assert.equal(await get('#peakTime').innerText(),'See two peaks');
+  assert.match(await get('#phase').innerText(),/1\.00π/);
+  assert.ok(Number(await get('#value').innerText())>peakValue);
+  assert.equal(await get('#energySum').innerText(),totalEnergy);
+  await get('#next').click();
+  assert.match(await get('#phase').innerText(),/0\.50π/);
+  assert.equal(Number(await get('#value').innerText()),peakValue);
+  for(const [i,query,selector,expected] of [
+    [1,'critical flash','#readout',/rides the horizon/],
+    [2,'wedge tie','#bookResult',/both cuts tie/],
+    [3,'AdS₃ overtone','#rec-reason',/both rim signals start at 1/],
+    [4,'partner fidelity','#q-entropy',/1\.000 bit/],
+    [5,'page time islands','#bookResult',/33\.3% area lost at 45\.6%/]
+  ]){
+    await get('.book-open').click();
+    await get('.book-contents input').fill(query);
+    const trial=get('.book-results a').filter({hasText:[
+      '', 'critical flash','tie between cuts','Two waves','entangled pair','Page time'
+    ][i]});
+    await trial.waitFor();
+    assert.equal(await trial.evaluate(el=>el.href),trials[i]);
+    await trial.click();
+    await get(selector).waitFor();
+    assert.match(await get(selector).innerText(),expected);
+    await layout(320);
+  }
+
   // Check the way back even when a reader lands deep inside a lab.
   const courseLink=key=>get('.book-nav a[data-section="'+key+'"]');
   const checkReturn=async()=>{
@@ -493,8 +542,15 @@ try{
   await change('#mass',35);
   const route=await get('.launch').getAttribute('href');
   assert.equal(new URL(route,base).searchParams.get('d'),'0.35');
+  assert.equal(new URL(route,base).searchParams.get('t'),'0.41');
+  assert.equal(await get('#art>a').getAttribute('href'),route);
+  await get('#motion').click();
+  assert.ok(!new URL(await get('.launch').getAttribute('href'),base).searchParams.has('t'));
+  await get('#motion').click();
   await layout(360);
   await go(route);
+  assert.equal(await get('#toggle').getAttribute('aria-label'),'Play');
+  assert.match(await get('#phase').innerText(),/0\.13π/);
   assert.equal(await get('#authorityCard summary').isVisible(),true);
   await get('#authorityCard summary').click();
   assert.equal(await get('#authorityCard dd').count(),4);

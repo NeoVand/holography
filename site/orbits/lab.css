@@ -60,6 +60,8 @@ canvas{display:block;width:100%;min-height:0;flex:1 1 0;touch-action:none;outlin
 #scaling{padding:5px 0 5px 10px;color:var(--mint);font:13px/1.2 var(--sans)}
 #scaling::before{content:'⇆';color:var(--muted)}
 .readout{font:13px/1.45 var(--mono);color:var(--muted)}
+#peakTime{min-height:44px;padding:4px 6px;color:var(--mint);font:14px/1.3 var(--sans)}
+#peakTime:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 #value{color:var(--mint);font-size:16px}
 .massbar{display:flex;align-items:center;justify-content:space-between;margin:18px 0 24px;gap:18px;font-size:13px;color:var(--muted)}
 .massbar strong{display:block;font:clamp(23px,2vw,31px)/1.4 var(--mono);font-weight:400;letter-spacing:-.055em;color:var(--ink)}

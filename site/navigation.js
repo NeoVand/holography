@@ -118,7 +118,8 @@
     ['Downloads','#downloads','offline mp4 subtitles srt']
   ];
   const groups = [['Course',guide],['Experiments',labs],['Guided lessons',puzzles],['Resources',resources]];
-  const normalize = s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const normalize = s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+    .replace(/[δ∆]/g,' delta ').replace(/μ/g,' mu ').replace(/[^a-z0-9]+/g,' ').trim();
   function makeContents() {
     const panel = node('dialog',null,'book-contents');
     panel.setAttribute('aria-label','Course contents');
@@ -176,6 +177,13 @@
     panel.addEventListener('close',()=>{field.value='';render()});
     render();
     Promise.allSettled([
+      import('./book/trials.js').then(({trials})=>{
+        const entries=Object.values(trials).map(({title,href,keywords})=>{
+          const lab=labs.find(([,base])=>href.startsWith(base));
+          return [title,href,lab[0]+' '+keywords];
+        });
+        index.push(['Try an experiment',entries]);
+      }),
       import('./book/catalog.js').then(({chapters})=>{
         for (const chapter of chapters) {
           index.push(['Book · '+chapter.title,chapter.pages.map((item,i)=>[

@@ -36,11 +36,14 @@ h2{font-size:clamp(34px,3.25vw,50px);line-height:1.13}
 .lead,.course-head{gap:20px;align-items:center}
 .lead a{margin-left:auto;color:#c2d2e1;font-size:15px;min-height:44px}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.4vw,36px) clamp(22px,3.5vw,64px);margin:22px 0 30px;counter-reset:labs}
-.lab{display:block;min-width:0;position:relative;counter-increment:labs}
+.gallery article{min-width:0;display:flex;flex-direction:column;counter-increment:labs}
+.lab{display:block;min-width:0;position:relative}
+.gallery .trial{display:flex;align-items:center;align-self:start;min-height:44px;margin-top:auto;color:var(--mint);font-size:15px;line-height:1.35;letter-spacing:-.01em}
+.gallery .trial:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.25em}
 .lab:before{content:counter(labs,decimal-leading-zero);position:absolute;top:13px;left:16px;color:#bbcfde;font:12px var(--mono);z-index:1}
 .lab canvas{display:block;width:100%;height:auto;aspect-ratio:720/330;border-radius:16px;background:radial-gradient(ellipse at 50% 92%,#23465b66,transparent 73%),#0c1725;transition:background-color .22s}
-.lab:is(:nth-child(2),:nth-child(5)) canvas{background:radial-gradient(ellipse at 50% 92%,#38356766,transparent 73%),#101727}
-.lab:is(:nth-child(3),:nth-child(6)) canvas{background:radial-gradient(ellipse at 50% 92%,#214f4866,transparent 73%),#0c1b24}
+.gallery article:nth-child(3n+2) canvas{background:radial-gradient(ellipse at 50% 92%,#38356766,transparent 73%),#101727}
+.gallery article:nth-child(3n) canvas{background:radial-gradient(ellipse at 50% 92%,#214f4866,transparent 73%),#0c1b24}
 .lab h3{font-size:clamp(18px,1.58vw,24px);letter-spacing:-.04em;line-height:1.2;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:15px 0 6px}
 .lab svg{color:var(--mint);width:17px;transition:transform .23s}
 .lab p,.split p,.resource small,.route-main p{color:var(--muted);text-wrap:pretty}
@@ -167,9 +170,10 @@ footer a{gap:9px}
   #art figcaption{font-size:12px;gap:9px}
   .lead{align-items:baseline;gap:12px;justify-content:space-between}
   .lead h2{font-size:30px}.lead a{max-width:12ch;line-height:1.3;text-align:right}
-  .gallery{grid-template-columns:1fr;gap:24px;margin-top:17px}
-  .lab{display:grid;grid-template-columns:30% 1fr;gap:6px 15px;align-items:center}
-  .lab canvas{grid-row:1/3;height:100%;min-height:84px;max-height:115px;object-fit:cover;border-radius:12px}
+  .gallery{grid-template-columns:1fr;gap:16px;margin-top:17px;--thumb:30%;--gutter:15px}
+  .lab{display:grid;grid-template-columns:var(--thumb) 1fr;gap:6px var(--gutter);align-items:center}
+  .gallery .trial{margin-left:calc(var(--thumb) + var(--gutter));font-size:14px;text-wrap:balance}
+  .lab canvas{grid-row:1/3;height:auto;aspect-ratio:1.28;max-height:104px;object-fit:cover;border-radius:12px}
   .lab canvas[data-graphic="3"]{object-fit:contain}
   .lab:before{display:none}.lab h3{font-size:18px;margin:0;align-self:end}.lab p{align-self:start;line-height:1.45}
   .intro p{max-width:85%}.intro h3{font-size:26px}.intro{padding-block:12px}
@@ -178,10 +182,10 @@ footer a{gap:9px}
 @media(max-width:420px){
   .actions{font-size:13px;column-gap:12px}.actions a{gap:5px}
   .film{gap:10px}.intro p{max-width:90%}#art figcaption{font-size:11px;gap:7px}
-  .lab{column-gap:12px}.lab h3{font-size:17px}
+  .gallery{--gutter:12px}.lab h3{font-size:17px}
 }
 @media(max-width:370px){
   .actions{gap:2px 16px}.micro{letter-spacing:0}.launch{font-size:13px}.launch svg{display:none}
   #motion{width:33px;height:33px}.lead h2{font-size:27px}.lead a{font-size:12px}
-  .lab{grid-template-columns:27% 1fr}.lab svg{width:13px}
+  .gallery{--thumb:27%}.lab svg{width:13px}
 }

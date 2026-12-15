@@ -3,12 +3,26 @@
 // Tests the public orbit models. The pair shooting problem has a separate suite.
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {trials} from '../site/book/trials.js';
 import {
   binary, interiorRadius, loopTrace, pair, recover, single, split,
 } from '../site/orbits/physics.js';
 
 const {PI, abs, asinh, atanh, cos, cosh, sin, sinh, sqrt} = Math;
 const period = 2 * PI;
+test('The gallery opens one mass at the center with two energy peaks that later merge',()=>{
+  const p=new URL(trials.orbit.href,'https://example.org/').searchParams;
+  assert.equal(p.get('mode'),'single');
+  const m=single(+p.get('a'),+p.get('b'),+p.get('d'));
+  const t=+p.get('t');
+  close(Math.hypot(...m.position(t)[0]),0,1e-14,'central crossing');
+  for(const [time,expected] of [[t,[128,384]],[PI,[256]]]){
+    const samples=Array.from({length:512},(_,i)=>m.energy(i*period/512,time));
+    const peaks=samples.flatMap((v,i)=>v>samples[(i+511)%512] && v>samples[(i+1)%512]?[i]:[]);
+    assert.deepEqual(peaks,expected);
+    close(mean(phi=>m.energy(phi,time)),m.E,1e-13,'same energy');
+  }
+});
 function close(actual, expected, tolerance, label) {
   assert.ok(Number.isFinite(actual) && abs(actual - expected) <= tolerance,
     label + ': got ' + actual + ', expected ' + expected + ' ± ' + tolerance);

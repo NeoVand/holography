@@ -4,6 +4,7 @@ import {settings,inspect,prepare,registerScene} from './labs/code.js';
 import {islandScene} from './labs/information.js';
 import {collapseScene,solve} from './labs/collapse.js';
 import {pair,turn} from './orbits/physics.js';
+import {trials} from './book/trials.js';
 const {sin,cos,PI,abs,sqrt,pow,exp}=Math;
 const mint='#6ef6df',lav='#ac94ff',ice='#82c5ff',peach='#ffae73',gold='#ffe0a5';
 const $=id=>document.getElementById(id);
@@ -125,9 +126,14 @@ function tick(now){
 }
 function sync(){
   cancelAnimationFrame(frame);prev=0;
+  orbitLinks();
   $('motion').setAttribute('aria-label',paused?'Play animation':'Pause animation');
   $('motion').querySelector('use').setAttribute('href',paused?'#play':'#pause');
   if(visible&&!document.hidden&&!paused)frame=requestAnimationFrame(tick);
+}
+function orbitLinks(){
+  const path='./orbits/?r=0.5&d='+body.d.toFixed(2)+(paused?'&t='+phase:'');
+  for(const link of document.querySelectorAll('.launch,#art>a'))link.href=path;
 }
 function measure(){
   const d=Number($('mass').value)/100;
@@ -135,7 +141,7 @@ function measure(){
   $('dval').textContent=d.toFixed(2);$('E').textContent=body.E.toFixed(4);
   $('mass').style.setProperty('--at',((d-.05)/.3*100)+'%');
   $('mass').setAttribute('aria-valuetext','δ = '+d.toFixed(2));
-  for(const link of document.querySelectorAll('.launch,#art>a'))link.href='./orbits/?r=0.5&d='+d.toFixed(2);
+  orbitLinks();
   draw();
 }
 function size(){
@@ -159,7 +165,12 @@ function illustration(el,id){
       const model=solve(1,-PI/6);
       return collapseScene(c,w,h,{yaw:-.55,pitch:.34},model,.38,model.end+.32,true);
     }
-    case 2:return wedgeScene(c,w,h,{yaw:-.54,pitch:.55},intervals([102,52,116]),true);
+    case 2:{
+      // Leave room above the highest arc, including on cropped phone previews.
+      c.save();c.translate(0,15);
+      wedgeScene(c,w,h-20,{yaw:-.54,pitch:.55},intervals([102,52,116]),true);
+      c.restore();return;
+    }
     case 3:{
       const original=preset('packet');
       return waveScene(c,w,h,{yaw:-.5,pitch:.55},original,reconstruct(record(original,4)),.6,{px:.75,py:0},true);
@@ -183,3 +194,12 @@ function illustration(el,id){
   }
 }
 document.querySelectorAll('[data-graphic]').forEach(el=>illustration(el,Number(el.dataset.graphic)));
+
+for (const entry of document.querySelectorAll('.gallery [data-trial]')) {
+  const {title,href}=trials[entry.dataset.trial];
+  const link=document.createElement('a');
+  link.className='trial';
+  link.href=href;
+  link.textContent=title+' →';
+  entry.append(link);
+}
