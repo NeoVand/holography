@@ -374,7 +374,19 @@ export function wedgeScene(c,w,h,cam,m,preview=false){
     ' Use the hyperbolic metric for lengths.';
 }
 
-export default function mount({canvas, controls, readout, params, update, invalidate}) {
+export function entanglementClaim(phase) {
+  if (!['split','tie','joined'].includes(phase)) throw new RangeError('Expected split, tie or joined');
+  if (phase === 'tie') return {
+    tag: 'Degenerate leading saddles', tone: 'caution',
+    text: 'The two RT pairings have equal regulated length. The leading calculation does not select a unique wedge; subleading terms can lift the tie.'
+  };
+  return {
+    tag: 'Leading semiclassical saddle', tone: 'semiclassical',
+    text: `The ${phase === 'joined' ? 'connected' : 'disconnected'} RT pairing has the smaller regulated length. Bulk entropy and 1/c corrections are omitted.`
+  };
+}
+
+export default function mount({canvas, controls, readout, params, update, invalidate, claim}) {
   let values = parseIntervals(params), model = intervals(values);
   let paths, pos, size = "", hover = -1, drag = null, focus = -1;
   const mesh = referenceMesh();
@@ -407,6 +419,7 @@ export default function mount({canvas, controls, readout, params, update, invali
   function set(next,commit=true) {
     values=next; model=intervals(next); paths=null;
     const {phase,info,x,delta,spans}=model;
+    claim(entanglementClaim(phase));
     const phrase = {tie:"Two equal minima",split:"Two separate wedges",joined:"One connected wedge"}[phase];
     if (status.textContent!==phrase) status.textContent=phrase;
     result.textContent=phase==="tie" ? "Only the joined wedge includes the stripes." :

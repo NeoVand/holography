@@ -92,6 +92,23 @@ export function readSettings(params) {
     emitted: Math.min(qubits, numeric('emitted',0,qubits)), compare: numeric('compare',0,1)};
 }
 
+export function informationClaim(model, at) {
+  if (!['islands','qubits'].includes(model) || !Number.isFinite(at) || at < 0 || at > 100)
+    throw new RangeError('Expected islands or qubits and 0% to 100% observation time');
+  if (model === 'qubits') return {
+    tag: 'Exact finite Haar mean', tone: 'exact',
+    text: 'The harmonic-number formula is exact for the displayed random pure-state average. It calculates entropy, not a decoder.'
+  };
+  if (at >= 98) return {
+    tag: 'Semiclassical extrapolation', tone: 'caution',
+    text: 'Near complete evaporation the slow-evaporation and large-interval assumptions are not controlled. The endpoint is only a formal extrapolation.'
+  };
+  return {
+    tag: 'Leading semiclassical saddle', tone: 'semiclassical',
+    text: 'The plotted entropy is the least of three generalized-entropy candidates under the stated slow-evaporation and transmission assumptions.'
+  };
+}
+
 const swatch = (color, text) => `<span><span aria-hidden="true" style="color:${color}">●</span> ${text}</span>`;
 function comparison(labels, values, selected) {
   const row = (label,i) => `<div style="display:flex;justify-content:space-between;gap:.45em;${selected.includes(i) ? 'color:#f3f5f8;font-weight:700' : ''}">
@@ -150,7 +167,7 @@ export function islandScene(c,w,h,cam,state,preview=false){
   return 'Drag to rotate. Height gives the least semiclassical cost. White follows your opening time a as readout time b advances. Gold has no island, violet includes the full history and mint matches the interval. The final edge is an extrapolation.';
 }
 
-export default function mount({canvas, controls, readout, params, update, invalidate}) {
+export default function mount({canvas, controls, readout, params, update, invalidate, claim}) {
   let state = readSettings(params), data, plot;
   readout.setAttribute('aria-live','polite');
   readout.setAttribute('aria-atomic','true');
@@ -187,6 +204,7 @@ export default function mount({canvas, controls, readout, params, update, invali
   const show = (send=true) => {
     const g = gravity();
     const {start,at,qubits:N,emitted:k} = state;
+    claim(informationClaim(state.model,at));
     if (g) {
       data = islandInterval(start/100, at/100);
       const {winners, entropy, costs, turn} = data;

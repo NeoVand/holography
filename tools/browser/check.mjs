@@ -249,11 +249,31 @@ try{
     assert.equal(await get('#statusCard dd').count(),4);
     assert.match(await get('#statusSource').getAttribute('href'),/^https:\/\/doi\.org\//);
     assert.ok((await get('#statusTag').innerText()).length>4);
+    assert.ok((await get('#liveClaimTag').innerText()).length>4);
+    assert.ok((await get('#liveClaimText').innerText()).length>30);
+    assert.ok(['exact','numerical','semiclassical','toy','caution','neutral'].includes(await get('#liveClaim').getAttribute('data-tone')));
+    if(slug==='entanglement'){
+      await get('#ent-tie').click();
+      assert.match(await get('#liveClaimTag').innerText(),/Degenerate leading saddles/);
+      await get('#ent-joined').click();
+      assert.match(await get('#liveClaimText').innerText(),/connected RT pairing/);
+    }
+    if(slug==='reconstruction'){
+      await change('#rec-frames',1);
+      assert.match(await get('#liveClaimText').innerText(),/35 independent coefficient choices/);
+      await get('[data-count="6"]').click();
+      assert.match(await get('#liveClaimTag').innerText(),/Exact within the finite basis/);
+      await change('#rec-noise',1);
+      assert.match(await get('#liveClaimTag').innerText(),/Numerical least squares/);
+    }
     assert.equal(await get('#checkOptions button').count(),3);
     await get('#checkOptions button').nth(checkpointAnswers[slug]).click();
     assert.match(await get('#checkFeedback').innerText(),/^Correct\./);
     if(slug==='information'){
+      await change('#info-at',100);
+      assert.match(await get('#liveClaimTag').innerText(),/extrapolation/i);
       await get('[data-model=qubits]').click();
+      assert.match(await get('#liveClaimTag').innerText(),/Exact finite Haar mean/);
       await change('#info-qubits',2);await change('#info-emitted',1);
       assert.match(await get('[data-tip]').innerText(),/estimate 0\.279 bits; exact minus leading \+0\.202 bits/);
     }

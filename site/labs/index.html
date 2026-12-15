@@ -44,7 +44,12 @@
         <button id="share">Copy view</button><button id="export" title="Save figure as PNG">Figure ↓</button>
       </div>
     </div>
-    <div id="desk"><div id="readout"></div><div id="controls"></div></div>
+    <div id="desk">
+      <div id="liveClaim" class="live-claim" role="status" aria-live="polite" aria-atomic="true">
+        <span id="liveClaimTag"></span><p id="liveClaimText"></p>
+      </div>
+      <div id="readout"></div><div id="controls"></div>
+    </div>
   </div>
   <section id="checkpoint" aria-labelledby="checkTitle" hidden>
     <span class="checkpointLabel">Check your model</span>

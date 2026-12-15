@@ -166,6 +166,26 @@ export function relativeError(truth,fit) {
   return den === 0 && num === 0 ? 0 : sqrt(num/den);
 }
 
+export function reconstructionClaim(frames, noise) {
+  if (!Number.isInteger(frames) || frames < 1 || frames > 12 ||
+      !Number.isFinite(noise) || noise < 0 || noise > 12) {
+    throw new RangeError('Expected 1 to 12 frames and 0% to 12% noise');
+  }
+  const remaining=42-7*Math.min(frames,6);
+  if (remaining) return {
+    tag: 'Underdetermined exact fit', tone: 'caution',
+    text: `The minimum-norm solution matches the ${frames === 1 ? 'single snapshot' : frames+' snapshots'}, but ${remaining} independent coefficient choices remain.`
+  };
+  if (noise === 0) return {
+    tag: 'Exact within the finite basis', tone: 'exact',
+    text: 'Six or more noiseless snapshots give full rank and recover all 42 displayed coefficients to numerical roundoff.'
+  };
+  return {
+    tag: 'Numerical least squares', tone: 'numerical',
+    text: 'The full-rank fit uses noisy readings. The known synthetic original is used only to score the reconstruction error.'
+  };
+}
+
 const mint='#79edd5', warm='#ffbf84', ink='#f3f5f8', ash='#a7bacb', lilac='#b6a8ff';
 const paletteSize=2048;
 function palette(lines) {
@@ -440,7 +460,7 @@ export function waveScene(c,w,h,cam,truth,other,t,state,preview=false){
   return 'Drag to rotate both disks. Height gives the signed field on a shared scale. Mint is positive, amber negative. Numbers sample the white dots. Move them in Probes.';
 }
 
-export default function mount({canvas, controls, readout, params, update}) {
+export default function mount({canvas, controls, readout, params, update, claim}) {
   const state=settings(params), color=colorScale();
   let truth,fit,readings,difference,forecast,box,width,height,clock=0,side,raster;
   controls.innerHTML=`
@@ -478,6 +498,7 @@ export default function mount({canvas, controls, readout, params, update}) {
     const error=relativeError(truth,fit)*100;
     const metric=error<1e-8?'≈ 0%':(error<1?error.toFixed(2):error.toFixed(1))+'%';
     const rank=7*Math.min(frames,6);
+    claim(reconstructionClaim(frames,noise));
     const note=rank<42?(42-rank)+' independent choices remain. Try six snapshots.':
       noise?'The fit uses all readings, including noise.':'All 42 coefficients are determined.';
     readout.innerHTML=`<div class="caption">Relative bulk RMS error</div>

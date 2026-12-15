@@ -119,6 +119,24 @@ try{
   }
   $('statusSource').textContent=mod.status.sourceLabel;
   $('statusSource').href=mod.status.source;
+  const claimTones=new Set(['exact','numerical','semiclassical','toy','caution','neutral']);
+  let claimKey='';
+  const claim=value=>{
+    if(!value || typeof value.tag!=='string' || typeof value.text!=='string' ||
+      !value.tag.trim() || !value.text.trim() || !claimTones.has(value.tone)) {
+      throw new TypeError('Invalid live claim for '+slug);
+    }
+    const key=value.tone+'\n'+value.tag+'\n'+value.text;
+    if(key===claimKey)return;
+    claimKey=key;
+    $('liveClaim').dataset.tone=value.tone;
+    $('liveClaimTag').textContent=value.tag;
+    $('liveClaimText').textContent=value.text;
+  };
+  const label=mod.status.tag.toLowerCase();
+  claim({tag:mod.status.tag,text:mod.status.result,tone:
+    label.includes('toy')?'toy':label.includes('semiclassical')?'semiclassical':
+    label.includes('numerical')?'numerical':label.includes('exact')?'exact':'neutral'});
   $('checkTitle').textContent=mod.checkpoint.prompt;
   for(const [i,option] of mod.checkpoint.options.entries()){
     const button=document.createElement('button');button.type='button';button.textContent=option;
@@ -137,7 +155,7 @@ try{
   }
   $('checkpoint').hidden=false;
   canvas.setAttribute('aria-label',mod.title+'. '+mod.question);
-  lab=mod.default({canvas,controls,readout,params,update,invalidate});
+  lab=mod.default({canvas,controls,readout,params,update,invalidate,claim});
   const collapse=slug==='collapse';
   space=viewport(canvas,{
     initial:({collapse:{yaw:-.64,pitch:.31},code:{yaw:-1.20,pitch:.76},information:{yaw:-.32,pitch:1.03},
