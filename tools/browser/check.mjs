@@ -293,15 +293,29 @@ try{
       assert.match(work,/IRT\/c = max\(0, Δ\/c\) = 0\.366204 nats/i);
     }
     if(slug==='reconstruction'){
+      assert.match(await get('.space-note').innerText(),/field graph.not curved spacetime/i);
       await change('#rec-frames',1);
       assert.match(await get('#liveClaimText').innerText(),/35 independent coefficient choices/);
       assert.match(await get('#rec-fit-error').innerText(),/≈ 0%/);
       assert.doesNotMatch(await get('#rec-forecast-error').innerText(),/≈ 0%/);
+      await get('[data-workings] summary').click();
+      let solve=await get('[data-work-body]').innerText();
+      assert.match(solve,/16 sensors × 1 times = 16/);
+      assert.match(solve,/7 harmonics × 1 times = 7 equations/);
+      assert.match(solve,/1 × 6 matrix · minimum-norm/);
+      assert.match(solve,/rank 7 of 42 · nullity 35/);
       await get('[data-count="6"]').click();
       assert.match(await get('#liveClaimTag').innerText(),/Exact within the finite basis/i);
       assert.match(await get('#rec-forecast-error').innerText(),/≈ 0%/);
+      solve=await get('[data-work-body]').innerText();
+      assert.match(solve,/6 × 6 matrix · square QR/);
+      assert.match(solve,/rank 42 of 42 · nullity 0/);
       await change('#rec-noise',1);
       assert.match(await get('#liveClaimTag').innerText(),/Numerical least squares/i);
+      await get('[data-count="12"]').click();
+      solve=await get('[data-work-body]').innerText();
+      assert.match(solve,/12 × 6 matrix · least-squares QR/);
+      assert.match(solve,/overdetermined/i);
     }
     if(slug==='code'){
       await get('[data-preset="1"]').click();

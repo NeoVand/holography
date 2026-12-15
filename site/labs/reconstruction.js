@@ -205,8 +205,10 @@ export function reconstructionClaim(frames, noise) {
   }
   const remaining=42-7*Math.min(frames,6);
   if (remaining) return {
-    tag: 'Underdetermined exact fit', tone: 'caution',
-    text: `The minimum-norm solution matches the ${frames === 1 ? 'single snapshot' : frames+' snapshots'}, but ${remaining} independent coefficient choices remain.`
+    tag: noise === 0 ? 'Underdetermined exact fit' : 'Underdetermined projected fit', tone: 'caution',
+    text: noise === 0
+      ? `The minimum-norm solution matches the ${frames === 1 ? 'single snapshot' : frames+' snapshots'}, but ${remaining} independent coefficient choices remain.`
+      : `The minimum-norm solution fits the seven retained angular projections; raw sensor noise can lie outside the finite mode basis. ${remaining} independent coefficient choices remain.`
   };
   if (noise === 0) return {
     tag: 'Exact within the finite basis', tone: 'exact',
@@ -216,6 +218,36 @@ export function reconstructionClaim(frames, noise) {
     tag: 'Numerical least squares', tone: 'numerical',
     text: 'The full-rank fit uses noisy readings. The known synthetic original is used only to score the reconstruction error.'
   };
+}
+
+export function reconstructionWorkings(frames, noise) {
+  // Validate through the same public claim boundary used by the interface.
+  reconstructionClaim(frames,noise);
+  const rank=7*Math.min(frames,6), nullity=42-rank;
+  return {
+    frames,noise,rawReadings:16*frames,projectedEquations:7*frames,
+    rowsPerChannel:frames,columnsPerChannel:6,rank,nullity,
+    solve:frames<6?'minimum-norm':frames===6?'square QR':'least-squares QR',
+    regime:nullity?'underdetermined':frames===6?'determined':'overdetermined'
+  };
+}
+
+function workingsHTML(work,scores) {
+  const conclusion=work.nullity
+    ? `${work.nullity} independent coefficient directions are not fixed by these times.`
+    : work.frames===6 && work.noise===0
+      ? 'The 42 coefficients are unique inside this finite basis, to numerical roundoff.'
+      : 'The coefficient rank is full; extra projected equations constrain a numerical fit.';
+  return `<p class="workScope"><strong>Finite inverse problem.</strong> Six amplitudes belong to each of seven angular harmonics. The original wave is withheld from the solver and used only for scoring.</p>
+    <div class="workValues">
+      <div><span>Raw boundary samples</span><code>16 sensors × ${work.frames} times = ${work.rawReadings}</code></div>
+      <div><span>After angular projection</span><code>7 harmonics × ${work.frames} times = ${work.projectedEquations} equations</code></div>
+      <div><span>Time solve per harmonic</span><code>${work.rowsPerChannel} × ${work.columnsPerChannel} matrix · ${work.solve}</code></div>
+      <div><span>Complete coefficient system</span><code>rank ${work.rank} of 42 · nullity ${work.nullity}</code></div>
+    </div>
+    <p class="workResult"><strong>${work.regime}.</strong> ${conclusion}</p>
+    <div class="workFormula"><code>seen residual ${scores.observed} · unseen rim ${scores.predicted} · bulk ${scores.bulk}</code></div>
+    <p class="workCaveat">Only the seen residual enters the fit. The other two diagnostics compare against the known synthetic teaching example.</p>`;
 }
 
 const mint='#79edd5', warm='#ffbf84', ink='#f3f5f8', ash='#a7bacb', lilac='#b6a8ff';
@@ -489,7 +521,7 @@ export function waveScene(c,w,h,cam,truth,other,t,state,preview=false){
     s.line([[px,py,0],p],white,1,[2,3]);s.point(p,white,3.7);
     if(!preview)text(c,x+W/2,y+14,(i?state.show==='diff'?'Error':'Fit':'Original')+'   '+signed(probes[i]),white,13);
   });
-  return 'Drag to rotate both disks. Height gives the signed field on a shared scale. Mint is positive, amber negative. Numbers sample the white dots. Move them in Probes.';
+  return 'This is a field graph—not curved spacetime. Drag to rotate both disks. Height gives the signed field on a shared scale. Mint is positive, amber negative. Numbers sample the white dots. Move them in Probes.';
 }
 
 export default function mount({canvas, controls, readout, params, update, claim}) {
@@ -514,6 +546,9 @@ export default function mount({canvas, controls, readout, params, update, claim}
       <button data-show="fit">Reconstruction</button><button data-show="diff">Difference</button>
     </div>
     <p class="hint">In Probes, tap either disk or use the arrow keys to move both probes. The strip shows rim angle against time.</p>
+    <details class="calculation" data-workings><summary><span>Show the solve</span><span data-work-kind>Finite inverse problem</span></summary>
+      <div class="workBody" data-work-body></div>
+    </details>
     <span id="rec-access" style="position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden"></span>`;
   const get=id => controls.querySelector('#rec-'+id);
   canvas.setAttribute('aria-label','Original and estimated waves on two disks, with measured and forecast boundary data. Use the arrows to move the probe.');
@@ -544,6 +579,8 @@ export default function mount({canvas, controls, readout, params, update, claim}
       </div>
       <p>${16*frames} readings · rank ${rank} of 42</p>
       <p class="hint">${note}</p>`;
+    controls.querySelector('[data-work-body]').innerHTML=workingsHTML(
+      reconstructionWorkings(frames,noise),{observed,predicted,bulk:metric});
     get('wave').value=wave;
     get('frames').value=frames;
     get('n').value=frames+' / 12';

@@ -3,6 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {
   boundary, field, forecastError, measure, measuredResidual, preset, radial, reconstruct, relativeError,
+  reconstructionClaim, reconstructionWorkings,
 } from '../site/labs/reconstruction.js';
 
 const {sin,cos,PI,sqrt,abs} = Math;
@@ -140,6 +141,24 @@ test('diagnostic scores reject malformed inputs', () => {
   assert.throws(()=>measuredResidual(measure(truth,1),fit.slice(1)),RangeError);
   assert.throws(()=>forecastError(truth,fit,0),RangeError);
   assert.throws(()=>forecastError(truth,fit,6,26),RangeError);
+});
+
+test('live solve accounting separates samples, equations, rank and nullity', () => {
+  for(let frames=1;frames<=12;frames++) for(const noise of [0,1,12]) {
+    const work=reconstructionWorkings(frames,noise);
+    assert.equal(work.rawReadings,16*frames);
+    assert.equal(work.projectedEquations,7*frames);
+    assert.equal(work.rowsPerChannel,frames);
+    assert.equal(work.columnsPerChannel,6);
+    assert.equal(work.rank,7*Math.min(frames,6));
+    assert.equal(work.nullity,42-work.rank);
+    assert.equal(work.regime,frames<6?'underdetermined':frames===6?'determined':'overdetermined');
+    assert.equal(work.solve,frames<6?'minimum-norm':frames===6?'square QR':'least-squares QR');
+  }
+  assert.match(reconstructionClaim(1,0).text,/matches the single snapshot/);
+  assert.match(reconstructionClaim(1,1).text,/seven retained angular projections/);
+  assert.doesNotMatch(reconstructionClaim(1,1).text,/matches the single snapshot/);
+  assert.throws(()=>reconstructionWorkings(0,0),RangeError);
 });
 
 test('seeded noise is nested and the tall fit is least squares', () => {
