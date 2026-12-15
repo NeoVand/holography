@@ -108,6 +108,7 @@ jobs:
                   probe("labs/", b"shell.js")
                   probe("labs/shell.js", b"statusFields")
                   probe("labs/shell.js", b"checkpointFields")
+                  probe("record.js", b"recordMarkdown")
                   for lab in ("collapse","entanglement","reconstruction","code","information"):
                       probe("labs/"+lab+".js", b"export const status")
                   probe("labs/information.js", b"pageLeadingBits")

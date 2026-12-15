@@ -87,7 +87,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 #tune select{padding:12px}
 .post{gap:20px;margin:15px 0;font-size:14px}
 #how{max-width:78ch;color:var(--muted);text-wrap:pretty}
-.actions{gap:18px;flex:none;font-size:13px;color:var(--mint)}
+.actions{gap:18px;flex:none;font-size:13px;color:var(--mint);flex-wrap:wrap}
 .actions button{min-height:34px}
 .actions button:hover{color:var(--ink)}
 #notice,#failure{color:var(--peach);font-size:14px;text-align:right}

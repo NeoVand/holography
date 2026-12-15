@@ -151,7 +151,7 @@ def verify_course(staging):
         check(asset.is_file() and asset.stat().st_size > 0, f"Missing experiment asset {name}")
     for name, digest in MANIFEST["originals"].items():
         check(hash_file(valid_path(staging, name)) == digest, f"Changed course file {name}")
-    for name in ("index.html", "home.css", "home.js", "sky.js", "studio.css", "watch.html", "player.js",
+    for name in ("index.html", "home.css", "home.js", "sky.js", "studio.css", "watch.html", "player.js", "record.js",
                  "methods.html", "methods.css", "methods.js",
                  "player.css", "assets/mark.svg", "assets/lora.ttf", "assets/mono.ttf",
                  "assets/inter.ttf", "assets/inter-bold.ttf", "assets/FONT-LICENSES.txt"):

@@ -37,6 +37,13 @@ try{
   const change=async(sel,v)=>get(sel).evaluate((e,x)=>{
     e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}));
   },v);
+  const textDownload=async sel=>{
+    const pending=page.waitForEvent('download');
+    await get(sel).click();
+    const download=await pending,stream=await download.createReadStream(),chunks=[];
+    for await(const chunk of stream)chunks.push(chunk);
+    return {name:download.suggestedFilename(),text:Buffer.concat(chunks).toString('utf8')};
+  };
   const layout=async width=>{
     await page.setViewportSize({width,height:940});
     await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
@@ -229,6 +236,12 @@ try{
   assert.equal(await get('#missing').textContent(),'18.0°');
   assert.equal(await get('#scaling').textContent(),'Fixed scale');
   await layout(360);
+  const orbitRecord=await textDownload('#record');
+  assert.equal(orbitRecord.name,'orbit-pair-lab-record.md');
+  assert.match(orbitRecord.text,/^# The orbit lab · Orbiting pair — lab record/m);
+  assert.match(orbitRecord.text,/\| `d` \| `0\.05` \|/);
+  assert.match(orbitRecord.text,/Numerical boundary-value solve/);
+  assert.equal((orbitRecord.text.match(/doi\.org/g)||[]).length,2);
   if(!labsOnly){
     await get('#tour').click();
     await frame('#cinema video',0);
@@ -302,6 +315,13 @@ try{
       assert.match(accounting,/R–hole mutual information[\s\S]*0\.962 bits/i);
       assert.match(await get('[data-tip]').innerText(),/estimate 0\.279 bits; exact minus leading \+0\.202 bits/);
     }
+    const labRecord=await textDownload('#record');
+    assert.equal(labRecord.name,slug+'-lab-record.md');
+    assert.match(labRecord.text,new RegExp('^# .+ — lab record','m'));
+    assert.match(labRecord.text,new RegExp('\\| `lab` \\| `'+slug+'` \\|'));
+    assert.match(labRecord.text,/## Claim at this state/);
+    assert.match(labRecord.text,/## Scientific status/);
+    assert.match(labRecord.text,/https:\/\/doi\.org\//);
     await layout(1366);
     await layout(360);
     await get('#watch').click();

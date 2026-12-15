@@ -1,4 +1,5 @@
 import {viewport} from "../space.js";
+import {recordMarkdown,downloadRecord} from "../record.js";
 const $=id=>document.getElementById(id);
 const labs=[
   ['orbit','The orbit lab',3],
@@ -24,7 +25,7 @@ const next=(current+1)%labs.length;
 $('further').innerHTML='<a href="../watch.html?part=2&chapter='+chapter+'"><span>Part II  /  Chapter '+chapter+'</span>Explore the theory ↗</a><a href="'+href(next)+'"><span>Next experiment</span>'+labs[next][1]+' →</a>';
 const canvas=$('board'),ctx=canvas.getContext('2d'),readout=$('readout'),controls=$('controls');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let playing=!reduced.matches&&!params.has('clock'),running=true,handle=0,before=0,lab;
+let playing=!reduced.matches&&!params.has('clock'),running=true,handle=0,before=0,lab,labMeta,currentClaim;
 let space;
 const dynamic=slug==='collapse'||slug==='reconstruction';
 let time=Math.min(1e6,Math.max(0,Number(params.get('clock'))||0));
@@ -74,15 +75,26 @@ $('play').onclick=()=>run(!playing);
 $('reset').onclick=()=>{time=before=0;lab.reset();space.reset.click();invalidate()};
 controls.addEventListener('input',invalidate);
 controls.addEventListener('change',invalidate);
-$('share').onclick=async()=>{
+function viewURL(){
   run(false);
   const s=new URLSearchParams(params);s.set('lab',slug);s.set('clock',time.toFixed(4));
   if(space.active){
     s.set('yaw',space.cam.yaw.toFixed(5));s.set('pitch',space.cam.pitch.toFixed(5));
   }else{s.delete('yaw');s.delete('pitch')}
   const url=new URL(location.href);url.search=s;url.hash='workbench';
-  try{await navigator.clipboard.writeText(url.href);$('share').textContent='Copied';setTimeout(()=>$('share').textContent='Copy view',2000)}
-  catch{window.prompt('Copy this link',url.href)}
+  return url.href;
+}
+$('share').onclick=async()=>{
+  const url=viewURL();
+  try{await navigator.clipboard.writeText(url);$('share').textContent='Copied';setTimeout(()=>$('share').textContent='Copy view',2000)}
+  catch{window.prompt('Copy this link',url)}
+};
+$('record').onclick=()=>{
+  if(!labMeta||!currentClaim)return;
+  const markdown=recordMarkdown({title:name,question:labMeta.question,url:viewURL(),claim:currentClaim,
+    status:labMeta.status,sources:[{label:labMeta.status.sourceLabel,url:labMeta.status.source}]});
+  downloadRecord(slug+'-lab-record.md',markdown);
+  $('record').textContent='Saved ✓';setTimeout(()=>$('record').textContent='Record ↓',2000);
 };
 $('export').onclick=()=>{
   run(false);paint();
@@ -112,6 +124,7 @@ try{
     throw new TypeError('Missing learning checkpoint for '+slug);
   }
   document.title=mod.title+' · Holography';
+  labMeta=mod;
   $('title').textContent=mod.title;$('question').textContent=mod.question;
   $('method').textContent=mod.scope;$('lesson').innerHTML=mod.lesson;
   for(const key of ['Tag','Title','Result','Method','Assumptions','Limits']) {
@@ -129,6 +142,7 @@ try{
     const key=value.tone+'\n'+value.tag+'\n'+value.text;
     if(key===claimKey)return;
     claimKey=key;
+    currentClaim={tag:value.tag,text:value.text};
     $('liveClaim').dataset.tone=value.tone;
     $('liveClaimTag').textContent=value.tag;
     $('liveClaimText').textContent=value.text;

@@ -1,6 +1,7 @@
 import {turn,clamp,pair,single,binary,split,recover} from './physics.js';
 import {bulk,plot,heatmap,scale,massView} from './render.js';
 import {authority,methodFor} from './authority.js';
+import {recordMarkdown,downloadRecord} from '../record.js';
 
 const el=id=>document.getElementById(id), group=key=>document.querySelectorAll('[data-'+key+']');
 const put=(id,str)=>{if(el(id).textContent!==str)el(id).textContent=str};
@@ -257,6 +258,27 @@ el('share').onclick=async()=>{
   playback(false);const url=viewURL();
   try{await navigator.clipboard.writeText(url);status('Paused view copied. The link includes the parameters, angle and time.')}
   catch{window.prompt('Copy this view',url)}
+};
+el('record').onclick=()=>{
+  playback(false);
+  const system=document.querySelector('[data-mode][aria-pressed=true]').textContent;
+  const method=methodFor(mode);
+  const finding=el('finding').textContent;
+  const markdown=recordMarkdown({
+    title:'The orbit lab · '+system,
+    question:el('resultTitle').textContent,
+    url:viewURL(),
+    claim:{tag:method,text:finding},
+    status:{
+      result:finding,
+      method:method+'. '+(mode==='pair'?authority.numerical:authority.exact),
+      assumptions:'Classical 2+1-dimensional Einstein gravity with Λ = −1/L², point particles represented by conical defects, and the boundary coordinates used by the displayed stress tensor.',
+      limits:authority.limits
+    },
+    sources:authority.sources
+  });
+  downloadRecord('orbit-'+mode+'-lab-record.md',markdown);
+  status('Lab record saved with this paused view, method and claim boundary.');
 };
 function save(blob,ext){
   const link=document.createElement('a');link.href=URL.createObjectURL(blob);
