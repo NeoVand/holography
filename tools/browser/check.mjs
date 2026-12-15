@@ -133,7 +133,7 @@ try{
     assert.equal(await get('#caseOptions button').count(),3);
     await get('#caseOptions button').nth(i===0?1:0).click();
     assert.match(await get('#caseFeedback').innerText(),/^(Earned|Check the boundary)\./);
-    assert.match(await get('#caseLab').getAttribute('href'),i?'^labs/\?lab=':'^orbits/');
+    assert.match(await get('#caseLab').getAttribute('href'),i?/^labs\/\?lab=/:/^orbits\//);
   }
   assert.deepEqual(await get('.method-card').evaluateAll(cards=>cards.map(card=>card.dataset.kinds)),
     ['exact numerical','exact','exact semiclassical','exact numerical','exact toy','exact semiclassical']);
