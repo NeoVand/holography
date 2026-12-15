@@ -139,17 +139,76 @@ export function codeClaim(kept, fault="none") {
     tag:'Exact no-information result',tone:'toy',
     text:'One surviving share is exactly maximally mixed, even after a local phase fault. It contains no input-dependent statistics.'
   } : {tag:'No surviving system',tone:'neutral',text:'With every physical qutrit erased, there is no output system to decode.'};
+  const unused=ABC[mod(start+2)], allSurvive=kept==='ABC';
   if (fault==='none') return {
     tag:'Exact toy-model recovery',tone:'toy',
-    text:`The ${ABC[pair[0]]}${ABC[pair[1]]} decoder exactly recovers every logical qutrit after the other share is erased.`
+    text:allSurvive
+      ? `The ${ABC[pair[0]]}${ABC[pair[1]]} decoder exactly recovers every logical qutrit while share ${unused} remains unused.`
+      : `The ${ABC[pair[0]]}${ABC[pair[1]]} decoder exactly recovers every logical qutrit after share ${unused} is erased.`
   };
   if (!pair.includes(ABC.indexOf(fault))) return {
-    tag:'Fault discarded with erasure',tone:'exact',
-    text:`The phase fault acts only on erased share ${fault}. The reduced ${ABC[pair[0]]}${ABC[pair[1]]} state and recovered logical qutrit are exactly unchanged.`
+    tag:allSurvive?'Fault outside the decoder':'Fault discarded with erasure',tone:'exact',
+    text:allSurvive
+      ? `The chosen decoder ignores faulty share ${fault}. The reduced ${ABC[pair[0]]}${ABC[pair[1]]} state and recovered logical qutrit are exactly unchanged.`
+      : `The phase fault acts only on erased share ${fault}. The reduced ${ABC[pair[0]]}${ABC[pair[1]]} state and recovered logical qutrit are exactly unchanged.`
   };
   return {
     tag:'Outside the erasure guarantee',tone:'caution',
     text:`The decoder uses corrupted share ${fault}. This distance-two code is not guaranteed to correct an unknown single-share fault.`
+  };
+}
+
+function density(psi) {
+  return DIGITS.map(i=>DIGITS.map(j=>timesConjugate(psi[i],psi[j])));
+}
+
+function matrixFacts(rho) {
+  if (!rho) return {trace:null,purity:null};
+  let trace=0, purity=0;
+  for (const i of DIGITS) {
+    trace+=rho[i][i][0];
+    for (const j of DIGITS) purity+=rho[i][j][0]**2+rho[i][j][1]**2;
+  }
+  return {trace,purity};
+}
+
+// A compact audit record for the live drawer. The matrix is the current
+// numerical evaluation; `scope` states whether the accompanying channel
+// identity is a theorem for every logical input or only this one example.
+export function codeWorkings(state, result=inspect(prepare(state),state.kept,state.fault)) {
+  codeClaim(state.kept,state.fault);
+  const psi=prepare(state), ideal=density(psi), {out,pair}=result;
+  const kept=state.kept, fault=state.fault;
+  const unused=pair?ABC[DIGITS.find(k=>!pair.includes(k))]:'';
+  const ignored=pair&&!pair.includes(ABC.indexOf(fault));
+  const clean=pair&&(fault==='none'||ignored);
+  const survivor=pair?ABC[pair[0]]+ABC[pair[1]]:kept;
+  const erased=DIGITS.filter(k=>!kept.includes(ABC[k])).map(k=>ABC[k]).join('')||'none';
+  let theorem, scope, pipeline, comparison;
+  if (pair) {
+    const z=fault==='none'?'':`Z${fault} ∘ `;
+    theorem=`D${survivor} ∘ Tr${unused} ∘ ${z}V ${clean?'=':'≠'} id₃${clean?'':' in general'}`;
+    scope=clean?'Exact channel identity for every logical density matrix':'No recovery theorem; the matrix below evaluates only this input';
+    pipeline=`encode 3 → 27 · ${kept==='ABC'?'ignore':'erase'} ${unused} · decode ${survivor} → 3`;
+    comparison='max |ρout − |ψ⟩⟨ψ||';
+  } else if (out) {
+    theorem=`ρ${kept} = I₃/3 for every logical ρ`;
+    scope='Exact completely depolarizing channel for every logical density matrix';
+    pipeline=`encode 3 → 27 · trace out ${ABC.replace(kept,'')} · retain ${kept} → 3`;
+    comparison='max |ρout − I₃/3|';
+  } else {
+    theorem='No output Hilbert space remains';
+    scope='No state or recovery channel exists after all three shares are erased';
+    pipeline='encode 3 → 27 · trace out ABC · no output';
+    comparison='not defined';
+  }
+  const target=pair?ideal:out?DIGITS.map(i=>DIGITS.map(j=>[i===j?1/3:0,0])):null;
+  let deviation=null;
+  if(out) deviation=Math.max(...out.flatMap((row,i)=>row.map((z,j)=>Math.hypot(z[0]-target[i][j][0],z[1]-target[i][j][1]))));
+  return {
+    logicalDimension:3, physicalDimension:27, codeDimension:3, supportSlots:9,
+    survivor:survivor||'none', erased, theorem, scope, pipeline, comparison,
+    matrix:out, deviation, ...matrixFacts(out), fidelity:result.fidelity, plus:result.plus
   };
 }
 
@@ -166,6 +225,11 @@ function entryText(index, out, short=false) {
   const extra = Math.abs(b)<.0005 ? "" : (parts ? (b<0 ? " − " : " + ") : sign(b))+fmt(b)+"i";
   const subscript = "₀₁₂";
   return "ρ"+subscript[i]+subscript[j]+" = "+parts+extra;
+}
+
+function matrixText(out) {
+  if (!out) return 'no output matrix';
+  return '[ '+out.map((row,i)=>row.map((_,j)=>entryText(i*3+j,out,true).split(' = ')[1]).join('   ')).join(' ;  ')+' ]';
 }
 
 function paint(ctx, w, h, t, state, result, cell) {
@@ -434,7 +498,9 @@ export default function mount({canvas, controls, readout, params, update, claim}
     '</div>'+ranges.map(([key,name,min,max])=>
     '<label style="margin-top:7px" for="q-'+key+'">'+name+'<output aria-live="off" for="q-'+key+'"></output></label>'+
     '<input id="q-'+key+'" type="range" min="'+min+'" max="'+max+'" step="1">').join("")+
-    '<p class="hint" id="q-rest"></p>';
+    '<p class="hint" id="q-rest"></p>'+
+    '<details class="calculation" data-workings><summary><span>Show the channel</span><span data-work-kind>Exact code map</span></summary>'+
+    '<div class="workBody" data-work-body></div></details>';
 
   const keepButtons = Array.from(controls.querySelectorAll("[data-k]"));
   const faultButtons = Array.from(controls.querySelectorAll("[data-fault]"));
@@ -443,6 +509,8 @@ export default function mount({canvas, controls, readout, params, update, claim}
     key, input:controls.querySelector("#q-"+key),
     box:controls.querySelector('output[for="q-'+key+'"]')
   }));
+  const workKind=controls.querySelector('[data-work-kind]');
+  const workBody=controls.querySelector('[data-work-body]');
   function refresh(save=true) {
     const {kept,fault,p0,p1}=state;
     const p2=TOTAL-p0-p1;
@@ -450,12 +518,33 @@ export default function mount({canvas, controls, readout, params, update, claim}
     const {out,pair,plus,fidelity}=result;
     const corrupted=pair&&fault!=="none"&&pair.includes(ABC.indexOf(fault));
     const status = pair ? corrupted ? "Uncorrected phase fault" : "Exact recovery" : out ? "No information" : "All shares erased";
-    const description = pair ? "Decode "+ABC[pair[0]]+" and "+ABC[pair[1]]+" together."+(fault!=="none"?(corrupted?" The pair includes faulty "+fault+".":" Faulty "+fault+" was erased."):"") :
+    const unused=pair?ABC[result.group]:'';
+    const description = pair ? "Decode "+ABC[pair[0]]+" and "+ABC[pair[1]]+" together. "+
+        (kept==='ABC' ? "Share "+unused+" is left unused." : "Share "+unused+" is erased.")+
+        (fault!=="none"?(corrupted?" The decoder includes faulty "+fault+".":" Faulty "+fault+" is outside the decoder."):"") :
         out ? "Share "+kept+" alone is maximally mixed." : "Restore any two shares to decode.";
     claim(codeClaim(kept,fault));
     if (!out) cell=null;
     const metrics = out ? "Fidelity "+fidelity.toFixed(3)+" &nbsp; · &nbsp; P(+) "+percent(plus) : "No qutrit remains to measure.";
     readout.innerHTML='<strong>'+status+'</strong><p>'+description+'</p><p>'+metrics+'</p>';
+    const work=codeWorkings(state,result);
+    workKind.textContent=!out?'No output system':pair&&corrupted?'Current input only':'Exact channel';
+    const current=out
+      ? '<div class="workFormula"><code>ρout = '+matrixText(work.matrix)+'</code></div>'+ 
+        '<p class="workResult"><strong>Current output:</strong> Tr ρ = '+work.trace.toFixed(3)+
+        ' · Tr ρ² = '+work.purity.toFixed(3)+' · F = '+work.fidelity.toFixed(3)+
+        ' · P(+) = '+percent(work.plus)+'</p>'+ 
+        '<p class="workCaveat">'+work.comparison+' = '+work.deviation.toExponential(2)+'. These displayed decimals are a numerical evaluation of the finite exact algebra.</p>'
+      : '<p class="workCaveat">There is no density matrix, fidelity or measurement probability after every output register is removed.</p>';
+    workBody.innerHTML=
+      '<p class="workScope"><strong>Statement:</strong> '+work.scope+'.</p>'+ 
+      '<div class="workValues">'+
+        '<div><span>Encoding space</span><code>dim 3 code ⊂ dim 27 physical · 9 support slots</code></div>'+ 
+        '<div><span>Available registers</span><code>survivor '+work.survivor+' · erased '+work.erased+'</code></div>'+ 
+        '<div><span>Pipeline</span><code>'+work.pipeline+'</code></div>'+ 
+        '<div><span>Channel statement</span><code>'+work.theorem+'</code></div>'+ 
+      '</div>'+current+
+      '<p class="workCaveat">A whole-code channel identity concerns all nine logical matrix units |i⟩⟨j|, including phase coherences. One high fidelity value for one input would not prove it.</p>';
     keepButtons.forEach((button,i)=>{
       const keptHere=kept.includes(ABC[i]);
       button.textContent=(keptHere?"✓ ":"+ ")+ABC[i];

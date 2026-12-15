@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  settings, prepare, encode, phaseFault, reduce, permutation, decode, inspect, codeClaim
+  settings, prepare, encode, phaseFault, reduce, permutation, decode, inspect, codeClaim, codeWorkings
 } from "../site/labs/code.js";
 
 const D = [0,1,2];
@@ -115,6 +115,38 @@ test("Live code claims distinguish erasure recovery from unsupported corruption"
   assert.match(codeClaim("AB","A").text,/not guaranteed/);
   assert.equal(codeClaim("A","A").tag,"Exact no-information result");
   assert.throws(()=>codeClaim("AX","none"),RangeError);
+  assert.match(codeClaim("ABC").text,/share C remains unused/);
+  assert.doesNotMatch(codeClaim("ABC").text,/erased/);
+  assert.equal(codeClaim("ABC","C").tag,"Fault outside the decoder");
+  assert.match(codeClaim("ABC","C").text,/ignores faulty share C/);
+});
+
+test("The channel audit separates whole-code identities from a current-state calculation",()=>{
+  const equal={...read("p0=100&p1=100&f1=0&f2=0")};
+  for(const kept of ["AB","BC","AC","ABC"]){
+    const clean=codeWorkings({...equal,kept});
+    near(clean.trace,1);near(clean.purity,1);near(clean.deviation,0);
+    assert.equal(clean.logicalDimension,3);assert.equal(clean.physicalDimension,27);
+    assert.equal(clean.codeDimension,3);assert.equal(clean.supportSlots,9);
+    assert.match(clean.scope,/Exact channel identity for every logical density matrix/);
+    assert.match(clean.theorem,/= id₃$/);
+  }
+  for(const kept of "ABC")for(const fault of ["none","A","B","C"]){
+    const one=codeWorkings({...equal,kept,fault});
+    near(one.trace,1);near(one.purity,1/3);near(one.deviation,0);
+    assert.match(one.scope,/completely depolarizing channel for every logical density matrix/);
+    assert.match(one.theorem,/I₃\/3 for every logical ρ/);
+  }
+  const discarded=codeWorkings({...equal,kept:"AB",fault:"C"});
+  near(discarded.deviation,0);assert.match(discarded.theorem,/ZC ∘ V = id₃/);
+  const corrupted=codeWorkings({...equal,kept:"AB",fault:"A"});
+  near(corrupted.trace,1);near(corrupted.purity,1);
+  assert.ok(corrupted.deviation>.3);
+  assert.match(corrupted.scope,/only this input/);
+  assert.match(corrupted.theorem,/≠ id₃ in general/);
+  const gone=codeWorkings({...equal,kept:""});
+  assert.equal(gone.matrix,null);assert.equal(gone.trace,null);assert.equal(gone.deviation,null);
+  assert.match(gone.scope,/No state or recovery channel/);
 });
 
 test("Default example, degenerate probabilities, and independently generated complex states",()=>{

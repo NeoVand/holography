@@ -322,10 +322,25 @@ try{
       await get('[data-fault="A"]').click();
       assert.match(await get('#liveClaimTag').innerText(),/Outside the erasure guarantee/i);
       assert.match(await get('#readout').innerText(),/Fidelity 0\.000/);
+      await get('[data-workings] summary').click();
+      let channel=await get('[data-work-body]').innerText();
+      assert.match(channel,/No recovery theorem; the matrix below evaluates only this input/i);
+      assert.match(channel,/dim 3 code ⊂ dim 27 physical · 9 support slots/i);
+      assert.match(channel,/DAB ∘ TrC ∘ ZA ∘ V ≠ id₃ in general/);
+      assert.match(channel,/Tr ρ² = 1\.000 · F = 0\.000/);
       await get('[data-k="0"]').click();
       await get('[data-k="2"]').click();
       assert.match(await get('#liveClaimTag').innerText(),/Fault discarded with erasure/i);
       assert.match(await get('#readout').innerText(),/Fidelity 1\.000/);
+      channel=await get('[data-work-body]').innerText();
+      assert.match(channel,/Exact channel identity for every logical density matrix/i);
+      assert.match(channel,/DBC ∘ TrA ∘ ZA ∘ V = id₃/);
+      assert.match(channel,/max \|ρout − \|ψ⟩⟨ψ\|\| = 5\.55e-17/);
+      await get('[data-k="0"]').click();
+      await get('[data-fault="C"]').click();
+      assert.match(await get('#liveClaimTag').innerText(),/Fault outside the decoder/i);
+      assert.match(await get('#readout').innerText(),/Share C is left unused[\s\S]*Faulty C is outside the decoder/i);
+      assert.doesNotMatch(await get('#readout').innerText(),/erased/i);
     }
     assert.equal(await get('#checkOptions button').count(),3);
     await get('#checkOptions button').nth(checkpointAnswers[slug]).click();
