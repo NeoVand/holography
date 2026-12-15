@@ -1,7 +1,7 @@
 // From the repository root run node --test tools/test_information.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {pageBits, pageLeadingBits, islandInterval, readSettings} from '../site/labs/information.js';
+import {pageBits, pageLeadingBits, pageDiagnostics, islandInterval, readSettings} from '../site/labs/information.js';
 
 function near(x,y,tol=1e-12) {
   assert.ok(Math.abs(x-y)<tol, `${x} differs from ${y}`);
@@ -52,6 +52,30 @@ test('All finite systems are symmetric, concave and obey both capacity bounds', 
   }
   // At a balanced partition the large-system deficit approaches half a nat.
   near((10-pageBits(20,10))*Math.LN2, .5, 1e-6);
+});
+
+test('Exact entropy accounting separates entropy, deficit, correlation and conditional entropy', () => {
+  for(let N=2;N<=20;N++) for(let k=0;k<=N;k++) {
+    const d=pageDiagnostics(N,k), s=pageBits(N,k);
+    near(d.entropy,s);
+    assert.equal(d.radiationCapacity,k);
+    assert.equal(d.holeCapacity,N-k);
+    near(d.deficit,k-s);
+    near(d.mutual,2*s);
+    assert.ok(d.deficit>=-1e-12);
+    assert.ok(d.mutual>=0 && d.mutual<=2*Math.min(k,N-k)+1e-12);
+    if(k) near(d.conditional,s-pageBits(N,k-1));
+    else assert.equal(d.conditional,null);
+  }
+  assert.deepEqual(pageDiagnostics(4,0), {
+    entropy:0,radiationCapacity:0,holeCapacity:4,deficit:0,mutual:0,conditional:null
+  });
+  assert.deepEqual(pageDiagnostics(4,4), {
+    entropy:0,radiationCapacity:4,holeCapacity:0,deficit:4,mutual:0,
+    conditional:-pageBits(4,3)
+  });
+  near(pageDiagnostics(12,7).conditional,-0.459011372774223);
+  assert.ok(pageDiagnostics(12,7).deficit>pageDiagnostics(12,6).deficit);
 });
 
 test('Full detector crosses with two thirds of the horizon entropy left', () => {

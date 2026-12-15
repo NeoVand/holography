@@ -288,6 +288,9 @@ try{
       await get('[data-model=qubits]').click();
       assert.match(await get('#liveClaimTag').innerText(),/Exact finite Haar mean/i);
       await change('#info-qubits',2);await change('#info-emitted',1);
+      const accounting=await get('#readout').innerText();
+      assert.match(accounting,/Entropy deficit[\s\S]*0\.519 bits/i);
+      assert.match(accounting,/R–hole mutual information[\s\S]*0\.962 bits/i);
       assert.match(await get('[data-tip]').innerText(),/estimate 0\.279 bits; exact minus leading \+0\.202 bits/);
     }
     await layout(1366);

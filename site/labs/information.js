@@ -55,6 +55,23 @@ export function pageLeadingBits(N, k) {
   return u - 2 ** u / (2 * 2 ** v * Math.LN2);
 }
 
+// Exact entropy accounting for the Haar ensemble. The deficit is the
+// relative entropy D(rho_R || I/2^k), measured in bits, averaged over states.
+// Mutual information is twice S(R) because the complete R-H state is pure.
+// Neither quantity is an operational decoding rate without a message ensemble
+// and a recovery task.
+export function pageDiagnostics(N, k) {
+  const entropy = pageBits(N,k);
+  return {
+    entropy,
+    radiationCapacity:k,
+    holeCapacity:N-k,
+    deficit:k-entropy,
+    mutual:2*entropy,
+    conditional:k ? entropy-pageBits(N,k-1) : null
+  };
+}
+
 // Time is a fraction of the lifetime. Entropies are divided by the initial
 // Bekenstein–Hawking entropy. See Hollowood et al., JHEP 11 (2021) 067,
 // eqs. (2.4), (2.8)–(2.13), (4.3)–(4.6). b = 1 is the formal limit.
@@ -223,19 +240,24 @@ export default function mount({canvas, controls, readout, params, update, invali
       chartLabel(`Collection starts at ${percent(start/100)} of the lifetime. At ${percent(at/100)}, the minimum is ${dec(entropy)} times the initial entropy. ${winner}.`);
     } else {
       const points = Array.from({length:N+1}, (_,j) => pageBits(N,j));
-      const leading = pageLeadingBits(N,k), residual = points[k]-leading;
-      data = {points, entropy:points[k]};
-      const diff = k ? points[k] - points[k-1] : 0;
+      const diagnostics = pageDiagnostics(N,k);
+      const leading = pageLeadingBits(N,k), residual = diagnostics.entropy-leading;
+      data = {points, entropy:diagnostics.entropy, diagnostics};
+      const diff = diagnostics.conditional ?? 0;
       const change = !k ? '—' : Math.abs(diff)<1e-12 ? '0.000' : (diff > 0 ? '+' : '−') + dec(Math.abs(diff));
       const finite = (residual < 0 ? '−' : '+') + dec(Math.abs(residual));
       readout.innerHTML = `<div class="caption">Mean radiation entropy</div>
-        <p><strong>${dec(points[k])} bits</strong></p>${comparison(['Radiation capacity','Hole capacity','Page mean'],[capacity(k),capacity(N-k),dec(points[k])+' bits'],[2])}`;
+        <p><strong>${dec(diagnostics.entropy)} bits</strong></p>
+        <div class="diagnostics">
+          <div><span class="caption">Entropy deficit · k − E[S]</span><strong>${dec(diagnostics.deficit)} bits</strong></div>
+          <div><span class="caption">R–hole mutual information</span><strong>${dec(diagnostics.mutual)} bits</strong></div>
+        </div>${comparison(['Radiation maximum','Hole maximum','Page mean'],[capacity(k),capacity(N-k),dec(diagnostics.entropy)+' bits'],[2])}`;
       jump.textContent = 'Halfway';
       example.textContent = 'Two qubits';
       compare.textContent = 'Bounds + estimate';
       tip.textContent = k ? `Latest change ${change} bits. Leading large-dimension estimate ${dec(leading)} bits; exact minus leading ${finite} bits.`
         : 'All qubits are inside. In Graph, drag the curve to release them one at a time.';
-      chartLabel(`${k} of ${N} qubits emitted. Exact mean ${dec(points[k])} bits. Leading large-dimension estimate ${dec(leading)} bits.`);
+      chartLabel(`${k} of ${N} qubits emitted. Exact mean entropy ${dec(diagnostics.entropy)} bits. Entropy deficit ${dec(diagnostics.deficit)} bits. Radiation–hole mutual information ${dec(diagnostics.mutual)} bits. Leading large-dimension estimate ${dec(leading)} bits.`);
     }
     for (const el of models) el.setAttribute('aria-pressed', String(el.dataset.model === state.model));
     get('[data-part="qubits"]').hidden = g;
@@ -604,6 +626,13 @@ export const lesson = `
 <p>The two Hilbert spaces have dimensions 2<sup>k</sup> and 2<sup>N−k</sup>. Call the smaller dimension m and the larger n. In a pure bipartite state both reduced density matrices have the same nonzero eigenvalues, the squares of the singular values of the coefficient matrix. At most m can be nonzero. Spreading the probabilities equally gives an upper bound of log₂ m bits. The two dashed lines are the separate capacity bounds. The circle’s area in this view tracks the number of qubits still inside.</p>
 <p><a href="https://doi.org/10.1103/PhysRevLett.71.1291">Page</a> conjectured the exact mean and <a href="https://doi.org/10.1103/PhysRevLett.72.1148">Foong and Kanno</a> proved it. Write H<sub>j</sub> = 1 + 1/2 + ⋯ + 1/j. The factor ln 2 converts natural-log entropy to bits.</p>
 <math display="block"><mi>𝔼</mi><mi>S</mi><mo>=</mo><mfrac><mrow><msub><mi>H</mi><mrow><mi>m</mi><mi>n</mi></mrow></msub><mo>−</mo><msub><mi>H</mi><mi>n</mi></msub><mo>−</mo><mfrac><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn><mi>n</mi></mrow></mfrac></mrow><mrow><mi>ln</mi><mn>2</mn></mrow></mfrac><mo>.</mo></math>
+<h3>Entropy, deficit and correlation are different</h3>
+<p>The two live diagnostics answer different questions. The <strong>entropy deficit</strong> compares the actual radiation state with a perfectly featureless thermal reference on all k qubits:</p>
+<math display="block"><msub><mi>Δ</mi><mi>R</mi></msub><mo>=</mo><mi>k</mi><mo>−</mo><mi>𝔼</mi><mi>S</mi><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>𝔼</mi><mi>D</mi><mo stretchy="false">(</mo><msub><mi>ρ</mi><mi>R</mi></msub><mo>∥</mo><mi>I</mi><mo>/</mo><msup><mn>2</mn><mi>k</mi></msup><mo stretchy="false">)</mo></mrow><mrow><mi>ln</mi><mn>2</mn></mrow></mfrac><mo>.</mo></math>
+<p>D is quantum relative entropy and I/2<sup>k</sup> is the maximally mixed state. The identity holds for every state; averaging gives the displayed number. Page called this kind of entropy shortfall “information.” It measures how far the radiation is from maximally mixed. It is <em>not</em> automatically accessible classical information, a count of recovered message bits or a decoding protocol.</p>
+<p>The <strong>mutual information</strong> measures total correlation between the radiation R and the remaining hole H. Because the complete RH state is pure, S(RH) = 0 and S(R) = S(H), so</p>
+<math display="block"><mi>𝔼</mi><mi>I</mi><mo stretchy="false">(</mo><mi>R</mi><mo>:</mo><mi>H</mi><mo stretchy="false">)</mo><mo>=</mo><mi>𝔼</mi><mo>[</mo><mi>S</mi><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">)</mo><mo>+</mo><mi>S</mi><mo stretchy="false">(</mo><mi>H</mi><mo stretchy="false">)</mo><mo>−</mo><mi>S</mi><mo stretchy="false">(</mo><mi>R</mi><mi>H</mi><mo stretchy="false">)</mo><mo>]</mo><mo>=</mo><mn>2</mn><mi>𝔼</mi><mi>S</mi><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">)</mo><mo>.</mo></math>
+<p>These quantities deliberately move in opposite directions after halfway. The radiation entropy and its correlation with the shrinking hole fall, while the deficit from a maximally mixed radiation state rises. Thus “more information in the radiation” can coexist with <em>less</em> radiation entropy. The calculation still does not identify a message or show how to recover one.</p>
 <p>When both dimensions are large, expanding the harmonic numbers gives the leading estimate <math display="inline"><mi>𝔼</mi><mi>S</mi><mo>≈</mo><msub><mi>log</mi><mn>2</mn></msub><mi>m</mi><mo>−</mo><mfrac><mi>m</mi><mrow><mn>2</mn><mi>n</mi><mi>ln</mi><mn>2</mn></mrow></mfrac></math>. The white dotted curve shows this approximation. It underestimates the exact two-qubit mean by about 0.202 bits, but at the balanced split of twelve qubits the residual is only about 0.000205 bits. The difference is a finite-size correction, not numerical error.</p>
 <p>For <strong>Two qubits</strong> split one each, m = n = 2. The numerator is 1/3 + 1/4 − 1/4 = 1/3. Dividing by ln 2 gives 0.481 bits. A maximally entangled pair reaches one bit. The mean includes weakly entangled pairs too. Each dot evaluates the exact finite formula. The connecting lines guide the eye between integer steps.</p>
 <p><strong>Why average in that order?</strong> Each random state is pure, so every individual entropy at k = N vanishes. Averaging the density matrices first instead gives the maximally mixed state by unitary symmetry. Its entropy is N bits. That extra uncertainty comes from forgetting which state we prepared. The curve takes the entropy first, then the average.</p>
