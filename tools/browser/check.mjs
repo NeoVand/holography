@@ -307,6 +307,7 @@ try{
   }
   // Follow the guided course using the actual next links, including lesson boundaries.
   await go('guided.html#bell/1');
+  const practiceLinks=new Set();
   for(const [lesson,count] of [['bell',6],['partners',6],['masses',6],['clock',5],['diamond',5]]){
     for(let step=1;step<=count;step++){
       const id=lesson+'/'+step;
@@ -354,7 +355,12 @@ try{
         await change('#diamond-gap',1);
         assert.match(await get('#caption').innerText(),/just in time/);
       }
-      if(step===count)await layout(1380);
+      if(step===count){
+        await layout(1380);
+        for(const href of await get('#links a[href^="practice.html#"]').evaluateAll(links=>links.map(a=>a.href))){
+          practiceLinks.add(href);
+        }
+      }
       await get('#continue').click();
     }
   }
@@ -366,6 +372,13 @@ try{
   await get('[data-angle="90"]').click();
   assert.match(await get('#caption').innerText(),/−1\.000 bits/);
   await layout(360);
+  if(!labsOnly){
+    assert.ok(practiceLinks.size>=4);
+    for(const href of practiceLinks){
+      await go(href);
+      await page.waitForFunction(id=>document.querySelector('#chooser')?.value===id,new URL(href).hash.slice(1));
+    }
+  }
 
   if(!labsOnly){
     for(const [part,chapter,href] of [[1,17,'branes.html'],[2,5,'branes.html'],[2,10,'cardy.html'],[2,17,'atlas.html#thermal-interval']]){

@@ -5,6 +5,8 @@ import {lessons,route} from '../site/guided.js';
 
 const root=new URL('../site/',import.meta.url);
 const home=readFileSync(new URL('index.html',root),'utf8');
+// course.py builds practice.html from this standalone edition after unit tests.
+const practice=readFileSync(new URL('Holography-Lab.html',root),'utf8');
 const films=['foundations','holography'].map(name=>JSON.parse(readFileSync(new URL('assets/'+name+'.json',root),'utf8')).course);
 test('every lesson is reachable and each step has a stable address',()=>{
   for(const [i,l] of lessons.entries()){
@@ -33,7 +35,13 @@ test('primary references and film entry points are present for each lesson',()=>
     let movie=false;
     for(const [label,u] of l.links){
       const path=new URL(u,root);
-      assert.ok(label && existsSync(path),u);
+      assert.ok(label,u);
+      if(path.pathname.endsWith('/practice.html')){
+        assert.match(path.hash,/^#[a-z]+$/);
+        assert.ok(practice.includes("id:'"+path.hash.slice(1)+"'"),u);
+        continue;
+      }
+      assert.ok(existsSync(path),u);
       if(!u.startsWith('watch.html'))continue;
       const p=path.searchParams;
       assert.equal(p.get('guided'),'1',u);
