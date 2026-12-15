@@ -1,4 +1,5 @@
 import {viewport} from "../space.js";
+import {reference,compare} from '../book/transfer.js';
 import {recordMarkdown,downloadRecord} from "../record.js";
 const $=id=>document.getElementById(id);
 const labs=[
@@ -10,6 +11,7 @@ const labs=[
   ['information','Black hole information',14]
 ];
 const params=new URLSearchParams(location.search);
+const originLesson=reference(params);
 const current=Math.max(1,labs.findIndex(([id])=>id===params.get('lab')));
 const [slug,name,chapter]=labs[current];
 const href=i=>i?'?lab='+labs[i][0]:'../orbits/';
@@ -64,11 +66,19 @@ function run(on){
   $('play').querySelector('svg').innerHTML=on?'<path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="4"/>':'<path d="M6 4 20 12 6 20Z"/>';
   invalidate();
 }
+function compareWithBook(){
+  if (!originLesson || !labMeta) return;
+  const {same,text}=compare(originLesson,params,labMeta);
+  if ($('bookResult').textContent!==text) $('bookResult').textContent=text;
+  $('bookRestore').disabled=same;
+  $('bookRestore').textContent=same?'Using book setting':'Restore book setting';
+}
 function update(values){
   if(space&&values?.view)space.show(values.view==='cylinder',false);
   for(const [key,value] of Object.entries(values||{})){
     if(value==null)params.delete(key);else params.set(key,String(value));
   }
+  compareWithBook();
   invalidate();
 }
 $('play').onclick=()=>run(!playing);
@@ -170,6 +180,18 @@ try{
   $('checkpoint').hidden=false;
   canvas.setAttribute('aria-label',mod.title+'. '+mod.question);
   lab=mod.default({canvas,controls,readout,params,update,invalidate,claim});
+  if(originLesson){
+    const back=$('bookReturn');
+    back.textContent='← Book '+originLesson.number+' · '+originLesson.label;
+    back.href=originLesson.back;
+    back.hidden=false;
+    $('question').textContent=originLesson.question;
+    // Keep the comparison beside the controls, ahead of the longer derivation.
+    controls.querySelector('[data-workings]').before($('bookCompare'));
+    $('bookCompare').hidden=false;
+    $('bookRestore').onclick=()=>lab.restore(new URLSearchParams(originLesson.controls));
+    compareWithBook();
+  }
   const collapse=slug==='collapse';
   space=viewport(canvas,{
     initial:({collapse:{yaw:-.64,pitch:.31},code:{yaw:-1.20,pitch:.76},information:{yaw:-.32,pitch:1.03},

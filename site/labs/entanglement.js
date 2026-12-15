@@ -27,6 +27,7 @@ const white = "#f3f5f8", soft = "#a7bacb", navy = "#071019";
 const presets = {
   split: [60, 120, 60],
   tie: [90, 90, 90],
+  unequal: [60, 60, 120],
   joined: [120, 60, 120]
 };
 const initial = [102, 52, 116, 270];
@@ -424,8 +425,9 @@ export default function mount({canvas, controls, readout, params, update, invali
   const status=readout.querySelector("strong"), result=readout.querySelector("#ent-result");
   const numbers=readout.querySelectorAll(".metric");
   status.setAttribute("aria-live","polite");
-  controls.innerHTML = '<div class="choices" role="group" aria-label="Example configurations">'+
-    '<button id="ent-split">Split</button><button id="ent-tie">At the switch</button><button id="ent-joined">Joined</button></div>'+
+  controls.innerHTML = '<div class="choices wedge-examples" role="group" aria-label="Example configurations">'+
+    '<button id="ent-split">Split</button><button id="ent-joined">Joined</button>'+
+    '<button id="ent-tie">At the switch</button><button id="ent-unequal">Unequal gaps · tie</button></div>'+
     [["a","Interval A"],["b","Interval B"],["gap","Gap g between 2 and 3"]].map(([id,label])=>
       '<label for="ent-'+id+'">'+label+'<output id="ent-'+id+'-out" for="ent-'+id+'"></output></label>'+
       '<input type="range" min="'+floorArc+'" id="ent-'+id+'" step="1">').join("")+
@@ -464,7 +466,10 @@ export default function mount({canvas, controls, readout, params, update, invali
     for(const [key, config] of Object.entries(presets)){
       get(key).setAttribute("aria-pressed",String(config.every((v,i)=>v===values[i])));
     }
-    get("note").textContent="The remaining gap h is "+spans[3]+"°. The switch occurs at x = ½.";
+    const [a,g,b,h]=spans;
+    get("note").textContent=(a===g && b===h && g!==h)
+      ? 'A matches gap g ('+g+'°) and B matches gap h ('+h+'°). Both cuts use the same two chord lengths. Change A by 1° to break the tie.'
+      : 'The remaining gap h is '+h+'°. The switch occurs at x = ½.';
     workBody.innerHTML=workingsHTML(entanglementWorkings(values));
     canvas.setAttribute("aria-label",phrase+". "+result.textContent+" Mutual information divided by c is "+
       format(info)+" nats. Cross ratio "+x.toFixed(4)+". Select endpoint 1 to 4 and move with arrow keys.");
@@ -550,6 +555,7 @@ export default function mount({canvas, controls, readout, params, update, invali
       drawDisk(ctx,pos,model,paths,mesh,time,hover<0?focus:hover);
       if(pos.chart) drawChart(ctx,pos.chart,model);
     },
+    restore(settings) { release(); focus=-1; set(parseIntervals(settings)); },
     reset() { release(); focus=-1; set(initial.slice()); }
   };
 }

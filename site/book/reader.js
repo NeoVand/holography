@@ -1,4 +1,5 @@
 import {printBook} from './print.js';
+import {transfer} from './transfer.js';
 import {cameraControls} from '../space.js';
 import {pages} from '../atlas-data.js';
 import {chapters, leaves, locate, tick, decode} from './catalog.js';
@@ -134,6 +135,8 @@ function model({page, id}) {
     $('value').textContent = value;
     input.setAttribute('aria-valuetext', value);
     $('reading').textContent = page.readout(state.x);
+    const experiment = transfer(id,state.x);
+    if (experiment) setLink('lab',experiment.invite+' ↗',experiment.href);
     schedule();
   }
   measure(state.x);
@@ -227,6 +230,9 @@ function spread({leaf, value}) {
   const [part, ch] = chapter.film;
   const p = pages[part][ch];
   const [invitation, href] = page.lab || chapter.lab;
+  // Keep a linked experiment beside the slider when it can take this value.
+  if (transfer(id, page.control.initial)) $('reading').after($('lab'));
+  else $('film').before($('lab'));
   setLink('lab',invitation+' ↗',href);
   setLink('film','Film '+(part===1?'I':'II')+' · '+(ch?'Ch. '+ch:'Intro')+' in steps →','watch.html?part='+part+'&chapter='+ch+'&guided=1');
   setLink('pdf','Textbook p. '+p+' ↗','Holography-and-AdS-CFT.pdf#page='+p);

@@ -156,6 +156,57 @@ try{
     await layout(320);
   }
 
+  // Transfer a changed book setting into the lab, retain it as a reference
+  // after sharing another configuration, then return to the original page.
+  for (const [lesson,tick,reading] of [
+    ['emergence/4',90,/both cuts tie/],
+    ['blackholes/1',4,/0\.718 bits lower/],
+    ['blackholes/3',7,/1 bit\. The exact/],
+    ['blackholes/4',10,/33\.3% area lost at 45\.6%/]
+  ]) {
+    await go('book.html#'+lesson);
+    await get('#dial').waitFor();
+    await change('#dial',tick);
+    await layout(320);
+    await get('#lab').click();
+    await get('#bookResult').waitFor();
+    assert.match(await get('#bookResult').innerText(),reading);
+    assert.ok(await get('#bookRestore').isDisabled());
+    await layout(320);
+    if(lesson==='emergence/4'){
+      await get('#ent-unequal').click();
+      assert.match(await get('#ent-note').innerText(),/same two chord lengths/);
+      assert.match(await get('#readout').innerText(),/Two equal minima/);
+      await get('#ent-a').press('ArrowRight');
+      assert.match(await get('#bookResult').innerText(),/connected cut wins/);
+    }else if(lesson==='blackholes/4'){
+      assert.match(await get('#readout').innerText(),/Two equal costs/);
+      await change('#info-start',20);
+      assert.match(await get('#bookResult').innerText(),/Late collection/);
+    }else{
+      assert.equal(await get('#info-qubits').inputValue(),'8');
+      assert.equal(await get('#info-emitted').inputValue(),String(tick));
+      await get('[data-model="islands"]').click();
+      assert.match(await get('#bookResult').innerText(),/changed models/);
+    }
+    const changed=await get('#bookResult').innerText();
+    await get('#share').click();
+    await go(await page.evaluate(()=>window.__practiceShare));
+    await get('#bookResult').waitFor();
+    assert.equal(await get('#bookResult').innerText(),changed);
+    await get('#bookRestore').click();
+    assert.match(await get('#bookResult').innerText(),reading);
+    await layout(1280);
+    await get('#bookReturn').click();
+    await page.waitForURL(base+'book.html#'+lesson+'?x='+tick);
+    await get('#dial').waitFor();
+    assert.equal(await get('#dial').inputValue(),String(tick));
+  }
+  await go('labs/?lab=information');
+  await get('#info-at').waitFor();
+  assert.ok(await get('#bookReturn').isHidden());
+  assert.ok(await get('#bookCompare').isHidden());
+
   // Check the way back even when a reader lands deep inside a lab.
   const courseLink=key=>get('.book-nav a[data-section="'+key+'"]');
   const checkReturn=async()=>{

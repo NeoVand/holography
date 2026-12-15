@@ -22,6 +22,7 @@
     <button id="watch" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 21 12 5 21Z"/></svg>Watch 0:42</button></div>
 
   <h1 id="title">Experiments</h1>
+  <a id="bookReturn" hidden></a>
   <p id="question"></p>
   <details id="statusCard">
     <summary><span id="statusTag"></span><strong id="statusTitle">How to read this result</strong><span class="disclose">Method and limits ↓</span></summary>
@@ -48,6 +49,10 @@
         <span id="liveClaimTag"></span><p id="liveClaimText"></p>
       </div>
       <div id="readout"></div><div id="controls"></div>
+      <div id="bookCompare" hidden>
+        <p id="bookResult" role="status"></p>
+        <button type="button" id="bookRestore">Restore book setting</button>
+      </div>
     </div>
   </div>
   <section id="checkpoint" aria-labelledby="checkTitle" hidden>

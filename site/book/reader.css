@@ -55,6 +55,8 @@ main svg{height:21px;width:21px;fill:none;stroke:currentColor;stroke-width:1.5;s
 #dial::-webkit-slider-thumb{appearance:none;background:var(--peach);width:18px;height:18px;border-radius:50%;box-shadow:0 0 14px #ffbf8438}
 #dial::-moz-range-thumb{background:var(--peach);border:none;width:18px;height:18px;border-radius:50%}
 #reading{min-height:3.25em;font-size:clamp(15px,1.14vw,18px);line-height:1.55;color:#e2ebf3;margin-top:9px;text-wrap:pretty;font-variant-numeric:tabular-nums}
+.plate #lab{display:inline-flex;align-items:center;min-height:44px;color:var(--mint);font-size:15px}
+.plate #lab:hover{color:var(--ink)}
 #check{grid-column:1;min-width:0}
 #ask{margin:7px 0 14px;font:700 clamp(17px,1.32vw,20px)/1.45 var(--sans);letter-spacing:-.018em;text-wrap:pretty}
 #answers{display:flex;gap:8px;flex-wrap:wrap}

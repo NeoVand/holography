@@ -381,6 +381,10 @@ export default function mount({canvas, controls, readout, params, update, invali
 
       plot = drawExperiment(ctx,w,h,time,state,data);
     },
+    restore(settings) {
+      const {model,qubits,emitted,start,at}=readSettings(settings);
+      set(model==='qubits' ? {model,qubits,emitted} : {model,start,at});
+    },
     reset() { set(defaults); }
   };
 }
