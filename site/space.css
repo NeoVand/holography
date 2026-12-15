@@ -2,11 +2,12 @@
 .space-board{display:block;width:100%;height:clamp(274px,36vw,400px)}
 .space-drag{cursor:grab;touch-action:none;user-select:none;outline-offset:3px}
 .space-drag:active{cursor:grabbing}
-.space-bar{display:flex;align-items:center;gap:3px;min-width:0;margin:4px 0 0;color:#a3bcce}
+.space-bar{display:flex;align-items:center;flex-wrap:wrap;gap:3px;min-width:0;margin:4px 0 0;color:#a3bcce}
 .space-bar button{color:inherit;min-height:40px;font:600 13px/1.15 Inter,system-ui,sans-serif;background:none;border:0;border-radius:12px;cursor:pointer;padding:7px clamp(8px,2vw,15px);white-space:nowrap}
 .space-bar button[aria-pressed=true]{color:#8af9dc;background:#16333e}
 .space-bar button:hover{color:white;background:#183241}
 .space-bar .space-reset{margin-left:auto;color:#b5cadd;font-weight:400}
+.space-bar .space-share{color:#8af9dc;font-weight:500}
 .space-note{margin:5px auto 12px;max-width:65ch;color:#bacddd;font:400 13px/1.55 Inter,system-ui,sans-serif;text-wrap:pretty}
 .space-bar button:focus-visible,.space-drag:focus-visible{outline:2px solid #8af9dc}
 #vista .space-board{height:clamp(370px,49vh,570px)}

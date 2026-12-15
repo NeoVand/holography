@@ -22,6 +22,9 @@ try{
   browser=await chromium.launch(process.env.CHROME_PATH ?
     {executablePath:process.env.CHROME_PATH} : {channel:'chrome'});
   const page=await browser.newPage({viewport:{width:1380,height:960},reducedMotion:'reduce'});
+  await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{
+    configurable:true,value:{writeText:async value=>window.__practiceShare=value}
+  }));
   page.setDefaultTimeout(15000);
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -87,11 +90,34 @@ try{
       assert.deepEqual(await get('.space-guide dt').allTextContents(),['Axes','Calculated here','Display convention']);
       assert.ok((await get('.space-kind').innerText()).length>5,id);
       assert.ok((await get('.space-guide').textContent()).length>140,id);
+      assert.equal(await get('.space-share').count(),1);
       await spatial();
       await get('.space-bar button').nth(1).click();
       assert.ok(await get('#plot svg').first().isVisible());
       await get('.space-bar button').first().click();
     }
+    await get('#chooser').selectOption('powers');
+    await change('#range-dist',3.25);
+    await get('.space-board').press('ArrowRight');
+    await get('.space-share').click();
+    const shared=await page.evaluate(()=>window.__practiceShare);
+    const sharedURL=new URL(shared);
+    assert.equal(sharedURL.hash,'#powers');
+    assert.equal(sharedURL.searchParams.get('dist'),'3.25');
+    assert.ok(Number.isFinite(Number(sharedURL.searchParams.get('yaw'))));
+    assert.ok(Number.isFinite(Number(sharedURL.searchParams.get('pitch'))));
+    await page.goto(shared,{waitUntil:'load'});
+    assert.equal(await get('#range-dist').inputValue(),'3.25');
+    await get('.space-bar button').nth(1).click();
+    await get('.space-share').click();
+    const diagram=await page.evaluate(()=>window.__practiceShare);
+    assert.equal(new URL(diagram).searchParams.get('view'),'diagram');
+    await page.goto(diagram,{waitUntil:'load'});
+    assert.ok(await get('#plot svg').first().isVisible());
+    assert.equal(await get('.space-bar button').nth(1).getAttribute('aria-pressed'),'true');
+    await layout(320);
+    await get('#chooser').selectOption('gravity');
+    await page.waitForFunction(()=>location.hash==='#gravity'&&!location.search);
   }
   await go('');
   await layout(1380);

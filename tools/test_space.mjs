@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {project,polar,tau} from '../site/space.js';
 import {lift,geodesic} from '../site/labs/entanglement.js';
 import {solve,btz,pulse,event,shell,apparent} from '../site/labs/collapse.js';
-import {bloch,embedding,dimensionRoots,transportAngles,viewFacts} from '../site/practice.js';
+import {bloch,embedding,dimensionRoots,transportAngles,viewFacts,readPracticeShare,practiceShareURL} from '../site/practice.js';
 
 function close(x,y,tol=1e-10){
   assert.ok(Math.abs(x-y)<tol, x+' differs from '+y);
@@ -97,4 +97,27 @@ test('every online practice view says what its third axis represents',()=>{
     assert.ok(fact.claim.length>45,id);
     assert.ok(fact.display.length>45,id);
   }
+});
+
+test('practice share links round-trip declared controls, camera and view only',()=>{
+  const controls=[['dist','Distance',1,8,.05],['power','Exponent',1,4,1]];
+  const link=practiceShareURL('https://example.test/practice.html?stale=yes#old','powers',controls,
+    {dist:3.25,power:4,ignored:99},{yaw:-.64,pitch:.68},false);
+  const url=new URL(link);
+  assert.equal(url.hash,'#powers');
+  assert.deepEqual(Object.fromEntries(url.searchParams),
+    {dist:'3.25',power:'4',yaw:'-0.64',pitch:'0.68',view:'diagram'});
+  const restored=readPracticeShare(url.searchParams,controls);
+  assert.deepEqual(restored.values,{dist:3.25,power:4});
+  close(restored.camera.yaw,tau-.64);
+  close(restored.camera.pitch,.68);
+  assert.equal(restored.active,false);
+});
+
+test('practice share links reject malformed values and clamp valid numbers',()=>{
+  const controls=[['gap','Gap',.05,1.2,.001],['count','Count',1,8,1]];
+  const restored=readPracticeShare(new URLSearchParams('gap=9&count=2.6&extra=4&yaw=nope&pitch=-9'),controls);
+  assert.deepEqual(restored.values,{gap:1.2,count:3});
+  assert.deepEqual(restored.camera,{pitch:.055});
+  assert.equal(restored.active,true);
 });

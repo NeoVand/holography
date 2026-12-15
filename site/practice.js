@@ -76,6 +76,41 @@ export const viewFacts=Object.freeze({
     display:'Only dots are evaluated Hilbert-space dimensions. Lines guide the eye and do not define fractional qubits.'}
 });
 
+const compact=x=>Object.is(x,-0)?'0':Number(Number(x).toPrecision(12)).toString();
+
+// Shared exercise links are data, not executable state. Accept only controls
+// declared by the current exercise, clamp them to the published range, and
+// snap them to the published step before the original lab sees them.
+export function readPracticeShare(params,controls){
+  const values={};
+  for(const [id,,min,max,step] of controls){
+    const raw=params.get(id),number=Number(raw);
+    if(raw===null||raw.trim()===''||!Number.isFinite(number))continue;
+    const clipped=Math.max(min,Math.min(max,number));
+    const snapped=step>0?min+Math.round((clipped-min)/step)*step:clipped;
+    values[id]=+Math.max(min,Math.min(max,snapped)).toFixed(12);
+  }
+  const camera={};
+  const yaw=Number(params.get('yaw')),pitch=Number(params.get('pitch'));
+  if(Number.isFinite(yaw))camera.yaw=((yaw%tau)+tau)%tau;
+  if(Number.isFinite(pitch))camera.pitch=Math.max(.055,Math.min(1.53,pitch));
+  return {values,camera,active:params.get('view')!=='diagram'};
+}
+
+export function practiceShareURL(base,id,controls,values,cam,active=true){
+  const url=new URL(base);
+  url.search='';url.hash='';
+  for(const [key] of controls){
+    const value=Number(values[key]);
+    if(Number.isFinite(value))url.searchParams.set(key,compact(value));
+  }
+  url.searchParams.set('yaw',compact(cam.yaw));
+  url.searchParams.set('pitch',compact(cam.pitch));
+  if(!active)url.searchParams.set('view','diagram');
+  url.hash=id;
+  return url.href;
+}
+
 export function bloch(p,phi){
   const r=2*sqrt(p*(1-p));
   return polar(r,radians(phi),2*p-1);
@@ -327,14 +362,35 @@ if(typeof document!=='undefined'){
     [initial.yaw,initial.pitch]=pose(slug);
   }
   orient();
+  const shared=readPracticeShare(new URLSearchParams(location.search),current().controls);
+  Object.assign(state[index],shared.values);
+  Object.assign(initial,shared.camera);
+  if(Object.keys(shared.values).length)update();
   const view=viewport(get('plot'),{
     hide:['legend','caption','mobile-caption'].map(get),
     initial,
+    active:shared.active,
     onchange:()=>update(),
     draw(c,w,h,cam){
       const id=current().id;
       const hint=practiceScene(c,w,h,cam,id,state[index]);
       return 'Drag to rotate. '+hint.replace(/^Drag to turn. /,'');
+    }
+  });
+  const share=document.createElement('button');
+  share.type='button';share.className='space-share';share.textContent='Copy setup';
+  share.setAttribute('aria-label','Copy this exact exercise setup');
+  view.bar.append(share);
+  let copiedTimer=0;
+  share.addEventListener('click',async()=>{
+    const url=practiceShareURL(location.href,slug,current().controls,state[index],view.cam,view.active);
+    try{
+      await navigator.clipboard.writeText(url);
+      share.textContent='Copied';
+      clearTimeout(copiedTimer);
+      copiedTimer=setTimeout(()=>share.textContent='Copy setup',1600);
+    }catch{
+      window.prompt('Copy this exercise link',url);
     }
   });
   const derivation=document.createElement('details');
@@ -370,6 +426,7 @@ if(typeof document!=='undefined'){
   explainView();
   new MutationObserver(()=>{
     if(slug!==current().id){
+      if(location.search)history.replaceState(null,'',location.pathname+location.hash);
       slug=current().id;orient();Object.assign(view.cam,initial);derivation.hidden=slug!=='gravity';explainView();
     }
     view.invalidate();
