@@ -10,7 +10,7 @@ export function project([x,y,z],{yaw,pitch}){
 }
 
 export class Scene {
-  constructor(c,w,h,cam,{box=[1,1,.75],round=false,x=0,y=0,pad=24}={}){
+  constructor(c,w,h,cam,{box=[1,1,.75],round=false,x=0,y=0,pad=24,backdrop=true}={}){
     const [a,b,z]=box, co=Math.abs(Math.cos(cam.yaw)),si=Math.abs(Math.sin(cam.yaw));
     const rx=round?a:a*co+b*si, ry=round?b:b*co+a*si;
     const scale=Math.min((w-2*pad)/(2*rx),(h-2*pad)/(2*(z*Math.cos(cam.pitch)+ry*Math.sin(cam.pitch))));
@@ -23,7 +23,7 @@ export class Scene {
     const r=Math.max(w,h)*.62;
     const g=c.createRadialGradient(x+w*.48,y+h*.48,0,x+w*.48,y+h*.48,r);
     g.addColorStop(0,'#16416288');g.addColorStop(.55,'#10294250');g.addColorStop(1,'#0b162000');
-    c.fillStyle=g;c.fillRect(x,y,w,h);
+    if(backdrop){c.fillStyle=g;c.fillRect(x,y,w,h)}
     c.lineJoin='round';c.lineCap='round';
   }
   path(points,color,width=1,dash=[],fill=null){

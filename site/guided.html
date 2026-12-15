@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d15">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Explore five puzzles in quantum gravity at your own pace. Test a pair of qubits, a black hole, two masses, a quantum clock and a causal diamond.">
+  <title>Quantum gravity · Guided lessons</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="guided.css">
+  <script type="module" src="guided.js"></script>
+</head>
+<body>
+  <header class="frame">
+    <a href="./" class="wordmark"><img src="assets/mark.svg" width="28" height="28" alt="">Holography</a>
+    <span class="collection">Quantum gravity</span>
+    <button type="button" id="outline" aria-haspopup="dialog">Lessons <span aria-hidden="true">☰</span></button>
+  </header>
+  <main class="frame">
+    <p id="pending">Opening the first puzzle… <a href="atlas.html">Explore the course atlas</a></p>
+    <article hidden id="stage" aria-labelledby="question">
+      <div class="intro">
+        <p class="small" id="part"></p>
+        <h1 id="question" tabindex="-1"></h1>
+        <div id="body"></div>
+      </div>
+      <figure id="bench"></figure>
+      <section id="challenge" aria-labelledby="prompt"></section>
+    </article>
+    <nav hidden id="steps" aria-label="Step through this lesson">
+      <a id="previous"></a>
+      <div id="timeline"></div>
+      <a id="continue"></a>
+    </nav>
+    <div id="notes" hidden>
+      <details><summary>Research &amp; assumptions</summary><div id="sources"></div></details>
+      <details><summary>Related films &amp; labs</summary><div id="links"></div></details>
+      <button id="restart">Reset this lesson</button>
+    </div>
+    <section id="finish" hidden aria-labelledby="endTitle">
+      <p class="small">Looking back</p>
+      <h1 id="endTitle" tabindex="-1">What would convince you?</h1>
+      <p>Try explaining each result to someone else. Say what you measured, which assumption made the calculation possible, and what you still cannot conclude.</p>
+      <div id="recall"></div>
+      <a href="atlas.html">Explore the full course atlas →</a>
+    </section>
+  </main>
+  <dialog id="menu" aria-labelledby="menuTitle">
+    <form method="dialog"><h2 id="menuTitle">Quantum gravity</h2><button aria-label="Close lesson menu">×</button></form>
+    <p>Start anywhere. Each step waits for you.</p>
+    <nav id="topics" aria-label="Guided lessons"></nav>
+    <a href="#review">Try the five closing questions →</a>
+    <div class="save"><span id="saved"></span><button id="clear" hidden>Clear progress</button></div>
+  </dialog>
+</body>
+</html>

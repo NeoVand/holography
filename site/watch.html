@@ -81,6 +81,24 @@
   </div>
   <p id="notice" role="alert" hidden></p>
   <div id="resume" hidden><span id="resumeTime"></span><button id="resumeFrom">Resume</button><span class="spacer"></span><button id="resumeClose" aria-label="Dismiss resume suggestion">Dismiss</button></div>
+  <section class="guide" aria-label="Self-paced viewing">
+   <div class="guideRow">
+    <button type="button" id="guided" aria-pressed="false" aria-controls="guidePanel" aria-describedby="guideHint" title="Pause after each explanation  G"><i aria-hidden="true"></i>Guided pauses</button>
+    <span id="guideHint" role="status">Pause after each explanation to read or replay it.</span>
+   </div>
+   <a id="deepDive" hidden></a>
+   <div id="guidePanel" hidden>
+    <div class="guideActions">
+     <button type="button" id="guideReplay">Replay step</button>
+     <button type="button" id="guideNext">Next step</button>
+    </div>
+    <div class="guideText">
+     <h2 id="guideTitleText"></h2>
+     <p id="guideWords"></p>
+     <button type="button" id="guideQuiz" hidden>Try the chapter question ↓</button>
+    </div>
+   </div>
+  </section>
   <section id="lesson" aria-labelledby="sceneTitle">
    <div id="lessonMeta"><span id="chapterTag"></span><a id="experimentLink" href="#experiments" hidden><svg class="icon" aria-hidden="true"><use href="#i-lab"/></svg><span></span></a><button id="book" title="Read the current chapter"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span id="pages"></span></button></div>
    <div class="current"><h2 id="sceneTitle" aria-live="polite"></h2><button id="mark" aria-pressed="false" class="icononly" title="Save lesson  B" aria-label="Save lesson"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg></button></div>
@@ -124,12 +142,14 @@
   <li>Move ten seconds <span><kbd>←</kbd> <kbd>→</kbd></span></li>
   <li>Previous or next lesson <span><kbd>[</kbd> <kbd>]</kbd></span></li>
   <li>Jump to a step <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span></li>
+  <li>Guided pauses <kbd>G</kbd></li>
   <li>Repeat the current lesson <kbd>L</kbd></li>
   <li>Save or unsave a lesson <kbd>B</kbd></li>
   <li id="captionHelp">English captions <kbd>C</kbd></li>
   <li>Search the course <kbd>/</kbd></li>
   <li>Show this guide <kbd>?</kbd></li>
  </ul>
+ <p>Guided pauses stop the film after each explanation. Read the words, then try explaining the idea in your own words. Replay that step or continue when you’re ready. Turning on lesson looping switches guided pauses off.</p>
  <p>Pick a lesson and press Play. Select an equation or a transcript line to cue the matching explanation. Textbook and Exercise open the matching chapter and practice activity in a new tab. Follow the experiment links to try the physics yourself.</p>
  <p>Your progress and bookmarks stay in this browser if local storage is available. To study offline, <a href="./#downloads">download the player and films</a>.</p>
 </dialog>
@@ -137,3 +157,4 @@
 <noscript>Use a browser with JavaScript enabled to watch, or <a href="./">open the course home</a>.</noscript>
 </body>
 </html>
+

@@ -305,6 +305,68 @@ try{
     assert.equal(await get('#problem').isVisible(),false);
     await layout(360);
   }
+  // Follow the guided course using the actual next links, including lesson boundaries.
+  await go('guided.html#bell/1');
+  for(const [lesson,count] of [['bell',6],['partners',6],['masses',6],['clock',5],['diamond',5]]){
+    for(let step=1;step<=count;step++){
+      const id=lesson+'/'+step;
+      await get('#timeline [aria-current="step"][href="#'+id+'"]').waitFor();
+      assert.equal(new URL(page.url()).hash,'#'+id);
+      await get('#body details').evaluateAll(rows=>rows.forEach(row=>row.open=true));
+      await layout(320);
+      assert.ok(await get('#bench canvas').getAttribute('aria-label'),id);
+      assert.ok(await get('#bench canvas').evaluate(c=>
+        c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)),id);
+      if(id==='bell/1'){
+        await get('.answers button').first().click();
+        assert.match(await get('#feedback').innerText(),/^Try again/);
+        await get('.answers button').nth(1).click();
+        assert.match(await get('#feedback').innerText(),/^Correct/);
+      }
+      if(id==='bell/6'){
+        await change('#bell-v',0);
+        assert.match(await get('#caption').innerText(),/50%.*by 0 bits/);
+      }
+      if(id==='bell/3'){
+        await change('#bell-a',90);
+        await get('#many').click();
+        assert.match(await get('#caption').innerText(),/Bell .*50\/50 matches/);
+        assert.match(await get('#bench canvas').getAttribute('aria-label'),/Bell 100% · Lottery 50%/);
+      }
+      if(id==='bell/4'){
+        await get('[data-outcome="++"]').click();
+        assert.match(await get('#caption').innerText(),/Bell gives ½/);
+      }
+      if(id==='partners/4'){
+        await get('[data-coherence="0"]').click();
+        assert.match(await get('#caption').innerText(),/1\.377 bits/);
+      }
+      if(id==='masses/4'){
+        assert.match(await get('#caption').innerText(),/C = 1\.000/);
+        await change('#mass-hold',200);
+        assert.match(await get('#caption').innerText(),/C = 0\.000/);
+      }
+      if(id==='clock/1'){
+        await get('[data-clock-advance="4"]').click();
+        assert.equal(await get('#clock-plus').innerText(),'0%');
+      }
+      if(id==='diamond/2'){
+        await change('#diamond-gap',1);
+        assert.match(await get('#caption').innerText(),/just in time/);
+      }
+      if(step===count)await layout(1380);
+      await get('#continue').click();
+    }
+  }
+  await get('#finish').waitFor();
+  assert.equal(await get('#recall details').count(),5);
+  await page.reload();
+  await get('#outline').click();
+  await get('#topics [href="#partners/6"]').click();
+  await get('[data-angle="90"]').click();
+  assert.match(await get('#caption').innerText(),/−1\.000 bits/);
+  await layout(360);
+
   if(!labsOnly){
     for(const [part,chapter,href] of [[1,17,'branes.html'],[2,5,'branes.html'],[2,10,'cardy.html'],[2,17,'atlas.html#thermal-interval']]){
       await go('watch.html?part='+part+'&chapter='+chapter);
@@ -331,6 +393,27 @@ try{
       await frame('#video',was,1080);
       await layout(1366);
     }
+    // Exercise the pause against actual speech boundaries in the assembled film.
+    await go('watch.html?part=1&lesson=0&guided=1');
+    await get('#guided[aria-pressed="true"]').waitFor();
+    await get('#choose').click();
+    await page.waitForFunction(()=>document.querySelector('#video').currentTime>=6);
+    await get('#video').evaluate(v=>{v.currentTime=16});
+    await get('#guidePanel[data-paused="true"]').waitFor();
+    assert.ok(await get('#video').evaluate(v=>v.paused && v.currentTime>=16.92 && v.currentTime<418/24));
+    assert.match(await get('#guideWords').innerText(),/Put two sensors/);
+    await get('#guideReplay').click();
+    await page.waitForFunction(()=>{
+      const v=document.querySelector('#video');
+      return !v.paused && !v.seeking && v.currentTime>=6 && v.currentTime<10;
+    });
+    await get('#guideNext').click();
+    await page.waitForFunction(()=>document.querySelector('#guideTitleText').textContent==='A clue in the readings');
+    await get('#video').evaluate(v=>v.pause());
+    await layout(320);
+    await go('watch.html?part=1&lesson=72&guided=1');
+    await get('#deepDive[href="guided.html#bell/1"]').waitFor();
+    await layout(1366);
   }
   assert.deepEqual(errors,[]);
   console.log(labsOnly?'Experiment browser checks passed.':'Course browser checks passed.');

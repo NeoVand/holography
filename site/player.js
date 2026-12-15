@@ -38,6 +38,15 @@ const chapterRoutes = part === 1 ? {
  14:['information'], 15:['information'], 17:['thermalInterval','entanglement'], 18:['reconstruction'], 19:['orbit']
 };
 
+const puzzles = part===1 ?
+ {6:'bell',7:'bell',8:'clock',9:'bell',10:'diamond',11:'masses',12:'diamond'} :
+ {1:'partners',2:'partners',11:'bell',12:'partners',13:'partners',14:'partners',15:'partners'};
+const prompts = {
+ bell:'Could a coin fake a Bell pair?', clock:'Can a stationary state tell time?',
+ diamond:'How far can a reply come from?', masses:'Can gravity entangle two masses?',
+ partners:'Can one qubit have two partners?'
+};
+
 async function boot() {
  const response = await fetch('assets/' + section + '.json');
  if (!response.ok) throw new Error('Missing lesson data for ' + section);
@@ -58,6 +67,8 @@ let storedPosition=state.position>0 && state.position<frames-12*fps?state.positi
 let curr=-1,currentBeat=-1,frame=0,seekTarget=0,ready=false,repeat=false,useSaved=false;
 let opening=false,captionTrack=null,clockTick=0,storageTick=0,chosen=0;
 let showCC=state.cc===true;
+let guided=params.has('guided') ? params.get('guided')==='1' : state.guided===true;
+let guideStep=null, stoppedStep=null;
 let expanded=new Set([0]);
 const pad=n=>String(n).padStart(2,'0');
 function clock(f){
@@ -77,9 +88,69 @@ const wordIndex=lessons.map(l=>{
 const chapterEls=[],rowEls=[],gloss=[];
 function store(progress){
  if(progress && ready && !video.seeking) storedPosition=frame;
- try{localStorage.setItem(loadedState,JSON.stringify({position:storedPosition,saved:Array.from(bookmarks),rate:$('rate').value,cc:showCC}))}catch(e){}
+ try{localStorage.setItem(loadedState,JSON.stringify({position:storedPosition,saved:Array.from(bookmarks),rate:$('rate').value,cc:showCC,guided}))}catch(e){}
 }
 function press(id,bool){$(id).setAttribute('aria-pressed',String(bool))}
+
+// Share the same cue boundaries with the transcript and the pause control.
+// Each step ends in silence. Leave the formula visible before the next cut.
+let cueIndex=0;
+const guideSteps=lessons.map(lesson=>lesson.steps.map((step,j)=>{
+ const end=lesson.steps[j+1]?.at ?? lesson.end;
+ const first=cueIndex;
+ while(cueIndex<cues.length && cues[cueIndex][0]<end/fps)cueIndex++;
+ const lines=cues.slice(first,cueIndex);
+ const words=lines.map(x=>x[2]).join(' ').replace(/\s+/g,' ').trim();
+ const cueEnd=lines.length?lines.at(-1)[1]*fps:end-6;
+ return {...step,end,words,stop:Math.min(end-1,cueEnd+fps*.1)};
+}));
+function showGuide(){
+ press('guided',guided);
+ $('guidePanel').hidden=!guided;
+ if(!guided){
+  $('guideHint').textContent='Pause after each explanation to read or replay it.';
+  return;
+ }
+ const lesson=lessons[curr],chapter=chapters[lesson.ch];
+ const j=currentBeat<0 ? (frame<lesson.start?0:2) : currentBeat;
+ guideStep=guideSteps[curr][j];
+ const held=stoppedStep===guideStep && video.paused;
+ const final=curr===lessons.length-1 && j===2;
+ const finished=final && frame>=lesson.end;
+ $('guidePanel').dataset.paused=String(held);
+ $('guideHint').textContent=finished?'All explanations complete.':
+   (held?'Paused after step ':frame<lesson.start?'Coming up · Step ':'Step ')+(j+1)+' of 3';
+ $('guideTitleText').textContent=guideStep.head;
+ $('guideWords').textContent=guideStep.words;
+ $('guideReplay').textContent=frame<=guideStep.at && video.paused?'Play step':'Replay step';
+ $('guideNext').textContent=finished?'Start over':final?'Finish film':j===2?'Next lesson':'Next step';
+ $('guideQuiz').hidden=!(chapter.test && j===2 && chapter.lessons.at(-1)===curr);
+}
+function setGuided(on){
+ guided=on;stoppedStep=null;
+ if(guided){repeat=false;press('loop',false)}
+ showGuide();store(false);
+}
+function playFrom(target){
+ move(target);
+ if(video.paused)togglePlayback();
+}
+$('guided').onclick=()=>setGuided(!guided);
+$('guideReplay').onclick=()=>playFrom(guideStep.at);
+$('guideNext').onclick=()=>{
+ const j=guideSteps[curr].indexOf(guideStep);
+ if(j<2)playFrom(guideSteps[curr][j+1].at);
+ else if(curr<lessons.length-1){
+  const next=lessons[curr+1];
+  playFrom(next.num===1?chapters[next.ch].start:next.start);
+ }else playFrom(frame>=guideStep.end?0:guideStep.end);
+};
+$('guideQuiz').onclick=()=>{
+ video.pause();
+ $('practice').open=true;
+ $('practice').scrollIntoView({block:'center'});
+ $('practice').querySelector('summary').focus({preventScroll:true});
+};
 function buildIndex(){
  const out=[];
  chapters.forEach((c,ch)=>{
@@ -184,10 +255,16 @@ function showLesson(i){
  const last=curr,lesson=lessons[i],ch=lesson.ch,c=chapters[ch];
  const oldCh=last>=0?lessons[last].ch:-1;
  if(last>=0)rowEls[last].removeAttribute('aria-current');
- curr=i;currentBeat=-2;transcribe(lesson);
+ curr=i;currentBeat=-2;transcribe();
  rowEls[i].setAttribute('aria-current','true');
  if(oldCh!==ch){
   updatePractice(ch);related(c);showExperiments(ch);
+  const topic=puzzles[ch];
+  $('deepDive').hidden=!topic;
+  if(topic){
+   $('deepDive').href='guided.html#'+topic+'/1';
+   $('deepDive').textContent='Try it yourself · '+prompts[topic]+' →';
+  }
   if(oldCh>=0){
    chapterEls[oldCh].classList.remove('active');
    expanded.delete(oldCh);
@@ -228,6 +305,7 @@ function sync(f){
  if(j!==currentBeat){
   currentBeat=j;
   for(let k=0;k<3;k++)cards[k].setAttribute('aria-current',String(k===j));
+  if(guided)showGuide();
  }
  for(let k=0;k<3;k++){
   let from=l.steps[k].at,to=k===2?l.end:l.steps[k+1].at;
@@ -241,12 +319,13 @@ function sync(f){
 // Avoid a black transition frame on a paused seek. The index stays anchored
 // to the true frame. These offsets fall before any narration in a new scene.
 function previewTime(f){
- if(!video.paused)return f/fps;
+ if(guided||!video.paused)return f/fps;
  if(chapters.some(c=>c.start===f))return f/fps+.82;
  if(lessons[indexAt(f)].start===f)return (f+8)/fps;
  return f/fps;
 }
 function move(target,fromNav=false){
+ stoppedStep=null;
  target=Math.max(0,Math.min(frames-1,target));
  chosen=1;seekTarget=target;$('resume').hidden=true;
  if(ready){
@@ -254,6 +333,7 @@ function move(target,fromNav=false){
     video.currentTime=Math.max(0,previewTime(target));
  }
  sync(target);
+ if(guided)showGuide();
  if(fromNav && mediaNarrow.matches){
    $('main').scrollIntoView({block:'start'});
    (ready?video:$('choose')).focus({preventScroll:true});
@@ -323,6 +403,15 @@ function startFilm(){
 function tick(){
  if(!ready||video.seeking)return;
  let f=video.currentTime*fps;
+ if(guided && !video.paused && frame<guideStep.end && guideStep!==stoppedStep && f>=guideStep.stop && f<guideStep.end+fps){
+   // Latch once per visit so resuming with the native play button advances.
+   stoppedStep=guideStep;
+   video.pause();
+   if(f>=guideStep.end-.02)video.currentTime=guideStep.stop/fps;
+   sync(Math.min(f,guideStep.end-1));
+   showGuide();
+   return;
+ }
  if(repeat&&!video.paused&&f>=lessons[curr].end&&f<lessons[curr].end+2*fps){
     move(lessons[curr].start);return;
  }
@@ -347,10 +436,22 @@ function togglePlayback(){
 $('choose').onclick=startFilm;
 video.addEventListener('loadedmetadata',mediaReady);
 video.addEventListener('error',()=>failFile('The video could not be opened. Retry playback or use the download button to save the original MP4.'));
-video.addEventListener('play',()=>{$('resume').hidden=true;startClock()});
-video.addEventListener('pause',()=>{if(ready){tick();store(true)}});
+video.addEventListener('play',()=>{$('resume').hidden=true;if(guided)showGuide();startClock()});
+video.addEventListener('pause',()=>{if(ready){tick();store(true);if(guided)showGuide()}});
 video.addEventListener('timeupdate',tick);
-video.addEventListener('seeked',()=>{if(ready){sync(video.currentTime*fps);if(!video.paused)startClock()}});
+video.addEventListener('seeking',()=>{
+ // A native scrub may send a timeupdate before seeked. Anchor the pause to
+ // the new step, including when scrubbing just across a cut during playback.
+ if(ready && guided)sync(video.currentTime*fps);
+});
+video.addEventListener('seeked',()=>{
+ if(!ready)return;
+ const f=video.currentTime*fps;
+ if(stoppedStep && (f<stoppedStep.stop-.1 || f>=stoppedStep.end))stoppedStep=null;
+ sync(f);
+ if(guided)showGuide();
+ if(!video.paused)startClock();
+});
 video.addEventListener('ratechange',()=>{
  if(!ready)return;
  const opt=Array.from($('rate').options).find(o=>Number(o.value)===video.playbackRate);
@@ -364,6 +465,7 @@ $('next').onclick=()=>goLesson(curr+1);
 $('rate').onchange=()=>{if(ready)video.playbackRate=Number($('rate').value);store(false)};
 $('loop').onclick=()=>{
  repeat=!repeat;press('loop',repeat);
+ if(repeat && guided)setGuided(false);
  if(repeat&&frame>=lessons[curr].end)goLesson(curr);
 };
 $('cc').onclick=()=>{setCaptions(!showCC);store(false)};
@@ -412,6 +514,7 @@ document.addEventListener('keydown',e=>{
   case ']':goLesson(curr+1);break;
   case '1':case '2':case '3':move(lessons[curr].steps[Number(key)-1].at);break;
   case 'l':$('loop').click();break;
+  case 'g':$('guided').click();break;
   case 'b':$('mark').click();break;
   case 'c':if(!$('cc').hidden)$('cc').click();break;
   default:return;
@@ -435,16 +538,15 @@ function turn(target,chapter=null){
  store(ready);
  const link = new URL('watch.html',location.href);
  link.searchParams.set('part',target);
+ if(guided)link.searchParams.set('guided','1');
  if (chapter!=null) link.searchParams.set('chapter',chapter);
  location.assign(link.href);
 }
-function transcribe(lesson){
+function transcribe(){
  $('pdfNote').hidden=true;
  let markup='';
- for(let j=0;j<3;j++){
-  const a=lesson.steps[j],end=(j===2?lesson.end:lesson.steps[j+1].at);
-  let sentence=cues.filter(x=>x[0]*fps>=a.at-.1 && x[0]*fps<end-.1).map(x=>x[2]).join(' ').replace(/\s+/g,' ');
-  if(sentence)markup+='<button type="button" class="speak" data-speech="'+a.at+'"><b>'+clock(a.at)+' &nbsp; '+safe(a.head)+'</b><span>'+safe(sentence)+'</span></button>';
+ for(const a of guideSteps[curr]){
+  if(a.words)markup+='<button type="button" class="speak" data-speech="'+a.at+'"><b>'+clock(a.at)+' &nbsp; '+safe(a.head)+'</b><span>'+safe(a.words)+'</span></button>';
  }
  $('transcript').hidden=!markup;$('speech').innerHTML=markup;
  $('speech').querySelectorAll('button').forEach(b=>b.onclick=()=>move(+b.dataset.speech));
