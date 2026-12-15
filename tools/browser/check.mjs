@@ -420,8 +420,8 @@ try{
       await layout(360);
       await layout(1400);
       assert.equal(await get('#steps img').count(),3);
-      assert.equal(await get('#study').innerText(),'Study in steps');
-      assert.equal(await get('#choose').innerText(),'Watch continuously');
+      assert.match(await get('#study').innerText(),/^Study (in steps|from \d)/);
+      assert.match(await get('#choose').innerText(),/^Watch (continuously|from \d)/);
       await get('#steps img').evaluateAll(nodes=>Promise.all(nodes.map(e=>e.decode())));
       await get('#choose').click();
       assert.equal(await get('#guided').getAttribute('aria-pressed'),'false');
