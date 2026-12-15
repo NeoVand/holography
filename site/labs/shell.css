@@ -85,6 +85,15 @@
 #desk button[aria-pressed=true]{background:#79edd51d;color:var(--mint)}
 #desk button[data-fault]:not([data-fault="none"])[aria-pressed=true]{background:#ac9aff1d;color:#c9bfff}
 #desk button:disabled{opacity:.48;cursor:default}
+#q-partner{font-size:15px;color:#d2deea;line-height:1.48;text-wrap:pretty}
+#q-partner summary,#q-partner a{color:var(--mint);cursor:pointer;min-height:44px;padding:10px 0}
+#q-partner a{display:inline-block;font-size:14px}
+#q-entropy{margin:10px 0 5px;color:var(--muted);font-variant-numeric:tabular-nums}
+#q-scores{margin-bottom:14px;font-variant-numeric:tabular-nums;color:var(--ink)}
+#q-scores div{padding:7px 0 9px;background:linear-gradient(to right,var(--mint) var(--score),#223345 var(--score)) bottom/100% 4px no-repeat}
+#q-scores div+div{background-image:linear-gradient(to right,var(--peach) var(--score),#223345 var(--score))}
+#q-scores strong{float:right}
+#partner-math{scroll-margin-top:calc(var(--book-height,64px) + 18px)}
 #desk .hint{font-size:13px;color:var(--muted);margin:10px 0 0;text-wrap:pretty}
 .calculation{margin-top:18px;border-radius:12px;background:var(--surface);color:#c2d0df}
 .calculation summary{display:flex;align-items:center;gap:10px;padding:11px 14px;min-height:48px;list-style:none;cursor:pointer;color:var(--ink);font-size:14px}

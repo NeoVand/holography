@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  settings, prepare, encode, phaseFault, reduce, permutation, decode, inspect, codeClaim, codeWorkings
+  settings, prepare, encode, phaseFault, reduce, permutation, decode, inspect, codeClaim, codeWorkings, partnerTrial
 } from "../site/labs/code.js";
 
 const D = [0,1,2];
@@ -15,6 +15,29 @@ function near(actual,expected,tolerance=2e-13) {
 }
 function complex(actual,[x,y]) {near(actual[0],x);near(actual[1],y);}
 const read=url=>settings(new URLSearchParams(url));
+
+test('Partner trial agrees with the analytic phase rotation or replacement channel',()=>{
+  for(const [p0,p1] of [[150,150],[300,0],[0,0],[0,300],[100,100],[22,181],[59,0]]) {
+    const p=[p0,p1,300-p0-p1].map(x=>x/300);
+    const squares=p.reduce((s,x)=>s+x*x,0);
+    // |p0 + ω p1 + ω² p2|², also valid for the conjugate rotation.
+    const rotated=(3*squares-1)/2;
+    for(const kept of ['','A','B','C','AB','BC','AC','ABC']) for(const fault of ['none','A','B','C']) {
+      const result=partnerTrial({p0,p1,f1:83,f2:-139,kept,fault});
+      if(!kept){
+        assert.equal(result.match,null);
+        assert.equal(result.fidelity,null);
+      }else if(kept.length===1){
+        near(result.match,1/3);
+        near(result.fidelity,squares/3);
+      }else{
+        const used=kept==='ABC'?'AB':kept;
+        near(result.match,1);
+        near(result.fidelity,used.includes(fault)?rotated:1);
+      }
+    }
+  }
+});
 
 test("Each input is mapped to three distinct orthonormal code components",()=>{
   const all=encode(prepare(read("p0=100&p1=100&f1=0&f2=0")));
@@ -181,6 +204,10 @@ test("Copy-link parsing validates the share pattern and keeps the state normaliz
   }
   for(const fault of ["A","B","C"])assert.equal(read("fault="+fault).fault,fault);
   assert.equal(read("fault=unknown").fault,"none");
+  for(const invalid of ["","AB","BC","ABC"]) {
+    assert.equal(read("fault="+invalid).fault,"none");
+    assert.throws(()=>inspect(basis(0),"AB",invalid),RangeError);
+  }
 });
 
 test("All three pair-supported phase operations agree inside the code and can differ outside it",()=>{

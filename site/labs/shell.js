@@ -101,8 +101,15 @@ $('share').onclick=async()=>{
 };
 $('record').onclick=()=>{
   if(!labMeta||!currentClaim)return;
-  const markdown=recordMarkdown({title:name,question:labMeta.question,url:viewURL(),claim:currentClaim,
-    status:labMeta.status,sources:[{label:labMeta.status.sourceLabel,url:labMeta.status.source}]});
+  const trial=lab.recordTrial?.();
+  const sources=[{label:labMeta.status.sourceLabel,url:labMeta.status.source}];
+  const claim={...currentClaim};
+  if(trial){
+    claim.text+=' '+trial.text;
+    sources.push(trial.source);
+  }
+  const markdown=recordMarkdown({title:name,question:$('question').textContent,url:viewURL(),claim,
+    status:labMeta.status,sources});
   downloadRecord(slug+'-lab-record.md',markdown);
   $('record').textContent='Saved ✓';setTimeout(()=>$('record').textContent='Record ↓',2000);
 };

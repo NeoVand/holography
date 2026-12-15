@@ -206,6 +206,38 @@ try{
   await get('#dial').waitFor();
   assert.equal(await get('#dial').inputValue(),'3.25');
 
+  // Compare digit matching with entanglement fidelity on the book pair.
+  await go('book.html#quantum/4?x=50');
+  await get('#lab[href^="labs/?lab=code&"]').click();
+  await get('#q-joint').waitFor();
+  await layout(320);
+  assert.match(await get('#q-entropy').innerText(),/1\.000 bit$/);
+  assert.equal(await get('#q-joint').innerText(),'100%');
+  await get('[data-fault="A"]').click();
+  assert.equal(await get('#q-match').innerText(),'100%');
+  assert.equal(await get('#q-joint').innerText(),'25%');
+  const partnerReport=await textDownload('#record');
+  assert.match(partnerReport.text,/Digit agreement = 1\.000000\. Entanglement fidelity = 0\.250000/);
+  assert.match(partnerReport.text,/quant-ph\/9604023/);
+  await get('[data-preset="1"]').click();
+  assert.equal(await get('#q-joint').innerText(),'0%');
+  await get('[data-k="0"]').click();
+  assert.equal(await get('#q-joint').innerText(),'11.1%');
+  await get('[data-k="2"]').click();
+  assert.equal(await get('#q-joint').innerText(),'100%');
+  await get('#share').click();
+  await go(await page.evaluate(()=>window.__practiceShare));
+  await get('#q-joint').waitFor();
+  assert.match(await get('#bookResult').innerText(),/third digit/);
+  await get('#bookRestore').click();
+  assert.equal(await get('#q-p0').inputValue(),'150');
+  assert.equal(await get('#q-p1').inputValue(),'150');
+  assert.equal(await get('#bookRestore').isDisabled(),true);
+  await layout(1280);
+  await get('#bookReturn').click();
+  await get('#dial').waitFor();
+  assert.equal(await get('#dial').inputValue(),'50');
+
   // Transfer a changed book setting into the lab, retain it as a reference
   // after sharing another configuration, then return to the original page.
   for (const [lesson,tick,reading] of [

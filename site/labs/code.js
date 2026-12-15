@@ -22,6 +22,7 @@ export const checkpoint = {
 };
 
 const ABC = "ABC", DIGITS = [0, 1, 2], TURN = 2 * Math.PI;
+const isShare = name => typeof name==='string' && name.length===1 && ABC.includes(name);
 const mod = n => ((n % 3) + 3) % 3;
 const mag = z => Math.hypot(z[0], z[1]);
 const unit = n => Math.min(1, Math.max(0, n));
@@ -29,6 +30,7 @@ const zero = n => Array.from({length: n}, () => Array.from({length: n}, () => [0
 const timesConjugate = ([a,b], [u,v]) => [a*u+b*v, b*u-a*v];
 const add = (z, q) => { z[0] += q[0]; z[1] += q[1]; };
 const percent = p => (unit(p)*100).toFixed(1).replace(/\.0$/, "") + "%";
+const fidelitySource={label:'Schumacher (1996), entanglement fidelity',url:'https://arxiv.org/abs/quant-ph/9604023'};
 
 // Integer units allow both thirds and hundredths without slider drift.
 const TOTAL = 300;
@@ -48,7 +50,7 @@ export function settings(params) {
   const p0 = value("p0", 0, TOTAL);
   const shares = params.get("kept");
   const kept = shares === "none" ? "" : shares && /^A?B?C?$/.test(shares) ? shares : INITIAL.kept;
-  const fault = ABC.includes(params.get("fault")) ? params.get("fault") : "none";
+  const fault = isShare(params.get("fault")) ? params.get("fault") : "none";
   return {kept, fault, p0, p1: value("p1", 0, TOTAL-p0), f1: value("f1", -180, 180), f2: value("f2", -180, 180)};
 }
 
@@ -108,8 +110,12 @@ export function decode(pairMatrix) {
   return out;
 }
 
+function channel(ket, bra, pair, group) {
+  return pair ? decode(reduce(ket,pair,bra)) : reduce(ket,[group],bra);
+}
+
 export function inspect(psi, kept, fault="none") {
-  if (fault!=="none" && !ABC.includes(fault)) throw new RangeError('Expected no fault or share A, B or C');
+  if (fault!=="none" && !isShare(fault)) throw new RangeError('Expected no fault or share A, B or C');
   const encoded=encode(psi);
   const words = fault==="none" ? encoded : phaseFault(encoded,ABC.indexOf(fault));
   const start = DIGITS.find(k => kept.includes(ABC[k]) && kept.includes(ABC[mod(k+1)]));
@@ -118,8 +124,7 @@ export function inspect(psi, kept, fault="none") {
   const group = pair ? mod(start+2) : single;
   // With all shares in hand we deliberately use just AB. One survivor
   // is displayed unchanged. No surviving system has no qutrit output.
-  const out = pair ? decode(reduce(words, pair)) :
-              single !== null ? reduce(words, [single]) : null;
+  const out = group===null ? null : channel(words,words,pair,group);
   if (!out) return {words, pair, group, out, fidelity:null, plus:null};
   let fidelity = 0, plus = 0;
   for (const i of DIGITS) for (const j of DIGITS) {
@@ -130,8 +135,28 @@ export function inspect(psi, kept, fault="none") {
   return {words, pair, group, out, fidelity:unit(fidelity), plus:unit(plus)};
 }
 
+// A second trial with the same amplitudes. Tag each logical row with
+// an untouched reference digit i. Block (i,j) of the joint output is
+// a_i a_j* E(|i><j|). Preserve cross terms when decoding the two rows.
+export function partnerTrial(state, result=inspect(prepare(state),state.kept,state.fault)) {
+  const psi=prepare(state);
+  const weights=[state.p0,state.p1,TOTAL-state.p0-state.p1].map(n=>n/TOTAL);
+  const entropy=weights.reduce((s,p)=>p?s-p*Math.log2(p):s,0);
+  const {words,pair,group,out}=result;
+  if (!out) return {entropy,match:null,fidelity:null};
+  const rows=DIGITS.map(i=>words.filter(word=>word.i===i));
+  let match=0, fidelity=0;
+  for (const i of DIGITS) for (const j of DIGITS) {
+    const [x,y]=channel(rows[i],rows[j],pair,group)[i][j];
+    if (i===j) match+=x;
+    const [u,v]=timesConjugate(psi[i],psi[j]);
+    fidelity+=x*u+y*v;
+  }
+  return {entropy,match:unit(match),fidelity:unit(fidelity)};
+}
+
 export function codeClaim(kept, fault="none") {
-  if (!/^(?:|A|B|C|AB|AC|BC|ABC)$/.test(kept) || (fault!=="none"&&!ABC.includes(fault)))
+  if (!/^(?:|A|B|C|AB|AC|BC|ABC)$/.test(kept) || (fault!=="none"&&!isShare(fault)))
     throw new RangeError('Expected a valid surviving set and fault location');
   const start = DIGITS.find(k => kept.includes(ABC[k]) && kept.includes(ABC[mod(k+1)]));
   const pair = start===undefined ? null : [start,mod(start+1)];
@@ -492,7 +517,21 @@ export default function mount({canvas, controls, readout, params, update, claim}
     '</div><div class="caption" style="margin-top:11px" id="q-fault">Hidden phase fault</div>'+
     '<div class="choices" role="group" aria-labelledby="q-fault">'+
     '<button type="button" data-fault="none">None</button>'+ABC.split('').map(x=>'<button type="button" data-fault="'+x+'">Z on '+x+'</button>').join('')+
-    '</div><div class="caption" style="margin-top:11px" id="q-input">Prepare a qutrit</div>'+
+    '</div>'+
+    `<details id="q-partner">
+      <summary>Test with a partner</summary>
+      <p>In a second trial, start with the same amplitudes on matching pairs of digits. Keep one partner safe and send the other through the code. Compare the digits, then test the full state on a fresh pair.</p>
+      <div role="status" aria-atomic="true">
+        <p id="q-entropy"></p>
+        <div id="q-scores">
+          <div>Digits match <strong id="q-match"></strong></div>
+          <div>Pass joint state test <strong id="q-joint"></strong></div>
+        </div>
+        <p id="q-explain"></p>
+      </div>
+      <a href="#partner-math">Derive both probabilities ↓</a>
+    </details>`+
+    '<div class="caption" style="margin-top:11px" id="q-input">Prepare a qutrit</div>'+
     '<div class="choices" role="group" aria-labelledby="q-input">'+
     PRESETS.map((p,i)=>'<button type="button" data-preset="'+i+'">'+p.name+'</button>').join("")+
     '</div>'+ranges.map(([key,name,min,max])=>
@@ -511,12 +550,32 @@ export default function mount({canvas, controls, readout, params, update, claim}
   }));
   const workKind=controls.querySelector('[data-work-kind]');
   const workBody=controls.querySelector('[data-work-body]');
+  const partner=controls.querySelector('#q-partner');
+  partner.open=params.get('partner')==='1';
+  partner.ontoggle=()=>update({partner:partner.open?1:null});
+  function showPartner(corrupted) {
+    const {entropy,match,fidelity}=partnerTrial(state,result);
+    partner.querySelector('#q-entropy').textContent='Partner entropy · '+entropy.toFixed(3)+(entropy===1?' bit':' bits');
+    partner.querySelector('#q-scores').hidden=match===null;
+    if (match!==null) for (const [key,p] of [['match',match],['joint',fidelity]]) {
+      const value=partner.querySelector('#q-'+key);
+      value.textContent=percent(p);
+      value.parentElement.style.setProperty('--score',100*p+'%');
+    }
+    partner.querySelector('#q-explain').textContent=match===null ?
+      'The partner is safe, but there is no output to compare with it.' :
+      !result.pair ? 'One share is independent of the partner. Even unrelated digits match one third of the time here.' :
+      entropy===0 ? 'Only one digit is possible. A phase on that term is invisible. Choose Equal to test a superposition.' :
+      corrupted ? 'Every digit still matches. The fault rotates relative phases, so the joint state can fail the test even though its entanglement is unchanged.' :
+      'The decoder preserves the whole pair. Try Z on '+ABC[result.pair[0]]+'. Which score will fall?';
+  }
   function refresh(save=true) {
     const {kept,fault,p0,p1}=state;
     const p2=TOTAL-p0-p1;
     result=inspect(prepare(state), kept, fault);
     const {out,pair,plus,fidelity}=result;
     const corrupted=pair&&fault!=="none"&&pair.includes(ABC.indexOf(fault));
+    showPartner(corrupted);
     const status = pair ? corrupted ? "Uncorrected phase fault" : "Exact recovery" : out ? "No information" : "All shares erased";
     const unused=pair?ABC[result.group]:'';
     const description = pair ? "Decode "+ABC[pair[0]]+" and "+ABC[pair[1]]+" together. "+
@@ -579,7 +638,7 @@ export default function mount({canvas, controls, readout, params, update, claim}
       excerpt.textContent="Selected matrix entry "+entryText(cell,out);
       readout.append(excerpt);
     }
-    if(save) update({...state, kept:kept || "none", cell});
+    if(save) update({...state, kept:kept || "none", cell,partner:partner.open?1:null});
   }
   function toggle(i) {
     const was = state.kept;
@@ -632,10 +691,19 @@ export default function mount({canvas, controls, readout, params, update, claim}
   });
   refresh(false);
   return {
+    recordTrial(){
+      if(!partner.open) return null;
+      const {entropy,match,fidelity}=partnerTrial(state,result);
+      const text='Partner trial with matched input digits. Reference entropy in bits = '+entropy.toFixed(6)+'. '+
+        (match===null?'No output to compare.':'Digit agreement = '+match.toFixed(6)+
+        '. Entanglement fidelity = '+fidelity.toFixed(6)+'. Values rounded after tracing out unused registers.');
+      return {text,source:fidelitySource};
+    },
     draw(ctx,w,h,time,cam) {
       if(cam)return registerScene(ctx,w,h,cam,state,result);
       hit=paint(ctx,w,h,time,state,result,cell); },
-    reset(){ state={...INITIAL};cell=null;refresh(); }
+    restore(query){ state=settings(query);cell=null;partner.open=query.get('partner')==='1';refresh(); },
+    reset(){ state={...INITIAL};cell=null;partner.open=false;refresh(); }
   };
 }
 
@@ -701,6 +769,16 @@ export const lesson = `
 <p>If faulty A is erased, every prediction made from BC is unchanged. Mathematically, a unitary acting only on a system that is later traced out cannot change the reduced state: Tr<sub>A</sub>(Z<sub>A</sub>ρZ<sub>A</sub><sup>†</sup>) = Tr<sub>A</sub>ρ. If the decoder instead uses A, the phase error can pass into the recovered logical qutrit. For the Equal input, it produces a state orthogonal to the original, so the displayed fidelity is zero.</p>
 <p>This code has distance two. A distance-d quantum code can correct d − 1 erasures when their locations are known, but only ⌊(d − 1)/2⌋ arbitrary errors of unknown location. Thus this code exactly corrects one erasure, but it is not promised to correct one unknown corrupted share. The fault control runs the specified decoder; it does not model an error-syndrome measurement.</p>
 
+<h2 id="partner-math">Can the digits agree while the state changes?</h2>
+<p><a href="?lab=code&amp;partner=1&amp;kept=AB&amp;p0=150&amp;p1=150&amp;f1=0&amp;f2=0">Try the equal two-level pair</a> from <a href="../book.html#quantum/4?x=50">Book 2.4</a>. Call H digit 0 and V digit 1. Keep A and B, then apply Z on A. The first trial in the plot sends a single qutrit. <strong>Test with a partner</strong> runs a separate calculation with the same amplitudes, adding an untouched reference R. Each colored row now carries its own reference digit.</p>
+<p>Write the input as |Ψ⟩ = ∑ᵢ aᵢ |i⟩<sub>R</sub>|i⟩<sub>Q</sub>, where Q enters the encoder and pᵢ = |aᵢ|². The partner’s entropy is −∑ᵢ pᵢ log₂ pᵢ bits, skipping zero weights. It measures the entanglement of this pure input. Local processing on Q leaves the partner’s own state unchanged, even if recovery fails.</p>
+<p>Use fresh preparations for two tests. First, read both digits and count a success whenever they agree. Second, project the joint output ρ onto the original pair. The success probability Fₑ = ⟨Ψ|ρ|Ψ⟩ is <a href="${fidelitySource.url}">Schumacher’s entanglement fidelity</a>. This test also compares phases. It requires access to the partner and knowledge of the target state.</p>
+<details><summary>Work out the 100% and 25% result</summary>
+<p>In row i, the digits satisfy A = C + i modulo three. A fault on A supplies a factor ω<sup>C</sup>ω<sup>i</sup>. The first factor acts on the discarded digit and disappears on tracing it out. The second survives decoding AB. Each digit still matches its partner, but the amplitude for returning to the original pair is ∑ᵢ pᵢ ω<sup>i</sup>.</p>
+<p>With equal weights on 0 and 1 this gives |(1 + ω)/2|² = (2 + 2 cos 120°)/4 = 1/4. With <strong>Equal</strong> across all three levels, 1 + ω + ω² = 0. The pair has rotated to an orthogonal state while retaining its entanglement. Switch to BC to discard the faulty share and recover the original pair.</p>
+<p>Keep just one share instead. The joint output factors into the partner’s diagonal state times I/3. Matching digits then has probability ∑ᵢ pᵢ/3 = 1/3. Projecting onto the original pair gives ∑ᵢ pᵢ²/3, or 1/6 for the two equal weights. These are exact results in this code. The display evaluates the partial traces numerically.</p></details>
+
+<p><a href="#workbench">Return to the experiment ↑</a></p>
 <h2>Why this matters for holography</h2>
 <p>Consider a logical operation that gives basis state |s⟩ a phase of 120° times s. One way to do it is to subtract 120° times A’s digit and add 120° times B’s digit. Their difference is s modulo three. Doing the same with BC or CA has exactly the same effect on every encoded state.</p>
 <details><summary>Predict whether those operations still agree outside the code</summary>

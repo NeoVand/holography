@@ -6,6 +6,8 @@ import {pairing} from '../site/book/emergence.js';
 import {splitPairs} from '../site/book/blackholes.js';
 import * as wedge from '../site/labs/entanglement.js';
 import * as info from '../site/labs/information.js';
+import * as code from '../site/labs/code.js';
+import {entropy} from '../site/book/quantum.js';
 
 function launch(id,x) {
   const ref=transfer(id,x);
@@ -23,7 +25,7 @@ function launch(id,x) {
     assert.equal(params.get('frames'),'1');
     assert.equal(params.get('clock'),'0');
   } else {
-    const mod=ref.lab==='entanglement'?wedge:info;
+    const mod={code,entanglement:wedge,information:info}[ref.lab];
     assert.ok(compare(ref,params,mod).same);
   }
   return params;
@@ -43,7 +45,18 @@ test('All transferable book settings reopen the intended experiment and return t
       count++;
     }
   }
-  assert.equal(count,149);
+  assert.equal(count,250);
+});
+
+test('All 101 book pairs retain their entropy after embedding in two qutrit levels',()=>{
+  for(let x=0;x<=100;x++){
+    const params=launch('#quantum/4',x);
+    const state=code.settings(params);
+    assert.deepEqual([state.p0,state.p1,state.f1,state.f2],[300-3*x,3*x,0,0]);
+    assert.ok(Math.abs(code.partnerTrial(state).entropy-entropy(x/100))<1e-12);
+    params.set('fault','A');
+    assert.equal(compare(reference(params),params,code).same,false);
+  }
 });
 
 test('The wedge lab preserves the actual endpoints and the symmetric switch',()=>{

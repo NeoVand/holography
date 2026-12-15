@@ -1,6 +1,7 @@
 // The book keeps a single slider tick. The lab URL carries both that fixed
 // reference and independently editable lab controls, including in copied views.
 const choices = new Map([
+  ['#quantum/4', ['code', 0, 100, '2.4']],
   ['#emergence/4', ['entanglement', 45, 135, '5.4']],
   ['#blackholes/1', ['information', 0, 8, '6.1']],
   ['#blackholes/3', ['information', 0, 8, '6.3']],
@@ -24,7 +25,12 @@ export function transfer(id, x) {
   if (!spec || !Number.isInteger(x) || x<spec[1] || x>spec[2]) return null;
   const [lab,,,number] = spec;
   let controls, label, question, invite;
-  if (lab==='entanglement') {
+  if (lab==='code') {
+    controls = {kept:'AB',fault:'none',p0:300-3*x,p1:3*x,f1:0,f2:0,partner:1};
+    label = x+'% chance of VV';
+    invite = 'Send one half of this pair through the code';
+    question = 'In the partner test, Alice keeps her photon and Bob encodes his as a qutrit with H = 0 and V = 1. Try Z on A. Can their digits still agree if their joint state changes?';
+  } else if (lab==='entanglement') {
     controls = {a:180-x, gap:x, b:180-x, angle:90};
     label = 'two '+x+'° gaps';
     question = 'Can the cuts tie with different gaps? Try “Unequal gaps · tie”, then change interval A by one degree.';
@@ -60,6 +66,15 @@ export function reference(params) {
 // Use each experiment's parsers even after sharing a changed configuration.
 export function compare(ref, params, mod) {
   const base = ref.controls;
+  if (ref.lab==='code') {
+    const state=mod.settings(params);
+    const same=Object.entries(base).every(([key,value])=>key==='partner' ?
+      params.get(key)===String(value) : state[key]===value);
+    const p2=300-state.p0-state.p1;
+    return {same,text:'Book pair · '+ref.label+'. '+(p2 ?
+      'The partner test now includes a third digit with probability '+percent(p2/300)+'.' :
+      'The partner test uses '+percent(state.p1/300)+' for 11 and '+percent(state.p0/300)+' for 00.')};
+  }
   if (ref.lab==='entanglement') {
     const [a,g,b,angle] = mod.parseIntervals(params);
     const {x,phase,spans} = mod.intervals([a,g,b,angle]);
