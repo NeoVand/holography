@@ -62,7 +62,7 @@ Run pdfLaTeX twice on each of [paper.tex](site/orbits/paper.tex), [supplement.te
 
 ## Study online
 
-Open a chapter. Select any equation or transcript line to cue that step, then press **Play**. Use **Textbook** to read the chapter, **Exercise** for a focused problem and **Experiments** to explore its applications. Part II includes review links to Part I. Search and bookmarks work separately in each part. Progress is stored in the current browser when local storage is available.
+Open a chapter, then choose **Study in steps** or **Watch continuously**. Study mode pauses after every explanation with a short prediction, equation or claim-boundary prompt; compare your answer with the synchronized transcript and replay only that step when needed. Select any equation or transcript line to cue it directly. Use **Textbook** to read the chapter, **Exercise** for a focused problem and **Experiments** to explore its applications. Part II includes review links to Part I. Search and bookmarks work separately in each part. Progress is stored in the current browser when local storage is available.
 
 - [Watch the two-sensor calculation](https://neovand.github.io/holography/watch.html?part=1&chapter=18)
 - [Try the mass–dimension relation](https://neovand.github.io/holography/Holography-Lab.html#dimensions)

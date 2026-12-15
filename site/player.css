@@ -43,10 +43,13 @@ main{min-width:0;padding-bottom:64px}
 .poster h1{font-size:8.5cqw;line-height:1.05;letter-spacing:-.076em;margin:2.5cqw 0 1.4cqw -.045em;text-shadow:0 3px 30px #031017}
 .poster .subtitle{font-size:3.35cqw;letter-spacing:-.042em;line-height:1.21;text-shadow:0 1px 10px #02070d}
 .poster .subtitle em{font-style:normal;color:var(--accent)}
-.choose{margin-top:4.35cqw;padding:1.55cqw 2.8cqw;background:var(--mint);color:#061723;border-radius:40px;font-weight:700;font-size:clamp(13px,1.82cqw,19px);min-height:42px}
+.posterActions{display:flex;align-items:center;gap:clamp(8px,1.7cqw,16px);margin-top:4.35cqw}
+.choose{padding:1.55cqw 2.8cqw;background:var(--accent);color:#061723;border-radius:40px;font-weight:700;font-size:clamp(13px,1.82cqw,19px);min-height:42px}
 .choose .icon{height:.95em;width:.95em}
-.choose:hover{background:#b1fbec;color:#040d17}
-#choose:disabled{color:var(--mint);background:#17343b;opacity:1}
+.choose:hover{background:white;color:#040d17}
+.continuous{min-height:42px;padding:1.2cqw .5cqw;color:#e5eef7;font-size:clamp(11px,1.45cqw,16px)}
+.continuous:hover{color:var(--accent)}
+#study:disabled,#choose:disabled{color:var(--accent);background:#17343b;opacity:1}
 .posterhint{margin-top:1.85cqw;font-size:clamp(11px,1.52cqw,16px);letter-spacing:-.01em;color:#c0d1e0;text-shadow:0 1px 5px #01070b}
 .utility{display:flex;align-items:center;min-height:61px;gap:6px;margin-inline:-5px}
 .timing{display:flex;align-items:center;gap:10px;padding:0 5px;font-size:13px;color:var(--muted);white-space:nowrap}
@@ -77,6 +80,10 @@ main{min-width:0;padding-bottom:64px}
 #guidePanel[data-paused=true] #guideTitleText{color:var(--accent)}
 #guideTitleText{font-size:18px;line-height:1.32;letter-spacing:-.025em}
 #guideWords{line-height:1.62;font-size:16px;color:#d3dfeb;margin-top:6px;max-width:64ch;text-wrap:pretty}
+.guidePrompt{max-width:64ch;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:linear-gradient(100deg,#ffbf8411,#79edd508 70%,transparent)}
+.guidePrompt span{font:10px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--peach)}
+.guidePrompt p{margin:3px 0 0;color:#b9cad9;font-size:13px;line-height:1.48;text-wrap:pretty}
+#guidePanel[data-paused=true] .guidePrompt{background:linear-gradient(100deg,#ffbf841b,#79edd50d 70%,transparent)}
 .guideActions{gap:6px;flex-shrink:0}
 .guideActions button,#guideQuiz{min-height:44px;color:var(--accent);font-size:14px;white-space:nowrap}
 .guideActions button{border-radius:24px;padding:6px 16px}
@@ -255,7 +262,7 @@ dialog p{margin-top:15px;font-size:14px;color:var(--muted)}
  .poster h1{font-size:9cqw;margin-top:2cqw}
  .poster .subtitle{font-size:4.2cqw}
  .posterhint{font-size:clamp(9px,2.68cqw,12px)}
- .choose{margin-top:3.2cqw;min-height:35px;gap:6px;font-size:12px;padding:7px 14px}
+ .posterActions{margin-top:3.2cqw;gap:10px}.choose,.continuous{min-height:35px;gap:6px;font-size:12px;padding:7px 14px}.continuous{padding-inline:2px}
  .utility{gap:1px;min-height:50px;margin-inline:-6px}
  .utility button{padding:5px;min-width:31px;width:auto}
  .timing{font-size:11px;gap:5px;padding:0 2px}
@@ -285,12 +292,13 @@ dialog p{margin-top:15px;font-size:14px;color:var(--muted)}
  .step .heading{font-size:13px}
  #results,#locate{font-size:11px}
  dialog{padding:17px}
+ .studyHint{display:none}
 }
 @media(max-width:355px){
  #toc .icon{display:none}.top nav{gap:13px}
  .posterhint{font-size:9px}
  .poster h1{margin-top:1.5cqw}
- .choose{min-height:33px;padding:6px 12px}
+ .choose,.continuous{min-height:33px;padding:6px 10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 

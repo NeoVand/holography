@@ -62,6 +62,7 @@ function readState(){
  try{return JSON.parse(localStorage.getItem(loadedState)) || {}}catch(e){return {}}
 }
 const state=readState();
+const {promptFor}=window.HOLOGRAPHY_STUDY;
 const bookmarks=new Set(Array.isArray(state.saved)?state.saved.filter(i=>Number.isInteger(i)&&i>=0&&i<lessons.length):[]);
 let storedPosition=state.position>0 && state.position<frames-12*fps?state.position:0;
 let curr=-1,currentBeat=-1,frame=0,seekTarget=0,ready=false,repeat=false,useSaved=false;
@@ -121,6 +122,7 @@ function showGuide(){
  $('guideHint').textContent=finished?'All explanations complete.':
    (held?'Paused after step ':frame<lesson.start?'Coming up · Step ':'Step ')+(j+1)+' of 3';
  $('guideTitleText').textContent=guideStep.head;
+ $('guidePrompt').textContent=promptFor(guideStep,j);
  $('guideWords').textContent=guideStep.words;
  $('guideReplay').textContent=frame<=guideStep.at && video.paused?'Play step':'Replay step';
  $('guideNext').textContent=finished?'Start over':final?'Finish film':j===2?'Next lesson':'Next step';
@@ -314,7 +316,10 @@ function sync(f){
  }
  let stamp=clock(f);
  if($('now').textContent!==stamp)$('now').textContent=stamp;
- if(!ready)$('chooseText').textContent=f>0?'Play from '+stamp:'Play film';
+ if(!ready){
+  $('studyText').textContent=f>0?'Study from '+stamp:'Study in steps';
+  $('chooseText').textContent=f>0?'Watch from '+stamp:'Watch continuously';
+ }
 }
 // Avoid a black transition frame on a paused seek. The index stays anchored
 // to the true frame. These offsets fall before any narration in a new scene.
@@ -383,13 +388,14 @@ function mediaReady(){
 function failFile(text){
  ready=false; opening=false; video.pause(); video.hidden=true;
  $('poster').hidden=false; $('cc').hidden=true;
- $('choose').disabled=false; $('chooseText').textContent='Retry playback';
+ $('choose').disabled=$('study').disabled=false;
+ $('studyText').textContent='Retry in steps';$('chooseText').textContent='Retry continuously';
  message(text);
 }
 function startFilm(){
  if (opening) return;
- opening=true; $('choose').disabled=true;
- $('chooseText').textContent='Loading film…';
+ opening=true; $('choose').disabled=$('study').disabled=true;
+ $('chooseText').textContent=$('studyText').textContent='Loading film…';
  message('');
  // Set src and request playback inside the gesture so touch browsers can start.
  video.src=info.film;
@@ -433,7 +439,8 @@ function togglePlayback(){
  if(!video.paused){video.pause();return}
  video.play().catch(()=>message('Use the video’s play button to start playback.'));
 }
-$('choose').onclick=startFilm;
+$('study').onclick=()=>{setGuided(true);startFilm()};
+$('choose').onclick=()=>{setGuided(false);startFilm()};
 video.addEventListener('loadedmetadata',mediaReady);
 video.addEventListener('error',()=>failFile('The video could not be opened. Retry playback or use the download button to save the original MP4.'));
 video.addEventListener('play',()=>{$('resume').hidden=true;if(guided)showGuide();startClock()});

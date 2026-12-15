@@ -420,8 +420,11 @@ try{
       await layout(360);
       await layout(1400);
       assert.equal(await get('#steps img').count(),3);
+      assert.equal(await get('#study').innerText(),'Study in steps');
+      assert.equal(await get('#choose').innerText(),'Watch continuously');
       await get('#steps img').evaluateAll(nodes=>Promise.all(nodes.map(e=>e.decode())));
       await get('#choose').click();
+      assert.equal(await get('#guided').getAttribute('aria-pressed'),'false');
       await frame('#video',120,1080);
       const state=await get('#cc').getAttribute('aria-pressed');
       await get('#cc').click();
@@ -438,12 +441,13 @@ try{
     // Exercise the pause against actual speech boundaries in the assembled film.
     await go('watch.html?part=1&lesson=0&guided=1');
     await get('#guided[aria-pressed="true"]').waitFor();
-    await get('#choose').click();
+    await get('#study').click();
     await page.waitForFunction(()=>document.querySelector('#video').currentTime>=6);
     await get('#video').evaluate(v=>{v.currentTime=16});
     await get('#guidePanel[data-paused="true"]').waitFor();
     assert.ok(await get('#video').evaluate(v=>v.paused && v.currentTime>=16.92 && v.currentTime<418/24));
     assert.match(await get('#guideWords').innerText(),/Put two sensors/);
+    assert.match(await get('#guidePrompt').innerText(),/^Prediction · What would you measure or hold fixed/);
     await get('#guideReplay').click();
     await page.waitForFunction(()=>{
       const v=document.querySelector('#video');
@@ -451,6 +455,7 @@ try{
     });
     await get('#guideNext').click();
     await page.waitForFunction(()=>document.querySelector('#guideTitleText').textContent==='A clue in the readings');
+    assert.match(await get('#guidePrompt').innerText(),/^Change check · Name what changes across the arrow/);
     await get('#video').evaluate(v=>v.pause());
     await layout(320);
     await go('watch.html?part=1&lesson=72&guided=1');

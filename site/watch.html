@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="player.css">
 <link rel="icon" href="assets/mark.svg">
 <script src="assets/catalog.js" defer></script>
+<script src="study.js" defer></script>
 <script src="player.js" defer></script>
 </head>
 <body>
@@ -63,8 +64,11 @@
     <div class="minor" id="intro">Part I &nbsp; / &nbsp; An introduction to physics</div>
     <h1>Foundations</h1>
     <p class="subtitle">From <em>ratios</em> to<br>quantum fields</p>
-    <button id="choose" class="choose"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4a1.5 1.5 0 0 1 2.3-1.25l13.1 8a1.47 1.47 0 0 1 0 2.5l-13.1 8A1.5 1.5 0 0 1 5 20z"/></svg><span id="chooseText">Play film</span></button>
-    <p class="posterhint" id="movieInfo"></p>
+    <div class="posterActions">
+     <button id="study" class="choose"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4a1.5 1.5 0 0 1 2.3-1.25l13.1 8a1.47 1.47 0 0 1 0 2.5l-13.1 8A1.5 1.5 0 0 1 5 20z"/></svg><span id="studyText">Study in steps</span></button>
+     <button id="choose" class="continuous"><span id="chooseText">Watch continuously</span></button>
+    </div>
+    <p class="posterhint"><span id="movieInfo"></span><span class="studyHint"> · Study mode pauses after every explanation</span></p>
    </div>
   </div>
 
@@ -93,6 +97,7 @@
      <button type="button" id="guideNext">Next step</button>
     </div>
     <div class="guideText">
+     <div class="guidePrompt"><span>Your turn</span><p id="guidePrompt"></p></div>
      <h2 id="guideTitleText"></h2>
      <p id="guideWords"></p>
      <button type="button" id="guideQuiz" hidden>Try the chapter question ↓</button>

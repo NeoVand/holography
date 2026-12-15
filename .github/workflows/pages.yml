@@ -103,6 +103,7 @@ jobs:
                   probe("cardy.js", b"function evaluateTrial")
                   probe("thermal.js", b"function depth")
                   probe("watch.html?part=2", b"player.js")
+                  probe("study.js", b"promptFor")
                   probe("Holography-and-AdS-CFT.pdf", b"%PDF-")
                   probe("Holography-Lab.html", b"lab")
                   probe("labs/", b"shell.js")
