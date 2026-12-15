@@ -5,9 +5,13 @@ const part = params.get('part') === '2' ? 2 : 1;
 const section = part === 1 ? 'foundations' : 'holography';
 document.documentElement.dataset.part = String(part);
 
-// The six experiments are separate from the 20 chapter exercises in the book.
+// The experiments are separate from the 20 chapter exercises in the book.
 // The same model can illuminate a different question in each part.
 const experiments = {
+ cardy: ['Counting states','Balance two terms to find the entropy. Does the argument survive a smaller horizon?',
+  '<path d="M4 53H68M8 46L64 10" opacity=".55"/><path d="M8 10Q18 43 32 43T64 10" stroke="#fff"/><circle cx="32" cy="43" r="3" fill="currentColor"/>','cardy.html'],
+ thermalInterval: ['Thermal interval','Widen an interval and see how close its geodesic comes to the horizon.',
+  '<path d="M4 10H68M12 10Q12 43 36 43T60 10"/><path d="M4 49H68" stroke="#ffbf84" stroke-dasharray="4 3"/>','atlas.html#thermal-interval'],
  orbit: ['The orbit lab','Measure the energy around the rim as two masses orbit inside.',
   '<g transform="rotate(-26 36 32)"><ellipse cx="36" cy="32" rx="34" ry="14"/><ellipse cx="36" cy="32" rx="25" ry="10" opacity=".38"/><circle cx="14" cy="21" r="3" fill="currentColor"/><circle cx="58" cy="43" r="3" fill="currentColor"/></g><circle cx="36" cy="32" r="3" fill="#ffbf84" stroke="none"/>'],
  collapse: ['Gravitational collapse','Launch light rays at different times and find the last one that escapes.',
@@ -28,8 +32,8 @@ const chapterRoutes = part === 1 ? {
 } : {
  0:['orbit'], 1:['collapse'], 2:['information'], 3:['orbit','entanglement'],
  4:['entanglement'], 6:['reconstruction'], 7:['reconstruction'], 9:['collapse'],
- 10:['orbit'], 11:['entanglement'], 12:['reconstruction','code'], 13:['information','collapse'],
- 14:['information'], 15:['information'], 17:['entanglement'], 18:['reconstruction'], 19:['orbit']
+ 10:['cardy','orbit'], 11:['entanglement'], 12:['reconstruction','code'], 13:['information','collapse'],
+ 14:['information'], 15:['information'], 17:['thermalInterval','entanglement'], 18:['reconstruction'], 19:['orbit']
 };
 
 async function boot() {
@@ -451,8 +455,8 @@ function showExperiments(ch){
  link.querySelector('span').textContent=list.length===1?'Experiment':'Experiments';
  section.innerHTML='<div class="sectionLead"><h3>Try the physics</h3><a href="./#experiments">All experiments →</a></div>'+
    list.map(key=>{
-     const [name,prompt,graphic]=experiments[key];
-     const target=key==='orbit'?'orbits/':'labs/?lab='+key;
+     const [name,prompt,graphic,lessonUrl]=experiments[key];
+     const target=lessonUrl || (key==='orbit'?'orbits/':'labs/?lab='+key);
      return '<a href="'+target+'" class="experiment" data-lab="'+key+'" target="_blank" rel="noopener">'+
        '<svg class="sketch" aria-hidden="true" viewBox="0 0 72 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">'+graphic+'</svg>'+
        '<span><b>'+safe(name)+'</b><small>'+safe(prompt)+'</small></span>'+ico('arrow')+'</a>';

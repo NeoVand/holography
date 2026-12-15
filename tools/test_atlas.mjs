@@ -25,14 +25,14 @@ test('Every film chapter has exactly one place in the atlas',()=>{
 });
 
 test('Practice exercises, the thermal interval and companion labs are discoverable',()=>{
-  assert.equal(Object.keys(experiments).length,27);
+  assert.equal(Object.keys(experiments).length,28);
   assert.deepEqual([...new Set(rows.flatMap(row=>row[2]))].sort(),Object.keys(experiments).sort());
   const practice=readFileSync(new URL('../site/Holography-Lab.html',import.meta.url),'utf8');
   const practiceIds=new Set([...practice.matchAll(/\bid:'([^']+)',name:/g)].map(match=>match[1]));
   for(const [name,[label,href]] of Object.entries(experiments)){
     assert.ok(label.length>3);
     if(href.startsWith('Holography-Lab.html#'))assert.ok(practiceIds.has(href.split('#')[1]),name);
-    else assert.ok(href==='#thermal-interval'||href==='orbits/'||/^labs\/\?lab=(collapse|entanglement|reconstruction|code|information)$/.test(href),href);
+    else assert.ok(href==='cardy.html'||href==='#thermal-interval'||href==='orbits/'||/^labs\/\?lab=(collapse|entanglement|reconstruction|code|information)$/.test(href),href);
   }
 });
 

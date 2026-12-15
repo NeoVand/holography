@@ -84,6 +84,20 @@ try{
   await layout(1380);
   await layout(360);
   await layout(320);
+  await get('#blackholes a[href="cardy.html"]').click();
+  await get('#solve').click();
+  assert.match(await get('#verdict').innerText(),/hot regime/);
+  assert.equal(await get('#sum').innerText(),'1.00000');
+  await get('#trial').press('ArrowRight');
+  assert.match(await get('#verdict').innerText(),/Move left/);
+  await get('input[name=radius][value="0.5"]').check();
+  await get('#solve').click();
+  assert.equal(await get('#temperature').innerText(),'2.000');
+  assert.match(await get('#feedback').innerText(),/dashed/);
+  await layout(320);
+  await get('input[name=radius][value="1"]').check();
+  await get('#solve').click();
+  assert.match(await get('#verdict').innerText(),/transition/);
   await layout(1380);
   await go('');
   await change('#mass',35);
@@ -153,6 +167,10 @@ try{
     await layout(360);
   }
   if(!labsOnly){
+    for(const [chapter,href] of [[10,'cardy.html'],[17,'atlas.html#thermal-interval']]){
+      await go('watch.html?part=2&chapter='+chapter);
+      await get('#experiments a[href="'+href+'"]').waitFor();
+    }
     for(const part of [1,2]){
       await go('watch.html?part='+part+'&chapter=12');
       await get('#sceneTitle').waitFor();

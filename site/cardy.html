@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Counting black hole states · Holography</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="cardy.css">
+<script type="module" src="cardy.js"></script>
+</head>
+<body>
+<header class="mast"><div class="frame">
+  <a class="wordmark" href="./"><img src="assets/mark.svg" width="31" height="31" alt="">Holography</a>
+  <nav aria-label="Course"><a href="Holography-and-AdS-CFT.pdf#page=200">Textbook p. 200</a><a href="atlas.html#blackholes">Learning atlas</a></nav>
+</div></header>
+<main class="frame">
+  <a class="film" href="watch.html?part=2&amp;chapter=10">Part II · Counting black hole states ↗</a>
+  <h1>Can counting states<br>recover the horizon entropy?</h1>
+  <div class="workbench">
+    <section aria-label="Controls">
+      <p class="lead">In three spacetime dimensions, gravity predicts entropy from the length of a black hole’s rim. Can a quantum theory on a distant circle give the same answer?</p>
+      <fieldset>
+        <legend>Horizon radius in AdS units</legend>
+        <div class="options">
+          <label><input type="radio" name="radius" value="0.5">½</label>
+          <label><input type="radio" name="radius" value="1">1</label>
+          <label><input type="radio" name="radius" value="2" checked>2</label>
+        </div>
+      </fieldset>
+      <p>The white curve adds an energy term that rises and a vacuum term that falls. Find its lowest point. Do you get 1?</p>
+      <div class="control"><label for="trial">Trial inverse temperature <i>t</i></label><output id="temperature" for="trial"></output></div>
+      <input type="range" id="trial" min="-200" max="200" step="1" value="0" aria-describedby="scale">
+      <div id="scale"><span>¼ · hotter</span><span>4 · colder</span></div>
+      <div class="response" aria-live="polite"><h2 id="verdict"></h2><p id="feedback"></p></div>
+      <button type="button" id="solve">Jump to the minimum</button>
+    </section>
+    <section aria-label="Boundary calculation">
+      <figure>
+        <figcaption>White curve · trial exponent ÷ horizon entropy</figcaption>
+        <svg viewBox="0 0 500 287" role="img" aria-label="Two contributions to the trial exponent cross at the minimum of their sum. Dashes show the extrapolation beyond the hot regime.">
+          <path class="grid" d="M40 26H480M40 82H480M40 138H480M40 250H480M40 26V250M150 26V250M370 26V250M480 26V250"/>
+          <path class="reference" d="M40 194H480M260 12V250"/>
+          <g text-anchor="end"><text x="28" y="32">4</text><text x="28" y="88">3</text><text x="28" y="144">2</text><text x="28" y="200">1</text><text x="28" y="256">0</text></g>
+          <g text-anchor="middle"><text x="40" y="278">0.25</text><text x="150" y="278">0.5</text><text x="260" y="278">1</text><text x="370" y="278">2</text><text x="480" y="278">4</text></g>
+          <g id="lines" fill="none" stroke-linejoin="round"></g>
+          <path id="cursor" stroke="#fff" stroke-opacity=".6"/>
+          <circle id="dot" r="6" fill="#fff" stroke="#080d15" stroke-width="2"/>
+        </svg>
+        <div class="axis">Trial t · each tick doubles the inverse temperature</div>
+        <div class="terms"><span class="energy">Energy <b id="energy"></b></span> + <span class="vacuum">Vacuum <b id="vacuum"></b></span> = <span>Sum <b id="sum"></b></span></div>
+        <p id="regime">Dashes mark the extrapolation beyond t = 1. The hot formula assumes the vacuum dominates after exchanging the thermal and spatial circles.</p>
+      </figure>
+    </section>
+  </div>
+  <section class="result" aria-label="Values per unit central charge">
+    <p class="units">Both readings use the same unit. We divide by the central charge <i>c</i>, which measures the number of degrees of freedom in the boundary theory.</p>
+    <div><span>Trial exponent / c</span><strong id="trialValue"></strong></div>
+    <div><span>Horizon entropy / c</span><strong id="area"></strong></div>
+  </section>
+  <article class="reading">
+    <h2>Why does a minimum count states?</h2>
+    <p>Think of a thermal measurement as a census in which high-energy states are harder to see. A state of energy E gets a weight e<sup>−bE</sup>. Counting states at that energy means undoing the discount. That gives the rising <span class="energy">bE</span> term in the logarithm.</p>
+    <p>Here E = ML is the dimensionless energy of a nonrotating BTZ black hole of mass M in three-dimensional anti-de Sitter space of radius L. We use natural units and a boundary circle of circumference 2πL. The inverse temperature is β = 1/T, so b = β/L and the slider shows t = b/(2π). We vary this trial value while keeping the mass fixed.</p>
+    <h3>Where does the falling term come from?</h3>
+    <p>For a modular-invariant two-dimensional conformal field theory (CFT), exchanging the two cycles of the thermal torus gives the exact equality Z(b) = Z(4π²/b). Z is the sum of the thermal weights. When b is small, the exchanged system is cold. Its vacuum energy −c/12 then gives <span class="vacuum">ln Z ≈ π²c/(3b)</span>. Here c is the central charge, equal in the two sectors of the theory.</p>
+    <p>Inverting the thermal sum gives an integral with approximate exponent</p>
+    <math display="block"><mi>f</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>=</mo><mrow class="energy"><mi>b</mi><mi>E</mi></mrow><mo>+</mo><mfrac class="vacuum"><mrow><msup><mi>π</mi><mn>2</mn></msup><mi>c</mi></mrow><mrow><mn>3</mn><mi>b</mi></mrow></mfrac><mo>.</mo></math>
+    <p>The stationary point is a minimum along the real b axis. Along the imaginary direction used for the inverse transform, the real part decreases nearby. That is why this point is called a <strong>saddle</strong>. Setting the derivative to zero makes the two terms equal. Their sum gives the leading Cardy estimate for the log of the density of states, averaged over an energy window.</p>
+    <math display="block"><msub><mi>b</mi><mo>∗</mo></msub><mo>=</mo><mi>π</mi><msqrt><mfrac><mi>c</mi><mrow><mn>3</mn><mi>E</mi></mrow></mfrac></msqrt><mo>,</mo><mspace width="1em"/><mi>S</mi><mo>≈</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mrow><mi>c</mi><mi>E</mi></mrow><mn>3</mn></mfrac></msqrt></math>
+    <h3>Try to break the argument</h3>
+    <p>Write R = r₊/L for the horizon radius in AdS units. The classical mass relation M = r₊²/(8G₃L²) and Brown–Henneaux central charge c = 3L/(2G₃) give E/c = R²/12. Here G₃ is Newton’s constant in three dimensions. The saddle sits at t = 1/R. Its value divided by c is πR/3, exactly what the horizon circumference 2πr₊ divided by 4G₃ and then by c gives.</p>
+    <p><strong>Choose radius ½ and find the minimum again.</strong> The algebra still works. But the dashed part extends the hot formula into the cold region, where its derivation fails. Agreement there cannot establish the entropy of the boundary theory.</p>
+    <p>At fixed c, the usual Cardy result is asymptotic at high energy. With large c and sufficiently few light states, the leading entropy is universal for E &gt; c/12. The vertical line at t = 1 marks where the two thermal descriptions exchange dominance in that limit. The calculation sums over spins at fixed energy and compares with the nonrotating geometry. It does not resolve individual microstates.</p>
+    <h3>Check the derivations</h3>
+    <p><a href="https://doi.org/10.1016/0550-3213(86)90552-3">Cardy on the density of states</a> · <a href="https://arxiv.org/pdf/hep-th/9712251#page=8">Strominger, equations 5.2–5.3</a> · <a href="https://arxiv.org/pdf/1405.5137#page=6">Hartman, Keller and Stoica, equations 1.11–1.13</a></p>
+  </article>
+</main>
+<footer class="frame"><a href="atlas.html#blackholes">← Learning atlas</a><a href="labs/?lab=information">Information lab →</a></footer>
+</body></html>

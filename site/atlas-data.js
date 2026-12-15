@@ -22,6 +22,7 @@ export const experiments = Object.freeze({
   intervals: ['Intervals', 'Holography-Lab.html#intervals'],
   page: ['Page curve', 'Holography-Lab.html#page'],
   btz: ['Thermal interval', '#thermal-interval'],
+  cardy: ['Counting states', 'cardy.html'],
   orbit: ['Orbit lab', 'orbits/'],
   collapse: ['Collapse lab', 'labs/?lab=collapse'],
   entanglement: ['Entanglement wedge', 'labs/?lab=entanglement'],
@@ -89,7 +90,7 @@ export const routes = [
     color:'peach', rows:[
       [2,1,['thermal'],'Explore how counting states changes thermal odds, then ask what the horizon area counts.'],
       [2,9,['collapse'],'Locate the horizon in classical collapse. The film adds the connection to fluid flow.'],
-      [2,10,[],'Which high-energy states does the Cardy formula count?'],
+      [2,10,['cardy'],'Find the minimum for a large horizon. Does the argument still work for a small one?'],
       [2,13,['page','information'],'Compare the finite random-state average with a separate evaporation model.'],
       [2,14,['information'],'Compare two generalized entropies. The model takes their minimum and leaves the replica derivation to the film.'],
       [2,15,[],'How would you distinguish fast scrambling from a signal traveling faster than light?'],
