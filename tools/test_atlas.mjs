@@ -31,7 +31,7 @@ test('Practice exercises, the thermal interval and companion labs are discoverab
   const practiceIds=new Set([...practice.matchAll(/\bid:'([^']+)',name:/g)].map(match=>match[1]));
   for(const [name,[label,href]] of Object.entries(experiments)){
     assert.ok(label.length>3);
-    if(href.startsWith('Holography-Lab.html#'))assert.ok(practiceIds.has(href.split('#')[1]),name);
+    if(href.startsWith('practice.html#'))assert.ok(practiceIds.has(href.split('#')[1]),name);
     else assert.ok(href==='branes.html'||href==='cardy.html'||href==='#thermal-interval'||href==='orbits/'||/^labs\/\?lab=(collapse|entanglement|reconstruction|code|information)$/.test(href),href);
   }
 });

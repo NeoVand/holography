@@ -1,3 +1,4 @@
+import {Scene,viewport,sample,mint,ice,gold,lilac,white} from './space.js';
 // Per unit of the common left/right central charge. The film uses b=β/L.
 export function evaluateTrial(radius, t) {
   if (![radius,t].every(value=>Number.isFinite(value) && value>0)) {
@@ -19,6 +20,28 @@ function mount(){
   const temperature=k=>2**(k/100);
   const precision=n=>n.toFixed(5);
 
+  const view=viewport(get('lines').closest('svg'),{
+    hide:[...document.querySelectorAll('figure figcaption, figure .axis')],
+    initial:{yaw:.55,pitch:.46},
+    draw(c,w,h,cam){
+      const s=new Scene(c,w,h,cam,{box:[1,.78,.7],pad:26});
+      const point=(x,y)=>{
+        const v=evaluateTrial(2**y,2**x);
+        return [x/2,y*.78,(v.total/v.horizon-1)*.44-.68];
+      };
+      s.mesh((u,v)=>point(4*u-2,2*v-1),40,22,u=>u>.5?lilac:ice,.47,.39);
+      s.flush();
+      s.curve(u=>point(2*u-1,1-2*u),mint,2);
+      const y=Math.log2(radius()),p=point(trial.valueAsNumber/100,y);
+      s.highlight(sample(64,u=>point(2*u-2,y)),white);
+      s.curve(u=>point(2*u,y),white,2.4,64,[5,5]);
+      s.point(p,gold,5);
+      s.label(p,'t = '+temperature(trial.valueAsNumber).toFixed(3),gold);
+      s.label(point(-2,y),'¼',ice);s.label(point(2,y),'4',ice);
+      s.label(point(-1,1),'R = 2',mint,0,16);s.label(point(1,-1),'R = ½',mint,0,16);
+      return 'Drag to rotate. Height is the trial sum divided by horizon entropy. Both t and R use doubling steps. White follows the chosen radius. The mint valley has Rt = 1. Dashes extend the formula beyond t = 1.';
+    }
+  });
   function plot(){
     const R=radius();
     const lines=get('lines');
@@ -46,6 +69,7 @@ function mount(){
     const R=radius(), k=trial.valueAsNumber, t=temperature(k);
     const {energy,vacuum,horizon,total}=evaluateTrial(R,t);
     const ratio=total/horizon;
+    view.invalidate();
     get('temperature').value=t.toFixed(3);
     trial.setAttribute('aria-valuetext',t.toFixed(3)+' times the self-dual inverse temperature');
     get('energy').textContent=precision(energy/horizon);

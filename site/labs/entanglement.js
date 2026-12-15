@@ -1,3 +1,4 @@
+import {Scene,sample,lilac} from "../space.js";
 // Classical Ryu–Takayanagi entropy for two intervals in the vacuum on a circle.
 export const title = "The entanglement wedge";
 export const question = "When do two separate arcs of a circle share one connected region of space?";
@@ -330,6 +331,49 @@ function makePaths({ends,spans}, {X,Y,R}) {
   return {split,joined,bridge,curves};
 }
 
+// Inverse stereographic projection to the lower hemisphere. Orthogonal
+// circles in the disk become vertical plane sections of the sphere.
+export function lift([x,y]){
+  const d=1+x*x+y*y;
+  return [2*x/d,2*y/d,1-2/d];
+}
+export function wedgeScene(c,w,h,cam,m,preview=false){
+  const s=new Scene(c,w,h,cam,{round:true,box:[1,1,.5],pad:preview?10:32});
+  const point=([x,y,z])=>[x,-y,z+.5];
+  const rim=a=>point([cos(a*deg),sin(a*deg),0]);
+  const selected=i=>m.phase==='tie'||(m.phase==='joined')===!!(i%2);
+  const globe=(u,v)=>[sin(v*PI/2)*cos(u*tau),sin(v*PI/2)*sin(u*tau),-cos(v*PI/2)];
+  // A cap is the half-plane n·(X,Y) ≥ cos(span/2), also for major arcs.
+  const caps=m.spans.map((span,i)=>{
+    const a=(m.ends[i]+span/2)*deg;
+    return ([x,y])=>x*cos(a)+y*sin(a)>=cos(span*deg/2);
+  });
+  s.mesh((u,v)=>point(globe(u,v)),64,25,(u,v)=>{
+    const p=globe(u,v);
+    if(caps[0](p)||caps[2](p))return '#42ceba';
+    if(!caps[1](p)&&!caps[3](p)&&m.phase!=='split')return m.phase==='tie'?lilac:'#42ceba';
+    return '#4571ad';
+  },.49,.29);
+  s.flush();
+  for(const i of [0,1,2,3]){
+    const a=m.ends[i],span=m.spans[i],arc=geodesic(a,span);
+    const path=sample(128,u=>point(lift(arc.point(u))));
+    if(selected(i))s.highlight(path,i%2?lilac:mint,2.7);
+    else s.line(path,'#d9e5ff99',1.35,[4,5]);
+    const interval=sample(96,u=>rim(a+span*u));
+    if(i%2)s.line(interval,'#a5c4e97f',1.5);
+    else s.highlight(interval,mint,4);
+  }
+  m.ends.forEach((a,i)=>{
+    const p=rim(a);
+    s.point(p,white);
+    if(!preview)s.label(p,String(i+1),white,0,s.at(p)[1]>s.at([0,0,.5])[1]?18:-17);
+  });
+  return 'Drag to rotate the conformal hemisphere. Mint rim arcs are A and B. Solid curves minimize the total length'+
+    (m.phase==='tie'?' in both pairings. Violet shading marks the disputed region.':'. Dashed curves lose.')+
+    ' Use the hyperbolic metric for lengths.';
+}
+
 export default function mount({canvas, controls, readout, params, update, invalidate}) {
   let values = parseIntervals(params), model = intervals(values);
   let paths, pos, size = "", hover = -1, drag = null, focus = -1;
@@ -348,7 +392,7 @@ export default function mount({canvas, controls, readout, params, update, invali
       '<label for="ent-'+id+'">'+label+'<output id="ent-'+id+'-out" for="ent-'+id+'"></output></label>'+
       '<input type="range" min="'+floorArc+'" id="ent-'+id+'" step="1">').join("")+
     '<p class="hint" id="ent-note"></p>'+
-    '<p class="hint">Drag a numbered dot, or focus the disk and press 1–4, then an arrow key.</p>';
+    '<p class="hint">In Disk, drag a numbered dot, or focus the disk and press 1–4, then an arrow key.</p>';
   for (const [key,config] of Object.entries(presets)) {
     get(key).onclick=()=>set([...config,270]);
   }
@@ -453,7 +497,9 @@ export default function mount({canvas, controls, readout, params, update, invali
   });
   set(values,false);
   return {
-    draw(ctx,w,h,time) {
+    draw(ctx,w,h,time,cam) {
+      if(cam)return wedgeScene(ctx,w,h,cam,model);
+
       if (size!==w+"/"+h) {
         size=w+"/"+h; pos=layout(w,h); paths=null;
       }
@@ -467,6 +513,8 @@ export default function mount({canvas, controls, readout, params, update, invali
 
 
 export const lesson = `
+<details><summary>How does the 3D view relate to the disk?</summary>
+<p>Write r² = x² + y² for a point on the unit disk. Map it to (2x, 2y, r² − 1)/(1 + r²). The center lands at the south pole, and every point on the rim stays fixed. This angle-preserving projection turns the geodesics into vertical plane sections. The third coordinate describes the drawing of one spatial slice. Hyperbolic lengths still diverge at the rim. The mesh samples the wedge shading while the lines trace the analytic curves.</p></details>
 <h2>Two arcs, one shared interior</h2>
 <p>Choose <strong>At the switch</strong>. The four dots are a quarter turn apart. Increase interval A from 90° to 91°. The two arcs still have a generous gap on each side, yet the shaded regions join. The extra degree changes which pair of curves is shortest.</p>
 <p>The rim represents a quantum system with one spatial dimension, folded into a circle. The disk shows a single instant in its gravitational description, three-dimensional anti-de Sitter space. A and B are the parts of the rim we can observe. The remaining arcs are the gaps g and h. The experiment keeps all four arcs at least 18° wide so their endpoints stay distinct.</p>

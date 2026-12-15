@@ -1,3 +1,4 @@
+import {Scene,sample,ice} from "../space.js";
 export const title = 'Black hole information';
 export const question = 'Why can collecting more Hawking radiation lower its entropy?';
 export const scope = 'Exact Haar mean · Semiclassical islands in slow evaporation';
@@ -98,6 +99,57 @@ function comparison(labels, values, selected) {
   return `<div style="font-size:.86rem;line-height:1.65;margin-top:.45rem">${labels.map(row).join('')}</div>`;
 }
 
+export function pageScene(c,w,h,cam,N,k,compare=false,limit=20,preview=false){
+  const s=new Scene(c,w,h,cam,{box:[1,.84,.78],pad:preview?10:35});
+  const p=(n,j,e=pageBits(n,j))=>[2*j/limit-1,1.68*n/limit-.84,3*e/limit-.75];
+  for(let n=2;n<=limit;n++){
+    const row=Array.from({length:n+1},(_,j)=>p(n,j));
+    if(n===N)s.highlight(row,mint,2.3);
+    else s.line(row,'#87b8ed59',1);
+    for(const q of row)s.point(q,n===N?mint:'#84abdf',n===N?3:1.45);
+  }
+  if(compare)for(const f of [j=>Math.min(j,N-j),j=>pageLeadingBits(N,j)])
+    s.line(Array.from({length:N+1},(_,j)=>p(N,j,f(j))),apricot,1.3,[3,4]);
+  const hit=p(N,k);
+  s.point(hit,ink,5);
+  if(!preview){
+    s.label(hit,pageBits(N,k).toFixed(3)+' bits',ink,0,-18);
+    s.label(p(limit,limit),'k = '+limit,ice,0,17);
+    s.label(p(limit,0),'N = '+limit,ice,0,17);
+    s.label(p(2,0),'N = 2',ice,0,17);
+  }
+  return 'Drag to turn. Each row fixes the total N. Dots give the exact Haar mean in bits for integer counts k. Lines guide the eye.'+
+    (compare?' Gold dashes show the smaller capacity and the leading estimate.':'');
+}
+
+export function islandScene(c,w,h,cam,state,preview=false){
+  const a=state.start/100,b=state.at/100;
+  const s=new Scene(c,w,h,cam,{box:[1,.8,.72],pad:preview?9:35});
+  const p=(x,y,z)=>[2*y-1,1.6*x-.8,1.42*z-.71];
+  // Parametrize each row on the two sides of the exact Page turn.
+  // This places vertices directly on the crease, even for late starts.
+  const row=(x,u)=>{
+    const t=islandInterval(x,x).turn;
+    const y=u<.5?x+(t-x)*2*u:t+(1-t)*(2*u-1);
+    return Math.min(1,Math.max(x,y));
+  };
+  const surface=(x,y)=>p(x,y,islandInterval(x,y).entropy);
+  s.mesh((u,v)=>surface(v,row(v,u)),40,26,(u,v)=>colors[islandInterval(v,row(v,u)).winners[0]],.63,.42);
+  s.flush();
+  s.curve(x=>surface(x,row(x,.5)),'#e7faffaa',1.6);
+  const selected=sample(160,u=>surface(a,row(a,u)));
+  s.highlight(selected,ink,2.6);
+  const hit=surface(a,b);
+  s.line([p(a,b,0),hit],mint,1.5,[3,4]);s.point(hit,mint,5.5);
+  if(!preview){
+    s.label(hit,dec(islandInterval(a,b).entropy)+' S₀',mint);
+    s.label(p(0,0,0),'a = b = 0',ice,0,20);
+    s.label(p(0,1,0),'b = 1',ice,0,20);
+    s.label(p(1,1,0),'a = b = 1',ice,0,-24);
+  }
+  return 'Drag to rotate. Height gives the least semiclassical cost. White follows your opening time a as readout time b advances. Gold has no island, violet includes the full history and mint matches the interval. The final edge is an extrapolation.';
+}
+
 export default function mount({canvas, controls, readout, params, update, invalidate}) {
   let state = readSettings(params), data, plot;
   readout.setAttribute('aria-live','polite');
@@ -148,7 +200,7 @@ export default function mount({canvas, controls, readout, params, update, invali
         : at === start ? 'The collector is empty. Move the observation point to the right.'
         : at >= 98 ? 'Near the endpoint the approximation can break down.'
         : start > 0 ? 'Compare this interval with keeping every earlier packet.'
-        : 'Drag the graph to change the observation time. Try opening the detector late.';
+        : 'In Graph, drag the curve to change the observation time. Try opening the detector late.';
       tip.textContent = `The curve turns at ${percent(turn)} of the lifetime. ${caution}`;
       chartLabel(`Collection starts at ${percent(start/100)} of the lifetime. At ${percent(at/100)}, the minimum is ${dec(entropy)} times the initial entropy. ${winner}.`);
     } else {
@@ -164,7 +216,7 @@ export default function mount({canvas, controls, readout, params, update, invali
       example.textContent = 'Two qubits';
       compare.textContent = 'Bounds + estimate';
       tip.textContent = k ? `Latest change ${change} bits. Leading large-dimension estimate ${dec(leading)} bits; exact minus leading ${finite} bits.`
-        : 'All qubits are inside. Drag the graph to release them one at a time.';
+        : 'All qubits are inside. In Graph, drag the curve to release them one at a time.';
       chartLabel(`${k} of ${N} qubits emitted. Exact mean ${dec(points[k])} bits. Leading large-dimension estimate ${dec(leading)} bits.`);
     }
     for (const el of models) el.setAttribute('aria-pressed', String(el.dataset.model === state.model));
@@ -222,7 +274,9 @@ export default function mount({canvas, controls, readout, params, update, invali
   canvas.addEventListener('lostpointercapture', () => { drag = null; });
   show(false);
   return {
-    draw(ctx,w,h,time) {
+    draw(ctx,w,h,time,cam) {
+      if(cam)return state.model==="qubits"?pageScene(ctx,w,h,cam,state.qubits,state.emitted,state.compare):islandScene(ctx,w,h,cam,state);
+
       plot = drawExperiment(ctx,w,h,time,state,data);
     },
     reset() { set(defaults); }

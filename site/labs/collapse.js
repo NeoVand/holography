@@ -1,3 +1,4 @@
+import {Scene,polar,sample} from "../space.js";
 export const title = "The birth of a black hole";
 export const question = "Can a flash of light get trapped before the falling shell reaches it?";
 export const scope = "Exact AdS₃ null-shell collapse to a nonrotating BTZ black hole";
@@ -22,7 +23,7 @@ const edge = Math.PI / 2;
 const tau = 2 * Math.PI;
 const separation = Math.PI / 6;
 
-const initial = { mass: 1, emit: -separation, clock: .37, view: "rings" };
+const initial = { mass: 1, emit: -separation, clock: .37, view: "cylinder" };
 const clamp = (x,a,b) => Math.max(a, Math.min(b,x));
 
 // Dimensionless R = r₊/L, ρ = atan(r/L), t = v/L + π/2 - ρ.
@@ -208,57 +209,64 @@ function slice(c,m,t,box) {
   }
 }
 
-// Stack the same slices vertically. Project the axis obliquely so that
-// both the transverse circles and their trajectories remain visible.
-function cylinder(c,m,t,box,top) {
-  const {x,y,w,h}=box;
-  const cx=x+w/2, R=Math.min(.41*w,.48*h), scale=R/edge;
-  const q=.255, ry=R*q, floor=y+h-ry-8;
-  const Y=u => floor-(u-m.floor)*(h-2*ry-16)/(top-m.floor);
-  const spot=(rho,u,a)=>[cx+rho*scale*Math.cos(a),Y(u)+q*rho*scale*Math.sin(a)];
-  const shade=c.createLinearGradient(cx-R,0,cx+R,0);
-  shade.addColorStop(0,"#50769846");
-  shade.addColorStop(.1,"#16436725");
-  shade.addColorStop(.55,"#00111c23");
-  shade.addColorStop(.92,"#16436725");
-  shade.addColorStop(1,"#50769846");
-  c.beginPath();
-  c.ellipse(cx,Y(top),R,ry,0,Math.PI,tau);
-  c.ellipse(cx,Y(m.floor),R,ry,0,0,Math.PI);
-  c.closePath();
-  c.fillStyle=shade;
-  c.fill();
-  for(let i=0;i<24;i++){
-    const a=tau*i/24;
-    stroke(c,[spot(edge,m.floor,a),spot(edge,top,a)],i%12 ? "#83b1cf23":"#99bdd77f");
+// Cylindrical coordinate chart (ρ cos φ, ρ sin φ, t). Fit t separately
+// so a near-critical flash can stay in view for arbitrarily long delays.
+export function collapseScene(c,w,h,cam,m,t,top,preview=false) {
+  const y=preview?0:30,H=preview?h:h-(w<520?119:99);
+  const split=w>=635&&!preview?Math.round(.57*w):w;
+  const s=new Scene(c,split,H,cam,{y,round:true,box:[1,1,1.04],pad:preview?9:18});
+  const z=u=>2.08*(u-m.floor)/(top-m.floor)-1.04;
+  const p=(r,u,a=0)=>polar(r/edge,a,z(u));
+  const circle=(r,u)=>sample(128,v=>p(r,u,v*tau));
+  const tube=(at,lo,hi,color,alpha,n)=>s.mesh((u,v)=>{
+    const time=v===1?hi:lo+(hi-lo)*v;
+    return p(at(time),time,tau*u);
+  },48,n,color,alpha,.23);
+  // No reflection across r=0. The shell ends there and the future axis
+  // is a singular boundary of BTZ, never a continuation of the flash.
+  tube(shell,0,edge,amber,.30,10);
+  tube(u=>event(m,u),m.birth,m.joint,violet,.42,7);
+  tube(()=>m.rho,m.joint,top,violet,.42,10);
+  s.flush();
+  for(let j=0;j<24;j++){
+    const a=tau*j/24;
+    s.line([p(edge,m.floor,a),p(edge,top,a)],j%6?'#8fb9d523':'#90bada5a',.8);
   }
-  for(let i=0;i<=14;i++) ring(c,cx,Y(m.floor+(top-m.floor)*i/14),R,i%14?"#83b1cf27":"#bdd4e578",1,q);
-  stroke(c,[[cx,Y(m.floor)],[cx,Y(top)]],"#a7bacb70",1,[3,4]);
-
-  // The stationary tube and growing past cone are joined at the shell.
-  ring(c,cx,Y(top),m.rho*scale,alpha(violet,.68),1.2,q,null,[3,3]);
-  for(let i=0;i<24;i++) {
-    const a=tau*i/24;
-    const foot=spot(0,m.birth,a), join=spot(m.rho,m.joint,a);
-    stroke(c,[foot,join,spot(m.rho,top,a)],alpha(violet,i%12?.18:.86),i%12?.9:1.45);
-    stroke(c,[spot(edge,0,a),spot(0,edge,a)],alpha(amber,i%12?.18:.85),i%12?.9:1.5);
+  for(let k=0;k<=10;k++)
+    s.line(circle(edge,m.floor+(top-m.floor)*k/10),k%10?'#82a7cc25':'#aecde88c',1);
+  s.line([p(0,m.floor),p(0,edge)],'#9db9ce99',1,[2,5]);
+  s.line([p(0,edge),p(0,top)],'#ffc4aeb5',1.8,[3,4]);
+  s.line(circle(edge,0),alpha(amber,.78),1.6);
+  s.highlight(circle(m.rho,m.joint),violet,2);
+  s.line(circle(m.rho,m.joint),white,1.3,[3,6]);
+  const ray=trajectory(m,top).map(([r,u])=>p(r,u));
+  s.line(ray,alpha(teal,.8),1.8);
+  s.point(p(m.cross,m.hit),teal,3.4);
+  s.point(p(0,m.birth),violet,3.7);
+  s.line(circle(edge,t),'#c4e4ffad',1.4,[],'#5281a32b');
+  const eh=event(m,t),sh=shell(t),light=pulse(m,t);
+  if(eh!==null)s.highlight(circle(eh,t),violet,3.8);
+  if(sh!==null)s.highlight(circle(sh,t),amber,2.5);
+  if(light!==null){
+    s.highlight(circle(light,t),teal,1.7);
+    s.point(p(light,t),teal,4.2);
   }
-  ring(c,cx,Y(0),R,alpha(amber,.85),1.6,q);
-  for(let k=1;k<9;k++) ring(c,cx,Y(edge*k/9),R*(1-k/9),alpha(amber,.22),1,q);
-  ring(c,cx,Y(m.joint),m.rho*scale,violet,2.5,q);
-  ring(c,cx,Y(m.joint),m.rho*scale,white,1.35,q,null,[3,5]);
-  const ray=trajectory(m,top).map(([rho,u])=>spot(rho,u,0));
-  stroke(c,ray,alpha(teal,.72),1.8);
-  const now=Y(t);
-  ring(c,cx,now,R,"#c7dff48b",1,q,"#142d458a");
-  const eh=event(m,t), sh=shell(t), light=pulse(m,t);
-  if(eh!==null) liveRing(c,cx,now,eh*scale,q,violet,3.4);
-  if(sh!==null) liveRing(c,cx,now,sh*scale,q,amber,2.6);
-  if(apparent(m,t)!==null) ring(c,cx,now,m.rho*scale,white,1.6,q,null,[3,5]);
-  if(light!==null) {
-    liveRing(c,cx,now,light*scale,q,teal,1.8);
-    bead(c,cx+light*scale,now,teal,3.5);
+  if(apparent(m,t)!==null)s.line(circle(m.rho,t),white,1.5,[3,5]);
+  if(preview)return;
+  label(c,10,17,'Time ↑',white,15,'left','Lora');
+  if(split<w){
+    label(c,split+10,17,'Same instant',white,15,'left','Lora');
+    slice(c,m,t,{x:split,y,w:w-split,h:H});
   }
+  label(c,w-10,17,'t = '+fmt(t,2),teal,13,'right','Mono');
+  s.label(p(0,m.birth),'Horizon begins',violet,-s.scale-50,38);
+  s.label(p(m.cross,m.hit),'Flash meets shell',teal,s.scale+32,-47);
+  if(w>455)s.label(p(0,top),'r = 0 singularity',amber,-s.scale-41,-8);
+  label(c,w/2,y+H+11,stage(m,t),white,12.5,'center');
+  legend(c,w,h);
+  return 'Drag to rotate. Height is time. Radius is ρ = arctan(r/L). '+
+    (split<w?'The disk at right shows the bright rings at that instant. ':'The bright rings share one instant. ')+
+    'The apparent horizon starts where the gold shell meets the violet event horizon.';
 }
 
 function trajectory(m,top) {
@@ -389,7 +397,7 @@ export default function mount({canvas,controls,readout,params,update,invalidate}
     <input type="range" id="instant" min="-1.65" step="any">
     <div class="choices" role="group" aria-label="View">
       <button type="button" data-view="rings">Rings</button>
-      <button type="button" data-view="cylinder">Cylinder</button>
+      <button type="button" data-view="cylinder">3D</button>
       <button type="button" data-view="paths">Paths</button>
     </div>
     <p class="hint" id="horizon-dates"></p>
@@ -458,24 +466,25 @@ export default function mount({canvas,controls,readout,params,update,invalidate}
       m=solve(initial.mass,initial.emit);top=maxTime();
       view=initial.view;held=false;elapsed=0;seek(initial.clock);refresh();save();
     },
-    draw(c,w,h,time) {
+    get spatial(){return view==="cylinder"},
+    draw(c,w,h,time,cam) {
       elapsed=time;
       if(!held) now=m.floor+(top-m.floor)*Math.min(1,fraction(offset+time/duration)/active);
       clock.value=now;
       clock.style.setProperty("--fill",100*(now-m.floor)/(top-m.floor)+"%");
       output.value=fmt(now,2);
+      if(cam){plot=null;return collapseScene(c,w,h,cam,m,now,top)}
       const paired=w>=565 && view!=="paths";
       const paths=paired || view==="paths";
       const split=paired?Math.round(w*.50):w;
       const body={x:0,y:36,w:split,h:h-(w<520?126:105)};
       c.lineCap="round";
       c.lineJoin="round";
-      const header=view==="paths"?"Light paths ↑":view==="rings"?"Spatial slice":"Stacked slices";
+      const header=view==="paths"?"Light paths ↑":"Spatial slice";
       label(c,12,17,header,white,w<370?14:16,"left","Lora");
       label(c,split-12,17,"t = "+fmt(now,2),teal,13,"right","Mono");
       if(view!=="paths") {
-        if(view==="rings") slice(c,m,now,body);
-        else cylinder(c,m,now,body,top);
+        slice(c,m,now,body);
         label(c,split/2,body.y+body.h+11,stage(m,now),white,12.5,"center");
       }
       plot=null;
@@ -498,7 +507,7 @@ export const lesson = `<h2>Can a lamp outrun a falling shell?</h2>
 <ol>
 <li>Reset the experiment. In <strong>Rings</strong>, the gold circle is a thin shell of freely falling radiation. The green circle is a test flash whose energy is too small to change the geometry. The outside rim represents the distant boundary.</li>
 <li>Choose <strong>Paths</strong>. Read upward for later times and rightward for larger radii. Open circles mark emission, the crossing of the shell and the endpoint if there is one. The region shaded violet lies inside the event horizon. Faint lines show other possible flashes. Pause and move the time slider to see one instant, marked by a horizontal line.</li>
-<li>Compare <strong>Early</strong>, <strong>Critical</strong> and <strong>Late</strong>. Each sets an emission time for the current mass. The mass slider then leaves that emission time fixed. Choose <strong>Cylinder</strong> to stack the circular slices in time. The replay starts a fresh copy of the same collapse each time.</li>
+<li>Compare <strong>Early</strong>, <strong>Critical</strong> and <strong>Late</strong>. Each sets an emission time for the current mass. The mass slider then leaves that emission time fixed. Choose <strong>3D</strong> to stack the circular slices in time. The replay starts a fresh copy of the same collapse each time.</li>
 </ol>
 <details><summary>Predict what happens to a critical flash if you add more mass</summary>
 <p>The matter meets the flash at the same radius as before. Increasing the mass increases the radius of the final black hole. The meeting point now lies inside its horizon. Reduce the mass below its original value and the signal escapes. The lamp and the local geometry at emission were identical in all three experiments.</p></details>

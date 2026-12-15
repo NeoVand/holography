@@ -1,3 +1,4 @@
+import {Scene} from "../space.js";
 // The three-qutrit erasure code. See Cleve, Gottesman & Lo (1999) and
 // Almheiri, Dong & Harlow (2015), section 3.1. All digit arithmetic is mod 3.
 export const title = "Quantum error correction";
@@ -335,6 +336,40 @@ function paint(ctx, w, h, t, state, result, cell) {
   return hit;
 }
 
+export function registerScene(c,w,h,cam,state,result,preview=false){
+  const s=new Scene(c,w,h,cam,{box:[1,1,1],pad:preview?17:38});
+  const origin=[-1,-1,-1];
+  for(let k=0;k<3;k++){
+    const axis=ABC[k],kept=state.kept.includes(axis);
+    const pos=(u,v,r)=>[0,1,2].map(j=>[r,u,v][mod(j-k)]);
+    for(const i of [-1,0,1])for(const j of [-1,0,1]){
+      const main=i===-1&&j===-1;
+      s.line([pos(i,j,-1),pos(i,j,1)],main?(kept?MINT:SUN):kept?'#a4d3ff56':'#ffbf8433',main?2:1,kept?[]:[4,5]);
+    }
+
+  }
+
+  const location=word=>word.digits.map(i=>i-1);
+  // Probability is disk area. The phase hands live in the screen plane
+  // so rotating the camera cannot change the phase convention.
+  const words=[...result.words].sort((a,b)=>s.at(location(a))[2]-s.at(location(b))[2]);
+  for(const word of words){
+    const p=location(word),z=word.amplitude,r=Math.min(23,s.scale*.28)*mag(z)*Math.sqrt(3);
+    if(!r)continue;
+    s.point(p,TONES[word.i],r);
+    const [x,y]=s.at(p),a=Math.atan2(z[1],z[0]);
+    s.path([[x,y],[x+.85*r*Math.cos(a),y-.85*r*Math.sin(a)]],DARK,2);
+  }
+  if(!preview){
+    s.label(origin,'000',INK,0,31);
+    for(let k=0;k<3;k++){
+      const q=origin.slice();q[k]=1;
+      s.label(q,ABC[k]+' = 2',state.kept.includes(ABC[k])?MINT:SUN,k===1?36:0,k===2?-23:22);
+    }
+  }
+  return 'Drag to inspect the encoded state before loss. A, B and C each run from 0 to 2. Area gives probability, the hand gives phase from the right. Dashed axes are erased. Open Decoder for the surviving state.';
+}
+
 export default function mount({canvas, controls, readout, params, update}) {
   let state = settings(params), result, hit=[];
   let cell = /^[0-8]$/.test(params.get("cell") ?? "") ? Number(params.get("cell")) : null;
@@ -458,7 +493,9 @@ export default function mount({canvas, controls, readout, params, update}) {
   });
   refresh(false);
   return {
-    draw(ctx,w,h,time) { hit=paint(ctx,w,h,time,state,result,cell); },
+    draw(ctx,w,h,time,cam) {
+      if(cam)return registerScene(ctx,w,h,cam,state,result);
+      hit=paint(ctx,w,h,time,state,result,cell); },
     reset(){ state={...INITIAL};cell=null;refresh(); }
   };
 }
@@ -467,7 +504,7 @@ export const lesson = `
 <h2>Try losing the wrong piece</h2>
 <p>Imagine giving three people, A, B and C, one piece each of a quantum message. Any two can recover the entire message together. Even with unlimited computing power, a person holding one piece alone can learn nothing about the message. Where does its information live?</p>
 <ol>
-<li>Keep A and B. Choose <strong>Equal</strong>, then <strong>Twist</strong>. Watch the arrows in the grid and the number P(+). The three colored disks stay the same size.</li>
+<li>Open <strong>Decoder</strong>. Keep A and B. Choose <strong>Equal</strong>, then <strong>Twist</strong>. Watch the arrows in the grid and the number P(+). The three colored disks stay the same size.</li>
 <li>Tap B to erase it. Switch between the two inputs again. Now even the arrows fail to distinguish them.</li>
 <li>Restore C. The phases reappear. A different pair just recovered the same information.</li>
 </ol>

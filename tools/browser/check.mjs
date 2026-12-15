@@ -60,6 +60,34 @@ try{
     console.log('Decoded '+info.height+'p at '+info.time.toFixed(1)+'s', page.url());
   };
 
+  // Exercise the real canvas and keyboard path, including the narrowest layout.
+  const spatial=async()=>{
+    const board=get('.space-board');
+    await board.waitFor();
+    await page.waitForFunction(()=>document.querySelector('.space-note')?.textContent.length>30);
+    const pixels=()=>board.evaluate(el=>el.toDataURL());
+    const first=await pixels();
+    await board.press('ArrowRight');
+    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
+    assert.notEqual(await pixels(),first,'Camera did not turn on '+page.url());
+    await board.press('Home');
+    await layout(320);
+  };
+  if(!labsOnly){
+    await go('practice.html#powers');
+    await layout(360);
+    const ids=await get('#chooser option').evaluateAll(els=>els.map(el=>el.value).filter(Boolean));
+    assert.equal(ids.length,20);
+    for(const id of ids){
+      await get('#chooser').selectOption(id);
+      await page.waitForURL(url=>url.hash==='#'+id);
+      await layout(360);
+      await spatial();
+      await get('.space-bar button').nth(1).click();
+      assert.ok(await get('#plot svg').first().isVisible());
+      await get('.space-bar button').first().click();
+    }
+  }
   await go('');
   await layout(1380);
   assert.equal(await get('.parts ol li a').count(),39);
@@ -68,6 +96,8 @@ try{
   assert.equal(await get('#routeNav a').count(),6);
   assert.equal(await get('.chapter-title').count(),39);
   assert.equal(await get('.reading-link').count(),39);
+  await spatial();
+  await layout(1380);
   await change('#width',1.47);
   assert.match(await get('#hint').innerText(),/Below/);
   await get('#width').press('ArrowRight');
@@ -85,6 +115,7 @@ try{
   await layout(360);
   await layout(320);
   await get('#blackholes a[href="cardy.html"]').click();
+  await spatial();
   await get('#solve').click();
   assert.match(await get('#verdict').innerText(),/hot regime/);
   assert.equal(await get('#sum').innerText(),'1.00000');
@@ -113,6 +144,8 @@ try{
   await change('#gap',4);
   assert.match(await get('#feedback').innerText(),/recovered/);
   await layout(320);
+  await spatial();
+  await get('.space-bar button').nth(1).click();
   await get('#gap').press('Home');
   assert.match(await get('#caption').innerText(),/coincide/);
   assert.equal(await get('#arrow').isVisible(),false);
@@ -162,6 +195,11 @@ try{
   const checkpointAnswers={collapse:1,entanglement:2,reconstruction:1,code:2,information:1};
   for(const slug of ['collapse','entanglement','reconstruction','code','information']){
     await go('labs/?lab='+slug);
+    await spatial();
+    await get('.space-bar button').nth(1).click();
+    assert.ok(await get('#board').isVisible());
+    await get('.space-bar button').first().click();
+    assert.ok(await get('.space-board').isVisible());
     assert.equal(await get('#statusCard summary').isVisible(),true);
     await get('#statusCard summary').click();
     assert.equal(await get('#statusCard dd').count(),4);

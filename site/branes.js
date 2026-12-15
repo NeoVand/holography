@@ -1,3 +1,4 @@
+import {Scene,viewport,sample,mint,ice,gold,lilac,white} from './space.js';
 // spacing = b/b₀, scale = ℓₛ/ℓₛ₀, mass unit = b₀/(2πℓₛ₀²).
 export function relativeMass([i,j], spacing, scale) {
   return Math.abs(i-j)*spacing/(scale*scale);
@@ -35,8 +36,34 @@ function mount(){
     }
   }
 
+  const view=viewport(get('branes').closest('svg'),{
+    initial:{yaw:-.58,pitch:.37},flat:'Edge-on',
+    draw(c,w,h,cam){
+      const s=new Scene(c,w,h,cam,{box:[1,.78,.72],pad:26});
+      const b=gap.valueAsNumber/16, x=n=>(n-2)*b;
+      const [i,j]=selected;
+      for(const n of b?[1,2,3]:[2]){
+        s.mesh((u,v)=>[x(n),1.56*u-.78,1.44*v-.72],14,14,
+          n===i||n===j?ice:lilac,.52,.33);
+        s.label([x(n),0,.72],b?String(n):'1, 2, 3',white);
+      }
+      s.flush();
+      const a=[x(i),0,0],z=[x(j),0,0];
+      if(a[0]===z[0])s.point(a,gold,5);
+      else{
+        s.highlight([a,z],mint,3);
+        const [ax,ay]=s.at(a),[zx,zy]=s.at(z);
+        const angle=Math.atan2(zy-ay,zx-ax),size=Math.min(13,Math.hypot(zy-ay,zx-ax)*.55);
+        const wing=t=>[zx-size*Math.cos(angle+t),zy-size*Math.sin(angle+t)];
+        s.path([wing(.48),[zx,zy],wing(-.48)],null,0,[],mint);
+        s.point(a,mint,Math.min(4,size*.4));
+      }
+      return 'Drag to see the transverse gap. Each sheet shows two of the three spatial directions on a D3-brane. The arrow orders the string endpoints. A gold point marks zero stretch.';
+    }
+  });
   function draw(){
     const b=gap.valueAsNumber/16;
+    view.invalidate();
     const scale=Number(document.querySelector('[name=size]:checked').value);
     const [i,j]=selected;
     for(const {pair,button} of cells){
@@ -74,7 +101,7 @@ function mount(){
     get('arrow').setAttribute('transform','translate('+x(j)+' 100) rotate('+(j<i?180:0)+') scale('+tip+')');
     const caption=!b?'All three branes coincide. Every stretch mass vanishes.':
       i===j?'Both ends lie on the same brane. The span is zero.':
-      'Edge-on view · '+(Math.abs(i-j)===1?'one gap':'two gaps');
+      ''+(Math.abs(i-j)===1?'one gap':'two gaps');
     get('caption').textContent=caption;
     get('description').textContent='String '+name(selected)+'. '+caption;
     let hint;

@@ -83,10 +83,20 @@ def assemble(film, destination=None):
     print(f"Verified {film['file']}  {total:,} bytes  SHA-256 {whole.hexdigest()}")
 
 
+def prepare_practice(staging):
+    """Add online views while preserving the hash-checked standalone edition."""
+    lab = (staging / "Holography-Lab.html").read_text(encoding="utf-8")
+    check(lab.count("</head>") == 1, "Missing practice module insertion point")
+    module = ('<link rel="stylesheet" href="space.css">\n'
+              '<script type="module" src="practice.js"></script>\n')
+    (staging / "practice.html").write_text(lab.replace("</head>", module + "</head>"), encoding="utf-8")
+
+
 def prepare_materials(staging):
     """Restore the supplied offline editions and equation PNGs with their exact bytes."""
     check(not any(p.is_symlink() for p in SOURCE.rglob("*")), "Links in site are not supported")
     shutil.copytree(SOURCE, staging)
+    prepare_practice(staging)
     for item in MANIFEST["resources"]:
         with valid_path(staging, item["file"]).open("xb") as out:
             assemble(item, out)
@@ -148,6 +158,8 @@ def verify_course(staging):
     catalog = json.loads((staging / "assets/catalog.js").read_text(encoding="utf-8")
                          .split("=", 1)[1].strip().rstrip(";"))
     lab = (staging / "Holography-Lab.html").read_text(encoding="utf-8")
+    for name in ("practice.html", "practice.js", "space.js", "space.css"):
+        check((staging / name).is_file(), f"Missing {name}")
     anchors = set(re.findall(r"id:'([a-z]+)',name:", lab))
     check(len(anchors) == 20, "Lab index is incomplete")
     check(len(catalog) == len(MANIFEST["films"]) == 2, "Both films are required")

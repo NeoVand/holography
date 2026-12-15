@@ -1,3 +1,8 @@
+import {intervals,wedgeScene} from './labs/entanglement.js';
+import {preset,measure as record,reconstruct,waveScene} from './labs/reconstruction.js';
+import {settings,inspect,prepare,registerScene} from './labs/code.js';
+import {islandScene} from './labs/information.js';
+import {collapseScene,solve} from './labs/collapse.js';
 import {pair,turn} from './orbits/physics.js';
 const {sin,cos,PI,abs,sqrt,pow,exp}=Math;
 const mint='#6ef6df',lav='#ac94ff',ice='#82c5ff',peach='#ffae73',gold='#ffe0a5';
@@ -145,86 +150,36 @@ measure();size();
 new ResizeObserver(size).observe(sky);
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(sky);
 
-// Small illustrative plates for navigation. The linked experiments carry
-// the calibrated numerical data, controls, and model restrictions.
+// Thumbnails share the numerical state and geometry routines of the labs.
+// Legends, controls and measurements are available in the full experiments.
 function illustration(el,id){
-  const c=el.getContext('2d'),col=[mint,peach,lav,ice,mint,gold][id];
-  const rand=gen(822+id);
-  stars(c,720,330,226+id);
-  nebula(c,720,330,col);
-  c.translate(360,165);c.globalCompositeOperation='lighter';
-  if(id===0){
-    c.rotate(-.19);
-    const p=(s,m,a=0)=>[m*144*cos(s*turn+a),-83+166*s+47*m*sin(s*turn+a)];
-    n(13,s=>path(c,'#90ffed60',1,110,u=>[144*cos(u*turn),-83+166*s+47*sin(u*turn)]));
-    n(45,s=>line(c,p(0,1,s*turn),p(1,1,s*turn),'#8be3ef50'));
-    for(let a of [0,PI]){
-      for(let [w,opacity] of [[14,.1],[6,.25],[2.5,1]]){
-        c.globalAlpha=opacity;path(c,a?peach:mint,w,128,s=>p(s,.56,a));
-      }
-      star(c,...p(0,.56,a),7,a?peach:mint);
+  const c=el.getContext('2d'),w=el.width,h=el.height;
+  switch(id){
+    case 1:{
+      const model=solve(1,-PI/6);
+      return collapseScene(c,w,h,{yaw:-.55,pitch:.34},model,.38,model.end+.32,true);
     }
-  }
-  if(id===1){
-    c.rotate(-.25);
-    n(32,(u,i)=>path(c,i%4?'#ffa57335':'#ffbc7880',1,90,a=>[cos(a*turn)*(90+140*u),sin(a*turn)*(30+59*u)]));
-    n(1400,()=>{const a=rand()*turn,d=rand()**3;dot(c,(115+175*d)*cos(a),(43+52*d)*sin(a),rand()*2,'#ff9659a0')});
-    glow(c,0,0,180,peach,1);
-    c.globalCompositeOperation='source-over';dot(c,0,-13,88,'#050909');
-    c.globalCompositeOperation='lighter';
-    for(let [w,a] of [[22,.08],[9,.27],[3,.95]]){
-      c.globalAlpha=a;path(c,peach,w,128,u=>[88*cos(turn*u),-13+88*sin(turn*u)]);
-      path(c,gold,w,110,u=>[153*cos(PI*u),48*sin(PI*u)]);
+    case 2:return wedgeScene(c,w,h,{yaw:-.54,pitch:.55},intervals([102,52,116]),true);
+    case 3:{
+      const original=preset('packet');
+      return waveScene(c,w,h,{yaw:-.5,pitch:.55},original,reconstruct(record(original,4)),.6,{px:.75,py:0},true);
     }
-    c.globalAlpha=1;star(c,131,25,4,gold);
-  }
-  if(id===2){
-    const R=134,p=a=>[R*cos(a),R*sin(a)];
-    path(c,lav,2,180,u=>p(turn*u));
-    for(const dir of [-1,1])for(const sign of [-1,1]){
-      const u=dir>0?0:PI,v=sign>0?PI/2:3*PI/2;
-      const curve=(theta,k)=>[R*(cos(theta)/cos(k)-Math.tan(k)*cos(theta+taper(k))),
-        R*(sin(theta)/cos(k)-Math.tan(k)*sin(theta+taper(k)))];
-      function taper(k){return (state*2-1)*(PI/2-k)}
-      let state;
-      n(16,q=>{
-        const k=(.18+.52*q),a=sign<0?v:u;
-        path(c,'#b891fe54',1,75,s=>{state=s;return curve(a,k)});
-      });
+    case 4:{
+      const state=settings(new URLSearchParams());
+      return registerScene(c,w,h,{yaw:-1.20,pitch:.76},state,inspect(prepare(state),state.kept),true);
     }
-    for(const [a,k,t] of [[0,.75,lav],[PI,.75,lav],[PI/2,PI/2-.75,mint],[3*PI/2,PI/2-.75,mint]]){
-      path(c,t,3,110,s=>{const b=a+(s*2-1)*(PI/2-k);return [R*(cos(a)/cos(k)-Math.tan(k)*cos(b)),R*(sin(a)/cos(k)-Math.tan(k)*sin(b))]});
-      star(c,...p(a+k),5,t);
+    case 5:return islandScene(c,w,h,{yaw:-.32,pitch:1.03},{start:18,at:57},true);
+  }
+  nebula(c,w,h,mint);
+  c.translate(w/2,h/2);c.rotate(-.19);
+  const p=(s,r,a=0)=>[r*144*cos(s*turn+a),-83+166*s+47*r*sin(s*turn+a)];
+  n(13,s=>path(c,'#90ffed60',1,110,u=>p(s,1,turn*u)));
+  n(45,s=>line(c,p(0,1,s*turn),p(1,1,s*turn),'#8be3ef50'));
+  for(const a of [0,PI]){
+    for(const [width,opacity] of [[14,.1],[6,.25],[2.5,1]]){
+      c.globalAlpha=opacity;path(c,a?peach:mint,width,128,s=>p(s,r,a));
     }
-  }
-  if(id===3){
-    c.rotate(-.16);
-    n(46,(s,i)=>{
-      const y=(s-.5)*270;
-      path(c,i%3?'#83d5fc68':'#97fcffbf',1.5,180,u=>{
-        const x=450*(u-.5),d=Math.hypot(x+12,y*.8);
-        return [x,y*.68-74*cos(d*.057)*exp(-d*d/9600)];
-      });
-    });
-    n(46,(s,i)=>dot(c,-228,(s-.5)*183,i%6?1:3,mint));glow(c,0,-62,79,ice,.48);
-  }
-  if(id===4){
-    const p=[[0,-122],[-137,86],[137,86]];
-    for(let i=0;i<3;i++){
-      const a=p[i],b=p[(i+1)%3];
-      n(22,s=>path(c,i===1?'#98aaff5a':'#84f3df58',1.25,80,u=>[0,1].map(k=>a[k]*(1-u)**2+2*u*(1-u)*p[(i+2)%3][k]*(.02+.86*s)+u*u*b[k])));
-      n(4,u=>path(c,'#a4ffcfa1',1.6,60,s=>[a[0]+(11+18*u)*cos(s*turn),a[1]+(11+18*u)*sin(s*turn)]));
-      star(c,...a,8,i===1?lav:mint);
-    }
-    star(c,0,3,11,gold);
-  }
-  if(id===5){
-    const f=u=>[421*(u-.5),101-218*Math.min(u,1-u)*2];
-    n(1600,()=>{const [x,y]=f(rand());dot(c,x,y+rand()**2*82,rand()*1.8,'#ffd7a16a')});
-    n(14,(u,i)=>path(c,'#82e1ff33',1,90,t=>[421*(t-.5),101-205*t+90*u]));
-    path(c,'#73efd4aa',2,60,t=>[421*(t-.5),101-218*t]);
-    path(c,gold,3,70,f);star(c,...f(.5),6,peach);
+    star(c,...p(0,r,a),7,a?peach:mint);
   }
 }
-document.querySelectorAll('[data-graphic]').forEach((el,i)=>illustration(el,i));
-
+document.querySelectorAll('[data-graphic]').forEach(el=>illustration(el,Number(el.dataset.graphic)));

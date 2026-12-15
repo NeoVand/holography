@@ -1,3 +1,4 @@
+import {Scene,sample,polar,white} from "../space.js";
 // A real, source-free, massless scalar on global AdS3. The sampling and
 // inversion are separate so the decoder has no access to hidden amplitudes.
 export const title = 'Rebuild a wave from the rim';
@@ -68,9 +69,8 @@ function amplitudes(c,t) {
   }
   return a;
 }
-export function field(c,t,r,x) {
+export function field(c,t,r,x,a=amplitudes(c,t)) {
   let sum = 0;
-  const a = amplitudes(c,t);
   for (let g=0;g<7;g++) {
     const m = harmonic(g);
     for (let n=0;n<3;n++) sum += a[3*g+n]*radial(m,n,r)*angle(g,x);
@@ -406,6 +406,40 @@ function settings(params) {
   };
 }
 
+export function waveScene(c,w,h,cam,truth,other,t,state,preview=false){
+  const stacked=w<545&&!preview;
+  const W=stacked?w:w/2,H=stacked?h/2:h;
+  const {px,py}=state;
+  const values=[truth,other].map(coef=>{
+    const a=amplitudes(coef,t);
+    return (r,x)=>field(coef,t,r,x,a);
+  });
+  const probes=values.map(f=>f(hypot(px,py),Math.atan2(py,px)));
+  // Use one common vertical scale. Enlarge the range only if needed for
+  // an ill-conditioned noisy fit. Keep zero at the rim of both plots.
+  const n=56,m=20;
+  const grids=values.map(f=>sample(m,v=>sample(n,u=>f(v,u*turn))));
+  const limit=Math.max(1.5,...grids.flat(2).map(Math.abs),...probes.map(Math.abs));
+  const Z=v=>v*.65/limit;
+  grids.forEach((grid,i)=>{
+    const x=stacked?0:i*W,y=stacked?i*H:0;
+    const s=new Scene(c,W,H-(preview?0:24),cam,{x,y:y+(preview?0:22),round:true,box:[1,1,.65],pad:preview?13:8});
+    s.mesh((u,v)=>polar(v,u*turn,Z(grid[Math.round(v*m)][Math.round(u*n)])),n,m,(u,v)=>{
+      const i=Math.floor(v*m),j=Math.floor(u*n);
+      const q=(grid[i][j]+grid[i+1][j]+grid[i][j+1]+grid[i+1][j+1])/4;
+      const k=Math.min(4,Math.round(10*Math.abs(q)));
+      return (q>0?['#536f94','#478eab','#42b2bb','#50d1c0','#85ffdb']:
+        ['#536f94','#957c8f','#c78a7c','#e9986a','#ffc085'])[k];
+    },.65,.33);
+    s.flush();
+    s.curve(u=>polar(1,u*turn,0),'#b9e3ffad',1.3);
+    const p=[px,py,Z(probes[i])];
+    s.line([[px,py,0],p],white,1,[2,3]);s.point(p,white,3.7);
+    if(!preview)text(c,x+W/2,y+14,(i?state.show==='diff'?'Error':'Fit':'Original')+'   '+signed(probes[i]),white,13);
+  });
+  return 'Drag to rotate both disks. Height gives the signed field on a shared scale. Mint is positive, amber negative. Numbers sample the white dots. Move them in Probes.';
+}
+
 export default function mount({canvas, controls, readout, params, update}) {
   const state=settings(params), color=colorScale();
   let truth,fit,readings,difference,forecast,box,width,height,clock=0,side,raster;
@@ -427,7 +461,7 @@ export default function mount({canvas, controls, readout, params, update}) {
     <div class="choices" role="group" aria-label="Right disk">
       <button data-show="fit">Reconstruction</button><button data-show="diff">Difference</button>
     </div>
-    <p class="hint">Tap either disk or use the arrow keys to move both probes. The strip shows rim angle against time.</p>
+    <p class="hint">In Probes, tap either disk or use the arrow keys to move both probes. The strip shows rim angle against time.</p>
     <span id="rec-access" style="position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden"></span>`;
   const get=id => controls.querySelector('#rec-'+id);
   canvas.setAttribute('aria-label','Original and estimated waves on two disks, with measured and forecast boundary data. Use the arrows to move the probe.');
@@ -495,7 +529,9 @@ export default function mount({canvas, controls, readout, params, update}) {
   });
   sync();
   return {
-    draw(ctx,w,h,time) {
+    draw(ctx,w,h,time,cam) {
+      if(cam)return waveScene(ctx,w,h,cam,truth,state.show==="diff"?difference:fit,(time*.43)%turn,state);
+
       clock=(time*.43)%turn;
       width=w;height=h;box=layout(w,h);
       const size=clamp(Math.round(2.45*box.radius),168,310);

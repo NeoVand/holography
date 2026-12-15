@@ -424,7 +424,7 @@ $('total').textContent=clock(frames);
 
 function resource(kind,address){
  video.pause();
- const url=kind==='book'?'Holography-and-AdS-CFT.pdf#page='+address:'Holography-Lab.html#'+encodeURIComponent(address);
+ const url=kind==='book'?'Holography-and-AdS-CFT.pdf#page='+address:'practice.html#'+encodeURIComponent(address);
  if(kind==='book' && !navigator.pdfViewerEnabled){
   $('pdfNote').hidden=false;
   $('pdfNote').textContent='If the book downloads, go to PDF page '+address+'.';
