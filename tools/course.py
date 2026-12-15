@@ -152,6 +152,7 @@ def verify_course(staging):
     for name, digest in MANIFEST["originals"].items():
         check(hash_file(valid_path(staging, name)) == digest, f"Changed course file {name}")
     for name in ("index.html", "home.css", "home.js", "sky.js", "studio.css", "watch.html", "player.js",
+                 "methods.html", "methods.css", "methods.js",
                  "player.css", "assets/mark.svg", "assets/lora.ttf", "assets/mono.ttf",
                  "assets/inter.ttf", "assets/inter-bold.ttf", "assets/FONT-LICENSES.txt"):
         check((staging / name).is_file(), f"Missing {name}")

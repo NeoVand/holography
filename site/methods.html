@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080d15">
+<meta name="description" content="A source-linked guide to exact, numerical, semiclassical and toy-model results in the interactive holography course.">
+<title>How to read the calculations · Holography</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="methods.css">
+<script type="module" src="methods.js"></script>
+</head><body>
+<header class="mast"><div class="frame">
+  <a class="wordmark" href="./"><img src="assets/mark.svg" width="31" height="31" alt="">Holography</a>
+  <nav><a href="./#chapters">Course</a><a href="./#experiments">Experiments</a><a href="practice.html">Practice</a></nav>
+</div></header>
+<main class="frame">
+  <section class="hero">
+    <p class="eyebrow">Scientific reading guide</p>
+    <h1>Know what kind of result you are looking at.</h1>
+    <p class="lede">A beautiful picture can make several kinds of knowledge look equally certain. They are not. This map states what each centerpiece experiment actually calculates, how it obtains the result, and where the claim stops.</p>
+  </section>
+  <section class="legend" aria-labelledby="legendTitle">
+    <div class="section-head"><h2 id="legendTitle">Five labels, used precisely</h2><p>“Exact” always means exact under assumptions.</p></div>
+    <dl>
+      <div><dt>Exact in its model</dt><dd>A closed identity, theorem or finite calculation—not an assumption-free description of nature.</dd></div>
+      <div><dt>Numerically solved</dt><dd>An algorithmic estimate checked for convergence and consistency, but not promoted into a proof.</dd></div>
+      <div><dt>Leading semiclassical</dt><dd>The controlled first term of an expansion whose quantum or finite-c corrections are omitted.</dd></div>
+      <div><dt>Exact toy model</dt><dd>A smaller system that isolates a mechanism without claiming to reproduce the full gravitational theory.</dd></div>
+      <div><dt>Not established</dt><dd>The open boundary: conclusions that do not follow from the calculation on screen.</dd></div>
+    </dl>
+  </section>
+  <section class="map" aria-labelledby="mapTitle">
+    <div class="section-head"><div><p class="eyebrow">Claim map</p><h2 id="mapTitle">Six experiments, six scopes</h2></div><p id="methodCount" role="status">All six experiments</p></div>
+    <div id="methodFilters" class="filters" role="group" aria-label="Filter experiments by result type">
+      <button type="button" data-kind="all" aria-pressed="true">All</button>
+      <button type="button" data-kind="exact" aria-pressed="false">Exact</button>
+      <button type="button" data-kind="numerical" aria-pressed="false">Numerical</button>
+      <button type="button" data-kind="semiclassical" aria-pressed="false">Semiclassical</button>
+      <button type="button" data-kind="toy" aria-pressed="false">Toy model</button>
+    </div>
+    <div id="methodsGrid" class="methods-grid"></div>
+    <noscript><p class="noscript">Enable JavaScript to filter the map. The individual <a href="labs/?lab=collapse">experiment pages</a> contain the same method-and-limits notes.</p></noscript>
+  </section>
+</main>
+<footer class="frame"><a href="./">← Course home</a><a href="https://github.com/NeoVand/holography">Review the source ↗</a></footer>
+</body></html>

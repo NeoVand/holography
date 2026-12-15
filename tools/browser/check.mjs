@@ -122,6 +122,19 @@ try{
   await go('');
   await layout(1380);
   assert.equal(await get('.parts ol li a').count(),39);
+  assert.equal(await get('a[href="methods.html"]').count(),1);
+  await go('methods.html');
+  assert.equal(await get('.method-card').count(),6);
+  assert.equal(await get('.method-card .sources a').count(),7);
+  assert.deepEqual(await get('.method-card').evaluateAll(cards=>cards.map(card=>card.dataset.kinds)),
+    ['exact numerical','exact','exact semiclassical','exact numerical','exact toy','exact semiclassical']);
+  await get('#methodFilters button[data-kind="semiclassical"]').click();
+  assert.equal(await get('.method-card').evaluateAll(cards=>cards.filter(card=>!card.hidden).length),2);
+  assert.match(await get('#methodCount').innerText(),/2 experiments/);
+  await layout(320);
+  await get('#methodFilters button[data-kind="all"]').click();
+  assert.equal(await get('.method-card').evaluateAll(cards=>cards.filter(card=>!card.hidden).length),6);
+  await go('');
   await get('.solid[href="atlas.html"]').click();
   await get('#width').waitFor();
   assert.equal(await get('#routeNav a').count(),6);
