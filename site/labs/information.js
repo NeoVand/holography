@@ -88,6 +88,33 @@ export function islandInterval(a, b) {
   return { first, last, costs, entropy, winners, turn };
 }
 
+// Every number shown in the calculation drawer comes from this single record.
+// Keeping it pure makes the explanatory arithmetic independently testable and
+// prevents the prose from drifting away from the plotted calculation.
+export function informationWorkings(model, state) {
+  if (model === 'islands') {
+    const a = state.start/100, b = state.at/100;
+    const result = islandInterval(a,b);
+    return {model,a,b,...result};
+  }
+  if (model === 'qubits') {
+    const N = state.qubits, k = state.emitted;
+    const entropy = pageBits(N,k);
+    const u = Math.min(k,N-k), v = N-u;
+    const smallDimension = 2**u, largeDimension = 2**v;
+    return {
+      model,N,k,u,v,smallDimension,largeDimension,
+      totalDimension:2**N,
+      harmonicTotal:harmonicPower(N),
+      harmonicLarge:harmonicPower(v),
+      correction:(smallDimension-1)/(2*largeDimension),
+      entropy,
+      leading:pageLeadingBits(N,k)
+    };
+  }
+  throw new RangeError('Expected islands or qubits');
+}
+
 const ink = '#f3f5f8', muted = '#a7bacb', mint = '#79edd5', apricot = '#ffbf84', iris = '#ac9aff';
 const colors = [apricot, iris, mint];
 const names = ['No island', 'Full history', 'Matched'];
@@ -133,6 +160,34 @@ function comparison(labels, values, selected) {
   return `<div style="font-size:.86rem;line-height:1.65;margin-top:.45rem">${labels.map(row).join('')}</div>`;
 }
 
+function workingsHTML(work) {
+  if (work.model === 'islands') {
+    const winner = work.winners.map(i=>names[i]).join(' = ');
+    const candidate = (i,formula) => `<li data-winner="${work.winners.includes(i)}">
+      <span>${swatch(colors[i],names[i])}</span>
+      <code>${formula} = ${dec(work.costs[i])}</code></li>`;
+    return `<p class="workScope"><strong>Leading semiclassical saddle comparison.</strong> Times are fractions of the evaporation lifetime; every entropy is divided by the initial black-hole entropy S₀.</p>
+      <div class="workValues">
+        <div><span>At collection start</span><code>fₐ = (1 − ${dec(work.a)})<sup>2/3</sup> = ${dec(work.first)}</code></div>
+        <div><span>At observation</span><code>fᵦ = (1 − ${dec(work.b)})<sup>2/3</sup> = ${dec(work.last)}</code></div>
+      </div>
+      <ol class="workCandidates" aria-label="Generalized entropy candidates">
+        ${candidate(0,'2(fₐ − fᵦ)')}
+        ${candidate(1,'fᵦ + 2(1 − fₐ)')}
+        ${candidate(2,'fᵦ + fₐ')}
+      </ol>
+      <p class="workResult">Take the least stationary cost: <strong>${dec(work.entropy)} S₀</strong> · ${winner}</p>`;
+  }
+  return `<p class="workScope"><strong>Exact Haar-ensemble average.</strong> Put the smaller subsystem first: u = min(k, N − k) = ${work.u}, v = ${work.v}.</p>
+    <div class="workValues">
+      <div><span>Hilbert-space dimensions</span><code>m = 2^${work.u} = ${work.smallDimension.toLocaleString('en-US')}, n = 2^${work.v} = ${work.largeDimension.toLocaleString('en-US')}</code></div>
+      <div><span>Harmonic numbers</span><code>H<sub>mn</sub> = H<sub>${work.totalDimension.toLocaleString('en-US')}</sub> = ${work.harmonicTotal.toFixed(6)}<br>H<sub>n</sub> = H<sub>${work.largeDimension.toLocaleString('en-US')}</sub> = ${work.harmonicLarge.toFixed(6)}</code></div>
+    </div>
+    <div class="workFormula"><code>E[S<sub>R</sub>] = [H<sub>mn</sub> − H<sub>n</sub> − (m − 1)/(2n)] / ln 2</code></div>
+    <p class="workResult">Correction (m − 1)/(2n) = ${work.correction.toFixed(6)} → <strong>${dec(work.entropy)} bits</strong></p>
+    <p class="workCaveat">Leading large-dimension estimate: ${dec(work.leading)} bits. It is a comparison, not the value used above.</p>`;
+}
+
 export function pageScene(c,w,h,cam,N,k,compare=false,limit=20,preview=false){
   const s=new Scene(c,w,h,cam,{box:[1,.84,.78],pad:preview?10:35});
   const p=(n,j,e=pageBits(n,j))=>[2*j/limit-1,1.68*n/limit-.84,3*e/limit-.75];
@@ -152,7 +207,7 @@ export function pageScene(c,w,h,cam,N,k,compare=false,limit=20,preview=false){
     s.label(p(limit,0),'N = '+limit,ice,0,17);
     s.label(p(2,0),'N = 2',ice,0,17);
   }
-  return 'Drag to turn. Each row fixes the total N. Dots give the exact Haar mean in bits for integer counts k. Lines guide the eye.'+
+  return 'This is a parameter-space graph—not a picture of a black hole. Drag to turn. Each row fixes the total N. Dots give the exact Haar mean in bits for integer counts k. Lines guide the eye.'+
     (compare?' Gold dashes show the smaller capacity and the leading estimate.':'');
 }
 
@@ -181,7 +236,7 @@ export function islandScene(c,w,h,cam,state,preview=false){
     s.label(p(0,1,0),'b = 1',ice,0,20);
     s.label(p(1,1,0),'a = b = 1',ice,0,-24);
   }
-  return 'Drag to rotate. Height gives the least semiclassical cost. White follows your opening time a as readout time b advances. Gold has no island, violet includes the full history and mint matches the interval. The final edge is an extrapolation.';
+  return 'This is a parameter-space graph—not a picture of a black hole. Drag to rotate. Height gives the least semiclassical cost. White follows your opening time a as readout time b advances. Gold has no island, violet includes the full history and mint matches the interval. The final edge is an extrapolation.';
 }
 
 export default function mount({canvas, controls, readout, params, update, invalidate, claim}) {
@@ -211,12 +266,16 @@ export default function mount({canvas, controls, readout, params, update, invali
       <button type="button" data-example></button>
       <button type="button" data-compare></button>
     </div>
-    <p class="hint" data-tip style="margin-top:10px"></p>`;
+    <p class="hint" data-tip style="margin-top:10px"></p>
+    <details class="calculation" data-workings>
+      <summary><span>Show the arithmetic</span><span data-work-kind></span></summary>
+      <div class="workBody" data-work-body></div>
+    </details>`;
   const get = s => controls.querySelector(s);
   const ranges = ['start','at','qubits','emitted'].map(key => [key,get('#info-'+key),get('output[for="info-'+key+'"]')]);
   const jump = get('[data-jump]'), example = get('[data-example]'), compare = get('[data-compare]');
   const models = [...controls.querySelectorAll('[data-model]')];
-  const tip = get('[data-tip]');
+  const tip = get('[data-tip]'), workBody = get('[data-work-body]'), workKind = get('[data-work-kind]');
   const chartLabel = s => canvas.setAttribute('aria-label', s + ' Use the sliders to move the observation point.');
   const show = (send=true) => {
     const g = gravity();
@@ -260,6 +319,9 @@ export default function mount({canvas, controls, readout, params, update, invali
       chartLabel(`${k} of ${N} qubits emitted. Exact mean entropy ${dec(diagnostics.entropy)} bits. Entropy deficit ${dec(diagnostics.deficit)} bits. Radiation–hole mutual information ${dec(diagnostics.mutual)} bits. Leading large-dimension estimate ${dec(leading)} bits.`);
     }
     for (const el of models) el.setAttribute('aria-pressed', String(el.dataset.model === state.model));
+    const work = informationWorkings(state.model,state);
+    workKind.textContent = g ? 'Semiclassical saddle' : 'Exact Haar mean';
+    workBody.innerHTML = workingsHTML(work);
     get('[data-part="qubits"]').hidden = g;
     get('[data-part="islands"]').hidden = !g;
     get('#info-at').min = start;

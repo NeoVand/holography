@@ -305,6 +305,12 @@ try{
     await get('#checkOptions button').nth(checkpointAnswers[slug]).click();
     assert.match(await get('#checkFeedback').innerText(),/^Correct\./);
     if(slug==='information'){
+      assert.match(await get('.space-note').innerText(),/parameter-space graph.not a picture of a black hole/i);
+      await get('[data-workings] summary').click();
+      const saddleWork=await get('[data-work-body]').innerText();
+      assert.match(saddleWork,/Leading semiclassical saddle comparison/i);
+      assert.match(saddleWork,/2\(fₐ − fᵦ\)[\s\S]*fᵦ \+ 2\(1 − fₐ\)[\s\S]*fᵦ \+ fₐ/);
+      assert.match(saddleWork,/Take the least stationary cost/i);
       await change('#info-at',100);
       assert.match(await get('#liveClaimTag').innerText(),/extrapolation/i);
       await get('[data-model=qubits]').click();
@@ -314,6 +320,12 @@ try{
       assert.match(accounting,/Entropy deficit[\s\S]*0\.519 bits/i);
       assert.match(accounting,/R–hole mutual information[\s\S]*0\.962 bits/i);
       assert.match(await get('[data-tip]').innerText(),/estimate 0\.279 bits; exact minus leading \+0\.202 bits/);
+      const exactWork=await get('[data-work-body]').innerText();
+      assert.match(exactWork,/Exact Haar-ensemble average/i);
+      assert.match(exactWork,/m = 2\^1 = 2, n = 2\^1 = 2/i);
+      assert.match(exactWork,/E\[SR\] = \[Hmn − Hn − \(m − 1\)\s*\/\s*\(2n\)\] \/ ln 2/i);
+      assert.match(exactWork,/0\.481 bits/);
+      assert.match(exactWork,/comparison, not the value used above/i);
     }
     const labRecord=await textDownload('#record');
     assert.equal(labRecord.name,slug+'-lab-record.md');

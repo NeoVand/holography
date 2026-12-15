@@ -1,7 +1,7 @@
 // From the repository root run node --test tools/test_information.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {pageBits, pageLeadingBits, pageDiagnostics, islandInterval, readSettings} from '../site/labs/information.js';
+import {pageBits, pageLeadingBits, pageDiagnostics, islandInterval, informationWorkings, readSettings} from '../site/labs/information.js';
 
 function near(x,y,tol=1e-12) {
   assert.ok(Math.abs(x-y)<tol, `${x} differs from ${y}`);
@@ -123,6 +123,27 @@ test('Interval entropies obey the entropic triangle inequalities and endpoint co
       if(b>interval.turn+1e-10) assert.equal(interval.winners.includes(0),false);
     }
   }
+});
+
+test('Displayed arithmetic is the plotted calculation, not a second approximation', () => {
+  for(let start=0;start<=70;start+=5) for(let at=start;at<=100;at+=5) {
+    const work=informationWorkings('islands',{start,at});
+    const result=islandInterval(start/100,at/100);
+    near(work.first,result.first);
+    near(work.last,result.last);
+    near(work.entropy,result.entropy);
+    assert.deepEqual(work.costs,result.costs);
+    assert.deepEqual(work.winners,result.winners);
+  }
+  for(let N=2;N<=20;N++) for(let k=0;k<=N;k++) {
+    const work=informationWorkings('qubits',{qubits:N,emitted:k});
+    assert.equal(work.smallDimension*work.largeDimension,work.totalDimension);
+    assert.ok(work.smallDimension<=work.largeDimension);
+    near((work.harmonicTotal-work.harmonicLarge-work.correction)/Math.LN2,work.entropy,2e-12);
+    near(work.entropy,pageBits(N,k));
+    near(work.leading,pageLeadingBits(N,k));
+  }
+  assert.throws(()=>informationWorkings('literal-black-hole',{}),RangeError);
 });
 
 test('Invalid physics inputs are rejected and malformed links have bounded controls', () => {
