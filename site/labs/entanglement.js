@@ -63,6 +63,7 @@ export function intervals([a, g, b, angle = 270]) {
   return {
     spans: [a, g, b, h],
     ends: [start, start+a, start+a+g, start+a+g+b],
+    p, q,
     x: tie ? 0.5 : p / (p + q),
     delta, info: max(0, delta), phase: tie ? "tie" : delta > 0 ? "joined" : "split"
   };
@@ -369,7 +370,7 @@ export function wedgeScene(c,w,h,cam,m,preview=false){
     s.point(p,white);
     if(!preview)s.label(p,String(i+1),white,0,s.at(p)[1]>s.at([0,0,.5])[1]?18:-17);
   });
-  return 'Drag to rotate the conformal hemisphere. Mint rim arcs are A and B. Solid curves minimize the total length'+
+  return 'The third axis is an embedding coordinate—not an extra physical direction. Drag to rotate the conformal hemisphere. Mint rim arcs are A and B. Solid curves minimize the total length'+
     (m.phase==='tie'?' in both pairings. Violet shading marks the disputed region.':'. Dashed curves lose.')+
     ' Use the hyperbolic metric for lengths.';
 }
@@ -384,6 +385,31 @@ export function entanglementClaim(phase) {
     tag: 'Leading semiclassical saddle', tone: 'semiclassical',
     text: `The ${phase === 'joined' ? 'connected' : 'disconnected'} RT pairing has the smaller regulated length. Bulk entropy and 1/c corrections are omitted.`
   };
+}
+
+// A single, testable record feeds the live arithmetic. The shared endpoint
+// cutoff has already cancelled in delta, so no arbitrary regulator is needed
+// to decide which pairing wins.
+export function entanglementWorkings(values) {
+  const model=intervals(values);
+  const [a,g,b,h]=model.spans;
+  return {a,g,b,h,p:model.p,q:model.q,x:model.x,delta:model.delta,
+    info:model.info,phase:model.phase};
+}
+
+function workingsHTML(work) {
+  const f=x=>x.toFixed(6), d=x=>(x>0?'+':'')+f(x);
+  const winner=work.phase==='tie'?'equal leading saddles':work.phase==='joined'?'joined pairing':'split pairing';
+  return `<p class="workScope"><strong>Leading RT comparison.</strong> All four endpoint divergences cancel before this subtraction. Angles are measured around the boundary circle.</p>
+    <div class="workValues">
+      <div><span>Selected arcs</span><code>a = ${work.a}°, b = ${work.b}°</code></div>
+      <div><span>Complementary gaps</span><code>g = ${work.g}°, h = ${work.h}°</code></div>
+      <div><span>Opposite-side products</span><code>P = sin(a/2) sin(b/2) = ${f(work.p)}<br>Q = sin(g/2) sin(h/2) = ${f(work.q)}</code></div>
+    </div>
+    <div class="workFormula"><code>x = P/(P + Q) = ${f(work.x)}</code></div>
+    <p class="workResult"><code>[S<sub>split</sub> − S<sub>joined</sub>]/c = ln(P/Q)/3 = ${d(work.delta)}</code></p>
+    <p class="workResult"><code>I<sub>RT</sub>/c = max(0, Δ/c) = ${f(work.info)} nats</code><br><strong>${winner}</strong></p>
+    <p class="workCaveat">This is the leading large-c contribution. A displayed zero does not exclude order-one bulk correlations.</p>`;
 }
 
 export default function mount({canvas, controls, readout, params, update, invalidate, claim}) {
@@ -404,7 +430,10 @@ export default function mount({canvas, controls, readout, params, update, invali
       '<label for="ent-'+id+'">'+label+'<output id="ent-'+id+'-out" for="ent-'+id+'"></output></label>'+
       '<input type="range" min="'+floorArc+'" id="ent-'+id+'" step="1">').join("")+
     '<p class="hint" id="ent-note"></p>'+
-    '<p class="hint">In Disk, drag a numbered dot, or focus the disk and press 1–4, then an arrow key.</p>';
+    '<p class="hint">In Disk, drag a numbered dot, or focus the disk and press 1–4, then an arrow key.</p>'+
+    '<details class="calculation" data-workings><summary><span>Show the arithmetic</span><span data-work-kind>Leading RT</span></summary>'+
+    '<div class="workBody" data-work-body></div></details>';
+  const workBody=controls.querySelector('[data-work-body]');
   for (const [key,config] of Object.entries(presets)) {
     get(key).onclick=()=>set([...config,270]);
   }
@@ -436,6 +465,7 @@ export default function mount({canvas, controls, readout, params, update, invali
       get(key).setAttribute("aria-pressed",String(config.every((v,i)=>v===values[i])));
     }
     get("note").textContent="The remaining gap h is "+spans[3]+"°. The switch occurs at x = ½.";
+    workBody.innerHTML=workingsHTML(entanglementWorkings(values));
     canvas.setAttribute("aria-label",phrase+". "+result.textContent+" Mutual information divided by c is "+
       format(info)+" nats. Cross ratio "+x.toFixed(4)+". Select endpoint 1 to 4 and move with arrow keys.");
     if (commit) update(Object.fromEntries(names.map((k,i)=>[k,values[i]])));

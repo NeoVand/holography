@@ -1,7 +1,7 @@
 // Run with node --test tools/test_entanglement.mjs on Node 22.7+.
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {intervals, parseIntervals, dragEndpoint, geodesic} from "../site/labs/entanglement.js";
+import {intervals, parseIntervals, dragEndpoint, geodesic, entanglementWorkings} from "../site/labs/entanglement.js";
 
 const rad = Math.PI / 180;
 const {abs, cos, sin, hypot, log, max} = Math;
@@ -54,6 +54,20 @@ test("Cross ratio from diagonal chords and mutual information from regulated len
     }
   }
   assert.ok(count>1000);
+});
+
+test("The displayed RT arithmetic exactly reproduces every plotted phase",()=>{
+  for(let a=18;a<=306;a+=9) for(let g=18;g<=324-a;g+=11) {
+    for(let b=18;b<=342-a-g;b+=13) {
+      const work=entanglementWorkings([a,g,b,271.5]);
+      close(work.p,sin(a*rad/2)*sin(b*rad/2));
+      close(work.q,sin(g*rad/2)*sin(work.h*rad/2));
+      close(work.x,work.p/(work.p+work.q));
+      close(work.delta,log(work.p/work.q)/3);
+      close(work.info,max(0,work.delta));
+      assert.equal(work.phase,work.delta>2e-14?'joined':work.delta< -2e-14?'split':'tie');
+    }
+  }
 });
 
 test("Exchanging the two intervals preserves the entropy gap and taking the complement reverses it",()=>{
@@ -115,3 +129,4 @@ test("Shared-view inputs stay finite, ordered, and round-trip on the half-degree
   }
   assert.throws(()=>intervals([145,120,95]),RangeError);
 });
+

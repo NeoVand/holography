@@ -275,10 +275,22 @@ try{
     assert.ok((await get('#liveClaimText').innerText()).length>30);
     assert.ok(['exact','numerical','semiclassical','toy','caution','neutral'].includes(await get('#liveClaim').getAttribute('data-tone')));
     if(slug==='entanglement'){
+      assert.match(await get('.space-note').innerText(),/embedding coordinate.not an extra physical direction/i);
       await get('#ent-tie').click();
       assert.match(await get('#liveClaimTag').innerText(),/Degenerate leading saddles/i);
+      await get('[data-workings] summary').click();
+      let work=await get('[data-work-body]').innerText();
+      assert.match(work,/P = sin\(a\/2\) sin\(b\/2\) = 0\.500000/);
+      assert.match(work,/Q = sin\(g\/2\) sin\(h\/2\) = 0\.500000/);
+      assert.match(work,/x = P\/(P \+ Q) = 0\.500000/);
+      assert.match(work,/equal leading saddles/i);
       await get('#ent-joined').click();
       assert.match(await get('#liveClaimText').innerText(),/connected RT pairing/);
+      work=await get('[data-work-body]').innerText();
+      assert.match(work,/P = sin\(a\/2\) sin\(b\/2\) = 0\.750000/);
+      assert.match(work,/Q = sin\(g\/2\) sin\(h\/2\) = 0\.250000/);
+      assert.match(work,/ln\(P\/Q\)\/3 = \+0\.366204/);
+      assert.match(work,/IRT\/c = max\(0, Δ\/c\) = 0\.366204 nats/i);
     }
     if(slug==='reconstruction'){
       await change('#rec-frames',1);
