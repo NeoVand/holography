@@ -28,3 +28,14 @@
 .space-proof{margin:1rem 0}
 .space-proof summary,.space-proof a{cursor:pointer;color:#8af9dc}
 .space-proof summary{padding:10px 0}
+.space-guide{margin:2px 0 10px;padding:0 13px;background:linear-gradient(110deg,#13333a99,#111d2b70);border-radius:14px;color:#b9cbd8;font:13px/1.5 Inter,system-ui,sans-serif}
+.space-guide summary{display:flex;align-items:center;gap:10px;min-height:42px;cursor:pointer;list-style:none}
+.space-guide summary::-webkit-details-marker{display:none}
+.space-guide summary strong{color:#edf7f6;font-size:13px}
+.space-kind{color:#82f0d8;font:10px/1.4 Mono,monospace;letter-spacing:.06em;text-transform:uppercase}
+.space-guide dl{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:0;padding:2px 0 14px}
+.space-guide dl div{min-width:0}
+.space-guide dt{margin-bottom:3px;color:#82f0d8;font:10px/1.4 Mono,monospace;letter-spacing:.04em;text-transform:uppercase}
+.space-guide dd{margin:0;color:#b9cbd8;text-wrap:pretty}
+@media(max-width:680px){.space-guide dl{grid-template-columns:1fr;gap:10px}.space-guide summary{flex-wrap:wrap;gap:4px 10px;padding-block:7px}}
+@media print{.space-guide{display:none!important}}

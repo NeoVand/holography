@@ -82,6 +82,11 @@ try{
       await get('#chooser').selectOption(id);
       await page.waitForURL(url=>url.hash==='#'+id);
       await layout(360);
+      assert.equal(await get('.space-guide').count(),1);
+      assert.match(await get('.space-guide summary').innerText(),/What this 3D means/);
+      assert.deepEqual(await get('.space-guide dt').allTextContents(),['Axes','Calculated here','Display convention']);
+      assert.ok((await get('.space-kind').innerText()).length>5,id);
+      assert.ok((await get('.space-guide').textContent()).length>140,id);
       await spatial();
       await get('.space-bar button').nth(1).click();
       assert.ok(await get('#plot svg').first().isVisible());

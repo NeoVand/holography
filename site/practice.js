@@ -10,6 +10,72 @@ const range=([lo,hi],u)=>lo+(hi-lo)*u;
 const t=([lo,hi],x)=>(x-lo)/(hi-lo);
 const fmt=x=>Math.abs(x)<1e-12?'0':Math.abs(x)<.0001?x.toExponential(2):Number(x.toFixed(4)).toString();
 
+// Every 3D view states what its third axis means. This prevents a parameter
+// sweep, state space or embedding diagram from being mistaken for physical
+// space. The equation and primary source remain in the lesson below it.
+export const viewFacts=Object.freeze({
+  powers:{kind:'Parameter family',axes:['log₂ distance','exponent p','log₂ signal'],
+    claim:'Exact graph of y = r⁻ᵖ for the displayed values.',
+    display:'The rows compare different exponents. Their spacing is a reading aid, not another spatial direction.'},
+  tangent:{kind:'Parameter family',axes:['step h','expansion point a','(a + h)³'],
+    claim:'The surface is exact. The gold curve is the selected first- or second-order Taylor approximation at a = 1.',
+    display:'The a direction compares nearby expansion problems; it is not time or space.'},
+  phase:{kind:'Complex-number diagram',axes:['real part','imaginary part','phase θ'],
+    claim:'The radius and phase obey z = r(cos θ + i sin θ) exactly.',
+    display:'The vertical phase stack unwraps repeated complex planes. It is a diagram, not physical space.'},
+  modes:{kind:'Spacetime graph',axes:['position x/L','time t/T₁','displacement u'],
+    claim:'Exact standing-wave solution for the ideal fixed-end string shown in the equation.',
+    display:'Height is the scalar displacement. The surface covers one fundamental period.'},
+  action:{kind:'Path family',axes:['path parameter t','deformation a','position x(t)'],
+    claim:'Every row exactly evaluates the displayed one-parameter family of paths.',
+    display:'The a direction labels trial paths. It is not a second time or spatial coordinate.'},
+  thermal:{kind:'Parameter family',axes:['temperature ratio θ','degeneracy g','excited-state probability'],
+    claim:'Exact canonical probability for the finite two-level counting model in the lesson.',
+    display:'Only integer g rows represent the stated number of excited states. Lines between samples guide the eye.'},
+  interference:{kind:'Quantum state space',axes:['Bloch X','Bloch Y','Bloch Z'],
+    claim:'Exact Bloch-sphere representation of the displayed pure qubit.',
+    display:'The sphere is state space, not ordinary space. The X projection fixes the + measurement probability.'},
+  trace:{kind:'Quantum state space',axes:['coherence X','coherence Y','population Z'],
+    claim:'Exact two-dimensional representation of the |00⟩, |11⟩ subspace and the reduced state of A.',
+    display:'The sphere organizes density matrices. Tracing out B removes the transverse coherence seen by A.'},
+  cones:{kind:'Spacetime diagram',axes:['position x','position y','time ct'],
+    claim:'Exact null cone of flat 2+1-dimensional Minkowski spacetime.',
+    display:'The original event remains at y = 0. Rotation supplies a second spatial direction so the cone can be inspected.'},
+  gravity:{kind:'Physical spatial embedding',axes:['x/rₛ','y/rₛ','embedding height Z/rₛ'],
+    claim:'Isometric embedding of the equatorial, constant-Schwarzschild-time spatial slice outside the horizon.',
+    display:'Z reproduces intrinsic spatial distances. It is not gravitational potential, and redshift comes from the time metric.'},
+  quanta:{kind:'Discrete spectrum',axes:['occupation q','mode number n','energy E/ℏω₁'],
+    claim:'Exact oscillator energies E = (q + ½)ℏωₙ for the displayed ideal modes.',
+    display:'Only the dots are allowed states. Connecting lines are visual guides and do not make q or n continuous.'},
+  gaussian:{kind:'Probability family',axes:['value x','source J','probability density'],
+    claim:'Exact normalized Gaussian for the displayed quadratic integral at fixed stiffness a.',
+    display:'The J direction compares probability distributions. It is not a physical spatial direction.'},
+  gauge:{kind:'Phase-transport diagram',axes:['real phase component','imaginary phase component','link order'],
+    claim:'The spokes exactly show accumulated U(1) phase at the four lattice sites.',
+    display:'Height orders discrete links. Dashed helices only guide the eye between sites; the loop is not a spacetime path.'},
+  scale:{kind:'Leading parameter flow',axes:['log₁₀ scale b','dimension Δ','log₁₀ coupling ĝ'],
+    claim:'Evaluation of the displayed linearized scaling law ĝ(b) ≈ 0.01 b⁴⁻Δ.',
+    display:'This is a leading approximation near weak coupling. Growth to order one leaves that controlled regime.'},
+  geometry:{kind:'Hyperbolic geometry family',axes:['boundary position x','AdS depth z','interval width ℓ'],
+    claim:'Exact semicircular geodesics of the Poincaré half-plane, sampled for display.',
+    display:'The ℓ direction stacks separate boundary intervals. Proper length uses the AdS metric, not Euclidean screen length.'},
+  couplings:{kind:'Dictionary parameter family',axes:['log₁₀ λ','log₁₀ N','log₁₀ gₛ'],
+    claim:'Direct evaluation of α′/L² = 1/√λ and gₛ = λ/(4πN) in the stated convention.',
+    display:'The surface maps parameter space. Classical gravity requires both displayed corrections to be small.'},
+  dimensions:{kind:'Solution space',axes:['mass m²L²','Im Δ','Re Δ'],
+    claim:'Exact roots of Δ(Δ − 3) = m²L² for a free scalar in AdS₄.',
+    display:'Below the stability bound the roots are complex. The plot shows algebraic branches, not a particle trajectory.'},
+  waves:{kind:'Bulk field profile',axes:['boundary position x','AdS depth z','field ratio φ/z'],
+    claim:'Exact evaluation of the two-mode teaching profile written in the lesson.',
+    display:'This is a fixed-background scalar profile. It omits interactions and gravitational backreaction.'},
+  intervals:{kind:'RT candidate family',axes:['boundary position','AdS depth','gap ratio u'],
+    claim:'Leading classical RT comparison for two equal intervals in vacuum AdS₃.',
+    display:'The u direction stacks separate boundary problems. Solid curves win; dashed curves are the competing saddle.'},
+  page:{kind:'Exact discrete average',axes:['collected qubits k','total qubits N','mean entropy in bits'],
+    claim:'Page’s exact finite-dimensional Haar average at every plotted integer point.',
+    display:'Only dots are evaluated Hilbert-space dimensions. Lines guide the eye and do not define fractional qubits.'}
+});
+
 export function bloch(p,phi){
   const r=2*sqrt(p*(1-p));
   return polar(r,radians(phi),2*p-1);
@@ -279,8 +345,33 @@ if(typeof document!=='undefined'){
     <p>Turning the surface upside down would preserve every distance. The redshift comes from a different part of the metric, gₜₜ. See <a href="https://relativite.obspm.fr/blackholes/bholes.pdf#page=315">Gourgoulhon, figure 9.14</a>.</p>`;
   get('explain').after(derivation);
   derivation.hidden=slug!=='gravity';
+  const guide=document.createElement('details');
+  guide.className='space-guide';
+  const summary=document.createElement('summary');
+  const kind=document.createElement('span');
+  const summaryText=document.createElement('strong');
+  kind.className='space-kind';summaryText.textContent='What this 3D means';
+  summary.append(kind,summaryText);
+  const facts=document.createElement('dl');
+  const fields=['Axes','Calculated here','Display convention'];
+  const values=fields.map(label=>{
+    const row=document.createElement('div'),term=document.createElement('dt'),value=document.createElement('dd');
+    term.textContent=label;row.append(term,value);facts.append(row);return value;
+  });
+  guide.append(summary,facts);
+  view.note.after(guide);
+  function explainView(){
+    const fact=viewFacts[slug];
+    kind.textContent=fact.kind;
+    values[0].textContent=fact.axes.join(' · ');
+    values[1].textContent=fact.claim;
+    values[2].textContent=fact.display;
+  }
+  explainView();
   new MutationObserver(()=>{
-    if(slug!==current().id){slug=current().id;orient();Object.assign(view.cam,initial);derivation.hidden=slug!=='gravity'}
+    if(slug!==current().id){
+      slug=current().id;orient();Object.assign(view.cam,initial);derivation.hidden=slug!=='gravity';explainView();
+    }
     view.invalidate();
   }).observe(get('plot'),{childList:true});
 }

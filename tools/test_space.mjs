@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {project,polar,tau} from '../site/space.js';
 import {lift,geodesic} from '../site/labs/entanglement.js';
 import {solve,btz,pulse,event,shell,apparent} from '../site/labs/collapse.js';
-import {bloch,embedding,dimensionRoots,transportAngles} from '../site/practice.js';
+import {bloch,embedding,dimensionRoots,transportAngles,viewFacts} from '../site/practice.js';
 
 function close(x,y,tol=1e-10){
   assert.ok(Math.abs(x-y)<tol, x+' differs from '+y);
@@ -80,5 +80,21 @@ test('both branches satisfy Δ(Δ−3) = μ across the stability bound',()=>{
   for(const mu of [-3,-2.26,-2.25,-2,-1.25,0,4])for(const [x,y] of dimensionRoots(mu)){
     close(x*(x-3)-y*y,mu);
     close(y*(2*x-3),0);
+  }
+});
+
+test('every online practice view says what its third axis represents',()=>{
+  const exercises=['powers','tangent','phase','modes','action','thermal','interference','trace','cones','gravity',
+    'quanta','gaussian','gauge','scale','geometry','couplings','dimensions','waves','intervals','page'];
+  assert.deepEqual(Object.keys(viewFacts).sort(),exercises.sort());
+  for(const id of exercises){
+    const fact=viewFacts[id];
+    assert.equal(fact.axes.length,3,id);
+    for(const value of [fact.kind,...fact.axes,fact.claim,fact.display]){
+      assert.equal(typeof value,'string',id);
+      assert.ok(value.trim().length>3,id);
+    }
+    assert.ok(fact.claim.length>45,id);
+    assert.ok(fact.display.length>45,id);
   }
 });
