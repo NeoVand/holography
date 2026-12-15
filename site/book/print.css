@@ -1,0 +1,51 @@
+#paperbook{display:none}
+@page{size:A4;margin:0}
+@media print{
+  :root{color-scheme:light}
+  body{margin:0;background:white}
+  body>*:not(#paperbook){display:none!important}
+  #paperbook{display:block;background:white;color:#132636;print-color-adjust:exact;-webkit-print-color-adjust:exact;font:10.5pt/1.49 Inter,Arial,sans-serif}
+  #paperbook section{display:flex;flex-direction:column;min-height:296mm;padding:13mm 15mm 12mm;break-after:page}
+  #paperbook section:last-child{break-after:auto}
+  #paperbook header,#paperbook footer{display:flex;align-items:center;justify-content:space-between;color:#366362;font:9pt/1.45 Mono,monospace}
+  #paperbook header{padding-bottom:7mm;white-space:pre;text-transform:uppercase;letter-spacing:.035em}
+  #paperbook footer{padding-top:6mm;font-size:8pt}
+  #paperbook footer span{font:italic 9.5pt Lora,Georgia,serif;color:#536676}
+  #paperbook a{color:#00695f}
+  .paper-body{flex:1;display:flex;flex-direction:column}
+  #paperbook h1,#paperbook h2{font:400 27pt/1.09 Lora,Georgia,serif;letter-spacing:-.038em;margin:0 0 7mm}
+  #paperbook h3,.print-setting{font:9pt/1.5 Mono,monospace;color:#00695f;text-transform:uppercase;letter-spacing:.035em;margin:0 0 2mm;white-space:pre-wrap}
+  .paper-intro{display:grid;grid-template-columns:1fr 46%;gap:8mm;margin:0 0 6mm}
+  .paper-text{font-size:11pt}
+  .paper-text p+p,.paper-proof p+p{margin-top:.6em}
+  .paper-formula{font:18pt/1.3 LMM,Georgia,serif;margin-top:5mm;color:#00695f}
+  #paperbook sup,#paperbook sub{line-height:0}
+  #paperbook canvas{width:100%;display:block;border-radius:3mm}
+  #paperbook figure{font-size:9.2pt}
+  #paperbook figcaption{font-size:9pt;color:#425365;margin:2mm 0 3mm}
+  #paperbook .print-setting{font-size:8.5pt;margin-bottom:.6mm}
+  .paper-proof{margin-bottom:5mm}
+  #paperbook .long h1{margin-bottom:5mm}
+  .long .paper-intro{margin-bottom:4mm}
+  .long .paper-text{font-size:10.5pt;line-height:1.43}
+  .long .paper-proof{font-size:10pt;line-height:1.36;margin-bottom:4mm}
+  .long .paper-proof p+p{margin-top:.4em}
+  #paperbook aside{margin-top:auto;background:#e7f3f0;border-radius:3mm;padding:4mm 5mm;line-height:1.4}
+  #paperbook aside p{margin-top:1.5mm;font-size:9.7pt;white-space:pre-wrap}
+  #paperbook .paper-cover{color:#f6f2ec;background:#08121e}
+  #paperbook .paper-cover :is(header,footer,footer span,a){color:#84e9d3}
+  #paperbook .paper-cover h1{font-size:46pt;margin-bottom:5mm}
+  #paperbook .paper-cover p{font-size:13pt;line-height:1.5;color:#cbd9e8;max-width:49ch}
+  .paper-cover canvas{margin:2mm auto;height:82mm;object-fit:contain}
+  .paper-list{display:grid;grid-template-columns:1fr 1fr;gap:5mm 8mm;margin:0 0 9mm}
+  .paper-list a{display:flex;gap:2.5mm;align-items:baseline}
+  .paper-list b,.paper-list small{font:8.5pt Mono,monospace}
+  .paper-list span{color:#fff}
+  .paper-list small{margin-left:auto}
+  #paperbook .paper-cover .print-hint{max-width:100%;font-size:11pt}
+  .paper-key{gap:9mm}
+  #paperbook .paper-key h2{font-size:22pt;margin-bottom:4mm}
+  .paper-key p+p{margin-top:2.5mm}
+  #paperbook .paper-key h3{margin:4mm 0 1mm}
+  .paper-key a{display:block;font-size:9pt;line-height:1.42;text-wrap:pretty;margin:1.4mm 0}
+}

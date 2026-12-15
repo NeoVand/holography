@@ -70,6 +70,92 @@ try{
     console.log('Decoded '+info.height+'p at '+info.time.toFixed(1)+'s', page.url());
   };
 
+  // Walk the playable book in reading order, with real keyboard input.
+  await go('book.html#index');
+  await get('#resume').waitFor();
+  await layout(320);
+  const bookPages=await get('#chapter-list li a').evaluateAll(links=>links.map(a=>a.hash));
+  assert.equal(bookPages.length,24);
+  const printInfo=await page.evaluate(()=>{
+    window.dispatchEvent(new Event('beforeprint'));
+    const sheets=document.querySelectorAll('#paperbook section');
+    const info=[sheets.length,document.querySelectorAll('#paperbook aside').length,
+      document.querySelectorAll('#paperbook canvas').length];
+    window.dispatchEvent(new Event('afterprint'));
+    return info;
+  });
+  assert.deepEqual(printInfo,[28,24,25]);
+  assert.equal(await get('#paperbook').count(),0);
+  await get('#resume').click();
+  for (const hash of bookPages) {
+    await page.waitForURL(base+'book.html'+hash);
+    await get('#model canvas').waitFor();
+    await layout(320);
+    assert.equal(await get('#pages [aria-current]').getAttribute('href'),hash);
+    assert.ok(await get('#model canvas').evaluate(el=>{
+      const pixels=el.getContext('2d').getImageData(0,0,el.width,el.height).data;
+      return pixels.some((v,i)=>i%4===3 && v>0);
+    }),hash+' has an empty model');
+    if(hash==='#math/1'){
+      const camera=get('#model canvas');
+      const before=await camera.evaluate(el=>el.toDataURL());
+      await camera.press('ArrowRight');
+      await layout(320);
+      assert.notEqual(await camera.evaluate(el=>el.toDataURL()),before);
+      await camera.press('Home');
+    }
+    await get('#dial').press('Home');
+    const initial=await get('#value').innerText();
+    await get('#dial').press('End');
+    assert.notEqual(await get('#value').innerText(),initial);
+    assert.ok((await get('#reading').innerText()).length>10);
+    await get('#derive summary').click();
+    await get('#proof').waitFor();
+    await layout(320);
+    await get('#answers button').first().click();
+    await get('#response strong').waitFor();
+    await layout(1366);
+    await get('#next').click();
+  }
+  await get('#retry').waitFor();
+  assert.match(await get('#report').innerText(),/of 24 correct.*to revisit/);
+  assert.equal(await get('#chapter-list [data-result=""]').count(),0);
+  await get('#retry').click();
+  await page.waitForURL(base+'book.html#math/1');
+  await get('#answers button').nth(1).click();
+  await get('#response[data-result="right"]').waitFor();
+  await get('#sweep').click();
+  await get('#sweep[aria-label="Pause sweep"]').click();
+  await change('#dial',3.25);
+  await get('#copy').click();
+  const shared=await page.evaluate(()=>window.__practiceShare);
+  assert.equal(shared,base+'book.html#math/1?x=3.25');
+  await change('#dial',2);
+  await go(shared);
+  await page.waitForFunction(()=>document.querySelector('#dial')?.value==='3.25');
+  await get('.book-nav [data-section="home"]').click();
+  await get('#book-entry').waitFor();
+  assert.match(await get('#book-entry').innerText(),/Resume/);
+  await get('#book-entry').click();
+  await get('#response[data-result="right"]').waitFor();
+  assert.equal(await get('#dial').inputValue(),'3.25');
+  await get('.index-link').click();
+  await get('#forget summary').click();
+  await get('#erase').click();
+  assert.equal(await get('#report').innerText(),'6 chapters · 24 questions');
+  await get('.book-open').click();
+  await get('.book-contents input').fill('missing light');
+  await get('.book-results a[href$="book.html#math/1"]').click();
+  await get('#dial').waitFor();
+  assert.equal(await get('#dial').inputValue(),'2');
+  assert.equal(await get('#response').textContent(),'');
+  if (!labsOnly) {
+    await go('watch.html?part=2&chapter=6');
+    await get('#playable[href="book.html#dictionary/3"]').click();
+    await get('#lab[href="labs/?lab=reconstruction"]').waitFor();
+    await layout(320);
+  }
+
   // Check the way back even when a reader lands deep inside a lab.
   const courseLink=key=>get('.book-nav a[data-section="'+key+'"]');
   const checkReturn=async()=>{

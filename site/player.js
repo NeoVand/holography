@@ -38,6 +38,25 @@ const chapterRoutes = part === 1 ? {
  14:['information'], 15:['information'], 17:['thermalInterval','entanglement'], 18:['reconstruction'], 19:['orbit']
 };
 
+// Offer the slower explanation only where the book actually develops the topic.
+const readings = part===1 ? {
+  1:['math/1','Follow the missing light'],
+  6:['math/4','Count information in bits'],
+  7:['quantum/1','Build the odds of a click'],
+  9:['quantum/3','Compare two detectors'],
+  10:['geometry/1','Follow a flash of light'],
+  16:['dictionary/1','Measure a change of scale'],
+  18:['dictionary/2','Infer a scaling dimension']
+} : {
+  3:['geometry/3','Follow light to the AdS boundary'],
+  4:['dictionary/1','Measure a boundary correlation'],
+  6:['dictionary/3','Work out the mass relation'],
+  11:['emergence/1','Count split pairs'],
+  12:['emergence/4','Compare two candidate interiors'],
+  13:['blackholes/1','Watch the entropy fall'],
+  14:['blackholes/4','Find the switch between saddles'],
+  18:['dictionary/4','Compare two boundary conditions']
+};
 const puzzles = part===1 ?
  {6:'bell',7:'bell',8:'clock',9:'bell',10:'diamond',11:'masses',12:'diamond'} :
  {1:'partners',2:'partners',11:'bell',12:'partners',13:'partners',14:'partners',15:'partners'};
@@ -261,6 +280,12 @@ function showLesson(i){
  rowEls[i].setAttribute('aria-current','true');
  if(oldCh!==ch){
   updatePractice(ch);related(c);showExperiments(ch);
+  const reading=readings[ch];
+  $('playable').hidden=!reading;
+  if(reading){
+   $('playable').href='book.html#'+reading[0];
+   $('playable').textContent='In the playable book · '+reading[1]+' →';
+  }
   const topic=puzzles[ch];
   $('deepDive').hidden=!topic;
   if(topic){

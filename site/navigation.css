@@ -43,12 +43,12 @@ html:has(.book-contents[open]){overflow:hidden}
 .coursebar .book-results section{display:grid;gap:0;padding:0;margin:0}
 .coursebar .book-results h2{font:12px/1.6 Mono,monospace;color:var(--book-mint);text-transform:uppercase;letter-spacing:.065em;margin:4px 0 8px}
 .coursebar .book-results a{display:flex;white-space:normal;min-height:38px;padding:6px 0}
-@media(max-width:850px){
+@media(max-width:940px){
   .coursebar .book-bar{width:92%}
   .coursebar .book-nav{gap:20px}
   .coursebar .book-brand span{display:none}
 }
-@media(max-width:630px){
+@media(max-width:670px){
   .coursebar .book-bar{justify-content:start;gap:12px}
   .coursebar .book-nav{flex:1;justify-content:space-between;gap:12px}
   .coursebar .book-nav a:is([data-section=films],[data-section=practice]){display:none}
@@ -58,10 +58,13 @@ html:has(.book-contents[open]){overflow:hidden}
   .coursebar .book-results a{min-height:44px}
   .coursebar dialog.book-contents{top:12px;max-height:calc(100dvh - 24px)}
 }
-@media(max-width:445px){
+@media(max-width:516px){
   .coursebar .book-nav a[data-section=lessons]{display:none}
   .coursebar .book-brand img{width:25px;height:25px}
   .coursebar .book-open span{width:15px}
+}
+@media(max-width:380px){
+  .coursebar .book-brand{display:none}
 }
 @media(max-width:349px){
   body > .coursebar{font-size:13px}

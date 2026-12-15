@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080d15">
+  <title>Quantum gravity from first principles · Holography</title>
+  <meta name="description" content="A playable book with six chapters, from the light of a lamp to the entropy of Hawking radiation. Turn a model, follow a derivation, and test a prediction on each page.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/lora.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="orbits/math.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="space.css">
+  <link rel="stylesheet" href="book/reader.css">
+  <link rel="stylesheet" href="book/print.css">
+  <link rel="stylesheet" href="navigation.css">
+  <script defer src="navigation.js"></script>
+  <script type="module" src="book/reader.js"></script>
+</head>
+<body>
+  <header class="coursebar" data-page="book"><a href="./">Home</a><a href="./#experiments">Experiments</a></header>
+  <main class="frame">
+    <p id="loading">Opening the interactive book… <a href="Holography-and-AdS-CFT.pdf">Read the full PDF textbook ↗</a></p>
+    <noscript>Use JavaScript for the interactive edition.</noscript>
+    <article id="spread" hidden aria-labelledby="page-title">
+      <header class="folio">
+        <a href="#index" class="index-link" aria-label="Book chapters and review">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 6v15"/></svg> Chapters
+        </a>
+        <span id="chapter-name"></span>
+        <nav id="pages" aria-label="Pages in this chapter"></nav>
+      </header>
+      <div class="spread-grid">
+        <div class="story">
+          <h1 id="page-title" tabindex="-1"></h1>
+          <div id="passage" class="typeset"></div>
+          <div id="equation"></div>
+          <details id="derive">
+            <summary>Work through the math</summary>
+            <div id="proof" class="typeset"></div>
+            <h2 class="eyeline">Chapter sources</h2>
+            <div id="sources"></div>
+          </details>
+        </div>
+        <figure class="plate" aria-labelledby="figure-type">
+          <div class="plate-head"><span class="eyeline" id="figure-type"></span><span id="angle"><span>Drag to turn</span></span></div>
+          <div id="model"></div>
+          <figcaption id="legend"></figcaption>
+          <div class="instrument">
+            <label for="dial" id="variable"></label>
+            <output id="value" for="dial"></output>
+            <button id="sweep" type="button" aria-label="Play one sweep" title="Play one sweep">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 21 12 6 21Z"/></svg>
+            </button>
+            <input type="range" id="dial" aria-describedby="reading">
+          </div>
+          <p id="reading"></p>
+        </figure>
+        <section id="check" aria-labelledby="ask">
+          <div class="eyeline">Your turn</div>
+          <h2 id="ask"></h2>
+          <div id="answers" role="group" aria-labelledby="ask"></div>
+          <div id="response" role="status" aria-live="polite"></div>
+        </section>
+      </div>
+      <nav class="turn" aria-label="Turn the page">
+        <a id="prev"></a><button id="copy" type="button">Copy setting</button><a id="next"></a>
+      </nav>
+      <aside class="connections">
+        <h2>Keep exploring</h2>
+        <div><a id="lab"></a><a id="film"></a><a id="pdf"></a><a id="atlas"></a></div>
+      </aside>
+    </article>
+    <section id="shelf" hidden aria-labelledby="book-title">
+      <header>
+        <div>
+          <p class="eyeline">The playable book</p>
+          <h1 id="book-title" tabindex="-1">Quantum gravity from first principles</h1>
+          <p>Start with a lamp. End with a question about what comes out of a black hole. On each page, turn a model, test an idea and follow the calculation at your own pace.</p>
+        </div>
+        <div class="review">
+          <p id="report" role="status"></p>
+          <div><a id="resume"></a><button id="retry" type="button" hidden>Revisit a question</button></div>
+          <p id="device"></p>
+        </div>
+      </header>
+      <div id="chapter-list"></div>
+      <footer><a href="Holography-and-AdS-CFT.pdf">Original textbook ↗</a>
+        <button id="print" type="button">Print the playable book</button>
+        <details id="forget"><summary>Clear progress</summary>
+          <p>This clears just this book’s answers, slider values and reading position on this device.</p>
+          <button id="erase" type="button">Clear this book</button>
+        </details>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

@@ -27,7 +27,7 @@
 
   const nav = node('nav',null,'book-nav');
   nav.setAttribute('aria-label','Course');
-  const entries = {home,lessons:link('Lessons','#path'),experiments,practice:link('Practice','practice.html'),films:link('Films','#chapters')};
+  const entries = {home,book:link('Book',page==='book'?'book.html#index':'book.html'),lessons:link('Lessons','#path'),experiments,practice:link('Practice','practice.html'),films:link('Films','#chapters')};
   for (const [key,a] of Object.entries(entries)) {
     a.dataset.section = key;
     nav.append(a);
@@ -84,6 +84,7 @@
   // Load the topic and chapter indexes only when a reader opens Contents.
   const guide = [
     ['First lesson','#start','first principles two readings ratio power scaling dimension'],
+    ['Playable book','book.html#index','chapters printable questions review'],
     ['Learning path','#path','topics'],
     ['Guided lessons','#guided','puzzles'],
     ['Experiments','#experiments','labs'],
@@ -175,6 +176,13 @@
     panel.addEventListener('close',()=>{field.value='';render()});
     render();
     Promise.allSettled([
+      import('./book/catalog.js').then(({chapters})=>{
+        for (const chapter of chapters) {
+          index.push(['Book · '+chapter.title,chapter.pages.map((item,i)=>[
+            item.title,'book.html#'+chapter.id+'/'+(i+1),item.status+' '+item.quiz.ask+' '+item.text.replace(/<[^>]+>/g,' ')
+          ])]);
+        }
+      }),
       import('./atlas-data.js').then(({experiments,routes})=>{
         index.push(['Practice',Object.values(experiments).filter(([,path])=>path.startsWith('practice.html#'))]);
         index.push(['Atlas',routes.map(r=>[r.title,'atlas.html#'+r.id,r.question+' '+r.description])]);

@@ -12,6 +12,9 @@ h2{font-size:clamp(34px,3.25vw,50px);line-height:1.13}
 .herotext p{max-width:min(95%,44ch)}
 .actions{margin-top:28px;gap:12px clamp(16px,2vw,32px);font-size:15px;flex-wrap:wrap}
 .actions a{gap:12px;min-height:48px}
+#book-entry{color:var(--mint)}
+#book-entry:hover{color:var(--ink)}
+@media(min-width:761px) and (max-width:1290px){#book-entry{flex-basis:100%}}
 .begin{background:var(--mint);color:#071a22;font-weight:700;padding:12px 20px;border-radius:12px}
 .begin:hover{background:#b1fbec;color:#040d17}
 #art{min-width:0;position:relative;display:flex;align-items:center;flex-direction:column}

@@ -15,7 +15,8 @@ for(const route of routes){
   a.dataset.color=route.color;nav.append(a);
   const section=make('section',null,'route');section.id=route.id;section.dataset.color=route.color;
   const overview=make('div',null,'route-overview');
-  overview.append(make('h2',route.title),make('p',route.question,'route-question'),make('p',route.description,'route-description'));
+  overview.append(make('h2',route.title),make('p',route.question,'route-question'),make('p',route.description,'route-description'),
+    link('Open playable chapter →','book.html#'+route.id+'/1','back'));
   const list=make('ol',null,'route-list');
   for(const [part,id,demos,note] of route.rows){
     const ch=chapters.get(chapterKey(part,id));

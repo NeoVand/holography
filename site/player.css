@@ -135,6 +135,8 @@ main{min-width:0;padding-bottom:64px}
 .step img{display:block;object-fit:contain;max-height:54px;max-width:100%;object-position:left;mix-blend-mode:screen}
 .step:after{content:'';position:absolute;height:3px;bottom:0;left:0;width:var(--step,0%);background:var(--mint)}
 #question{margin:0 0 24px;font-size:16px;color:#c3d0df;letter-spacing:-.015em;text-wrap:pretty}
+#playable{display:inline-flex;align-items:center;min-height:44px;margin:-14px 0 10px;font-size:15px;color:var(--mint)}
+#playable:hover{text-decoration:underline;text-underline-offset:4px}
 #question span{font:12px var(--mono);color:var(--mint);margin-right:13px;letter-spacing:0}
 #stepHint{font-size:14px;margin-bottom:10px;color:var(--muted)}
 #experiments{margin:35px 0 23px;scroll-margin-top:18px}

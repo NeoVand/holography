@@ -115,7 +115,7 @@ function mount(root) {
     get('.first-turns').innerHTML =
       (step ? '<button type="button" id="first-back">← Back</button>' : '') +
       (page.next ? `<button type="button" id="first-next">${page.next} →</button>` :
-        '<a href="#path">Follow the learning path →</a>');
+        '<a href="book.html#math/1">Read chapter one →</a><a href="#path">All chapters ↓</a>');
     if (step) get('#first-back').onclick = () => move(step - 1);
     if (page.next) get('#first-next').onclick = () => move(step + 1);
     update();
@@ -131,4 +131,16 @@ function mount(root) {
 if (typeof document !== 'undefined') {
   const start = document.getElementById('start');
   if (start) mount(start);
+  const entry = document.getElementById('book-entry');
+  if (entry) {
+    const updateEntry = () => {
+      try {
+        const last = localStorage.getItem('holography-book-v1/last');
+        entry.textContent = last ? 'Resume the book →' : 'Open the book →';
+      } catch { /* Keep the ordinary link if storage is disabled. */ }
+    };
+    updateEntry();
+    window.addEventListener('pageshow', updateEntry);
+    window.addEventListener('storage', updateEntry);
+  }
 }
