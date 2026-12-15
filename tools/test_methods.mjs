@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {methodKinds,methodLabs} from '../site/methods.js';
+import {methodKinds,methodLabs,claimCases} from '../site/methods.js';
 import {authority as orbit} from '../site/orbits/authority.js';
 import {status as collapse} from '../site/labs/collapse.js';
 import {status as entanglement} from '../site/labs/entanglement.js';
@@ -39,4 +39,22 @@ test('the cross-lab map reuses each lab’s reviewed status instead of drifting'
   assert.equal(methodLabs[0].result,orbit.exact);
   assert.equal(methodLabs[0].limits,orbit.limits);
   assert.deepEqual(methodLabs[0].sources,orbit.sources);
+});
+
+test('the inference clinic covers every flagship lab with one defensible answer',()=>{
+  assert.deepEqual(claimCases.map(x=>x.id),methodLabs.map(x=>x.id));
+  for(const item of claimCases){
+    assert.ok(item.kind.length>12,item.id);
+    assert.ok(item.title.length>15,item.id+' title');
+    for(const key of ['observed','calculation','bridge','boundary','next']){
+      assert.equal(typeof item[key],'string',item.id+' '+key);
+      assert.ok(item[key].length>35,item.id+' '+key);
+    }
+    assert.ok(item.options.length>=3,item.id);
+    assert.ok(Number.isInteger(item.correct)&&item.options[item.correct],item.id);
+    for(const answer of item.options){
+      assert.equal(answer.length,2,item.id);
+      assert.ok(answer[0].length>25&&answer[1].length>35,item.id);
+    }
+  }
 });

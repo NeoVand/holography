@@ -31,6 +31,24 @@
       <div><dt>Not established</dt><dd>The open boundary: conclusions that do not follow from the calculation on screen.</dd></div>
     </dl>
   </section>
+  <section class="clinic" aria-labelledby="clinicTitle">
+    <div class="section-head"><div><p class="eyebrow">Inference clinic</p><h2 id="clinicTitle">What did the calculation earn?</h2></div><p id="clinicProgress" role="status">Case 1 of 6</p></div>
+    <p class="clinic-intro">Choose the strongest conclusion that follows. A correct calculation can still support a claim that is much narrower than its picture suggests.</p>
+    <nav id="caseNav" aria-label="Choose an experiment"></nav>
+    <div class="case-study">
+      <div class="case-copy">
+        <span id="caseKind"></span><h3 id="caseTitle"></h3><p id="caseObserved"></p>
+        <div id="caseOptions" role="group" aria-labelledby="casePrompt"></div>
+        <p id="caseFeedback" role="status"></p>
+      </div>
+      <div class="claim-path" aria-label="From calculation to research boundary">
+        <div><span>Calculation</span><p id="pathCalculation"></p></div>
+        <div><span>Bridge</span><p id="pathBridge"></p></div>
+        <div><span>Open boundary</span><p id="pathBoundary"></p></div>
+      </div>
+    </div>
+    <div class="case-footer"><p><span>What would strengthen it?</span><strong id="caseNext"></strong></p><a id="caseLab">Open experiment →</a></div>
+  </section>
   <section class="map" aria-labelledby="mapTitle">
     <div class="section-head"><div><p class="eyebrow">Claim map</p><h2 id="mapTitle">Six experiments, six scopes</h2></div><p id="methodCount" role="status">All six experiments</p></div>
     <div id="methodFilters" class="filters" role="group" aria-label="Filter experiments by result type">
