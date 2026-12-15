@@ -99,6 +99,27 @@ try{
   await get('#solve').click();
   assert.match(await get('#verdict').innerText(),/transition/);
   await layout(1380);
+  await go('atlas.html#dictionary');
+  assert.equal(await get('a[href="branes.html"]').count(),2);
+  await get('a[href="branes.html"]').first().click();
+  await get('#pin').click();
+  await get('#pairs button[aria-label^="From 2 to 3,"]').click();
+  assert.match(await get('#product').innerText(),/E₁₂ × E₂₃ = E₁₃/);
+  await get('#pairs button[aria-label^="From 3 to 2,"]').click();
+  assert.match(await get('#product').innerText(),/= 0/);
+  await get('[name=size][value="0.5"]').check();
+  await change('#gap',8);
+  assert.equal(await get('#mass').innerText(),'Mass = 2');
+  await change('#gap',4);
+  assert.match(await get('#feedback').innerText(),/recovered/);
+  await layout(320);
+  await get('#gap').press('Home');
+  assert.match(await get('#caption').innerText(),/coincide/);
+  assert.equal(await get('#arrow').isVisible(),false);
+  await get('#gap').press('ArrowRight');
+  assert.equal(await get('#arrow').isVisible(),true);
+  await layout(360);
+  await layout(1380);
   await go('');
   await change('#mass',35);
   const route=await get('.launch').getAttribute('href');
@@ -167,8 +188,8 @@ try{
     await layout(360);
   }
   if(!labsOnly){
-    for(const [chapter,href] of [[10,'cardy.html'],[17,'atlas.html#thermal-interval']]){
-      await go('watch.html?part=2&chapter='+chapter);
+    for(const [part,chapter,href] of [[1,17,'branes.html'],[2,5,'branes.html'],[2,10,'cardy.html'],[2,17,'atlas.html#thermal-interval']]){
+      await go('watch.html?part='+part+'&chapter='+chapter);
       await get('#experiments a[href="'+href+'"]').waitFor();
     }
     for(const part of [1,2]){

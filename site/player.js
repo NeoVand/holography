@@ -8,6 +8,8 @@ document.documentElement.dataset.part = String(part);
 // The experiments are separate from the 20 chapter exercises in the book.
 // The same model can illuminate a different question in each part.
 const experiments = {
+ branes: ['Strings between branes','Choose two endpoints, multiply their matrices and keep a stretched string’s mass fixed.',
+  '<path d="M10 6V58M36 6V58M62 6V58" stroke="#abcaff"/><path d="M10 27H62L54 21M62 27L54 33"/><circle cx="10" cy="27" r="3" fill="currentColor"/>','branes.html'],
  cardy: ['Counting states','Balance two terms to find the entropy. Does the argument survive a smaller horizon?',
   '<path d="M4 53H68M8 46L64 10" opacity=".55"/><path d="M8 10Q18 43 32 43T64 10" stroke="#fff"/><circle cx="32" cy="43" r="3" fill="currentColor"/>','cardy.html'],
  thermalInterval: ['Thermal interval','Widen an interval and see how close its geodesic comes to the horizon.',
@@ -28,10 +30,10 @@ const experiments = {
 const chapterRoutes = part === 1 ? {
  0:['orbit'], 3:['code'], 4:['reconstruction'], 6:['information'], 7:['code'],
  8:['reconstruction'], 9:['entanglement','code'], 10:['collapse'], 11:['orbit'],
- 12:['collapse'], 13:['reconstruction'], 16:['entanglement'], 18:['orbit','reconstruction']
+ 12:['collapse'], 13:['reconstruction'], 16:['entanglement'], 17:['branes'], 18:['orbit','reconstruction']
 } : {
  0:['orbit'], 1:['collapse'], 2:['information'], 3:['orbit','entanglement'],
- 4:['entanglement'], 6:['reconstruction'], 7:['reconstruction'], 9:['collapse'],
+ 4:['entanglement'], 5:['branes'], 6:['reconstruction'], 7:['reconstruction'], 9:['collapse'],
  10:['cardy','orbit'], 11:['entanglement'], 12:['reconstruction','code'], 13:['information','collapse'],
  14:['information'], 15:['information'], 17:['thermalInterval','entanglement'], 18:['reconstruction'], 19:['orbit']
 };

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Strings between branes · Holography</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="branes.css">
+<script type="module" src="branes.js"></script>
+</head>
+<body>
+<header class="mast"><div class="frame">
+  <a class="wordmark" href="./"><img src="assets/mark.svg" width="31" height="31" alt="">Holography</a>
+  <nav aria-label="Course"><a href="Holography-and-AdS-CFT.pdf#page=120">Textbook p. 120</a><a href="atlas.html#dictionary">Learning atlas</a></nav>
+</div></header>
+<main class="frame">
+  <a class="film" href="watch.html?part=1&amp;chapter=17">Part I · Strings, branes and gravity ↗</a>
+  <h1>Why do strings give us matrices?</h1>
+  <p class="intro">A brane is a surface where an open string can end. Each end can land on any of three parallel branes. Pick a row for the start and a column for the finish.</p>
+  <noscript>Enable JavaScript to move the branes. The derivation below works on paper.</noscript>
+  <div class="bench">
+    <section class="choices" aria-labelledby="gridTitle">
+      <h2 id="gridTitle">Nine ways to place the ends</h2>
+      <p>The starting string has mass 1 in our units. Each cell shows the mass for that pair of endpoints.</p>
+      <div id="pairs" role="group" aria-label="Choose a start row and finish column"></div>
+      <div class="join">
+        <button id="pin" type="button">Multiply by a second string</button>
+        <p id="product" aria-live="polite">Try reversing the endpoints. Does the mass change?</p>
+      </div>
+    </section>
+    <section class="scene" aria-labelledby="diagramTitle">
+      <div class="heading"><h2 id="diagramTitle">String <span id="pair"></span></h2><output id="mass" for="gap"></output></div>
+      <svg viewBox="0 0 544 192" role="img" aria-labelledby="description">
+        <title id="description">Three parallel D3-branes shown edge-on</title>
+        <defs>
+          <linearGradient id="brane" x2="0" y2="1">
+            <stop stop-color="#91b9ff" stop-opacity="0"/><stop offset=".5" stop-color="#91b9ff" stop-opacity=".23"/><stop offset="1" stop-color="#91b9ff" stop-opacity="0"/>
+          </linearGradient>
+          <g id="slice"><rect x="-12" y="22" width="24" height="156" fill="url(#brane)"/><path d="M0 30V170" stroke="#abcaff" stroke-width="2"/></g>
+        </defs>
+        <path d="M32 100H512" stroke="#a6bcd941" stroke-dasharray="2 6"/>
+        <g id="branes"><use href="#slice"/><use href="#slice"/><use href="#slice"/></g>
+        <path id="leaders" stroke="#abcaff" stroke-opacity=".6" fill="none"/>
+        <g id="labels" text-anchor="middle" fill="#c4d8f6" font-size="19"><text y="19">1</text><text y="19">2</text><text y="19">3</text></g>
+        <g fill="currentColor" color="#79edd5">
+          <path id="string" stroke="currentColor" stroke-width="4"/>
+          <circle id="start" cy="100" r="5"/>
+          <path id="arrow" d="M0 0L-10 -7V7Z"/>
+          <circle id="same" cy="100" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+        </g>
+      </svg>
+      <p class="caption" id="caption"></p>
+      <div class="heading"><label for="gap">Neighbor spacing</label><output id="spacing" for="gap"></output></div>
+      <input type="range" id="gap" min="0" max="16" value="16" step="1">
+      <fieldset>
+        <legend>String length scale</legend>
+        <div class="sizes">
+          <label><input type="radio" name="size" value="1" checked>Original</label>
+          <label><input type="radio" name="size" value="0.5">Half</label>
+          <label><input type="radio" name="size" value="0.25">Quarter</label>
+        </div>
+      </fieldset>
+      <div class="task">
+        <h2>Keep the mass fixed</h2>
+        <p id="feedback" role="status"></p>
+      </div>
+    </section>
+  </div>
+  <article class="reading">
+    <h2>Two labels become a product</h2>
+    <p>A D3-brane extends in three spatial directions. Each blue line shows one brane edge-on, with two directions omitted. We put the branes along one transverse axis. The arrow shows the shortest stretched string and its orientation. A dot with a ring marks zero separation.</p>
+    <p>With N branes, each end has N choices, so there are N² ordered pairs. These are the <strong>Chan–Paton labels</strong>. Represent the pair i → j by a matrix Eᵢⱼ with a single 1 at row i, column j and zeros elsewhere. The grid above lists the masses for the pairs. Its numbers are separate from the entries of Eᵢⱼ.</p>
+    <p>Choose 1 → 2, keep it, then select 2 → 3. The shared label 2 disappears and the outer labels survive. Reverse the order and the middle labels no longer match. This is matrix multiplication in the convention where we read the strings from left to right.</p>
+    <math display="block"><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>E</mi><mrow><mi>k</mi><mi>l</mi></mrow></msub><mo>=</mo><msub><mi>δ</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><msub><mi>E</mi><mrow><mi>i</mi><mi>l</mi></mrow></msub></math>
+    <p>The symbol δ is 1 for matching labels and 0 otherwise. For superpositions, sum over all possible shared labels. This gives the familiar row-times-column rule. The product is exact endpoint algebra. A physical scattering amplitude also depends on the string states and their motion.</p>
+    <h2>Why shrinking the string scale can make a particle heavier</h2>
+    <p>Consider parallel, identical type IIB D3-branes in flat space. In natural units, a straight string of span d stores energy equal to its tension times d. For the lightest stretched states the oscillator contribution to mass squared vanishes. With string length scale ℓₛ and α′ = ℓₛ², the mass is</p>
+    <math display="block"><msub><mi>m</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mi>d</mi><mrow><mn>2</mn><mi>π</mi><msup><mi>α</mi><mo>′</mo></msup></mrow></mfrac><mo>,</mo><mspace width="1em"/><mi>d</mi><mo>=</mo><mo>|</mo><mi>i</mi><mo>−</mo><mi>j</mi><mo>|</mo><mi>b</mi></math>
+    <p>Here b is the spacing between neighbors. The arrow’s length measures d. The buttons change ℓₛ, the scale that sets the tension. Halving ℓₛ makes the tension four times larger. To keep the same nonzero mass you must bring the branes four times closer.</p>
+    <p>At zero spacing all nine sectors have massless vector modes. In this description the <a href="https://arxiv.org/pdf/hep-th/9510135#page=8">unbroken gauge symmetry</a> grows from U(1)³ to U(3). Even when the branes coincide, the endpoint labels still distinguish matrix entries in a chosen basis.</p>
+    <p><strong>Connection to AdS/CFT.</strong> Maldacena’s decoupling limit takes α′ toward zero with separation divided by α′ fixed. The controls show finite steps along that scaling. Establishing the duality requires much more than this mass relation.</p>
+    <h3>Read the calculations</h3>
+    <p><a href="https://arxiv.org/pdf/hep-th/9611050#page=4">Polchinski, equations 8–10 on endpoint factors</a> · <a href="https://arxiv.org/pdf/hep-th/9510017#page=5">Polchinski on stretched strings</a> · <a href="https://arxiv.org/pdf/hep-th/9711200#page=3">Maldacena, equation 2.1</a></p>
+  </article>
+</main>
+<footer class="frame"><a href="atlas.html#dictionary">← Learning atlas</a><a href="watch.html?part=2&amp;chapter=5">The D3-brane argument →</a></footer>
+</body></html>

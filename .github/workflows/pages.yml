@@ -97,6 +97,8 @@ jobs:
                   probe("", b"Holography")
                   probe("atlas.html", b"The learning atlas")
                   probe("atlas-data.js", b"const routes")
+                  probe("branes.html", b"Strings between branes")
+                  probe("branes.js", b"function relativeMass")
                   probe("cardy.html", b"Counting black hole states")
                   probe("cardy.js", b"function evaluateTrial")
                   probe("thermal.js", b"function depth")
