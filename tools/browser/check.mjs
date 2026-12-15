@@ -261,8 +261,11 @@ try{
     if(slug==='reconstruction'){
       await change('#rec-frames',1);
       assert.match(await get('#liveClaimText').innerText(),/35 independent coefficient choices/);
+      assert.match(await get('#rec-fit-error').innerText(),/≈ 0%/);
+      assert.doesNotMatch(await get('#rec-forecast-error').innerText(),/≈ 0%/);
       await get('[data-count="6"]').click();
       assert.match(await get('#liveClaimTag').innerText(),/Exact within the finite basis/i);
+      assert.match(await get('#rec-forecast-error').innerText(),/≈ 0%/);
       await change('#rec-noise',1);
       assert.match(await get('#liveClaimTag').innerText(),/Numerical least squares/i);
     }

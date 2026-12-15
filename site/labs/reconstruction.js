@@ -166,6 +166,38 @@ export function relativeError(truth,fit) {
   return den === 0 && num === 0 ? 0 : sqrt(num/den);
 }
 
+// Separate agreement with the supplied observations from prediction at times
+// the solver never receives. Both are dimensionless relative RMS scores.
+export function measuredResidual(readings, fit) {
+  if (!Array.isArray(readings) || readings.length < 1 || readings.length > 12 ||
+      readings.some(row => !row || row.length !== sensors || !Array.from(row).every(Number.isFinite)) ||
+      !fit || fit.length !== 42 || !Array.from(fit).every(Number.isFinite)) {
+    throw new RangeError('Expected measured frames and 42 finite fitted coefficients');
+  }
+  let error=0, scale=0;
+  for(let j=0;j<readings.length;j++) for(let i=0;i<sensors;i++) {
+    const observed=readings[j][i];
+    const residual=boundary(fit,j*dt,turn*i/sensors)-observed;
+    error+=residual*residual;scale+=observed*observed;
+  }
+  return scale===0 ? (error===0 ? 0 : Infinity) : sqrt(error/scale);
+}
+
+export function forecastError(truth, fit, first, last=25) {
+  if (!truth || truth.length !== 42 || !Array.from(truth).every(Number.isFinite) ||
+      !fit || fit.length !== 42 || !Array.from(fit).every(Number.isFinite) ||
+      !Number.isInteger(first) || !Number.isInteger(last) || first < 1 || first >= last || last > 25) {
+    throw new RangeError('Expected two finite coefficient vectors and 1 ≤ first < last ≤ 25');
+  }
+  let error=0, scale=0;
+  for(let j=first;j<last;j++) for(let i=0;i<sensors;i++) {
+    const original=boundary(truth,j*dt,turn*i/sensors);
+    const residual=boundary(fit,j*dt,turn*i/sensors)-original;
+    error+=residual*residual;scale+=original*original;
+  }
+  return scale===0 ? (error===0 ? 0 : Infinity) : sqrt(error/scale);
+}
+
 export function reconstructionClaim(frames, noise) {
   if (!Number.isInteger(frames) || frames < 1 || frames > 12 ||
       !Number.isFinite(noise) || noise < 0 || noise > 12) {
@@ -495,14 +527,21 @@ export default function mount({canvas, controls, readout, params, update, claim}
     fit=reconstruct(readings);
     difference=fit.map((x,i) => x-truth[i]);
     forecast=forecastMap(fit);
-    const error=relativeError(truth,fit)*100;
-    const metric=error<1e-8?'≈ 0%':(error<1?error.toFixed(2):error.toFixed(1))+'%';
+    const percentScore=value=>!Number.isFinite(value)?'∞':value<1e-10?'≈ 0%':
+      (value*100<1?(value*100).toFixed(2):(value*100).toFixed(1))+'%';
+    const metric=percentScore(relativeError(truth,fit));
+    const observed=percentScore(measuredResidual(readings,fit));
+    const predicted=percentScore(forecastError(truth,fit,frames));
     const rank=7*Math.min(frames,6);
     claim(reconstructionClaim(frames,noise));
     const note=rank<42?(42-rank)+' independent choices remain. Try six snapshots.':
       noise?'The fit uses all readings, including noise.':'All 42 coefficients are determined.';
     readout.innerHTML=`<div class="caption">Relative bulk RMS error</div>
       <div class="metric">${metric}</div>
+      <div class="diagnostics">
+        <div><span class="caption">Seen-data residual</span><strong id="rec-fit-error">${observed}</strong></div>
+        <div><span class="caption">Unseen-rim error</span><strong id="rec-forecast-error">${predicted}</strong></div>
+      </div>
       <p>${16*frames} readings · rank ${rank} of 42</p>
       <p class="hint">${note}</p>`;
     get('wave').value=wave;
@@ -588,6 +627,9 @@ export const lesson = `
 <h3>How to read the picture</h3>
 <p>Amber means negative, teal means positive, and the darkest blue means close to zero. The two disks use the same scale. White dots read the same point in each. The right disk shows either the fitted wave or the signed difference, fit minus original. Fine contours mark steps of one eighth in field amplitude. Color intensity compresses large values, so use the probes for numbers.</p>
 <p>The thin band outside each disk shows its rescaled boundary signal. Its color scale covers four times the amplitude range of the interior. Below, read one vertical column from angle zero at the bottom to a full turn at the top. The two ends repeat the same sensor. Time increases to the right. Only the blocks before the mint divider enter the fit. The smooth region beyond it is the forecast. The moving white cursor selects the instant shown above. The measurement window stays fixed while you watch.</p>
+<p>The three scores ask different questions. <strong>Seen-data residual</strong> checks only the colored blocks supplied to the solver. <strong>Unseen-rim error</strong> checks the smooth forecast against withheld synthetic readings through the rest of the displayed period. <strong>Bulk error</strong> compares the fields throughout the disk and a full period. The latter two use the known teaching example only for scoring; the solver never sees that answer.</p>
+<details><summary>Why can zero residual still be a bad prediction?</summary>
+<p>Fitting asks whether a candidate reproduces the equations already imposed. Prediction asks whether it gets new equations right. With one noiseless snapshot, the minimum-norm candidate matches every supplied sensor, so its seen-data residual is zero. Thirty-five coefficient directions remain unconstrained, however, and they affect later boundary values and the interior. Six independent snapshots remove those directions inside this finite basis. This is why a small training residual is not by itself evidence of unique reconstruction.</p></details>
 
 <h2>How a vanishing wave leaves a signal</h2>
 <p>We use a real, massless scalar field Φ, one number at each point of a fixed three-dimensional anti-de Sitter spacetime. Its two spatial coordinates are a radial angle ρ and an ordinary angle θ around the circle. Global time τ is measured in units of the AdS radius with light speed set to one. The center has ρ = 0 and the boundary is approached as ρ tends to π/2. The drawing uses disk radius <em>r</em> = sin ρ.</p>

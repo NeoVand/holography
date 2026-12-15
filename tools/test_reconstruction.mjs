@@ -2,7 +2,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  boundary, field, measure, preset, radial, reconstruct, relativeError,
+  boundary, field, forecastError, measure, measuredResidual, preset, radial, reconstruct, relativeError,
 } from '../site/labs/reconstruction.js';
 
 const {sin,cos,PI,sqrt,abs} = Math;
@@ -105,6 +105,43 @@ test('snapshot twins have the same entire first trace but opposite probe signs',
   close(relativeError(a,reconstruct(measure(a,4))),.442,5e-4);
 });
 
+test('seen-data fit and held-out prediction are distinct diagnostics', () => {
+  for(const name of ['packet','twin','pulse','turn']) {
+    const truth=preset(name), one=measure(truth,1), short=reconstruct(one);
+    close(measuredResidual(one,short),0);
+    assert.ok(forecastError(truth,short,1)>.1,name+' should not be identified by one frame');
+    const six=measure(truth,6), exact=reconstruct(six);
+    close(measuredResidual(six,exact),0);
+    close(forecastError(truth,exact,6),0);
+  }
+});
+
+test('reported residuals equal independent sums over seen and withheld sensors', () => {
+  const truth=preset('packet'), readings=measure(truth,9,3), fit=reconstruct(readings);
+  let seenNum=0,seenDen=0,futureNum=0,futureDen=0;
+  for(let j=0;j<9;j++)for(let i=0;i<16;i++){
+    const value=readings[j][i], residual=boundary(fit,j*PI/12,i*turn/16)-value;
+    seenNum+=residual*residual;seenDen+=value*value;
+  }
+  for(let j=9;j<25;j++)for(let i=0;i<16;i++){
+    const value=boundary(truth,j*PI/12,i*turn/16);
+    const residual=boundary(fit,j*PI/12,i*turn/16)-value;
+    futureNum+=residual*residual;futureDen+=value*value;
+  }
+  close(measuredResidual(readings,fit),sqrt(seenNum/seenDen));
+  close(forecastError(truth,fit,9),sqrt(futureNum/futureDen));
+  assert.ok(measuredResidual(readings,fit)>0);
+  assert.ok(forecastError(truth,fit,9)>0);
+});
+
+test('diagnostic scores reject malformed inputs', () => {
+  const truth=preset('packet'), fit=reconstruct(measure(truth,6));
+  assert.throws(()=>measuredResidual([],fit),RangeError);
+  assert.throws(()=>measuredResidual(measure(truth,1),fit.slice(1)),RangeError);
+  assert.throws(()=>forecastError(truth,fit,0),RangeError);
+  assert.throws(()=>forecastError(truth,fit,6,26),RangeError);
+});
+
 test('seeded noise is nested and the tall fit is least squares', () => {
   const truth=preset('pulse'), record=measure(truth,11,4);
   assert.deepEqual(record.slice(0,4),measure(truth,4,4));
@@ -136,3 +173,4 @@ test('decoder rejects malformed, nonfinite and unsupported measurements', () => 
     assert.throws(()=>reconstruct(invalid),RangeError);
   }
 });
+

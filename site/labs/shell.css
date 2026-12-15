@@ -43,6 +43,10 @@ body{background:radial-gradient(80vw 700px at 18% 19rem,#12243a65,transparent),v
 #readout{margin-bottom:22px;font-size:15px;color:#b7c7d9;font-variant-numeric:tabular-nums}
 #readout strong{font-size:23px;color:var(--mint);letter-spacing:-.04em}
 #readout p+p{margin-top:6px}
+#readout .diagnostics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 13px}
+#readout .diagnostics>div{min-width:0;padding:9px 10px;border-radius:11px;background:#ffffff08}
+#readout .diagnostics .caption{display:block;font-size:9.5px;letter-spacing:.065em}
+#readout .diagnostics strong{display:block;margin-top:2px;font:700 17px/1.35 var(--mono);color:#d9e6f2;letter-spacing:-.035em}
 #controls label{display:block;margin-top:16px}
 #controls label>output,#controls output{float:right;color:var(--peach);font:14px/1.55 Mono,monospace}
 #desk .choices{display:flex;gap:5px;flex-wrap:wrap;margin:9px 0}
@@ -69,7 +73,7 @@ body{background:radial-gradient(80vw 700px at 18% 19rem,#12243a65,transparent),v
 #checkFeedback{max-width:76ch;margin:16px 0 0;color:#c7d3e0;font-size:14px;line-height:1.62;text-wrap:pretty}
 #problem{color:var(--peach)}
 @media(max-width:920px){#studio{grid-template-columns:1fr;gap:14px}#desk{width:min(100%,630px);margin:auto}#board{height:clamp(400px,65vw,490px)}}
-@media(max-width:600px){#navigator{display:block;font-size:11px}#method{display:block}#question{margin:10px 0}#transport{gap:12px;font-size:12px}#notice{font-size:11px}#desk{font-size:14px}.live-claim{grid-template-columns:1fr;gap:5px;margin-bottom:14px}.live-claim span{justify-self:start}#readout{margin-bottom:14px}#desk label{margin-top:11px}#transport button{white-space:nowrap}}
+@media(max-width:600px){#navigator{display:block;font-size:11px}#method{display:block}#question{margin:10px 0}#transport{gap:12px;font-size:12px}#notice{font-size:11px}#desk{font-size:14px}.live-claim{grid-template-columns:1fr;gap:5px;margin-bottom:14px}.live-claim span{justify-self:start}#readout{margin-bottom:14px}#readout .diagnostics{gap:6px}#readout .diagnostics>div{padding:8px}#desk label{margin-top:11px}#transport button{white-space:nowrap}}
 @media(max-width:650px){#statusCard summary{align-items:flex-start;flex-wrap:wrap;gap:7px 9px}#statusCard summary strong{order:3;width:100%}#statusCard .disclose{font-size:11px}#statusCard dl{grid-template-columns:1fr}#statusCard dd{font-size:13px}#checkpoint{margin:38px 0 58px;padding:18px 14px}#checkOptions{grid-template-columns:1fr}#checkOptions button{font-size:13px;padding:11px 12px}}
 
 
