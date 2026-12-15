@@ -54,6 +54,7 @@ body{background:radial-gradient(80vw 700px at 18% 19rem,#12243a65,transparent),v
 #desk select{background-color:#152333;max-width:100%}
 #desk button:hover{background:#ffffff16}
 #desk button[aria-pressed=true]{background:#79edd521;color:var(--mint)}
+#desk button[data-fault]:not([data-fault="none"])[aria-pressed=true]{background:#ac9aff1d;color:#c9bfff}
 #desk button:disabled{opacity:.48;cursor:default}
 #desk .hint{font-size:13px;color:var(--muted);margin:10px 0 0;text-wrap:pretty}
 #desk .caption{font:11px/1.5 var(--mono);letter-spacing:.095em;text-transform:uppercase;color:var(--muted)}

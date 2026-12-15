@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  settings, prepare, encode, reduce, permutation, decode, inspect
+  settings, prepare, encode, phaseFault, reduce, permutation, decode, inspect, codeClaim
 } from "../site/labs/code.js";
 
 const D = [0,1,2];
@@ -81,6 +81,42 @@ test("Changing only phases flips the plus test with any pair and leaves every si
   assert.equal(empty.plus,null);assert.equal(empty.fidelity,null);assert.equal(empty.out,null);
 });
 
+test("A phase fault is harmless only when its physical share is erased",()=>{
+  const equal=prepare(read("p0=100&p1=100&f1=0&f2=0"));
+  for(const [a,b] of pairs){
+    const kept=letters([a,b]),lost=3-a-b;
+    const clean=inspect(equal,kept);
+    const discarded=inspect(equal,kept,"ABC"[lost]);
+    near(discarded.fidelity,1);near(discarded.plus,1);
+    for(const i of D)for(const j of D)complex(discarded.out[i][j],clean.out[i][j]);
+    for(const used of [a,b]){
+      const corrupted=inspect(equal,kept,"ABC"[used]);
+      near(corrupted.fidelity,0);near(corrupted.plus,0);
+    }
+  }
+});
+
+test("Local phase faults preserve the no-information result of every single share",()=>{
+  const state=prepare(read("p0=73&p1=121&f1=37&f2=-91"));
+  for(const kept of "ABC")for(const fault of "ABC"){
+    const result=inspect(state,kept,fault);
+    near(result.fidelity,1/3);near(result.plus,1/3);
+  }
+  const clean=encode(state),faulted=phaseFault(clean,0);
+  faulted.forEach((word,i)=>near(Math.hypot(...word.amplitude),Math.hypot(...clean[i].amplitude)));
+  assert.throws(()=>phaseFault(clean,3),RangeError);
+});
+
+test("Live code claims distinguish erasure recovery from unsupported corruption",()=>{
+  assert.equal(codeClaim("AB").tone,"toy");
+  assert.equal(codeClaim("AB","C").tone,"exact");
+  assert.match(codeClaim("AB","C").text,/exactly unchanged/);
+  assert.equal(codeClaim("AB","A").tone,"caution");
+  assert.match(codeClaim("AB","A").text,/not guaranteed/);
+  assert.equal(codeClaim("A","A").tag,"Exact no-information result");
+  assert.throws(()=>codeClaim("AX","none"),RangeError);
+});
+
 test("Default example, degenerate probabilities, and independently generated complex states",()=>{
   const example=inspect(prepare(read("")),"AB");
   near(example.words[0].amplitude[0],Math.sqrt(1/6));
@@ -104,13 +140,15 @@ test("Default example, degenerate probabilities, and independently generated com
 
 test("Copy-link parsing validates the share pattern and keeps the state normalized",()=>{
   assert.deepEqual(read("kept=none&p0=-123&p1=399&f1=1000&f2=-333"),
-                   {kept:"",p0:0,p1:300,f1:180,f2:-180});
+                   {kept:"",fault:"none",p0:0,p1:300,f1:180,f2:-180});
   const almost=read("kept=AC&p0=299.6&p1=200&f1=0.6&f2=-1.9");
-  assert.deepEqual(almost,{kept:"AC",p0:300,p1:0,f1:1,f2:-2});
+  assert.deepEqual(almost,{kept:"AC",fault:"none",p0:300,p1:0,f1:1,f2:-2});
   assert.deepEqual(read("kept=%3Cscript%3E&p0=Infinity&p1=NaN&f1=wrong&f2="),read(""));
   for(const kept of ["none","A","B","C","AB","BC","AC","ABC"]) {
     assert.equal(read("kept="+kept).kept,kept==="none"?"":kept);
   }
+  for(const fault of ["A","B","C"])assert.equal(read("fault="+fault).fault,fault);
+  assert.equal(read("fault=unknown").fault,"none");
 });
 
 test("All three pair-supported phase operations agree inside the code and can differ outside it",()=>{
@@ -123,3 +161,4 @@ test("All three pair-supported phase operations agree inside the code and can di
   const [x,y]=factors([0,0,1]);
   near(x,1);near(y,-.5);
 });
+

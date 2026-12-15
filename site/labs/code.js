@@ -37,7 +37,7 @@ const PRESETS = [
   {name: "Equal", p0: 100, p1: 100, f1: 0, f2: 0},
   {name: "Twist", p0: 100, p1: 100, f1: 120, f2: -120},
 ];
-const INITIAL = {kept:"AB", p0: 150, p1: 100, f1: 60, f2: -105};
+const INITIAL = {kept:"AB", fault:"none", p0: 150, p1: 100, f1: 60, f2: -105};
 
 export function settings(params) {
   function value(key, lo, hi) {
@@ -48,7 +48,8 @@ export function settings(params) {
   const p0 = value("p0", 0, TOTAL);
   const shares = params.get("kept");
   const kept = shares === "none" ? "" : shares && /^A?B?C?$/.test(shares) ? shares : INITIAL.kept;
-  return {kept, p0, p1: value("p1", 0, TOTAL-p0), f1: value("f1", -180, 180), f2: value("f2", -180, 180)};
+  const fault = ABC.includes(params.get("fault")) ? params.get("fault") : "none";
+  return {kept, fault, p0, p1: value("p1", 0, TOTAL-p0), f1: value("f1", -180, 180), f2: value("f2", -180, 180)};
 }
 
 export function prepare({p0, p1, f1, f2}) {
@@ -66,6 +67,16 @@ export function encode(psi) {
     digits: [j, mod(j+i), mod(j-i)],
     amplitude: psi[i].map(x => x / Math.sqrt(3))
   })));
+}
+
+// Generalized Pauli Z on one physical qutrit: |x> -> exp(2πix/3)|x>.
+// This is a coherent unitary fault, not a measurement or a classical flag.
+export function phaseFault(words, share) {
+  if (!Number.isInteger(share) || share < 0 || share > 2) throw new RangeError('Expected share 0, 1 or 2');
+  return words.map(word=>{
+    const angle=TURN*word.digits[share]/3, [a,b]=word.amplitude;
+    return {...word, digits:word.digits.slice(), amplitude:[a*Math.cos(angle)-b*Math.sin(angle),a*Math.sin(angle)+b*Math.cos(angle)]};
+  });
 }
 
 // Explicitly sum the partial trace. Separate ket and bra allow testing
@@ -97,8 +108,10 @@ export function decode(pairMatrix) {
   return out;
 }
 
-export function inspect(psi, kept) {
-  const words = encode(psi);
+export function inspect(psi, kept, fault="none") {
+  if (fault!=="none" && !ABC.includes(fault)) throw new RangeError('Expected no fault or share A, B or C');
+  const encoded=encode(psi);
+  const words = fault==="none" ? encoded : phaseFault(encoded,ABC.indexOf(fault));
   const start = DIGITS.find(k => kept.includes(ABC[k]) && kept.includes(ABC[mod(k+1)]));
   const pair = start === undefined ? null : [start, mod(start+1)];
   const single = kept.length === 1 ? ABC.indexOf(kept) : null;
@@ -115,6 +128,29 @@ export function inspect(psi, kept) {
     plus += a/3;           // ⟨+|ρ|+⟩
   }
   return {words, pair, group, out, fidelity:unit(fidelity), plus:unit(plus)};
+}
+
+export function codeClaim(kept, fault="none") {
+  if (!/^(?:|A|B|C|AB|AC|BC|ABC)$/.test(kept) || (fault!=="none"&&!ABC.includes(fault)))
+    throw new RangeError('Expected a valid surviving set and fault location');
+  const start = DIGITS.find(k => kept.includes(ABC[k]) && kept.includes(ABC[mod(k+1)]));
+  const pair = start===undefined ? null : [start,mod(start+1)];
+  if (!pair) return kept ? {
+    tag:'Exact no-information result',tone:'toy',
+    text:'One surviving share is exactly maximally mixed, even after a local phase fault. It contains no input-dependent statistics.'
+  } : {tag:'No surviving system',tone:'neutral',text:'With every physical qutrit erased, there is no output system to decode.'};
+  if (fault==='none') return {
+    tag:'Exact toy-model recovery',tone:'toy',
+    text:`The ${ABC[pair[0]]}${ABC[pair[1]]} decoder exactly recovers every logical qutrit after the other share is erased.`
+  };
+  if (!pair.includes(ABC.indexOf(fault))) return {
+    tag:'Fault discarded with erasure',tone:'exact',
+    text:`The phase fault acts only on erased share ${fault}. The reduced ${ABC[pair[0]]}${ABC[pair[1]]} state and recovered logical qutrit are exactly unchanged.`
+  };
+  return {
+    tag:'Outside the erasure guarantee',tone:'caution',
+    text:`The decoder uses corrupted share ${fault}. This distance-two code is not guaranteed to correct an unknown single-share fault.`
+  };
 }
 
 const INK="#f3f5f8", MINT="#79edd5", SUN="#ffbf84", VIOLET="#ac9aff", GRAY="#a7bacb";
@@ -196,7 +232,7 @@ function paint(ctx, w, h, t, state, result, cell) {
   circle(left,centerY,r+6,FAINT+"57",1);
   const angles=[-Math.PI/2,Math.PI/6,5*Math.PI/6];
   for (let k=0;k<3;k++) {
-    const a=angles[k], selected=kept.includes(ABC[k]), used=pair?.includes(k);
+    const a=angles[k], selected=kept.includes(ABC[k]), used=pair?.includes(k), faulty=state.fault===ABC[k];
     const [x,y]=pos(a);
     const track=selected ? MINT : "#60778a";
     const from=a-Math.PI/3+.056, to=a+Math.PI/3-.056;
@@ -228,6 +264,11 @@ function paint(ctx, w, h, t, state, result, cell) {
     circle(x,y,node,selected ? MINT : "#192838");
     if (!selected) circle(x,y,node,"#61758b",1.2);
     label(ABC[k],x,y+.3,node*.97,selected ? DARK : GRAY,"center","Inter",700);
+    if (faulty) {
+      circle(x,y,node+5,VIOLET,1.8);
+      const px=x-node*.82,py=y+node*.82;
+      circle(px,py,7.4,DARK);label('Z',px,py+.2,9,VIOLET,'center','Mono',700);
+    }
     if (!selected) {
       // Mark an erasure without obscuring the share letter.
       const px=x+node*.81,py=y-node*.81;
@@ -340,11 +381,11 @@ export function registerScene(c,w,h,cam,state,result,preview=false){
   const s=new Scene(c,w,h,cam,{box:[1,1,1],pad:preview?17:38});
   const origin=[-1,-1,-1];
   for(let k=0;k<3;k++){
-    const axis=ABC[k],kept=state.kept.includes(axis);
+    const axis=ABC[k],kept=state.kept.includes(axis),faulty=state.fault===axis;
     const pos=(u,v,r)=>[0,1,2].map(j=>[r,u,v][mod(j-k)]);
     for(const i of [-1,0,1])for(const j of [-1,0,1]){
       const main=i===-1&&j===-1;
-      s.line([pos(i,j,-1),pos(i,j,1)],main?(kept?MINT:SUN):kept?'#a4d3ff56':'#ffbf8433',main?2:1,kept?[]:[4,5]);
+      s.line([pos(i,j,-1),pos(i,j,1)],main?(faulty?VIOLET:kept?MINT:SUN):kept?'#a4d3ff56':'#ffbf8433',main?2:1,kept?[]:[4,5]);
     }
 
   }
@@ -364,13 +405,13 @@ export function registerScene(c,w,h,cam,state,result,preview=false){
     s.label(origin,'000',INK,0,31);
     for(let k=0;k<3;k++){
       const q=origin.slice();q[k]=1;
-      s.label(q,ABC[k]+' = 2',state.kept.includes(ABC[k])?MINT:SUN,k===1?36:0,k===2?-23:22);
+      s.label(q,ABC[k]+' = 2'+(state.fault===ABC[k]?' · Z fault':''),state.fault===ABC[k]?VIOLET:state.kept.includes(ABC[k])?MINT:SUN,k===1?36:0,k===2?-23:22);
     }
   }
   return 'Drag to inspect the encoded state before loss. A, B and C each run from 0 to 2. Area gives probability, the hand gives phase from the right. Dashed axes are erased. Open Decoder for the surviving state.';
 }
 
-export default function mount({canvas, controls, readout, params, update}) {
+export default function mount({canvas, controls, readout, params, update, claim}) {
   let state = settings(params), result, hit=[];
   let cell = /^[0-8]$/.test(params.get("cell") ?? "") ? Number(params.get("cell")) : null;
   canvas.setAttribute("aria-keyshortcuts","A B C ArrowUp ArrowDown ArrowLeft ArrowRight Escape");
@@ -384,6 +425,9 @@ export default function mount({canvas, controls, readout, params, update}) {
     '<div class="caption" id="q-keep">Keep these shares</div>'+
     '<div class="choices" role="group" aria-labelledby="q-keep">'+
     DIGITS.map(i=>'<button style="min-width:60px" type="button" data-k="'+i+'" aria-label="Keep share '+ABC[i]+'"></button>').join("")+
+    '</div><div class="caption" style="margin-top:11px" id="q-fault">Hidden phase fault</div>'+
+    '<div class="choices" role="group" aria-labelledby="q-fault">'+
+    '<button type="button" data-fault="none">None</button>'+ABC.split('').map(x=>'<button type="button" data-fault="'+x+'">Z on '+x+'</button>').join('')+
     '</div><div class="caption" style="margin-top:11px" id="q-input">Prepare a qutrit</div>'+
     '<div class="choices" role="group" aria-labelledby="q-input">'+
     PRESETS.map((p,i)=>'<button type="button" data-preset="'+i+'">'+p.name+'</button>').join("")+
@@ -393,19 +437,22 @@ export default function mount({canvas, controls, readout, params, update}) {
     '<p class="hint" id="q-rest"></p>';
 
   const keepButtons = Array.from(controls.querySelectorAll("[data-k]"));
+  const faultButtons = Array.from(controls.querySelectorAll("[data-fault]"));
   const presetButtons = Array.from(controls.querySelectorAll("[data-preset]"));
   const fields = ranges.map(([key])=>({
     key, input:controls.querySelector("#q-"+key),
     box:controls.querySelector('output[for="q-'+key+'"]')
   }));
   function refresh(save=true) {
-    const {kept,p0,p1}=state;
+    const {kept,fault,p0,p1}=state;
     const p2=TOTAL-p0-p1;
-    result=inspect(prepare(state), kept);
+    result=inspect(prepare(state), kept, fault);
     const {out,pair,plus,fidelity}=result;
-    const status = pair ? "Exact recovery" : out ? "No information" : "All shares erased";
-    const description = pair ? "Decode "+ABC[pair[0]]+" and "+ABC[pair[1]]+" together." :
+    const corrupted=pair&&fault!=="none"&&pair.includes(ABC.indexOf(fault));
+    const status = pair ? corrupted ? "Uncorrected phase fault" : "Exact recovery" : out ? "No information" : "All shares erased";
+    const description = pair ? "Decode "+ABC[pair[0]]+" and "+ABC[pair[1]]+" together."+(fault!=="none"?(corrupted?" The pair includes faulty "+fault+".":" Faulty "+fault+" was erased."):"") :
         out ? "Share "+kept+" alone is maximally mixed." : "Restore any two shares to decode.";
+    claim(codeClaim(kept,fault));
     if (!out) cell=null;
     const metrics = out ? "Fidelity "+fidelity.toFixed(3)+" &nbsp; · &nbsp; P(+) "+percent(plus) : "No qutrit remains to measure.";
     readout.innerHTML='<strong>'+status+'</strong><p>'+description+'</p><p>'+metrics+'</p>';
@@ -415,6 +462,7 @@ export default function mount({canvas, controls, readout, params, update}) {
       button.title=(keptHere?"Erase share ":"Restore share ")+ABC[i];
       button.setAttribute("aria-pressed",String(keptHere));
     });
+    faultButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.fault===fault)));
     presetButtons.forEach((button,i)=>{
       button.setAttribute("aria-pressed",String(ranges.every(([key])=>state[key]===PRESETS[i][key])));
     });
@@ -434,6 +482,7 @@ export default function mount({canvas, controls, readout, params, update}) {
     canvas.setAttribute("aria-label", "Three-qutrit code. "+description+" Input probabilities "+
       [p0,p1,p2].map(p=>percent(p/TOTAL)).join(", ")+". "+
       (out ? "Output density matrix by rows. "+numbers+". " : "")+
+      (fault==="none"?"No phase fault. ":"A hidden Z phase fault acts on share "+fault+". ")+
       "Press A, B or C to toggle shares. Use arrows to inspect matrix entries.");
     if (cell!==null) {
       const excerpt=document.createElement("span");
@@ -449,6 +498,7 @@ export default function mount({canvas, controls, readout, params, update}) {
     refresh();
   }
   keepButtons.forEach((button,i)=>{button.onclick=()=>toggle(i);});
+  faultButtons.forEach(button=>{button.onclick=()=>{state.fault=button.dataset.fault;refresh();};});
   presetButtons.forEach((button,i)=>{
     button.onclick=()=>{for (const [key] of ranges) state[key]=PRESETS[i][key]; refresh();};
   });
@@ -507,6 +557,7 @@ export const lesson = `
 <li>Open <strong>Decoder</strong>. Keep A and B. Choose <strong>Equal</strong>, then <strong>Twist</strong>. Watch the arrows in the grid and the number P(+). The three colored disks stay the same size.</li>
 <li>Tap B to erase it. Switch between the two inputs again. Now even the arrows fail to distinguish them.</li>
 <li>Restore C. The phases reappear. A different pair just recovered the same information.</li>
+<li>Keep A and B, choose <strong>Equal</strong>, then apply <strong>Z on A</strong>. Fidelity falls to zero. Erase A and restore C so the decoder uses B and C: the faulty share is now outside the pair and recovery is exact.</li>
 </ol>
 <p>Each change reruns the experiment from the displayed input. Restoring a share means trying a fresh encoding under a different loss scenario.</p>
 
@@ -555,14 +606,20 @@ export const lesson = `
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>F</mi><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>ψ</mi><mrow><mo stretchy="false" form="prefix">|</mo><mi>ρ</mi><mo stretchy="false" form="postfix">|</mo></mrow><mi>ψ</mi><mo stretchy="false" form="postfix">⟩</mo></mrow></math>
 <p>Think of this as the chance of passing a test for the original state. A decoded pair gives one. A lone share, displayed unchanged, gives one third for every input. That one-third overlap is a baseline for a completely mixed qutrit. It gives no way to tell which message was sent.</p>
 
+<h3>Known erasure is not an unknown error</h3>
+<p>The fault buttons apply the qutrit phase operator Z to one physical share. If that share carries digit x, Z multiplies its amplitude by ω<sup>x</sup>, where ω = exp(2πi/3). This is a coherent unitary change: it preserves every basis probability while rotating relative phases.</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Z</mi><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">⟩</mo><mo>=</mo><msup><mi>ω</mi><mi>x</mi></msup><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">⟩</mo><mo>,</mo><mspace width="1em"/><mi>ω</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mo>/</mo><mn>3</mn></mrow></msup><mo>.</mo></mrow></math>
+<p>If faulty A is erased, every prediction made from BC is unchanged. Mathematically, a unitary acting only on a system that is later traced out cannot change the reduced state: Tr<sub>A</sub>(Z<sub>A</sub>ρZ<sub>A</sub><sup>†</sup>) = Tr<sub>A</sub>ρ. If the decoder instead uses A, the phase error can pass into the recovered logical qutrit. For the Equal input, it produces a state orthogonal to the original, so the displayed fidelity is zero.</p>
+<p>This code has distance two. A distance-d quantum code can correct d − 1 erasures when their locations are known, but only ⌊(d − 1)/2⌋ arbitrary errors of unknown location. Thus this code exactly corrects one erasure, but it is not promised to correct one unknown corrupted share. The fault control runs the specified decoder; it does not model an error-syndrome measurement.</p>
+
 <h2>Why this matters for holography</h2>
 <p>Consider a logical operation that gives basis state |s⟩ a phase of 120° times s. One way to do it is to subtract 120° times A’s digit and add 120° times B’s digit. Their difference is s modulo three. Doing the same with BC or CA has exactly the same effect on every encoded state.</p>
 <details><summary>Predict whether those operations still agree outside the code</summary>
 <p>Try 001, which appears in no encoded row. The AB difference is zero and the BC difference is one. To detect that phase difference, superpose 001 with 000 and compare the outgoing relative phases. The physical operations agree only on a restricted set of states.</p>
 </details>
 <p>This is the useful analogy. In a suitable sector of a holographic theory, the same interior observable can have representations supported on different overlapping boundary regions. Here any two authorized pairs share a physical qutrit. The overlap prevents two independent receivers from decoding separate copies of an unknown state, as required by the <a href="https://doi.org/10.1038/299802a0">no-cloning theorem</a>.</p>
-<p>The disk is a diagram of access to three registers. The example has no spacetime dynamics, gravitational equations or area law. Its exact guarantee covers one <strong>known erasure</strong>, where the receiver knows which share is missing. An unknown corruption is a different problem.</p>
+<p>The disk is a diagram of access to three registers. The example has no spacetime dynamics, gravitational equations or area law. Its exact guarantee covers one <strong>known erasure</strong>, where the receiver knows which share is missing. The phase-fault experiment shows why that guarantee must not be silently promoted to unknown-error correction.</p>
 <h3>Read the original arguments</h3>
-<p><a href="https://doi.org/10.1103/PhysRevLett.83.648">Cleve, Gottesman and Lo (1999)</a> introduce quantum secret sharing and the three-qutrit example. <a href="https://doi.org/10.1007/JHEP04(2015)163">Almheiri, Dong and Harlow (2015)</a> work through the decoder in section 3.1 and explain the connection to operator reconstruction in AdS/CFT.</p>
+<p><a href="https://doi.org/10.1103/PhysRevLett.83.648">Cleve, Gottesman and Lo (1999)</a> introduce quantum secret sharing and the three-qutrit example. <a href="https://doi.org/10.1103/PhysRevA.55.900">Knill and Laflamme (1997)</a> give the exact conditions for quantum error correction. <a href="https://doi.org/10.1007/JHEP04(2015)163">Almheiri, Dong and Harlow (2015)</a> work through the decoder in section 3.1 and explain the connection to operator reconstruction in AdS/CFT.</p>
 `;
 

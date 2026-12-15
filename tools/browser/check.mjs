@@ -269,6 +269,16 @@ try{
       await change('#rec-noise',1);
       assert.match(await get('#liveClaimTag').innerText(),/Numerical least squares/i);
     }
+    if(slug==='code'){
+      await get('[data-preset="1"]').click();
+      await get('[data-fault="A"]').click();
+      assert.match(await get('#liveClaimTag').innerText(),/Outside the erasure guarantee/i);
+      assert.match(await get('#readout').innerText(),/Fidelity 0\.000/);
+      await get('[data-k="0"]').click();
+      await get('[data-k="2"]').click();
+      assert.match(await get('#liveClaimTag').innerText(),/Fault discarded with erasure/i);
+      assert.match(await get('#readout').innerText(),/Fidelity 1\.000/);
+    }
     assert.equal(await get('#checkOptions button').count(),3);
     await get('#checkOptions button').nth(checkpointAnswers[slug]).click();
     assert.match(await get('#checkFeedback').innerText(),/^Correct\./);
