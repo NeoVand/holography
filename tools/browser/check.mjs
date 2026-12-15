@@ -848,6 +848,32 @@ try{
       await frame('#video',was,1080);
       await layout(1366);
     }
+    // Follow an actual lab link and open an answer while the original film plays.
+    await go('labs/?lab=entanglement');
+    await get('#filmReview a').click();
+    await get('#guideCheck summary').waitFor();
+    await layout(320);
+    assert.match(await get('#guidePrompt').innerText(),/gap of 1/);
+    await get('#study').click();
+    await page.waitForFunction(()=>{
+      const v=document.querySelector('#video');
+      return !v.paused && !v.seeking && v.readyState>=2 && v.currentTime>120;
+    });
+    await get('#guideCheck summary').click();
+    await page.waitForFunction(()=>document.querySelector('#video').paused);
+    assert.match(await get('#guideAnswer').innerText(),/2 \+ 1 \+ 2 = 5/);
+    await layout(320);
+    await get('#steps button').nth(1).click();
+    assert.ok(await get('#guideAnswer').isHidden());
+    await get('#guideCheck summary').click();
+    assert.match(await get('#guideAnswer').innerText(),/2 × 2 = 4/);
+    await get('#steps button').nth(2).click();
+    await get('#guideCheck summary').click();
+    assert.match(await get('#guideAnswer').innerText(),/√2 − 1/);
+    assert.match(await get('#guideTrial').getAttribute('href'),/lab=entanglement/);
+    await page.keyboard.press(']');
+    assert.ok(await get('#guideCheck').isHidden());
+    await layout(1366);
     // Exercise the pause against actual speech boundaries in the assembled film.
     await go('watch.html?part=1&lesson=0&guided=1');
     await get('#guided[aria-pressed="true"]').waitFor();

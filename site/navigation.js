@@ -177,6 +177,12 @@
     panel.addEventListener('close',()=>{field.value='';render()});
     render();
     Promise.allSettled([
+      import('./film-checks.js').then(({filmChecks,guidedFilm})=>{
+        index.push(['Worked film lessons',filmChecks.map(item=>[
+          'Part '+item.part+' · '+item.title,guidedFilm(item),
+          [item.lab,item.action,...item.steps.map(pair=>pair[0])].join(' ')
+        ])]);
+      }),
       import('./book/trials.js').then(({trials})=>{
         const entries=Object.values(trials).map(({title,href,keywords})=>{
           const lab=labs.find(([,base])=>href.startsWith(base));

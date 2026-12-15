@@ -1,4 +1,4 @@
-'use strict';
+import {workedStep} from './film-checks.js';
 // Use a single part per page. The other video is never requested in the background.
 const params = new URLSearchParams(location.search);
 const part = params.get('part') === '2' ? 2 : 1;
@@ -124,15 +124,22 @@ const guideSteps=lessons.map(lesson=>lesson.steps.map((step,j)=>{
  const cueEnd=lines.length?lines.at(-1)[1]*fps:end-6;
  return {...step,end,words,stop:Math.min(end-1,cueEnd+fps*.1)};
 }));
+const check=$('guideCheck');
+check.ontoggle=()=>{if(check.open)video.pause()};
+$('guideTrial').onclick=()=>video.pause();
 function showGuide(){
  press('guided',guided);
  $('guidePanel').hidden=!guided;
  if(!guided){
+  check.open=false;
   $('guideHint').textContent='Pause after each explanation to read or replay it.';
   return;
  }
  const lesson=lessons[curr],chapter=chapters[lesson.ch];
  const j=currentBeat<0 ? (frame<lesson.start?0:2) : currentBeat;
+ // A pause or replay can refresh this panel several times on the same step.
+ // Only a change of step should clear the reader’s open explanation.
+ if(guideStep!==guideSteps[curr][j])check.open=false;
  guideStep=guideSteps[curr][j];
  const held=stoppedStep===guideStep && video.paused;
  const final=curr===lessons.length-1 && j===2;
@@ -141,7 +148,14 @@ function showGuide(){
  $('guideHint').textContent=finished?'All explanations complete.':
    (held?'Paused after step ':frame<lesson.start?'Coming up · Step ':'Step ')+(j+1)+' of 3';
  $('guideTitleText').textContent=guideStep.head;
- $('guidePrompt').textContent=promptFor(guideStep,j);
+ const worked=workedStep(part,curr,j);
+ $('guidePrompt').textContent=worked?.question ?? promptFor(guideStep,j);
+ check.hidden=!worked;
+ if(worked){
+  $('guideAnswer').textContent=worked.answer;
+  $('guideTrial').href=worked.href;
+  $('guideTrial').textContent=worked.action+' ↗';
+ }
  $('guideWords').textContent=guideStep.words;
  $('guideReplay').textContent=frame<=guideStep.at && video.paused?'Play step':'Replay step';
  $('guideNext').textContent=finished?'Start over':final?'Finish film':j===2?'Next lesson':'Next step';
@@ -290,7 +304,7 @@ function showLesson(i){
   $('deepDive').hidden=!topic;
   if(topic){
    $('deepDive').href='guided.html#'+topic+'/1';
-   $('deepDive').textContent='Try it yourself · '+prompts[topic]+' →';
+   $('deepDive').textContent='Try it yourself · '+prompts[topic]+' →';
   }
   if(oldCh>=0){
    chapterEls[oldCh].classList.remove('active');

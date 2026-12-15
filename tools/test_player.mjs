@@ -54,3 +54,51 @@ for(const film of ['foundations','holography']){
     }
   });
 }
+
+import {filmChecks, guidedFilm, workedStep} from '../site/film-checks.js';
+import {pageBits, islandInterval, readSettings} from '../site/labs/information.js';
+import {intervals, parseIntervals} from '../site/labs/entanglement.js';
+import {solve} from '../site/labs/collapse.js';
+
+test('worked pauses align with both film manifests and lead back to all six labs',()=>{
+  const films=['foundations','holography'].map(name=>
+    JSON.parse(readFileSync(new URL('../site/assets/'+name+'.json',import.meta.url),'utf8')).course);
+  const seen=new Set(),labs=new Set();
+  for(const item of filmChecks){
+    const {part,lesson,title,lab,steps}=item;
+    const address=guidedFilm(item);
+    assert.ok(!seen.has(address));
+    seen.add(address);
+    assert.equal(address,'watch.html?part='+part+'&lesson='+lesson+'&guided=1');
+    const scene=films[part-1].lessons[lesson];
+    assert.equal(scene.title,title);
+    assert.equal(steps.length,scene.steps.length);
+    for(const j of scene.steps.keys()){
+      const {question,answer,href}=workedStep(part,lesson,j);
+      assert.match(question,/\?$/);
+      assert.ok(answer.length>70 && answer.length<340);
+      const url=new URL(href,'https://example.org/course/');
+      assert.equal(url.pathname,'/course/'+(lab==='orbit'?'orbits/':'labs/'));
+      if(lab!=='orbit')assert.equal(url.searchParams.get('lab'),lab);
+    }
+    labs.add(lab);
+  }
+  assert.deepEqual(labs,new Set(['orbit','collapse','entanglement','reconstruction','code','information']));
+  assert.equal(workedStep(1,0,0),null);
+  assert.equal(workedStep(1,89,0),null);
+});
+
+test('film examples reproduce their stated limits and numerical values in the lab models',()=>{
+  const params=(part,i)=>new URL(workedStep(part,i,2).href,'https://example.org/').searchParams;
+  const ray=params(1,103);
+  assert.equal(solve(+ray.get('mass'),+ray.get('emit')).outcome,'critical');
+  const cuts=intervals(parseIntervals(params(2,89)));
+  assert.equal(cuts.phase,'tie');
+  const {qubits,emitted,model}=readSettings(params(2,110));
+  assert.deepEqual([model,qubits,emitted],['qubits',12,6]);
+  assert.ok(workedStep(2,110,1).answer.includes(pageBits(qubits,emitted).toFixed(3)));
+  const {at,start}=readSettings(params(2,113));
+  const result=islandInterval(start/100,at/100);
+  assert.equal(result.winners.length,2);
+  assert.ok(workedStep(2,113,1).answer.includes(result.turn.toFixed(3)));
+});

@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/mark.svg">
 <script src="assets/catalog.js" defer></script>
 <script src="study.js" defer></script>
-<script src="player.js" defer></script>
+<script src="player.js" type="module"></script>
 <link rel="stylesheet" href="navigation.css"><script defer src="navigation.js"></script>
 </head>
 <body>
@@ -95,7 +95,14 @@
      <button type="button" id="guideNext">Next step</button>
     </div>
     <div class="guideText">
-     <div class="guidePrompt"><span>Your turn</span><p id="guidePrompt"></p></div>
+     <div class="guidePrompt">
+      <span>Your turn</span><p id="guidePrompt"></p>
+      <details id="guideCheck" hidden>
+       <summary>Check your reasoning <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+       <p id="guideAnswer"></p>
+       <a id="guideTrial" target="_blank" rel="noopener"></a>
+      </details>
+     </div>
      <h2 id="guideTitleText"></h2>
      <p id="guideWords"></p>
      <button type="button" id="guideQuiz" hidden>Try the chapter question ↓</button>

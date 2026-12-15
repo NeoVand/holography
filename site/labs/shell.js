@@ -1,3 +1,4 @@
+import {filmChecks,guidedFilm} from '../film-checks.js';
 import {viewport} from "../space.js";
 import {reference,compare} from '../book/transfer.js';
 import {recordMarkdown,downloadRecord} from "../record.js";
@@ -184,6 +185,16 @@ try{
     };
     $('checkOptions').append(button);
   }
+  const review=document.createElement('nav');
+  review.id='filmReview';
+  review.setAttribute('aria-label','Worked film lessons');
+  for(const item of filmChecks.filter(e=>e.lab===slug)){
+    const a=document.createElement('a');
+    a.href='../'+guidedFilm(item);
+    a.textContent='Study in steps · '+item.title+' →';
+    review.append(a);
+  }
+  $('checkpoint').append(review);
   $('checkpoint').hidden=false;
   canvas.setAttribute('aria-label',mod.title+'. '+mod.question);
   lab=mod.default({canvas,controls,readout,params,update,invalidate,claim});

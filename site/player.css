@@ -304,3 +304,10 @@ details[open] summary svg{transform:rotate(180deg)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
+
+#guideCheck{margin:2px 0 0;background:none}
+#guideCheck summary,#guideTrial{display:inline-flex;align-items:center;min-height:44px;padding:5px 0;color:var(--mint);line-height:1.5}
+#guideCheck summary:hover,#guideTrial:hover{color:var(--ink)}
+#guideCheck summary svg{color:inherit}
+#guideCheck #guideAnswer{margin:0 0 5px;color:#d3dfeb;line-height:1.65}
+#guideTrial{font-weight:700;text-wrap:pretty}
