@@ -311,3 +311,6 @@ details[open] summary svg{transform:rotate(180deg)}
 #guideCheck summary svg{color:inherit}
 #guideCheck #guideAnswer{margin:0 0 5px;color:#d3dfeb;line-height:1.65}
 #guideTrial{font-weight:700;text-wrap:pretty}
+.guideLinks{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px}
+#readStep{min-height:44px;font-weight:700;white-space:nowrap}
+#guidePrompt:focus-visible{outline-offset:3px;border-radius:3px}

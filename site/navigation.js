@@ -89,6 +89,7 @@
     ['Guided lessons','#guided','puzzles'],
     ['Experiments','#experiments','labs'],
     ['Practice','practice.html','exercises'],
+    ['Worked film lessons','#worked','two sensors steps guided questions'],
     ['Films and chapters','#chapters','videos'],
     ['Learning atlas','atlas.html','topics']
   ];
@@ -180,7 +181,7 @@
       import('./film-checks.js').then(({filmChecks,guidedFilm})=>{
         index.push(['Worked film lessons',filmChecks.map(item=>[
           'Part '+item.part+' · '+item.title,guidedFilm(item),
-          [item.lab,item.action,...item.steps.map(pair=>pair[0])].join(' ')
+          [item.lab || 'scalar correlation dictionary AdS4',item.action,...item.steps.map(pair=>pair[0])].join(' ')
         ])]);
       }),
       import('./book/trials.js').then(({trials})=>{

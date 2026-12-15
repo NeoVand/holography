@@ -26,7 +26,8 @@ const pages = [
     text: 'Now put two detectors on the boundary of a space. Ask how strongly their readings vary together. In our model, doubling the distance divides that correlation by 2<sup>Δ</sup> once for each point. We call Δ (delta) the scaling dimension.',
     prompt: 'Try both values of Δ. How much survives one doubling?',
     attr: 'dimension', options: [[1, 'Δ = 1'], [2, 'Δ = 2']],
-    more: `<details><summary>Where does gravity enter?</summary>
+    more: `<a href="watch.html?part=1&amp;lesson=145&amp;guided=1">Follow the film’s 16 → 1 example in six lessons →</a>
+    <details><summary>Where does gravity enter?</summary>
       <p>Measure the same quantity at two points at the same time in the vacuum of a conformal field theory on flat space. For a scalar primary (a quantity with no direction and a definite scaling rule), the correlation scales as 1/r<sup>2Δ</sup>. The exponent is Δ + Δ. Here r measures separation in units of the starting distance. We choose units so the correlation at r = 1 is 16.</p>
       <p>The gravity side describes a free scalar field in four-dimensional anti-de Sitter space. Its mass and the boundary scaling dimension obey Δ(Δ − 3) = m²L² in units where ℏ = c = 1. Here m² is the field’s mass parameter and L is the curvature radius. Both 1 × (1 − 3) and 2 × (2 − 3) give −2. Different boundary conditions select different theories at the same mass.</p>
       <a href="practice.html?mu=-2#dimensions">Explore both solutions →</a>

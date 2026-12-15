@@ -153,6 +153,8 @@ function showGuide(){
  check.hidden=!worked;
  if(worked){
   $('guideAnswer').textContent=worked.answer;
+  $('readStep').hidden=j===2 && !workedStep(part,curr+1,0);
+  $('readStep').textContent=j===2?'Read next lesson →':'Read next step →';
   $('guideTrial').href=worked.href;
   $('guideTrial').textContent=worked.action+' ↗';
  }
@@ -179,6 +181,16 @@ $('guideNext').onclick=()=>{
   const next=lessons[curr+1];
   playFrom(next.num===1?chapters[next.ch].start:next.start);
  }else playFrom(frame>=guideStep.end?0:guideStep.end);
+};
+// Reading the sequence does not request the film or start playback.
+$('readStep').onclick=()=>{
+ const j=guideSteps[curr].indexOf(guideStep);
+ const next=j===2?guideSteps[curr+1]?.[0]:guideSteps[curr][j+1];
+ if(!next)return;
+ video.pause();
+ move(next.at);
+ $('guidePrompt').focus({preventScroll:true});
+ $('guidePanel').scrollIntoView({block:'nearest'});
 };
 $('guideQuiz').onclick=()=>{
  video.pause();

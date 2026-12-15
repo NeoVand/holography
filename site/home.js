@@ -1,3 +1,5 @@
+import {filmChecks, sensorChecks, guidedFilm} from './film-checks.js';
+
 (() => {
   "use strict";
   if (!Array.isArray(window.CATALOG)) return;
@@ -52,7 +54,8 @@
       "bibliography references research"
     ]
   };
-  const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const normalize = text => text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[δ∆]/g, " delta ").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const includesTerms = (text,terms) => terms.every(term => term.length < 4 ? text.split(" ").includes(term) : text.includes(term));
   const partViews = window.CATALOG.map(({part, title, chapters}) => {
     const section = document.getElementById("part" + part);
     const list = section.querySelector("ol");
@@ -89,7 +92,7 @@
     return terms => {
       let count = 0;
       rows.forEach(({row, text}, index) => {
-        const visible = terms.every(term => term.length < 4 ? text.split(" ").includes(term) : text.includes(term));
+        const visible = includesTerms(text,terms);
         if (visible) count++;
         row.hidden = !visible || (!terms.length && compact.matches && !expanded && index >= 4);
       });
@@ -101,15 +104,70 @@
     };
   });
 
+  const worked = document.getElementById("worked");
+  const groups = [
+    ["From two sensors to a mass", sensorChecks, "Part I · A continuous calculation in six lessons"],
+    ["From film to experiment", filmChecks.filter(item=>item.lab), "Parts I and II · Try a prediction in a lab"]
+  ];
+  const views = groups.map(([heading, items, label])=>{
+    const section = document.createElement("section");
+    const title = document.createElement("h3");
+    title.textContent = heading;
+    const caption = document.createElement("p");
+    caption.textContent = label;
+    section.append(title,caption);
+    worked.querySelector(".worked-list").append(section);
+    const rows = items.map((item,i)=>{
+      const link = document.createElement("a");
+      link.href = guidedFilm(item);
+      const number = document.createElement("span");
+      number.textContent = item.lab ? (item.part===1?"I":"II") : String(i+1).padStart(2,"0");
+      const action = document.createElement("small");
+      action.textContent = item.action;
+      link.append(number,item.title,action);
+      section.append(link);
+      return {row:link,text:normalize([heading,item.title,item.action,item.lab || "AdS4 scalar correlation dictionary",...item.steps.flat()].join(" "))};
+    });
+    return terms=>{
+      const visible = rows.filter(({row,text})=>{
+        row.hidden = !includesTerms(text,terms);
+        return !row.hidden;
+      });
+      section.hidden = !visible.length;
+      return visible.length;
+    };
+  });
+  let wasOpen=false, filtering=false;
+  function updateWorked(terms) {
+    const count=views.reduce((sum,view)=>sum+view(terms),0);
+    if(terms.length){
+      if(!filtering)wasOpen=worked.open;
+      worked.open=Boolean(count);
+    }else if(filtering)worked.open=wasOpen;
+    filtering=Boolean(terms.length);
+    worked.hidden=!count;
+    worked.querySelector("summary").textContent=count+(count===1?" worked film lesson":" worked film lessons");
+    return count;
+  }
+  function openWorked(){
+    if(location.hash!=="#worked")return;
+    search.value="";
+    update();
+    worked.open=true;
+    worked.scrollIntoView({block:"start"});
+  }
+  window.addEventListener("hashchange",openWorked);
+
   function update() {
     const terms = normalize(search.value).split(" ").filter(Boolean);
-    const count = partViews.reduce((sum, render) => sum + render(terms), 0);
+    const count = updateWorked(terms) + partViews.reduce((sum, render) => sum + render(terms), 0);
     parts.classList.toggle("filtered", Boolean(terms.length));
-    matches.textContent = !terms.length ? "" : count ? count + (count === 1 ? " result" : " results") : "No chapters found. Try a topic like gravity or waves.";
+    matches.textContent = !terms.length ? "" : count ? count + (count === 1 ? " result" : " results") : "No results. Try a topic like gravity or waves.";
   }
   document.getElementById("searchbox").hidden = false;
   search.addEventListener("input", update);
   compact.addEventListener("change", update);
   window.addEventListener("pageshow", update);
   update();
+  openWorked();
 })();

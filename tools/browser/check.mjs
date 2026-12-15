@@ -379,6 +379,7 @@ try{
   assert.match(await get('#first-feedback').innerText(),/1\/16/);
   await get('#start details summary').click();
   await layout(320);
+  await get('#start a[href*="lesson=145&guided=1"]').waitFor();
   await get('#start a[href="#path"]').click();
   await page.waitForURL(base+'#path');
   await courseLink('experiments').click();
@@ -897,6 +898,34 @@ try{
     await go('watch.html?part=1&lesson=72&guided=1');
     await get('#deepDive[href="guided.html#bell/1"]').waitFor();
     await layout(1366);
+  }
+
+  await go('#worked');
+  await get('#worked[open]').waitFor();
+  await layout(320);
+  assert.equal(await get('#worked a').count(),14);
+  await get('#search').fill('triple separation');
+  assert.equal(await get('#worked a:visible').count(),1);
+  assert.match(await get('#worked a:visible').getAttribute('href'),/lesson=150&/);
+  await get('#search').fill('');
+  assert.equal(await get('#worked a:visible').count(),14);
+  if(!labsOnly){
+    // Reading through a worked passage should never start a movie download.
+    await get('#worked a').first().click();
+    await get('#guideCheck summary').waitFor();
+    for(let i=0;i<18;i++){
+      assert.ok(await get('#guideAnswer').isHidden());
+      await get('#guideCheck summary').click();
+      if(i<17)await get('#readStep').click();
+    }
+    assert.ok(await get('#readStep').isHidden());
+    assert.equal(await get('#video').getAttribute('src'),null);
+    await layout(320);
+    const prediction=await get('#guideTrial').getAttribute('href');
+    assert.equal(prediction,'book.html#dictionary/4?x=3');
+    await go(prediction);
+    await get('#dial').waitFor();
+    assert.equal(await get('#dial').inputValue(),'3');
   }
   assert.deepEqual(errors,[]);
   console.log(labsOnly?'Experiment browser checks passed.':'Course browser checks passed.');

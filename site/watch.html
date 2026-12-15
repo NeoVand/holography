@@ -96,11 +96,14 @@
     </div>
     <div class="guideText">
      <div class="guidePrompt">
-      <span>Your turn</span><p id="guidePrompt"></p>
+      <span>Your turn</span><p id="guidePrompt" tabindex="-1"></p>
       <details id="guideCheck" hidden>
        <summary>Check your reasoning <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
        <p id="guideAnswer"></p>
-       <a id="guideTrial" target="_blank" rel="noopener"></a>
+       <div class="guideLinks">
+        <button id="readStep" type="button" hidden>Read next step →</button>
+        <a id="guideTrial" target="_blank" rel="noopener"></a>
+       </div>
       </details>
      </div>
      <h2 id="guideTitleText"></h2>

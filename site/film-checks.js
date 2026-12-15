@@ -2,7 +2,91 @@
 // belongs to one of that lesson's three existing caption windows.
 import {trials} from './book/trials.js';
 
+// A continuous passage through the end of Foundations. Its links use the
+// book's exact control ticks instead of sending readers to a different model.
+export const sensorChecks = [
+  {
+    part:1, lesson:145, title:'Can we finally read the sensors?',
+    action:'Compare the two power laws at double the distance',
+    href:'book.html#dictionary/4?x=2',
+    steps:[
+      ['A sensor reads 14 and then 6. What is left after subtracting its average?',
+       'The average is (14 + 6) / 2 = 10. The fluctuations are 14 − 10 = 4 and 6 − 10 = −4. A steady offset of 10 has disappeared. The little δ in δX means the deviation from the mean.'],
+      ['A second sensor fluctuates by +4 and then −4 on those same trials. Why multiply the readings before averaging?',
+       'Both averages are zero. Multiplying those averages would erase the timing. Instead, pair the simultaneous fluctuations. Their products are 4 × 4 and (−4) × (−4). Both give 16, so the average product G is 16.'],
+      ['Swap the order of the second sensor’s two readings. Will G still equal 16?',
+       'Now the products are 4 × (−4) and (−4) × 4. Both give −16. Each sensor still has the same two values. Their pairing changed. This two-trial example illustrates an average. Estimating a quantum expectation reliably takes repeated preparations.']
+    ]
+  },
+  {
+    part:1, lesson:146, title:'Which power explains the change?',
+    action:'Count the four halvings in the book',
+    href:'book.html#dictionary/2?x=4',
+    steps:[
+      ['The first lesson on the homepage starts with 16 falling to 4. Here 16 falls to 1. How many halvings does each drop take?',
+       'Follow 16 → 8 → 4 → 2 → 1. The first drop takes two halvings. The film uses the second example, with four. We are comparing different scaling rules over the same doubling of distance.'],
+      ['Try G(r) = A / rᵖ, where r is separation. What happens to the unknown strength A when you divide G(2r) by G(r)?',
+       'The numerator is A / (2r)ᵖ. Divide by A / rᵖ and both A and rᵖ cancel. Only 1 / 2ᵖ remains. That makes the ratio insensitive to a common change of sensor calibration.'],
+      ['The ratio is 1/16. Which p fits, and what should the reading be at four times the original distance?',
+       'Since 2⁴ = 16, p = 4. A second doubling divides 1 by 16 again, giving G(4) = 1/16. Two points fix A and p within this model. A third point can challenge the power law.']
+    ]
+  },
+  {
+    part:1, lesson:147, title:'One extra coordinate',
+    action:'Change the number of halvings and infer Δ',
+    href:'book.html#dictionary/2?x=4',
+    steps:[
+      ['A doubling leaves 1/16 of the correlation. If the two identical quantities contribute equally, what factor comes from each?',
+       'Each contributes ¼ because ¼ × ¼ = 1/16. We write that factor as 2⁻Δ. Since 2⁻² = ¼, the scaling dimension Δ is 2. The exponent 4 belongs to the product of two copies.'],
+      ['A horizontal step of coordinate width dx has physical length L dx / z. What if only the depth z doubles?',
+       'The same coordinate step becomes half as long. Here L is the fixed curvature radius of anti-de Sitter space and z measures depth. The factor L / z tells you how a coordinate interval translates into ruler length.'],
+      ['Now double both the width and the depth. What does the ruler say?',
+       'The factors cancel. L × (2 dx) / (2z) = L dx / z. Vertical steps scale the same way. This symmetry of the AdS metric gives a geometric way to represent a change of boundary scale.']
+    ]
+  },
+  {
+    part:1, lesson:148, title:'Turn a differential equation into algebra',
+    action:'Inspect the depth profile for Δ = 2',
+    href:'book.html#dictionary/3?x=2',
+    steps:[
+      ['Measure depth z in reference units. For a field profile φ = z², what is the field at half depth?',
+       'Substitute z = ½. You get (½)² = ¼ of the value at z = 1. The exponent here describes one bulk field. The fourth power in the earlier correlation came from two boundary quantities.'],
+      ['D means take the slope with respect to z and multiply it by z. What is D applied to z²?',
+       'The derivative of z² is 2z, so D(z²) = z × 2z = 2z². The shape comes back multiplied by 2. In general D(zᵅ) = αzᵅ. That is why this operation can read the exponent.'],
+      ['Work from right to left. What does D(D − 3) do to z²?',
+       'First (D − 3)z² means D(z²) − 3z² = −z². Then D(−z²) = −2z². The output has the same shape as the input, multiplied by −2. The next step explains why that number matters.']
+    ]
+  },
+  {
+    part:1, lesson:149, title:'What the proposed dictionary adds',
+    action:'Read the free scalar equation in AdS₄',
+    href:'book.html#dictionary/3?x=2',
+    steps:[
+      ['What extra physics lets us interpret the multiplier −2 as a mass parameter?',
+       'Assume a dual description by a free scalar field on fixed AdS₄. Its near-boundary wave equation has D(D − 3)φ on one side and m²L²φ on the other at leading order. The 3 counts two boundary space directions and one time direction.'],
+      ['The depth power is α. Why put the scaling dimension Δ in its place?',
+       'This is the dictionary assumption. With the external source switched off, the chosen boundary condition picks the response power. The correspondence identifies it with the operator dimension Δ. The two detector readings alone cannot justify this identification.'],
+      ['Does Δ = 2 determine m²L² uniquely? Does the reverse work too?',
+       'Insert 2 into Δ(Δ − 3) to obtain 2 × (−1) = −2. But 1 × (−2) also gives −2. In this example either root is possible with the appropriate boundary condition. The two choices describe different boundary theories.']
+    ]
+  },
+  {
+    part:1, lesson:150, title:'A negative number and a real prediction',
+    action:'Compare the two predictions at triple separation',
+    href:'book.html#dictionary/4?x=3',
+    steps:[
+      ['Rewrite Δ(Δ − 3) as (Δ − 3/2)² − 9/4. How small can it get for real Δ?',
+       'A real square is at least zero. At Δ = 3/2 the square vanishes and the result is −9/4. Below this value the equation would require a negative square.'],
+      ['Is −2 below the free scalar stability bound in AdS₄?',
+       'No. The bound is −9/4 = −2.25, so −2 is above it by 0.25. Negative mass squared can be stable here with suitable boundary conditions. This conclusion depends on the AdS geometry.'],
+      ['At triple separation, which result would distinguish Δ = 2 from Δ = 1? Would that establish a gravity dual?',
+       'Normalize both to G(1) = 16. For Δ = 2, G(3) = 16/81. For Δ = 1, G(3) = 16/9, nine times larger. A measurement can test those scaling predictions. A power law on its own cannot establish the proposed gravity description.']
+    ]
+  },
+];
+
 export const filmChecks = [
+  ...sensorChecks,
   {
     part:1, lesson:35, title:'Hear the ingredients of a wave', lab:'reconstruction',
     action:'Reveal the waves between flashes',

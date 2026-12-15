@@ -55,7 +55,9 @@ for(const film of ['foundations','holography']){
   });
 }
 
-import {filmChecks, guidedFilm, workedStep} from '../site/film-checks.js';
+import {locate} from '../site/book/catalog.js';
+import {correlation, inferDimension, massSquared, radialProfile} from '../site/book/dictionary.js';
+import {filmChecks, sensorChecks, guidedFilm, workedStep} from '../site/film-checks.js';
 import {pageBits, islandInterval, readSettings} from '../site/labs/information.js';
 import {intervals, parseIntervals} from '../site/labs/entanglement.js';
 import {solve} from '../site/labs/collapse.js';
@@ -78,10 +80,18 @@ test('worked pauses align with both film manifests and lead back to all six labs
       assert.match(question,/\?$/);
       assert.ok(answer.length>70 && answer.length<340);
       const url=new URL(href,'https://example.org/course/');
+      if(!lab){
+        assert.ok(sensorChecks.includes(item));
+        assert.equal(url.pathname,'/course/book.html');
+        const {leaf,value}=locate(url.hash);
+        assert.equal(leaf.id,url.hash.split('?')[0]);
+        assert.equal(value,Number(url.hash.split('?x=')[1]));
+        continue;
+      }
       assert.equal(url.pathname,'/course/'+(lab==='orbit'?'orbits/':'labs/'));
       if(lab!=='orbit')assert.equal(url.searchParams.get('lab'),lab);
     }
-    labs.add(lab);
+    if(lab)labs.add(lab);
   }
   assert.deepEqual(labs,new Set(['orbit','collapse','entanglement','reconstruction','code','information']));
   assert.equal(workedStep(1,0,0),null);
@@ -101,4 +111,23 @@ test('film examples reproduce their stated limits and numerical values in the la
   const result=islandInterval(start/100,at/100);
   assert.equal(result.winners.length,2);
   assert.ok(workedStep(2,113,1).answer.includes(result.turn.toFixed(3)));
+});
+
+test('the sensor sequence reproduces both scaling choices at one bulk mass',()=>{
+  assert.deepEqual(sensorChecks.map(item=>item.lesson),[145,146,147,148,149,150]);
+  const slow=inferDimension(16,4),fast=inferDimension(16,1);
+  assert.deepEqual([slow,fast],[1,2]);
+  assert.equal(correlation(4,fast),1/16);
+  assert.match(workedStep(1,146,2).answer,/G\(4\) = 1\/16/);
+  assert.equal(radialProfile(.5,fast),.25);
+  assert.equal(massSquared(slow),-2);
+  assert.equal(massSquared(fast),-2);
+  assert.equal(massSquared(fast)-massSquared(1.5),.25);
+  const {answer,href}=workedStep(1,150,2);
+  const {value:r}=locate(new URL(href,'https://example.org/').hash);
+  assert.equal(r,3);
+  for(const delta of [slow,fast]){
+    const denominator=Math.round(16/correlation(r,delta));
+    assert.ok(answer.includes('Δ = '+delta+', G(3) = 16/'+denominator));
+  }
 });

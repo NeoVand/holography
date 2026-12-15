@@ -16,7 +16,7 @@
   <script type="module" src="first-steps.js"></script>
   <script type="module" src="sky.js"></script>
   <script defer src="assets/catalog.js"></script>
-  <script defer src="home.js"></script>
+  <script type="module" src="home.js"></script>
 <link rel="stylesheet" href="navigation.css">
 <script defer src="navigation.js"></script>
 </head>
@@ -145,10 +145,15 @@
         <p class="stats">306 lessons <span>·</span> 3 h 24 min</p>
         <label hidden id="searchbox">
           <svg aria-hidden="true"><use href="#find"/></svg>
-          <input type="search" id="search" placeholder="Search chapters" aria-label="Search chapter titles, topics and questions" autocomplete="off">
+          <input type="search" id="search" placeholder="Search films" aria-label="Search chapters and worked film lessons" autocomplete="off">
         </label>
       </div>
       <p id="matches" role="status"></p>
+      <details id="worked" hidden>
+        <summary>Worked film lessons</summary>
+        <p>Try each question, then open <strong>Check your reasoning</strong>. Read at your own pace or play the matching clip.</p>
+        <div class="worked-list"></div>
+      </details>
       <div class="parts">
         <article id="part1">
           <div class="intro">
