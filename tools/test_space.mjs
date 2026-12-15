@@ -121,3 +121,12 @@ test('practice share links reject malformed values and clamp valid numbers',()=>
   assert.deepEqual(restored.camera,{pitch:.055});
   assert.equal(restored.active,true);
 });
+
+test('direct exercise links keep the initial 3D camera unless a setting is supplied',()=>{
+  const camera=query=>readPracticeShare(new URLSearchParams(query),[]).camera;
+  assert.deepEqual(camera(''),{});
+  assert.deepEqual(camera('yaw=+&pitch='),{});
+  assert.deepEqual(camera('view=diagram&pitch=0.74'),{pitch:.74});
+  assert.deepEqual(camera('yaw=0'),{yaw:0});
+  assert.deepEqual(camera('yaw=0&pitch=0'),{yaw:0,pitch:.055});
+});

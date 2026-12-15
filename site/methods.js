@@ -54,8 +54,8 @@ export const claimCases=Object.freeze([
     id:'collapse',kind:'Exact causal result in a prescribed spacetime',title:'Find the last escaping ray',
     observed:'The lab follows radial null rays through a chosen collapse geometry and locates the threshold between escape and capture.',
     calculation:'The causal fate and limiting ray for the metric and launch family written into the lab.',
-    bridge:'Assume the prescribed metric, spherical symmetry and test light that does not backreact.',
-    boundary:'Quantum stress energy, evaporation, nonspherical collapse and the generic interior.',
+    bridge:'Assume the prescribed metric, circular symmetry and test light that does not backreact.',
+    boundary:'Quantum stress energy, evaporation, collapse without circular symmetry and the generic interior.',
     next:'Repeat the threshold search across controlled metric families, then include backreaction or a specified semiclassical stress tensor.',
     correct:1,options:Object.freeze([
       option('Every realistic collapse has the same horizon history.','One exact model cannot establish universality across matter profiles, asymmetry and quantum backreaction.'),

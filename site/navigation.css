@@ -1,0 +1,71 @@
+/* Course navigation also appears in the hosted edition of the offline reader. */
+:root{--book-height:64px;scroll-padding-top:calc(var(--book-height) + 16px)}
+body > .coursebar{
+  --book-mint:#79edd5;--book-soft:#c3cfdf;--book-ink:#f3f5f8;
+  z-index:20;position:sticky;top:0;display:flex;align-items:center;gap:26px;
+  width:100%;height:var(--book-height);margin:0;padding:0;
+  color:var(--book-ink);font:14px/1.4 Inter,system-ui,sans-serif;
+  background:#080d15f5;backdrop-filter:blur(20px)
+}
+body.wide > .coursebar{z-index:0}
+.coursebar .book-bar{display:flex;align-items:center;justify-content:space-between;width:min(90%,1356px);margin:auto;gap:1rem}
+.coursebar a,.coursebar button{font:inherit;color:inherit;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;letter-spacing:-.012em;white-space:nowrap;background:none;border:0;padding:0;cursor:pointer}
+.coursebar > a:first-child{margin-left:5%}
+.coursebar .book-brand{font:700 19px/1 Inter,system-ui,sans-serif;letter-spacing:-.05em;gap:10px}
+.coursebar .book-nav{display:flex;gap:clamp(20px,2.6vw,42px);align-items:center;color:var(--book-soft)}
+.coursebar .book-nav a{position:relative}
+.coursebar .book-nav a[aria-current],.coursebar a:hover,.coursebar button:hover{color:var(--book-mint)}
+.coursebar .book-nav a[aria-current]::after{content:'';position:absolute;bottom:3px;left:0;right:0;height:2px;background:currentColor;border-radius:3px}
+.coursebar .book-open{gap:10px;color:var(--book-ink)}
+.coursebar .book-open span{height:10px;width:18px;display:block;border-block:1.5px solid currentColor}
+.coursebar .book-skip,.coursebar ~ .skip,body > a.skip{position:fixed;z-index:30;top:-150px;left:10px}
+.coursebar .book-skip:focus,body > a.skip:focus{top:8px;background:#19364a;color:white;border-radius:8px;padding:10px 14px}
+.coursebar :focus-visible{outline:2px solid #ffbf84;outline-offset:3px}
+html:has(.book-contents[open]){overflow:hidden}
+.coursebar dialog.book-contents{
+  position:fixed;top:clamp(12px,8vh,100px);bottom:auto;margin:0 auto;padding:0;
+  width:min(860px,94vw);max-width:none;height:auto;max-height:min(84dvh,790px);
+  border:0;border-radius:20px;background:#101c2b;color:var(--book-ink);box-shadow:0 30px 140px #0009;
+  font:15px/1.45 Inter,system-ui,sans-serif;text-align:left;overflow:hidden
+}
+.coursebar .book-contents[open]{display:flex;flex-direction:column}
+.coursebar .book-contents::backdrop{background:#02070ec9;backdrop-filter:blur(7px)}
+.coursebar .book-contents div{display:flex;font:inherit;padding:0}
+.coursebar .book-contents .book-tools{align-items:center;gap:16px;padding:18px 22px 12px}
+.coursebar .book-contents input{border:none;background:#080f1b;color:var(--book-ink);height:46px;min-width:0;flex:1;padding:0 14px;font:16px Inter,system-ui,sans-serif;border-radius:10px}
+.coursebar .book-contents input::placeholder{color:#a7bacb}
+.coursebar .book-tools button{width:44px;justify-content:center;font-size:28px}
+.coursebar .book-contents p{margin:0 24px;color:#c4d2df;font-size:14px}
+.coursebar .book-contents .book-results{
+  display:grid;grid-template-columns:1fr 1fr;gap:20px 36px;align-items:start;
+  padding:10px 24px 26px;overflow-y:auto;overscroll-behavior:contain;scroll-padding:10px
+}
+.coursebar .book-results section{display:grid;gap:0;padding:0;margin:0}
+.coursebar .book-results h2{font:12px/1.6 Mono,monospace;color:var(--book-mint);text-transform:uppercase;letter-spacing:.065em;margin:4px 0 8px}
+.coursebar .book-results a{display:flex;white-space:normal;min-height:38px;padding:6px 0}
+@media(max-width:850px){
+  .coursebar .book-bar{width:92%}
+  .coursebar .book-nav{gap:20px}
+  .coursebar .book-brand span{display:none}
+}
+@media(max-width:630px){
+  .coursebar .book-bar{justify-content:start;gap:12px}
+  .coursebar .book-nav{flex:1;justify-content:space-between;gap:12px}
+  .coursebar .book-nav a:is([data-section=films],[data-section=practice]){display:none}
+  .coursebar .book-open{gap:7px}
+  .coursebar .book-contents .book-results{grid-template-columns:1fr;gap:18px;padding:6px 18px 18px}
+  .coursebar .book-contents .book-tools{gap:8px;padding:14px 10px 12px 16px}
+  .coursebar .book-results a{min-height:44px}
+  .coursebar dialog.book-contents{top:12px;max-height:calc(100dvh - 24px)}
+}
+@media(max-width:445px){
+  .coursebar .book-nav a[data-section=lessons]{display:none}
+  .coursebar .book-brand img{width:25px;height:25px}
+  .coursebar .book-open span{width:15px}
+}
+@media(max-width:349px){
+  body > .coursebar{font-size:13px}
+  .coursebar .book-bar{gap:8px}
+  .coursebar .book-nav{gap:6px}
+}
+@media print{body > .coursebar{display:none}:root{scroll-padding-top:0}}

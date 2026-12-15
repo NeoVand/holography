@@ -15,12 +15,14 @@
 <script src="assets/catalog.js" defer></script>
 <script src="study.js" defer></script>
 <script src="player.js" defer></script>
+<link rel="stylesheet" href="navigation.css"><script defer src="navigation.js"></script>
 </head>
 <body>
-<div id="pending" role="status">Loading the course outline… <a href="./">Course home</a></div>
-<div id="courseView" hidden>
 <a class="skip" href="#main">Skip to the film</a>
 <a class="skip" href="#nav">Skip to the outline</a>
+<header class="coursebar" data-page="films"><a href="./">Home</a><a href="./#experiments">Experiments</a></header>
+<div id="pending" role="status">Loading the course outline… <a href="./">Course home</a></div>
+<div id="courseView" hidden>
 
 <svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -38,23 +40,19 @@
  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6L3.4 19a1.4 1.4 0 0 0 1.2 2h14.8a1.4 1.4 0 0 0 1.2-2L14 9V3M7 14c4-2.5 6 2.5 10 0"/></symbol>
  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 </svg>
-<header class="mast">
  <div class="top frame">
-  <a class="home wordmark" href="./" aria-label="Holography course home"><img src="assets/mark.svg" alt="" width="31" height="31">Holography</a>
   <div class="choices" role="group" aria-label="Course part">
-   <button id="side1">I · Foundations</button>
-   <button id="side2">II · Holography</button>
+   <button id="side1" aria-label="Part I · Foundations">Part I<span> · Foundations</span></button>
+   <button id="side2" aria-label="Part II · Holography">Part II<span> · Holography</span></button>
   </div>
-  <nav aria-label="Course resources">
-   <a href="./#experiments" class="linkOut">Experiments</a>
+  <nav aria-label="Film resources">
    <button id="read" class="linkOut" title="Read this chapter in the textbook">Textbook ↗</button>
    <button id="lab" class="linkOut" title="Open the matching exercise">Exercise ↗</button>
    <a id="downloadFilm" title="Download the original 1080p film" aria-label="Download film" download><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span class="hideSmall">Download</span></a>
    <button id="keyboard" aria-label="Keyboard shortcuts and help" title="Shortcuts and help"><svg class="icon" aria-hidden="true"><use href="#i-keys"/></svg></button>
-   <button id="toc" aria-label="Browse lessons"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Lessons</button>
+   <button id="toc" aria-controls="nav"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Outline</button>
   </nav>
  </div>
-</header>
 <div class="playergrid frame">
 <main id="main">
  <div class="stage">
@@ -68,7 +66,7 @@
      <button id="study" class="choose"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4a1.5 1.5 0 0 1 2.3-1.25l13.1 8a1.47 1.47 0 0 1 0 2.5l-13.1 8A1.5 1.5 0 0 1 5 20z"/></svg><span id="studyText">Study in steps</span></button>
      <button id="choose" class="continuous"><span id="chooseText">Watch continuously</span></button>
     </div>
-    <p class="posterhint"><span id="movieInfo"></span><span class="studyHint"> · Study mode pauses after every explanation</span></p>
+    <p class="posterhint" id="movieInfo"></p>
    </div>
   </div>
 
@@ -107,9 +105,10 @@
   <section id="lesson" aria-labelledby="sceneTitle">
    <div id="lessonMeta"><span id="chapterTag"></span><a id="experimentLink" href="#experiments" hidden><svg class="icon" aria-hidden="true"><use href="#i-lab"/></svg><span></span></a><button id="book" title="Read the current chapter"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span id="pages"></span></button></div>
    <div class="current"><h2 id="sceneTitle" aria-live="polite"></h2><button id="mark" aria-pressed="false" class="icononly" title="Save lesson  B" aria-label="Save lesson"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg></button></div>
-   <div id="steps" role="group" aria-label="Select a formula to jump to its explanation"></div>
-   <p id="pdfNote" role="status" hidden></p>
    <p id="question"></p>
+   <p id="stepHint">Select an equation to jump to its explanation.</p>
+   <div id="steps" role="group" aria-label="Lesson steps" aria-describedby="stepHint"></div>
+   <p id="pdfNote" role="status" hidden></p>
    <div id="experiments" hidden></div>
    <details id="transcript">
     <summary>Lesson transcript<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
@@ -130,9 +129,9 @@
   </section>
  </div>
 </main>
-<aside aria-label="Course navigation" id="nav">
+<aside aria-label="Film outline" id="nav" tabindex="-1">
  <div class="sidebarMain">
-  <div class="sideheading"><h2>Course outline</h2><button class="ghost" id="saved" aria-pressed="false" title="Only saved lessons"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg><span id="savedCount">Saved</span></button></div>
+  <div class="sideheading"><h2>Film outline</h2><a class="return-film" href="#main">↑ Film</a><button class="ghost" id="saved" aria-pressed="false" title="Only saved lessons"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg><span id="savedCount">Saved</span></button></div>
   <label class="searchbox"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="query" type="search" placeholder="Search topics or equations" autocomplete="off" aria-label="Search chapters, lessons and equations"><kbd aria-hidden="true">/</kbd></label>
   <div class="tools"><span id="results" aria-live="polite"></span><button id="locate" title="Clear filters and find the selected lesson"><svg class="icon" aria-hidden="true"><use href="#i-locate"/></svg>Current lesson</button></div>
  </div>

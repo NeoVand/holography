@@ -11,13 +11,15 @@
   <link rel="stylesheet" href="studio.css">
   <link rel="stylesheet" href="guided.css">
   <script type="module" src="guided.js"></script>
+<link rel="stylesheet" href="navigation.css">
+<script defer src="navigation.js"></script>
 </head>
 <body>
-  <header class="frame">
-    <a href="./" class="wordmark"><img src="assets/mark.svg" width="28" height="28" alt="">Holography</a>
-    <span class="collection">Quantum gravity</span>
-    <button type="button" id="outline" aria-haspopup="dialog">Lessons <span aria-hidden="true">☰</span></button>
-  </header>
+  <header class="coursebar" data-page="lessons"><a href="./">Home</a><a href="./#experiments">Experiments</a></header>
+  <div class="frame lesson-tools">
+    <span class="collection"><a href="./#guided">Guided lessons</a></span>
+    <button type="button" id="outline" aria-haspopup="dialog">Lesson outline <span aria-hidden="true">☰</span></button>
+  </div>
   <main class="frame">
     <p id="pending">Opening the first puzzle… <a href="atlas.html">Explore the course atlas</a></p>
     <article hidden id="stage" aria-labelledby="question">

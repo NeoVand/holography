@@ -10,35 +10,34 @@
 <link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="methods.css">
 <script type="module" src="methods.js"></script>
+<link rel="stylesheet" href="navigation.css">
+<script defer src="navigation.js"></script>
 </head><body>
-<header class="mast"><div class="frame">
-  <a class="wordmark" href="./"><img src="assets/mark.svg" width="31" height="31" alt="">Holography</a>
-  <nav><a href="./#chapters">Course</a><a href="./#experiments">Experiments</a><a href="practice.html">Practice</a></nav>
-</div></header>
+<header class="coursebar" data-page="methods"><a href="./">Home</a><a href="./#experiments">Experiments</a></header>
 <main class="frame">
   <section class="hero">
     <p class="eyebrow">Scientific reading guide</p>
-    <h1>Know what kind of result you are looking at.</h1>
-    <p class="lede">A beautiful picture can make several kinds of knowledge look equally certain. They are not. This map states what each centerpiece experiment actually calculates, how it obtains the result, and where the claim stops.</p>
+    <h1>What can a calculation tell us?</h1>
+    <p class="lede">Try six cases from the experiments. Check the assumptions behind each result, then decide how much you can infer from it.</p>
   </section>
   <section class="legend" aria-labelledby="legendTitle">
     <div class="section-head"><h2 id="legendTitle">Five labels, used precisely</h2><p>“Exact” always means exact under assumptions.</p></div>
     <dl>
-      <div><dt>Exact in its model</dt><dd>A closed identity, theorem or finite calculation—not an assumption-free description of nature.</dd></div>
+      <div><dt>Exact in its model</dt><dd>An identity, theorem or finite calculation that holds under the stated assumptions.</dd></div>
       <div><dt>Numerically solved</dt><dd>An algorithmic estimate checked for convergence and consistency, but not promoted into a proof.</dd></div>
       <div><dt>Leading semiclassical</dt><dd>The controlled first term of an expansion whose quantum or finite-c corrections are omitted.</dd></div>
       <div><dt>Exact toy model</dt><dd>A smaller system that isolates a mechanism without claiming to reproduce the full gravitational theory.</dd></div>
-      <div><dt>Not established</dt><dd>The open boundary: conclusions that do not follow from the calculation on screen.</dd></div>
+      <div><dt>Not established</dt><dd>Questions the calculation leaves open.</dd></div>
     </dl>
   </section>
   <section class="clinic" aria-labelledby="clinicTitle">
-    <div class="section-head"><div><p class="eyebrow">Inference clinic</p><h2 id="clinicTitle">What did the calculation earn?</h2></div><p id="clinicProgress" role="status">Case 1 of 6</p></div>
+    <div class="section-head"><div><p class="eyebrow">Inference clinic</p><h2 id="clinicTitle">Which conclusion follows?</h2></div><p id="clinicProgress" role="status">Case 1 of 6</p></div>
     <p class="clinic-intro">Choose the strongest conclusion that follows. A correct calculation can still support a claim that is much narrower than its picture suggests.</p>
     <nav id="caseNav" aria-label="Choose an experiment"></nav>
     <div class="case-study">
       <div class="case-copy">
         <span id="caseKind"></span><h3 id="caseTitle"></h3><p id="caseObserved"></p>
-        <div id="caseOptions" role="group" aria-labelledby="casePrompt"></div>
+        <div id="caseOptions" role="group" aria-labelledby="caseTitle"></div>
         <p id="caseFeedback" role="status"></p>
       </div>
       <div class="claim-path" aria-label="From calculation to research boundary">

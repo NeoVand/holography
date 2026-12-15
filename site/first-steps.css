@@ -1,0 +1,94 @@
+/* A worked example with a single linear scale shared by all three rows. */
+#start {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);
+  column-gap:clamp(32px,7vw,120px);
+  padding-block:clamp(20px,3vw,48px);
+  font-size:clamp(16px,1.25vw,19px);
+  line-height:1.6;
+  color:#c6d3e0;
+  text-wrap:pretty;
+}
+#start .first-brow,#start .first-columns {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  font:12px/1.5 var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.055em;
+  color:var(--mint);
+}
+#first-count {color:var(--muted)}
+#start #first-title {
+  font:400 clamp(34px,3.55vw,48px)/1.11 Lora,Georgia,serif;
+  letter-spacing:-.04em;
+  color:#f5f1ea;
+  margin:14px 0 18px;
+}
+#start .first-copy,#start .first-task {max-width:52ch}
+#start .first-figure {
+  grid-area:1/2/3;
+  align-self:center;
+  padding:clamp(20px,4vw,70px) 0;
+  background:radial-gradient(ellipse,#1d655723,transparent 71%);
+}
+#start .first-columns {color:var(--muted);justify-content:space-between;font-size:11px}
+#start .first-meter {
+  display:grid;
+  grid-template-columns:2ch 1fr 4ch;
+  align-items:center;
+  gap:clamp(10px,1.6vw,24px);
+  font:clamp(17px,1.7vw,25px)/1.35 var(--mono);
+  color:var(--ink);
+  margin:clamp(20px,2.5vw,40px) 0;
+}
+#start .first-meter strong {font-weight:400;color:var(--mint);text-align:right}
+#start .first-scale {
+  height:1.65em;
+  background:linear-gradient(90deg,#80f0d8 var(--level),#273849 var(--level));
+  mask:linear-gradient(90deg,#000 84%,transparent 84%) 0 0/6.25% 100% repeat-x;
+}
+#start #first-law {
+  display:block;
+  font:15px/1.4 var(--mono);
+  color:var(--ink);
+  text-align:center;
+  text-wrap:balance;
+}
+#start #first-prompt {margin:17px 0 12px;color:var(--ink);font-weight:700}
+#start #first-choices,#start .first-turns {display:flex;gap:10px;flex-wrap:wrap}
+#start button,#start a,#start summary {min-height:44px;display:inline-flex;align-items:center}
+#start #first-choices button {
+  border-radius:10px;
+  padding:8px 18px;
+  min-width:64px;
+  justify-content:center;
+  color:var(--peach);
+  font:17px/1.5 var(--mono);
+  background:#ffbf8413;
+}
+#start #first-choices button:hover {background:#ffbf8425}
+#start #first-choices button[aria-pressed=true] {background:var(--peach);color:#101c2b}
+#start #first-feedback {
+  color:#c5d5e4;
+  margin:13px 0 6px;
+  font-size:.94em;
+  min-height:3.2em;
+}
+#start .first-turns {gap:6px 24px;font-size:16px;letter-spacing:-.02em;color:var(--mint)}
+#start #first-back {color:var(--muted)}
+#start .first-more {font-size:14px;color:var(--muted)}
+#start .first-more summary {display:list-item;line-height:1.5;padding-block:12px;cursor:pointer}
+#start .first-more p {margin-bottom:12px}
+#start .first-more a {margin-right:16px;color:#bacbdc;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffffff45}
+#start .first-turns button:hover,#start #first-back:hover,#start a:hover,#start summary:hover {color:white}
+@media(max-width:760px) {
+  #start {grid-template-columns:1fr;max-width:560px}
+  #start .first-figure {grid-area:auto;padding:20px 0 0}
+  #start .first-meter {margin:12px 0}
+  #start .first-scale {height:1.15em}
+  #start #first-title {margin:9px 0 12px}
+  #start #first-law {font-size:13px}
+  #start #first-feedback {min-height:0}
+  #start .first-turns {gap:0 13px;font-size:15px}
+}

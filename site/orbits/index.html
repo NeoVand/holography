@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#030e12">
+<meta name="theme-color" content="#080d15">
 <meta name="description" content="See orbiting masses in AdS₃, read the energy of a boundary conformal field theory and reconstruct a distance from a loop around the boundary.">
 <title>The orbit lab · Holography</title>
 <link rel="icon" href="../assets/mark.svg">
 <link rel="stylesheet" href="../studio.css">
 <link rel="stylesheet" href="lab.css">
 <script type="module" src="lab.js"></script>
+<link rel="stylesheet" href="../navigation.css">
+<script defer src="../navigation.js"></script>
 </head>
 <body>
 <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -22,15 +24,14 @@
   <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
   <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
 </svg>
-<header class="mast"><div class="frame">
-  <a class="wordmark" href="../"><img src="../assets/mark.svg" width="33" height="33" alt="">Holography</a>
-  <nav><a href="../#experiments">Experiments</a><a href="#guide">Field guide</a><a href="../methods.html">Methods</a><a href="paper.pdf">Paper <svg><use href="#open"/></svg></a></nav>
-</div></header>
+<header class="coursebar" data-page="experiments"><a href="../">Home</a><a href="../#experiments">Experiments</a></header>
 <main class="wrap">
 <div class="intro">
-  <div><span class="tag">Gravity in AdS₃</span><h1>The orbit lab</h1></div>
+  <div><span class="tag">Experiment 01 / 06<span> · Gravity in AdS₃</span></span><h1>The orbit lab</h1></div>
+  <a class="orbit-guide" href="#guide">Field guide ↓</a>
   <button id="tour"><svg><use href="#play"/></svg>Watch tour <span>1:04</span></button>
 </div>
+<p id="question">How much can you learn about two orbiting masses from the energy along the rim?</p>
 <details id="authorityCard">
   <summary><span id="authorityTag"></span><strong id="authorityTitle">How to read this experiment</strong><span class="disclose">Method and limits ↓</span></summary>
   <dl>
@@ -39,7 +40,7 @@
     <div><dt>Teaching comparison</dt><dd id="authorityTeaching"></dd></div>
     <div><dt>Outside the claim</dt><dd id="authorityLimits"></dd></div>
   </dl>
-  <p class="authoritySources">Primary sources <span id="authoritySources"></span></p>
+  <p class="authoritySources">Primary sources <span id="authoritySources"></span> · <a class="method-map" href="../methods.html">Compare all six methods →</a></p>
 </details>
 <noscript>Enable JavaScript for the live experiment. You can still <a href="tour.mp4">watch the tour</a> or <a href="paper.pdf">read the paper</a>.</noscript>
 <div id="lab">

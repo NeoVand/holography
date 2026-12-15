@@ -70,6 +70,63 @@ try{
     console.log('Decoded '+info.height+'p at '+info.time.toFixed(1)+'s', page.url());
   };
 
+  // Check the way back even when a reader lands deep inside a lab.
+  const courseLink=key=>get('.book-nav a[data-section="'+key+'"]');
+  const checkReturn=async()=>{
+    for(const key of ['home','experiments']){
+      const a=courseLink(key),box=await a.boundingBox();
+      assert.ok(box && box.y>=0 && box.y+box.height<=70,key+' must stay in reach on '+page.url());
+      assert.equal(await a.evaluate(el=>el.href),base+(key==='experiments'?'#experiments':''));
+    }
+  };
+  await go('');
+  await layout(320);
+  await get('.begin').click();
+  await get('#start [data-answer="1"]').click();
+  assert.match(await get('#first-feedback').innerText(),/4 ÷ 16/);
+  await get('#first-next').click();
+  await get('[data-power="1"]').click();
+  assert.match(await get('#first-feedback').innerText(),/16 ÷ 2 = 8/);
+  await get('[data-power="2"]').click();
+  assert.match(await get('#first-feedback').innerText(),/= 4/);
+  await get('#first-next').click();
+  await get('[data-dimension="2"]').click();
+  assert.match(await get('#first-feedback').innerText(),/1\/16/);
+  await get('#start details summary').click();
+  await layout(320);
+  await get('#start a[href="#path"]').click();
+  await page.waitForURL(base+'#path');
+  await courseLink('experiments').click();
+  assert.equal(await get('#experiments .lab').count(),6);
+  await get('#experiments .lab').first().click();
+  await get('#authorityCard').waitFor();
+  await page.evaluate(()=>scrollTo(0,800));
+  await layout(320);
+  await checkReturn();
+  await get('.book-open').click();
+  await get('.book-contents input').fill('error correction');
+  await get('.book-results a[href$="labs/?lab=code"]').waitFor();
+  await layout(320);
+  await get('.book-tools button').click();
+  await get('.book-open').click();
+  await page.keyboard.press('Escape');
+  assert.ok(await get('.book-open').evaluate(e=>e===document.activeElement));
+  await courseLink('experiments').click();
+  await get('#experiments .lab').first().waitFor();
+  await layout(320);
+  const top=(await get('#experiments').boundingBox()).y;
+  assert.ok(top>=64 && top<130,'The gallery heading must clear the sticky bar');
+  if(!labsOnly){
+    await get('.book-open').click();
+    await get('.book-contents input').fill('powers and logs');
+    await get('.book-results a[href$="practice.html#powers"]').click();
+    await get('#exercise-film').waitFor();
+    await checkReturn();
+    await courseLink('home').click();
+    await get('.begin').waitFor();
+    assert.equal(page.url(),base);
+  }
+
   // Exercise the real canvas and keyboard path, including the narrowest layout.
   const spatial=async()=>{
     const board=get('.space-board');
@@ -262,6 +319,7 @@ try{
   for(const slug of ['collapse','entanglement','reconstruction','code','information']){
     await go('labs/?lab='+slug);
     await spatial();
+    await checkReturn();
     await get('.space-bar button').nth(1).click();
     assert.ok(await get('#board').isVisible());
     await get('.space-bar button').first().click();
@@ -471,6 +529,13 @@ try{
       await go('watch.html?part='+part+'&chapter=12');
       await get('#sceneTitle').waitFor();
       await layout(360);
+      await get('#toc').click();
+      await get('.return-film').click();
+      await page.waitForFunction(()=>{
+        const top=document.querySelector('#main').getBoundingClientRect().top;
+        return top>=document.querySelector('.coursebar').getBoundingClientRect().bottom && top<130;
+      });
+      await checkReturn();
       await layout(1400);
       assert.equal(await get('#steps img').count(),3);
       assert.match(await get('#study').innerText(),/^Study (in steps|from \d)/);

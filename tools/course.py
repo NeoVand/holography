@@ -86,10 +86,31 @@ def assemble(film, destination=None):
 def prepare_practice(staging):
     """Add online views while preserving the hash-checked standalone edition."""
     lab = (staging / "Holography-Lab.html").read_text(encoding="utf-8")
-    check(lab.count("</head>") == 1, "Missing practice module insertion point")
-    module = ('<link rel="stylesheet" href="space.css">\n'
-              '<script type="module" src="practice.js"></script>\n')
-    (staging / "practice.html").write_text(lab.replace("</head>", module + "</head>"), encoding="utf-8")
+    check(all(lab.count(tag) == 1 for tag in ("</head>", "<body>", "<header>", "</header>")),
+          "Missing practice insertion point")
+    # Online, reuse the course fonts and keep the offline sidebar's styles
+    # (including its mobile hide rule) away from the shared navigation.
+    lab = re.sub(r"(?m)^@font-face\{.*\}\n", "", lab)
+    lab = re.sub(r"(?m)^([ \t]*)nav\b", r"\1.shell nav", lab)
+    lab = lab.replace("</head>", '<link rel="icon" href="assets/mark.svg">\n'
+                                 '<link rel="stylesheet" href="space.css">\n'
+                                 '<link rel="stylesheet" href="exercises.css">\n'
+                                 '<link rel="stylesheet" href="navigation.css">\n'
+                                 '<script defer src="navigation.js"></script>\n'
+                                 '<script type="module" src="practice.js"></script>\n</head>')
+    lab = lab.replace("<body>", '<body>\n<header class="coursebar" data-page="practice">'
+                                '<a href="./">Home</a><a href="./#experiments">Experiments</a></header>')
+    lab = re.sub(r"<header>.*?</header>", '<div class="practice-intro"><h1>Practice</h1>'
+                 '<span id="position"></span><span class="pips" id="pips" aria-hidden="true"></span></div>',
+                 lab, flags=re.S)
+    lab = lab.replace("The holography lab", "Practice · Holography")
+    lab = lab.replace("Twenty interactive experiments", "Twenty interactive exercises")
+    lab = lab.replace("A complete offline companion to Parts I and II.", "Study the related film chapters in steps.")
+    lab = lab.replace("Skip to the experiment", "Skip to the exercise").replace("Reset this experiment", "Reset this exercise")
+    lab = lab.replace("an experiment", "an exercise").replace("'Experiment '", "'Exercise '")
+    # The 3D guide adds an earlier disclosure. Only update the answer button.
+    lab = lab.replace("document.querySelector('summary')", "$('worked').querySelector('summary')")
+    (staging / "practice.html").write_text(lab, encoding="utf-8")
 
 
 def prepare_materials(staging):
@@ -151,7 +172,8 @@ def verify_course(staging):
         check(asset.is_file() and asset.stat().st_size > 0, f"Missing experiment asset {name}")
     for name, digest in MANIFEST["originals"].items():
         check(hash_file(valid_path(staging, name)) == digest, f"Changed course file {name}")
-    for name in ("index.html", "home.css", "home.js", "sky.js", "studio.css", "watch.html", "player.js", "record.js", "study.js",
+    for name in ("index.html", "home.css", "home.js", "first-steps.js", "first-steps.css",
+                 "sky.js", "studio.css", "watch.html", "player.js", "record.js", "study.js",
                  "methods.html", "methods.css", "methods.js",
                  "player.css", "assets/mark.svg", "assets/lora.ttf", "assets/mono.ttf",
                  "assets/inter.ttf", "assets/inter-bold.ttf", "assets/FONT-LICENSES.txt"):
@@ -159,7 +181,8 @@ def verify_course(staging):
     catalog = json.loads((staging / "assets/catalog.js").read_text(encoding="utf-8")
                          .split("=", 1)[1].strip().rstrip(";"))
     lab = (staging / "Holography-Lab.html").read_text(encoding="utf-8")
-    for name in ("practice.html", "practice.js", "space.js", "space.css"):
+    for name in ("practice.html", "practice.js", "exercises.css", "navigation.js",
+                 "navigation.css", "space.js", "space.css"):
         check((staging / name).is_file(), f"Missing {name}")
     anchors = set(re.findall(r"id:'([a-z]+)',name:", lab))
     check(len(anchors) == 20, "Lab index is incomplete")

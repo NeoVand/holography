@@ -91,7 +91,9 @@ export function readPracticeShare(params,controls){
     values[id]=+Math.max(min,Math.min(max,snapped)).toFixed(12);
   }
   const camera={};
-  const yaw=Number(params.get('yaw')),pitch=Number(params.get('pitch'));
+  // Absent or blank values should preserve the exercise's chosen camera.
+  // Number(null) would flatten the view even on the first visit.
+  const yaw=Number(params.get('yaw')?.trim()||NaN),pitch=Number(params.get('pitch')?.trim()||NaN);
   if(Number.isFinite(yaw))camera.yaw=((yaw%tau)+tau)%tau;
   if(Number.isFinite(pitch))camera.pitch=Math.max(.055,Math.min(1.53,pitch));
   return {values,camera,active:params.get('view')!=='diagram'};
@@ -423,8 +425,22 @@ if(typeof document!=='undefined'){
     values[1].textContent=fact.claim;
     values[2].textContent=fact.display;
   }
+  // The offline page supplies the relevant chapter or chapter range.
+  // Start at the first chapter for a range, keeping its full label visible.
+  const chapter=get('chapter'),film=document.createElement('a');
+  film.id='exercise-film';
+  function linkFilm(){
+    const part=index<splitAt?1:2;
+    const start=parseInt(chapters[index],10);
+    film.href='watch.html?part='+part+'&chapter='+start+'&guided=1';
+    film.textContent=chapter.textContent+' ↗';
+    film.setAttribute('aria-label','Study '+chapter.textContent+' in steps, starting at chapter '+start);
+    chapter.replaceChildren(film);
+  }
   explainView();
+  linkFilm();
   new MutationObserver(()=>{
+    if(!film.isConnected)linkFilm();
     if(slug!==current().id){
       if(location.search)history.replaceState(null,'',location.pathname+location.hash);
       slug=current().id;orient();Object.assign(view.cam,initial);derivation.hidden=slug!=='gravity';explainView();

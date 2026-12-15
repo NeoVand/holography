@@ -11,12 +11,11 @@
 <link rel="stylesheet" href="shell.css">
 <script type="module" src="shell.js"></script>
 <link rel="stylesheet" href="../space.css">
+<link rel="stylesheet" href="../navigation.css">
+<script defer src="../navigation.js"></script>
 </head>
 <body>
-<header class="mast"><div class="frame">
-<a class="wordmark" href="../"><img src="../assets/mark.svg" width="31" height="31" alt="">Holography</a>
-<nav><a href="../#chapters">Course</a><a href="../#experiments">Experiments</a><a href="../methods.html">Methods</a><a href="../orbits/paper.pdf">Orbit paper ↗</a></nav>
-</div></header>
+<header class="coursebar" data-page="experiments"><a href="../">Home</a><a href="../#experiments">Experiments</a></header>
 <main class="frame">
 <section id="workbench">
   <div id="navigator"><button id="selector" aria-controls="jump" aria-expanded="false">Experiments ⌄</button><div id="jump" hidden></div><span id="method"></span>
@@ -32,7 +31,7 @@
       <div><dt>Assumptions</dt><dd id="statusAssumptions"></dd></div>
       <div><dt>Outside the claim</dt><dd id="statusLimits"></dd></div>
     </dl>
-    <p class="statusSource">Primary source <a id="statusSource" target="_blank" rel="noopener"></a></p>
+    <p class="statusSource">Primary source <a id="statusSource" target="_blank" rel="noopener"></a> · <a class="method-map" href="../methods.html">Compare all six methods →</a></p>
   </details>
   <div id="studio">
     <div id="vista">
