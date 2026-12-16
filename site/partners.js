@@ -183,7 +183,7 @@ function mount({canvas,controls,caption,step,state,redraw}) {
     redraw();
   };
   canvas.tabIndex=0;
-  canvas.style.touchAction='pan-y';
+  canvas.style.touchAction='none';
   canvas.style.cursor='grab';
   let origin;
   canvas.onpointerdown=e=>{

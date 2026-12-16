@@ -130,3 +130,34 @@ test('direct exercise links keep the initial 3D camera unless a setting is suppl
   assert.deepEqual(camera('yaw=0'),{yaw:0});
   assert.deepEqual(camera('yaw=0&pitch=0'),{yaw:0,pitch:.055});
 });
+
+test('a grabbed near-side point follows the pointer and arrow keys on both axes', async t=>{
+  const {cameraControls}=await import('../site/space.js');
+  globalThis.document={createElement:()=>({click(){this.onclick()}})};
+  t.after(()=>{delete globalThis.document});
+  for(const yaw of [-2.1,-.53,0,1,3.12]){
+    const canvas=new EventTarget();
+    const input=(type,values)=>canvas.dispatchEvent(Object.assign(new Event(type),values));
+    Object.assign(canvas,{setAttribute(){},classList:{add(){}},setPointerCapture(){},hasPointerCapture:()=>true});
+    const bar={append(btn){this.reset=btn}};
+    const home={yaw,pitch:.5},near=polar(1,-Math.PI/2-yaw,0);
+    const [x,y,depth]=project(near,home);
+    assert.ok(depth>0);
+    const camera=cameraControls(canvas,bar,()=>{},home);
+    const verify=(dx,dy)=>{
+      const [u,v]=project(near,camera);
+      if(dx)assert.ok((u-x)*dx>0);
+      if(dy)assert.ok((v-y)*dy>0);
+      bar.reset.click();
+      assert.deepEqual(camera,home);
+    };
+    for(const [dx,dy,key] of [[15,0,'Right'],[-15,0,'Left'],[0,12,'Down'],[0,-12,'Up']]){
+      input('pointerdown',{pointerId:1,isPrimary:true,button:0,clientX:50,clientY:25});
+      input('pointermove',{pointerId:1,clientX:50+dx,clientY:25+dy});
+      input('lostpointercapture',{pointerId:1});
+      verify(dx,dy);
+      input('keydown',{key:'Arrow'+key});
+      verify(dx,dy);
+    }
+  }
+});

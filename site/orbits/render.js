@@ -114,6 +114,11 @@ export function plot(el,m,s,heat){
   dot(c,[xp,yp],6,'#04141e');dot(c,[xp,yp],4,gold);
   dot(c,[xp,top],3,gold);
 }
+export function sliceCenter(w,h){
+  const [top,foot]=w<435?[52,42]:[57,46];
+  return [w/2,(h+top-foot)/2];
+}
+
 export function bulk(el,m,s){
   const [c,w,h]=canvas(el),{t,yaw,tilt,probe,field:f,view}=s;
   const disc=view==='disk',binary=m.mode==='binary';
@@ -121,7 +126,7 @@ export function bulk(el,m,s){
   const R=disc?min(.35*w,(h-y0-foot)/2.42):min(.36*w,(h-y0-foot)*.515);
   const ry=disc?R:tilt*R;
   const height=disc?0:h-y0-foot-2*ry;
-  const yc=disc?(h+y0-foot)/2:y0+ry;
+  const yc=disc?sliceCenter(w,h)[1]:y0+ry;
   const point=([x,y],u=0)=>[xc+R*(x*cos(yaw)+y*sin(yaw)),yc+height*u-ry*(y*cos(yaw)-x*sin(yaw))];
   const at=(p,u=0,r=1)=>[xc+r*R*cos(p-yaw),yc+height*u-r*ry*sin(p-yaw)];
   const ring=(u,r=1)=>sample(120,a=>at(a*turn,u,r));

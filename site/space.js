@@ -101,22 +101,24 @@ export function cameraControls(canvas,bar,draw,initial={}){
     draw();
   };
   reset.onclick=()=>move(home().yaw,home().pitch);
+  // At the near rim d < 0, so dx/dyaw = −d and dy/dpitch = depth
+  // are both positive in screen coordinates. Drag the object with the pointer.
   let start;
   canvas.addEventListener('pointerdown',e=>{
-    if(e.button!==0||!e.isPrimary)return;
+    if(start||e.button!==0||!e.isPrimary)return;
     canvas.setPointerCapture(e.pointerId);
     start={id:e.pointerId,x:e.clientX,y:e.clientY,...cam};
   });
   canvas.addEventListener('pointermove',e=>{
     if(start?.id===e.pointerId&&canvas.hasPointerCapture(e.pointerId))
-      move(start.yaw+(start.x-e.clientX)*.009,start.pitch+(e.clientY-start.y)*.007);
+      move(start.yaw+(e.clientX-start.x)*.009,start.pitch+(e.clientY-start.y)*.007);
   });
-  canvas.addEventListener('lostpointercapture',()=>{start=null});
+  canvas.addEventListener('lostpointercapture',e=>{if(e.pointerId===start?.id)start=null});
   canvas.addEventListener('keydown',e=>{
     const step=e.shiftKey?.35:.09;
     if(e.key==='Home')reset.click();
     else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))
-      move(cam.yaw+step*((e.key==='ArrowLeft')-(e.key==='ArrowRight')),
+      move(cam.yaw+step*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),
            cam.pitch+step*((e.key==='ArrowDown')-(e.key==='ArrowUp')));
     else return;
     e.preventDefault();

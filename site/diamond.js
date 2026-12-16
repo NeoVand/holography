@@ -202,13 +202,13 @@ function mount({canvas,controls,caption,step,state,redraw}) {
   };
   canvas.onpointermove=e=>{
     if (drag?.id===e.pointerId && canvas.hasPointerCapture(e.pointerId))
-      rotate(drag.yaw+(drag.x-e.clientX)*.012, drag.pitch+(e.clientY-drag.y)*.008);
+      rotate(drag.yaw+(e.clientX-drag.x)*.012, drag.pitch+(e.clientY-drag.y)*.008);
   };
   canvas.onlostpointercapture=()=>{drag=null};
   canvas.onkeydown=e=>{
     if(e.key==='Home') rotate(-.58,.36);
     else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))
-      rotate(cam.yaw+.14*((e.key==='ArrowLeft')-(e.key==='ArrowRight')),cam.pitch+.07*((e.key==='ArrowDown')-(e.key==='ArrowUp')));
+      rotate(cam.yaw+.14*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),cam.pitch+.07*((e.key==='ArrowDown')-(e.key==='ArrowUp')));
     else return;
     e.preventDefault();
     e.stopPropagation();

@@ -414,6 +414,20 @@ try{
   }
 
   // Exercise the real canvas and keyboard path, including the narrowest layout.
+  const dragCamera=async(board,dx,dy,offset=0)=>{
+    await board.scrollIntoViewIfNeeded();
+    const b=await board.boundingBox(),x=b.x+b.width/2,y=b.y+b.height/2+offset;
+    await page.mouse.move(x,y);
+    await page.mouse.down();
+    await page.mouse.move(x+dx,y+dy,{steps:4});
+    await page.mouse.up();
+    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
+  };
+  const viewAngles=async()=>{
+    await get('#share').click();
+    const params=new URL(await page.evaluate(()=>window.__practiceShare)).searchParams;
+    return ['yaw','pitch','tilt'].map(key=>Number(params.get(key)));
+  };
   const spatial=async()=>{
     const board=get('.space-board');
     await board.waitFor();
@@ -570,6 +584,17 @@ try{
   assert.equal(await get('#toggle').getAttribute('aria-label'),'Play');
   assert.match(await get('#phase').innerText(),/0\.13π/);
   assert.equal(await get('#authorityCard summary').isVisible(),true);
+  const [yaw,,tilt]=await viewAngles();
+  await dragCamera(get('#bulk'),22,14);
+  const [turned,,raised]=await viewAngles();
+  assert.ok(turned<yaw && raised>tilt,'Near rim of orbit cylinder follows a right and down drag');
+  await get('[data-view=disk]').click();
+  await dragCamera(get('#bulk'),30,-10,65);
+  const [slice,,fixedTilt]=await viewAngles();
+  assert.ok(slice<turned && fixedTilt===raised,'Grab the lower part of the slice without changing tilt');
+  await dragCamera(get('#bulk'),30,10,-65);
+  assert.ok((await viewAngles())[0]>slice,'Top of slice must turn the other way');
+  await get('[data-view=tube]').click();
   await get('#authorityCard summary').click();
   assert.equal(await get('#authorityCard dd').count(),4);
   assert.equal(await get('#authoritySources a').count(),2);
@@ -612,6 +637,11 @@ try{
   for(const slug of ['collapse','entanglement','reconstruction','code','information']){
     await go('labs/?lab='+slug);
     await spatial();
+    const [startYaw,startPitch]=await viewAngles();
+    await dragCamera(get('.space-board'),24,18);
+    const [endYaw,endPitch]=await viewAngles();
+    assert.ok(endYaw>startYaw && endPitch>startPitch,slug+' drag direction');
+    await get('.space-board').press('Home');
     await checkReturn();
     await get('.space-bar button').nth(1).click();
     assert.ok(await get('#board').isVisible());

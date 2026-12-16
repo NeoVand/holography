@@ -1,5 +1,5 @@
 import {turn,clamp,pair,single,binary,split,recover} from './physics.js';
-import {bulk,plot,heatmap,scale,massView} from './render.js';
+import {bulk,sliceCenter,plot,heatmap,scale,massView} from './render.js';
 import {authority,methodFor} from './authority.js';
 import {recordMarkdown,downloadRecord} from '../record.js';
 
@@ -250,22 +250,39 @@ const sensor=e=>{
 };
 el('plot').onpointermove=el('plot').onpointerdown=sensor;
 let drag=null;
+// The orbit renderer uses azimuth − yaw, opposite to the other cameras.
+// On a flat slice, carry the grabbed radius around the centre like a wheel.
+function sliceAngle(e){
+  const r=el('bulk').getBoundingClientRect();
+  const [cx,cy]=sliceCenter(r.width,r.height);
+  const dx=e.clientX-r.left-cx,dy=e.clientY-r.top-cy;
+  return Math.hypot(dx,dy)<14 ? null : Math.atan2(dy,dx);
+}
 el('bulk').onpointerdown=e=>{
-  el('bulk').setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,yaw:scene.yaw,tilt:scene.tilt};
+  if(drag||e.button!==0||!e.isPrimary)return;
+  el('bulk').setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:scene.yaw,tilt:scene.tilt,angle:sliceAngle(e)};
 };
-el('bulk').onlostpointercapture=()=>drag=null;
+el('bulk').onlostpointercapture=e=>{if(e.pointerId===drag?.id)drag=null};
 el('bulk').onpointermove=e=>{
-  if(!drag)return;
-  scene.yaw=(drag.yaw+(e.clientX-drag.x)/115)%turn;
-  scene.tilt=clamp(drag.tilt+(e.clientY-drag.y)/240,.12,.57);draw();
+  if(e.pointerId!==drag?.id)return;
+  if(scene.view==='disk'){
+    const angle=sliceAngle(e);
+    if(angle!==null&&drag.angle!==null)scene.yaw=(scene.yaw+angle-drag.angle)%turn;
+    drag.angle=angle;
+  }else{
+    scene.yaw=(drag.yaw-(e.clientX-drag.x)/115)%turn;
+    scene.tilt=clamp(drag.tilt+(e.clientY-drag.y)/240,.12,.57);
+  }
+  draw();
 };
 for(const id of ['bulk','plot'])el(id).onkeydown=e=>{
   if(!e.key.startsWith('Arrow'))return;
   e.preventDefault();
   const dir=['ArrowRight','ArrowDown'].includes(e.key)?1:-1;
   if(id==='plot')scene.probe=clamp(scene.probe+dir*turn/120,0,turn);
-  else if(/Left|Right/.test(e.key))scene.yaw=(scene.yaw+dir*.12)%turn;
-  else scene.tilt=clamp(scene.tilt+dir*.04,.12,.57);
+  else if(/Left|Right/.test(e.key))scene.yaw=(scene.yaw-dir*.12)%turn;
+  else if(scene.view!=='disk')scene.tilt=clamp(scene.tilt+dir*.04,.12,.57);
   draw();
 };
 
